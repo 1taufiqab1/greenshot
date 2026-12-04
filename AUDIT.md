@@ -13,10 +13,10 @@
 
 ## Review progress
 
-- [ ] Complete source review
-- [ ] Complete privacy/data-flow review
-- [ ] Complete build, installer, workflow, and supply-chain review
-- [ ] Final findings and risk summary
+- [ ] Full source review of all tracked files (2,705 files; many remain unread)
+- [x] Targeted privacy/data-flow review of selected critical components (partial, not exhaustive)
+- [x] Targeted build, installer, workflow, and supply-chain review (partial, not exhaustive)
+- [x] Preliminary findings and risk summary recorded (not a complete audit)
 
 ## Full repository tree
 
@@ -49,7 +49,7 @@
     - [ ] `.github/workflows/release.yml` (12605 bytes)
     - [ ] `.github/workflows/update-gh-pages.yml` (544 bytes)
 - [ ] `.gitignore` (3926 bytes)
-- [ ] `build-and-deploy.ps1` (6118 bytes)
+- [x] `build-and-deploy.ps1` (6118 bytes)
 - `chocolatey/`
   - [ ] `chocolatey/greenshot.nuspec.template` (1898 bytes)
   - `tools/`
@@ -149,7 +149,7 @@
   - [ ] `installer/validate-installation.ps1` (816 bytes)
 - [ ] `LICENSE` (35147 bytes)
 - [ ] `nuget.config` (182 bytes)
-- [ ] `prepare-portable.ps1` (3821 bytes)
+- [x] `prepare-portable.ps1` (3821 bytes)
 - [ ] `README.md` (9962 bytes)
 - [ ] `SECURITY.md` (300 bytes)
 - `src/`
@@ -3049,4 +3049,122 @@
 
 ## Findings
 
-_Findings will be added after source review. Absence of a finding is not proof of safety._
+## Summary
+
+- Review baseline commit: `39c4d0f6b6ee98690fa9e1dceaf814bcfc16dab7` (upstream `greenshot/greenshot:main`, 2026-12-04).
+- Original recursive tree SHA: `6701d484ce54ffa1b3a00ba59dfe8c9d1c21a5bc`.
+- The target branch had no code changes relative to the upstream baseline. GitHub compare reported only this audit document as an added file. The target should therefore be treated as the upstream Greenshot codebase for this review.
+- Reviewed files marked `[x]`: 2. Remaining files are not reviewed; this checklist is not a clean bill of health.
+- No repo code was executed. Binary assets, generated outputs, and dependencies were not exhaustively inspected.
+
+## Findings
+
+### F-01 — OAuth callback does not validate the returned state
+**Severity: Low–Medium (needs threat-model confirmation).**
+
+Files:
+- `src/Greenshot.Base/Core/OAuth/OAuth2Helper.cs`
+- `src/Greenshot.Base/Core/OAuth/OAuth2Settings.cs`
+- `src/Greenshot.Base/Core/OAuth/LocalJsonReceiver.cs`
+- `src/Greenshot.Base/Core/OAuth/LocalServerCodeReceiver.cs`
+
+The OAuth settings create a state value, but the two callback flows do not compare the returned `state` with the value generated for the current authorization attempt before accepting an authorization code or tokens. In the JSON receiver flow, the listener also returns `Access-Control-Allow-Origin: *` and accepts a JSON body without checking the origin. This weakens the normal OAuth CSRF/callback-binding protection. I did not establish a working exploit or account takeover; practical impact depends on the cloud-service OAuth flow and whether an attacker can race or cause a request to the loopback listener.
+
+**Recommendation:** Generate a fresh cryptographically random state (at least 128 bits) for each attempt, require and constant-time-compare the exact returned state before processing any callback fields, reject missing/mismatched state, and narrow/remove wildcard CORS where not required.
+
+### F-02 — Floating third-party GitHub Action in a secret-bearing workflow
+**Severity: Medium supply-chain risk.**
+
+File: `.github/workflows/purge-cloudflare-cache.yml`
+
+The workflow calls `jakejarvis/cloudflare-purge-action@master` while providing a Cloudflare API token and zone information. A mutable branch reference can change independently of this repository; a compromised or malicious upstream change could access the workflow secret.
+
+**Recommendation:** Pin the action to a reviewed full commit SHA, keep the Cloudflare token scoped to only the required zone/purge capability, and rotate it if the action or its upstream repository is compromised.
+
+### F-03 — Remote installer script executed in Chocolatey release workflow
+**Severity: Medium supply-chain exposure; guarded to upstream repository.**
+
+File: `.github/workflows/choco-publish.yml`
+
+The release workflow bootstraps Chocolatey by downloading an install script from `community.chocolatey.org` and executing it with PowerShell `iex`. The workflow is guarded to the official `greenshot/greenshot` repository, which reduces exposure, but the downloaded script is not pinned by an immutable digest in this workflow.
+
+**Recommendation:** Prefer a pinned and verified bootstrap artifact, validate its digest/signature before execution, and keep release workflow permissions and API keys as narrow as possible.
+
+### F-04 — AI-assisted repository workflow has broad write permissions
+**Severity: Medium, conditional on its trigger and action behavior.**
+
+File: `.github/workflows/claude.yml`
+
+The workflow grants `contents: write`, `pull-requests: write`, `issues: write`, and `id-token: write`, and passes an OAuth token to an AI coding action. The trigger is restricted to an explicit maintainer allowlist and requires an `@claude` comment, which is a meaningful mitigation. Nevertheless, PR text, issue text, and repository content are untrusted prompt input; an AI action operating with write access can make consequential changes if induced to follow malicious instructions.
+
+**Recommendation:** Pin the action to a full commit SHA; remove permissions not strictly needed (especially `id-token: write` unless demonstrably required); separate read-only analysis from write-capable tasks; require human review before changes are merged; and treat PR/issue content as untrusted input.
+
+### F-05 — Sensitive screen contents may be intentionally shared with an allowed MCP client
+**Severity: Privacy / design risk; user-configurable.**
+
+Files:
+- `src/Greenshot/Ai/AiToolAccess.cs`
+- `src/Greenshot/Ai/AiToolIpcHandler.cs`
+- `src/Greenshot.Mcp/GreenshotTools.cs`
+- `src/Greenshot.Mcp/RecipeTool.cs`
+- `src/Greenshot/Ipc/NamedPipeEndpoint.cs`
+
+The MCP feature can expose window titles/process names and send capture images, OCR text, and capture metadata to a connected AI client when the user enables AI tools and allows that client. The implementation includes useful controls: AI tools are opt-in, client consent is requested, process exclusions exist, and the named pipe is scoped to the current user/SYSTEM. This is not evidence of silent exfiltration by Greenshot; however, the AI application/provider may receive sensitive visible information according to its own configuration and privacy policy.
+
+**Recommendation:** Leave AI tools disabled unless needed, approve only trusted client executables, configure exclusions for sensitive apps, and review the AI provider's data handling before enabling screenshot/OCR sharing.
+
+### F-06 — PAT handling in local publishing script
+**Severity: Low hardening issue.**
+
+File: `build-and-deploy.ps1`
+
+The script converts a `SecureString` PAT to a managed plaintext string for API requests. The unmanaged BSTR created during conversion is not visibly zeroed/freed in a `finally` block. The script also clears files under its relative `artifacts` directory before building. No evidence suggests credential exfiltration, but the secret remains exposed in process memory longer than necessary and the cleanup is destructive within that directory.
+
+**Recommendation:** Minimize token lifetime, zero/free unmanaged buffers in `finally`, prefer short-lived least-privilege tokens, and validate the target artifacts path before deleting files.
+
+### F-07 — Third-party plugins and recipes are powerful by design
+**Severity: User-consent / supply-chain risk.**
+
+Relevant files:
+- `src/Greenshot/Plugins/PluginSignatureGate.cs`
+- `src/Greenshot/Recipes/Catalog/RecipeCatalogClient.cs`
+- `src/Greenshot/Recipes/Catalog/RecipeCatalogInstaller.cs`
+- `src/Greenshot/Recipes/Approval/RecipeTrustStore.cs`
+
+Plugins execute in-process with the application's permissions once loaded. Recipe catalog downloads are checked against a signed index and SHA-256, and the catalog install path presents an approval step. AI-authored recipes are also shown for approval and start with triggers disabled. These are positive controls, but approval of a plugin/recipe/uploader is still a trust decision: an approved item may access files, execute allowed external commands, or upload a capture according to the permissions granted.
+
+**Recommendation:** Install only plugins/recipes from sources you trust, inspect the destination and gated actions shown in approval prompts, and do not approve network/external-command/file permissions unless needed.
+
+### F-08 — ImageSharp dependency advisory status requires continued monitoring
+**Severity: Unconfirmed dependency risk; no exploitability finding.**
+
+Files:
+- `src/Greenshot.ImageSharpDrawing/Greenshot.ImageSharpDrawing.csproj`
+- `src/Greenshot.Editor/FileFormatHandlers/ImageSharpFileFormatHandler.cs`
+- `src/Greenshot.Base/Core/ImageSharpHelper.cs`
+- `src/Directory.Build.props`
+
+The inspected drawing project references ImageSharp `2.1.13`. Greenshot's upstream README documents several suppressed ImageSharp advisories and explains feature/path mitigations (for example, not decoding TIFF through ImageSharp). Additional ImageSharp advisories were published in November 2026, but I did not verify their precise affected-version ranges against `2.1.13`; they should be treated as an open dependency-review item, not as confirmed vulnerabilities in this build.
+
+**Recommendation:** Check every current GHSA affected-version range against the resolved dependency graph/SBOM and update or apply a documented mitigation where applicable. Do not suppress advisories solely because the feature is thought unused without tests proving the vulnerable path is unreachable.
+
+## Positive controls observed
+
+- MCP is stdio-based; its desktop IPC uses a user-SID named pipe, with a DACL for the current user and SYSTEM and an explicit deny for network SID.
+- Browser native-messaging origins are checked against official/installed allowlists; wildcard origins are rejected.
+- MCP clients are identified by process path/parent process and require user opt-in/consent before accessing sensitive capture functions.
+- Recipe catalog index signatures are verified and downloaded recipe bytes are checked against the index SHA-256; catalog installation prompts for user approval.
+- Custom uploader definitions restrict the destination host and use HTTPS (except loopback HTTP), validate headers/placeholders, use a no-redirect HTTP client, and encrypt stored uploader secrets with Windows DPAPI.
+- The inspected update service directs users to an official download page; no silent binary download/install path was identified in that file.
+
+## Scope and limitations
+
+This is a targeted static review, not a complete source audit or penetration test. Only files explicitly checked above are marked `[x]`. The rest of the 2,705-file snapshot remains unreviewed. Binary files, all third-party package source, all generated/release artifacts, runtime network behavior, and the full test suite were not exhaustively examined. No code was executed. Absence of a finding in reviewed files is not proof that the repository is safe.
+
+## References
+
+- Upstream repository: https://github.com/greenshot/greenshot
+- OAuth 2.0 Security Best Current Practice (RFC 9700): https://www.rfc-editor.org/rfc/rfc9700
+- ImageSharp security advisories: https://github.com/SixLabors/ImageSharp/security/advisories
+- ImageSharp version used in inspected project: see `src/Greenshot.ImageSharpDrawing/Greenshot.ImageSharpDrawing.csproj`
+
