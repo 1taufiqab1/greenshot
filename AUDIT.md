@@ -12,7 +12,7 @@
 
 ## Progres pembacaan ulang
 
-- File yang isi lengkapnya diambil dan ditinjau ulang dalam audit ini: 118 dari 2706.
+- File yang isi lengkapnya diambil dan ditinjau ulang dalam audit ini: 133 dari 2706.
 - Hanya file yang isi lengkapnya dibaca yang ditandai `[x]`.
 - File lain tetap `[ ]`. Cuplikan kode yang hanya ditinjau sebagian tidak dihitung sebagai file selesai.
 - File gambar/biner dicantumkan dalam tree, tetapi tidak bisa dinilai sebagai source code melalui pembacaan teks.
@@ -244,6 +244,9 @@ Akibatnya, PDF yang dibagikan dapat mengungkap nama jendela/aplikasi atau filena
 - **Collage:** arsip `.gscz` berisi gambar sumber dan metadata; field `Source` menyimpan path gambar asal. Saat membuka archive, kode hanya membaca entry yang disebut pada JSON dan tidak mengekstrak arbitrary paths ke luar ZIP. Meskipun demikian, batas 512 MiB hanya per gambar, bukan agregat.
 - **PDF:** writer menyimpan title, filename, capture date, dan creator dalam Info dictionary PDF. Ini dapat diperiksa melalui properties PDF setelah ekspor.
 - **Stamps:** fitur beta-only; library menyimpan image files dan `stamps.json` di folder lokal. Saat dibuka, SVG mematikan resolusi external images/elements/XML entities; tidak ada upload otomatis yang terlihat pada pengelolaan stamp.
+- **RapidOCR:** model OCR dan `onnxruntime.dll` tidak diunduh sebelum pengguna menyetujui dialog. Download dilakukan ke file sementara; setiap model/DLL harus cocok dengan ukuran dan SHA-256 yang ditanam di source sebelum dipakai. ONNX Runtime dimuat dari path penuh. Pengolahan gambar dan OCR dilakukan lokal; tidak ada pemanggilan server OCR atau pengiriman hasil OCR yang terlihat.
+- **GreenBoard:** fitur beta untuk menggambar di overlay monitor dan membaca struktur UI Automation guna snapping. Hotkey/menu terkait hanya aktif untuk beta tester dan overlay dibuka melalui interaksi/recipe. Kode yang ditinjau tidak menunjukkan upload atau telemetri GreenBoard. Cursor yang disembunyikan dipulihkan saat exit atau unhandled exception.
+- **PDF recipe:** parameter `ShowSaveDialog` default true; recipe yang sudah disetujui dapat mengubahnya menjadi false dan menyimpan PDF ke folder output tanpa dialog. Ini mengikuti konfigurasi recipe, bukan aksi tersembunyi.
 - **Box sharing:** pengguna memilih Box sebagai destination, tetapi bila shared link diaktifkan (nilai default), kode meminta akses `open`; halaman pengaturan yang diperiksa tidak menampilkan saklar untuk menonaktifkannya.
 - **Atlassian:** nilai URL server kustom berasal dari pengguna dan dapat berisi HTTP; default yang disediakan adalah HTTPS. Klien memakai no-redirect, tetapi tidak menolak HTTP.
 - **Office/Outlook:** plugin menggunakan COM lokal. Export Outlook membuat draft yang ditampilkan melalui `Display(false)`; source yang dibaca tidak memanggil `.Send()`. Tidak ada pengiriman email otomatis yang terlihat.
@@ -2562,8 +2565,8 @@ Checklist: `[x]` = isi lengkap file diambil dan ditinjau ulang pada sesi ini; `[
   - `Greenshot.Plugin.GreenBoard/`
     - [ ] `src/Greenshot.Plugin.GreenBoard/GreenBoardIconProvider.cs` (4388 bytes)
     - [x] `src/Greenshot.Plugin.GreenBoard/GreenBoardPlugin.cs` (2676 bytes)
-    - [ ] `src/Greenshot.Plugin.GreenBoard/Greenshot.Plugin.GreenBoard.csproj` (1205 bytes)
-    - [ ] `src/Greenshot.Plugin.GreenBoard/IGreenBoardConfiguration.cs` (3043 bytes)
+    - [x] `src/Greenshot.Plugin.GreenBoard/Greenshot.Plugin.GreenBoard.csproj` (1205 bytes)
+    - [x] `src/Greenshot.Plugin.GreenBoard/IGreenBoardConfiguration.cs` (3043 bytes)
     - [ ] `src/Greenshot.Plugin.GreenBoard/IGreenBoardLanguage.cs` (24831 bytes)
     - `Languages/`
       - [ ] `src/Greenshot.Plugin.GreenBoard/Languages/greenshot.greenboard.ar-SY.ini` (10788 bytes)
@@ -2609,13 +2612,13 @@ Checklist: `[x]` = isi lengkap file diambil dan ditinjau ulang pada sesi ini; `[
     - `Properties/`
       - [ ] `src/Greenshot.Plugin.GreenBoard/Properties/AssemblyInfo.cs` (1304 bytes)
     - `Recipes/`
-      - [ ] `src/Greenshot.Plugin.GreenBoard/Recipes/GreenBoardRecipes.cs` (3064 bytes)
-      - [ ] `src/Greenshot.Plugin.GreenBoard/Recipes/GreenBoardStep.cs` (2227 bytes)
+      - [x] `src/Greenshot.Plugin.GreenBoard/Recipes/GreenBoardRecipes.cs` (3064 bytes)
+      - [x] `src/Greenshot.Plugin.GreenBoard/Recipes/GreenBoardStep.cs` (2227 bytes)
     - `Views/`
       - [ ] `src/Greenshot.Plugin.GreenBoard/Views/ClockWidget.cs` (11897 bytes)
       - [ ] `src/Greenshot.Plugin.GreenBoard/Views/ElementSnapper.cs` (9930 bytes)
       - [ ] `src/Greenshot.Plugin.GreenBoard/Views/GreenBoardWindow.cs` (166525 bytes)
-      - [ ] `src/Greenshot.Plugin.GreenBoard/Views/SystemCursor.cs` (2777 bytes)
+      - [x] `src/Greenshot.Plugin.GreenBoard/Views/SystemCursor.cs` (2777 bytes)
   - `Greenshot.Plugin.Office/`
     - `Destinations/`
       - [ ] `src/Greenshot.Plugin.Office/Destinations/ExcelDestination.cs` (3801 bytes)
@@ -2701,9 +2704,9 @@ Checklist: `[x]` = isi lengkap file diambil dan ditinjau ulang pada sesi ini; `[
       - [ ] `src/Greenshot.Plugin.Pdf/Configuration/PdfPageSizes.cs` (2855 bytes)
       - [ ] `src/Greenshot.Plugin.Pdf/Configuration/PdfScalingModes.cs` (1131 bytes)
     - `Destinations/`
-      - [ ] `src/Greenshot.Plugin.Pdf/Destinations/PdfDestination.cs` (6506 bytes)
+      - [x] `src/Greenshot.Plugin.Pdf/Destinations/PdfDestination.cs` (6506 bytes)
     - `FileFormatHandlers/`
-      - [ ] `src/Greenshot.Plugin.Pdf/FileFormatHandlers/PdfFileFormatHandler.cs` (3255 bytes)
+      - [x] `src/Greenshot.Plugin.Pdf/FileFormatHandlers/PdfFileFormatHandler.cs` (3255 bytes)
     - [ ] `src/Greenshot.Plugin.Pdf/Greenshot.Plugin.Pdf.csproj` (1028 bytes)
     - [ ] `src/Greenshot.Plugin.Pdf/IPdfLanguage.cs` (3615 bytes)
     - `Languages/`
@@ -2748,11 +2751,11 @@ Checklist: `[x]` = isi lengkap file diambil dan ditinjau ulang pada sesi ini; `[
       - [ ] `src/Greenshot.Plugin.Pdf/Languages/greenshot.pdf.zh-CN.ini` (592 bytes)
       - [ ] `src/Greenshot.Plugin.Pdf/Languages/greenshot.pdf.zh-TW.ini` (598 bytes)
     - [x] `src/Greenshot.Plugin.Pdf/PdfDocumentWriter.cs` (21916 bytes)
-    - [ ] `src/Greenshot.Plugin.Pdf/PdfPlugin.cs` (2544 bytes)
+    - [x] `src/Greenshot.Plugin.Pdf/PdfPlugin.cs` (2544 bytes)
     - `Properties/`
       - [ ] `src/Greenshot.Plugin.Pdf/Properties/AssemblyInfo.cs` (1265 bytes)
     - `Recipes/`
-      - [ ] `src/Greenshot.Plugin.Pdf/Recipes/PdfStep.cs` (6398 bytes)
+      - [x] `src/Greenshot.Plugin.Pdf/Recipes/PdfStep.cs` (6398 bytes)
     - `ViewModels/`
       - [ ] `src/Greenshot.Plugin.Pdf/ViewModels/PdfConfigurationViewModel.cs` (10041 bytes)
     - `Views/`
@@ -2760,10 +2763,10 @@ Checklist: `[x]` = isi lengkap file diambil dan ditinjau ulang pada sesi ini; `[
       - [ ] `src/Greenshot.Plugin.Pdf/Views/PdfConfigurationControl.xaml.cs` (1655 bytes)
   - `Greenshot.Plugin.RapidOcr/`
     - `Files/`
-      - [ ] `src/Greenshot.Plugin.RapidOcr/Files/RapidOcrFiles.cs` (12047 bytes)
+      - [x] `src/Greenshot.Plugin.RapidOcr/Files/RapidOcrFiles.cs` (12047 bytes)
       - [ ] `src/Greenshot.Plugin.RapidOcr/Files/RemoteZip.cs` (8233 bytes)
-    - [ ] `src/Greenshot.Plugin.RapidOcr/Greenshot.Plugin.RapidOcr.csproj` (1582 bytes)
-    - [ ] `src/Greenshot.Plugin.RapidOcr/IRapidOcrConfiguration.cs` (2132 bytes)
+    - [x] `src/Greenshot.Plugin.RapidOcr/Greenshot.Plugin.RapidOcr.csproj` (1582 bytes)
+    - [x] `src/Greenshot.Plugin.RapidOcr/IRapidOcrConfiguration.cs` (2132 bytes)
     - [ ] `src/Greenshot.Plugin.RapidOcr/IRapidOcrLanguage.cs` (4628 bytes)
     - `Languages/`
       - [ ] `src/Greenshot.Plugin.RapidOcr/Languages/greenshot.rapidocr.ar-SY.ini` (2483 bytes)
@@ -2813,8 +2816,8 @@ Checklist: `[x]` = isi lengkap file diambil dan ditinjau ulang pada sesi ini; `[
       - [ ] `src/Greenshot.Plugin.RapidOcr/Licenses/RapidOCR-MODEL_LICENSES.md` (8398 bytes)
     - `Properties/`
       - [ ] `src/Greenshot.Plugin.RapidOcr/Properties/AssemblyInfo.cs` (1325 bytes)
-    - [ ] `src/Greenshot.Plugin.RapidOcr/RapidOcrEngine.cs` (11777 bytes)
-    - [ ] `src/Greenshot.Plugin.RapidOcr/RapidOcrPlugin.cs` (3161 bytes)
+    - [x] `src/Greenshot.Plugin.RapidOcr/RapidOcrEngine.cs` (11777 bytes)
+    - [x] `src/Greenshot.Plugin.RapidOcr/RapidOcrPlugin.cs` (3161 bytes)
     - `Recognition/`
       - [ ] `src/Greenshot.Plugin.RapidOcr/Recognition/BgrImage.cs` (9850 bytes)
       - [ ] `src/Greenshot.Plugin.RapidOcr/Recognition/NativeBuffer.cs` (2528 bytes)
@@ -2822,7 +2825,7 @@ Checklist: `[x]` = isi lengkap file diambil dan ditinjau ulang pada sesi ini; `[
       - [ ] `src/Greenshot.Plugin.RapidOcr/Recognition/TextBoxFinder.cs` (15507 bytes)
       - [ ] `src/Greenshot.Plugin.RapidOcr/Recognition/TextModels.cs` (13260 bytes)
     - `ViewModels/`
-      - [ ] `src/Greenshot.Plugin.RapidOcr/ViewModels/RapidOcrDownloadViewModel.cs` (9333 bytes)
+      - [x] `src/Greenshot.Plugin.RapidOcr/ViewModels/RapidOcrDownloadViewModel.cs` (9333 bytes)
     - `Views/`
       - [ ] `src/Greenshot.Plugin.RapidOcr/Views/RapidOcrConfigurationView.xaml` (1284 bytes)
       - [ ] `src/Greenshot.Plugin.RapidOcr/Views/RapidOcrConfigurationView.xaml.cs` (1638 bytes)
