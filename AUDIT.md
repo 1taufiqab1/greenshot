@@ -4,7 +4,7 @@
 
 - Repositori: `1taufiqab1/greenshot`
 - Branch: `main`
-- Commit/tree SHA: `f9d8d8ce5e02995d180006aa1b48587f872731c3`
+- Snapshot commit/tree SHA sebelum pembaruan dokumen ini: `359084437c8ffc192c9d934fed320acc51cd6153`
 - Snapshot tree diambil ulang pada 5 Desember 2026.
 - Inventaris: 3027 entri (2706 file, 321 direktori; 28,070,929 byte data blob).
 - Audit ini memprioritaskan kode yang dapat merugikan pengguna biasa: file dan gambar yang dibuka, capture layar, clipboard, penyimpanan, data pribadi, kredensial, komunikasi jaringan, plugin, dan tindakan otomatis.
@@ -12,7 +12,7 @@
 
 ## Progres pembacaan ulang
 
-- File yang isi lengkapnya diambil dan ditinjau ulang dalam sesi ini: 19 dari 2706.
+- File yang isi lengkapnya diambil dan ditinjau ulang dalam audit ini: 71 dari 2706.
 - Hanya file yang isi lengkapnya dibaca yang ditandai `[x]`.
 - File lain tetap `[ ]`. Cuplikan kode yang hanya ditinjau sebagian tidak dihitung sebagai file selesai.
 - File gambar/biner dicantumkan dalam tree, tetapi tidak bisa dinilai sebagai source code melalui pembacaan teks.
@@ -58,7 +58,53 @@ Bukti:
 
 Server tujuan dapat melihat alamat IP koneksi dan User-Agent yang menyebut versi Greenshot. Saya tidak menemukan pengiriman screenshot, isi clipboard, dokumen, ataupun kredensial pada fungsi pemeriksaan update ini. Feed hanya dibaca untuk informasi versi; kode yang ditinjau tidak mengunduh atau memasang pembaruan secara diam-diam. Pengguna dapat mematikan pemeriksaan dengan interval `0`.
 
+## Temuan tambahan dari pembacaan lanjutan
+
+### F-03 — OAuth callback tidak mengikat respons ke transaksi yang dimulai pengguna
+
+**Tingkat: Medium; risiko pemalsuan/CSRF bersyarat, bukan bukti pencurian token yang sudah terjadi.**
+
+File:
+- `src/Greenshot.Base/Core/OAuth/OAuth2Settings.cs`
+- `src/Greenshot.Base/Core/OAuth/OAuth2Helper.cs`
+- `src/Greenshot.Base/Core/OAuth/LocalJsonReceiver.cs`
+- `src/Greenshot.Base/Core/OAuth/LocalServerCodeReceiver.cs`
+- `src/Greenshot.Plugin.Box/Api/BoxUtils.cs`
+- `src/Greenshot.Plugin.Dropbox/Api/DropboxUtils.cs`
+
+Kedua jalur OAuth lokal menerima callback tanpa membandingkan parameter `state` yang dikembalikan dengan nilai yang dibuat untuk transaksi tersebut. Jalur `LocalServerCodeReceiver` menerima query callback kemudian memakai `code` untuk meminta token tanpa validasi state. Jalur JSON untuk Box dan Dropbox mengganti state dengan nomor port lokal, menerima POST body dari listener localhost, memberi respons `Access-Control-Allow-Origin: *`, dan juga tidak memeriksa nilai state pada respons sebelum menaruh access/refresh token ke konfigurasi.
+
+Hal ini tidak membuktikan penyerang bisa mengambil token akun secara otomatis. Namun, respons callback tidak terikat dengan benar ke permintaan login yang sedang berlangsung. Dalam kondisi serangan yang dapat mengirim respons palsu ke listener lokal atau memanfaatkan browser callback, flow dapat menerima respons yang bukan milik transaksi saat ini atau mengacaukan hasil login.
+
+**Rekomendasi:** gunakan state acak kriptografis baru untuk setiap transaksi (sekurangnya 128 bit), simpan nilai asli dan bandingkan secara tepat sebelum memakai token/code, tolak state yang hilang atau berbeda, serta batasi origin pada penerima JSON. Gunakan PKCE jika provider mendukungnya; untuk public/native clients, RFC 9700 merekomendasikan PKCE. Lihat RFC 9700 bagian 2.1 dan 4.7.1.
+
+### F-04 — Request sensitif menggunakan HTTP client yang mengikuti redirect otomatis
+
+**Tingkat: Medium; bergantung pada redirect lintas-host dari endpoint tepercaya atau endpoint yang telah dikompromikan.**
+
+File:
+- `src/Greenshot.Base/Http/HttpService.cs`
+- `src/Greenshot.Base/Core/OAuth/OAuth2Helper.cs`
+- `src/Greenshot.Plugin.Box/Api/BoxUtils.cs`
+- `src/Greenshot.Plugin.Dropbox/Api/DropboxUtils.cs`
+
+`HttpService.Current` dibuat dengan `CreateHandler(true)`, sehingga `AllowAutoRedirect` aktif. `OAuth2Helper` mengirim `client_secret`, authorization code atau refresh token pada POST form melalui client ini. Box dan Dropbox juga mengirim isi screenshot pada request upload melalui `HttpService.Current.SendAsync`.
+
+Kelas `HttpService` sendiri mempunyai komentar keamanan yang memperingatkan bahwa redirect dapat meneruskan header dan content pemanggil ke host yang ditentukan respons redirect, termasuk HTTPS ke HTTP pada .NET Framework. Microsoft Reference Source menunjukkan content request disediakan sebagai delegate untuk dikirim ulang saat redirect/authentication. Dokumentasi Microsoft juga menyatakan `Authorization` dibersihkan pada redirect tetapi header lain tidak otomatis dibersihkan. Jadi jangan menganggap screenshot atau token yang berada di body akan otomatis terlindungi hanya karena header Authorization dihapus. Dampak memerlukan endpoint upstream membalas dengan redirect yang mempertahankan POST (contohnya 307/308); saya tidak membuktikan bahwa server Box/Dropbox saat ini mengirim redirect berbahaya.
+
+Sebagai pembanding, klien Jira dan Confluence secara eksplisit memakai `HttpService.WithoutRedirects`, dan custom uploader juga mengirim tanpa redirect.
+
+**Rekomendasi:** gunakan `WithoutRedirects` untuk token exchange/refresh dan semua upload yang membawa gambar atau secret, atau implementasikan redirect manual dengan allowlist host tujuan dan skema HTTPS yang ketat. Jangan mengikuti redirect lintas-host untuk POST sensitif secara otomatis.
+
 ## Perilaku yang diperiksa dan tidak saya kategorikan sebagai malicious
+
+- **Pemantauan Jira:** setelah pengguna berhasil login ke Jira, `JiraConnector` memasang `JiraMonitor` untuk mengamati perubahan judul semua jendela. Monitor hanya mengekstrak issue key yang cocok dengan proyek Jira yang dikonfigurasi dan meminta detail issue itu dari server Jira. Judul jendela lengkap tidak dikirim. Logout atau pemutusan konektor menghentikan monitor. Ini fitur integrasi yang relevan dengan privasi, bukan bukti spyware.
+- **Pemuatan plugin:** plugin DLL dijalankan di dalam proses Greenshot dan mewarisi hak akses proses. Pada executable resmi yang ditandatangani, plugin yang dapat diubah pengguna diperiksa tanda tangan/hash-nya; plugin yang tidak cocok ditahan untuk persetujuan. Pada build custom/debug dengan `Greenshot.exe` yang tidak ditandatangani, `PluginSignatureGate` menonaktifkan pemeriksaan tanda tangan dan plugin di folder `Plugins` dapat dimuat tanpa pemeriksaan itu. Untuk build sendiri, pastikan hanya plugin tepercaya yang berada di folder tersebut atau gunakan executable yang ditandatangani dan gate aktif.
+- **Recipe gate:** validator mengumpulkan tindakan yang membutuhkan izin seperti external command, network, dan file system. Saat memuat recipe, Greenshot memeriksa hash SHA-256 file, meminta persetujuan bila belum ada approval yang cocok, lalu menolak recipe bila gate yang diperlukan tidak diizinkan. Hanya trigger yang disetujui yang boleh memulai recipe. Trust store approval diproteksi DPAPI untuk current user.
+- **Approval recipe lama:** record approval dari versi sebelum permission gate per recipe memiliki perilaku kompatibilitas: semua trigger lama dianggap disetujui; network/file-system gates juga dianggap diizinkan, karena dulu belum ditanyakan. Hak ini hanya berlaku untuk konten file yang hash-nya cocok dengan approval lama. Pengguna yang ingin kebijakan lebih ketat sebaiknya meninjau recipe lama dan memperbarui/revoke approval-nya.
+- **Katalog resep:** indeks ECDSA P-256/SHA-256 ditandatangani dengan public key yang dibundel; file recipe harus cocok dengan SHA-256 di indeks dan tetap memerlukan approval dialog. Katalog tidak melewati approval pengguna.
+- **Uploader khusus:** fitur beta-only. File `.sxcu` dibatasi 256 KB; host request harus tetap/tidak memiliki placeholder, HTTPS wajib kecuali loopback HTTP, metode dibatasi POST/PUT/PATCH, placeholder request hanya filename/base64, header diperiksa, dan upload memakai `HttpService.WithoutRedirects`. Kunci uploader dan deletion URL disimpan terenkripsi melalui proteksi Windows pengguna.
+- **Capture sources:** pembacaan penuh pada screen, active-window, clipboard dan live-screen sources hanya membuat payload lokal dari sumber yang diminta. Pengiriman terjadi pada destination/recipe, bukan source capture itu sendiri.
 
 - **Capture dan clipboard:** dalam jalur yang ditinjau, fungsi capture membaca layar untuk membuat screenshot; tidak terlihat pengiriman hasil capture ke server oleh proses capture itu sendiri.
 - **AI/MCP:** konfigurasi AI tools default-nya nonaktif. Saat digunakan, aplikasi AI perlu diizinkan dan akses capture memerlukan persetujuan; ada pengaturan notifikasi capture. Layanan MCP berkomunikasi dengan Greenshot melalui named pipe lokal yang dibatasi untuk SID pengguna saat ini dan SYSTEM, bukan dengan mengirim capture ke server Greenshot.
@@ -75,7 +121,7 @@ Cuplikan `src/Greenshot-Installer/includes/tasks-icons-reg.iss` yang diperiksa m
 
 - Belum ada bukti malicious code, spyware, keylogger, atau upload screenshot/clipboard diam-diam pada komponen yang ditinjau. Ini bukan jaminan untuk semua file karena sebagian besar tree belum dibaca.
 - Advisory ImageSharp yang dibahas berdampak pada ketersediaan (hang/crash/memori), bukan bukti pencurian kredensial, remote code execution, atau perubahan file pribadi.
-- Kode OAuth, seluruh plugin, semua recipe, seluruh format decoder, dan semua file konfigurasi belum ditinjau ulang lengkap pada sesi ini. Isu yang belum dibuktikan dampaknya tidak dimasukkan sebagai temuan final.
+- Pemeriksaan masih bukan audit menyeluruh: ratusan/ribuan file belum dibaca, termasuk banyak implementasi plugin, format decoder, file konfigurasi, dokumentasi, test, dan aset biner. File yang bertanda [x] saja yang isinya dibaca penuh atau dalam potongan lengkap yang berkesinambungan. Isu OAuth dan redirect di atas dinilai dari aliran kode statis; tidak ada PoC atau uji runtime yang dijalankan.
 - Tidak ada runtime test, fuzzing, atau pengujian file PoC yang dijalankan.
 
 ## Referensi
@@ -299,7 +345,7 @@ Checklist: `[x]` = isi lengkap file diambil dan ditinjau ulang pada sesi ini; `[
       - [ ] `src/Greenshot/Destinations/Win10OcrDestination.cs` (2953 bytes)
       - [ ] `src/Greenshot/Destinations/Win10ShareDestination.cs` (4602 bytes)
     - [ ] `src/Greenshot/Greenshot.Credentials.template` (1241 bytes)
-    - [ ] `src/Greenshot/Greenshot.csproj` (13285 bytes)
+    - [x] `src/Greenshot/Greenshot.csproj` (13285 bytes)
     - [ ] `src/Greenshot/greenshot.manifest` (2511 bytes)
     - [ ] `src/Greenshot/GreenshotMain.cs` (11200 bytes)
     - `Helpers/`
@@ -623,8 +669,8 @@ Checklist: `[x]` = isi lengkap file diambil dan ditinjau ulang pada sesi ini; `[
       - [ ] `src/Greenshot/Notifications/NotificationIcons.cs` (6433 bytes)
       - [ ] `src/Greenshot/Notifications/NotificationRecipes.cs` (2364 bytes)
     - `Plugins/`
-      - [ ] `src/Greenshot/Plugins/PluginHelper.cs` (23124 bytes)
-      - [ ] `src/Greenshot/Plugins/PluginSignatureGate.cs` (10252 bytes)
+      - [x] `src/Greenshot/Plugins/PluginHelper.cs` (23124 bytes)
+      - [x] `src/Greenshot/Plugins/PluginSignatureGate.cs` (10252 bytes)
       - `ViewModels/`
         - [ ] `src/Greenshot/Plugins/ViewModels/PluginViewModel.cs` (4370 bytes)
       - `Views/`
@@ -638,19 +684,19 @@ Checklist: `[x]` = isi lengkap file diambil dan ditinjau ulang pada sesi ini; `[
     - `Recipes/`
       - `Approval/`
         - [ ] `src/Greenshot/Recipes/Approval/ApprovalResult.cs` (2017 bytes)
-        - [ ] `src/Greenshot/Recipes/Approval/RecipeApprovalMode.cs` (1190 bytes)
-        - [ ] `src/Greenshot/Recipes/Approval/RecipeApprovalPolicy.cs` (4871 bytes)
+        - [x] `src/Greenshot/Recipes/Approval/RecipeApprovalMode.cs` (1190 bytes)
+        - [x] `src/Greenshot/Recipes/Approval/RecipeApprovalPolicy.cs` (4871 bytes)
         - [ ] `src/Greenshot/Recipes/Approval/RecipeApprovalRequest.cs` (4976 bytes)
         - [ ] `src/Greenshot/Recipes/Approval/RecipeEditApproval.cs` (8084 bytes)
-        - [ ] `src/Greenshot/Recipes/Approval/RecipeTrustRecord.cs` (5334 bytes)
-        - [ ] `src/Greenshot/Recipes/Approval/RecipeTrustStore.cs` (12221 bytes)
+        - [x] `src/Greenshot/Recipes/Approval/RecipeTrustRecord.cs` (5334 bytes)
+        - [x] `src/Greenshot/Recipes/Approval/RecipeTrustStore.cs` (12221 bytes)
       - [ ] `src/Greenshot/Recipes/BuiltInExtensions.cs` (9841 bytes)
       - `Catalog/`
-        - [ ] `src/Greenshot/Recipes/Catalog/RecipeCatalogClient.cs` (8153 bytes)
-        - [ ] `src/Greenshot/Recipes/Catalog/RecipeCatalogIndex.cs` (3526 bytes)
-        - [ ] `src/Greenshot/Recipes/Catalog/RecipeCatalogInstaller.cs` (30259 bytes)
-        - [ ] `src/Greenshot/Recipes/Catalog/RecipeCatalogService.cs` (1848 bytes)
-        - [ ] `src/Greenshot/Recipes/Catalog/RecipeCatalogSignature.cs` (7341 bytes)
+        - [x] `src/Greenshot/Recipes/Catalog/RecipeCatalogClient.cs` (8153 bytes)
+        - [x] `src/Greenshot/Recipes/Catalog/RecipeCatalogIndex.cs` (3526 bytes)
+        - [x] `src/Greenshot/Recipes/Catalog/RecipeCatalogInstaller.cs` (30259 bytes)
+        - [x] `src/Greenshot/Recipes/Catalog/RecipeCatalogService.cs` (1848 bytes)
+        - [x] `src/Greenshot/Recipes/Catalog/RecipeCatalogSignature.cs` (7341 bytes)
       - `Pipeline/`
         - [ ] `src/Greenshot/Recipes/Pipeline/CaptureFlowRunner.cs` (11167 bytes)
         - [ ] `src/Greenshot/Recipes/Pipeline/CapturePipeline.cs` (13664 bytes)
@@ -696,14 +742,14 @@ Checklist: `[x]` = isi lengkap file diambil dan ditinjau ulang pada sesi ini; `[
         - [ ] `src/Greenshot/Recipes/Triggers/ManualTrigger.cs` (1672 bytes)
         - [ ] `src/Greenshot/Recipes/Triggers/TriggerManager.cs` (17593 bytes)
       - `ViewModels/`
-        - [ ] `src/Greenshot/Recipes/ViewModels/ApprovalSwitchViewModel.cs` (2230 bytes)
+        - [x] `src/Greenshot/Recipes/ViewModels/ApprovalSwitchViewModel.cs` (2230 bytes)
         - [ ] `src/Greenshot/Recipes/ViewModels/DelayCountdownViewModel.cs` (3091 bytes)
         - [ ] `src/Greenshot/Recipes/ViewModels/DestinationTileViewModel.cs` (3856 bytes)
-        - [ ] `src/Greenshot/Recipes/ViewModels/GateApprovalViewModel.cs` (1440 bytes)
+        - [x] `src/Greenshot/Recipes/ViewModels/GateApprovalViewModel.cs` (1440 bytes)
         - [ ] `src/Greenshot/Recipes/ViewModels/PromptButtonViewModel.cs` (1295 bytes)
         - [ ] `src/Greenshot/Recipes/ViewModels/RecipeValidationErrorViewModel.cs` (4233 bytes)
         - [ ] `src/Greenshot/Recipes/ViewModels/StepLineViewModel.cs` (1385 bytes)
-        - [ ] `src/Greenshot/Recipes/ViewModels/TriggerApprovalViewModel.cs` (1372 bytes)
+        - [x] `src/Greenshot/Recipes/ViewModels/TriggerApprovalViewModel.cs` (1372 bytes)
         - [ ] `src/Greenshot/Recipes/ViewModels/TriggerBadgeViewModel.cs` (1363 bytes)
       - `Views/`
         - [ ] `src/Greenshot/Recipes/Views/DelayCountdownWindow.xaml` (2336 bytes)
@@ -1090,11 +1136,11 @@ Checklist: `[x]` = isi lengkap file diambil dan ditinjau ulang pada sesi ini; `[
       - [ ] `src/Greenshot.Base/Core/ModifierLocation.cs` (1178 bytes)
       - [ ] `src/Greenshot.Base/Core/NumberedFileNames.cs` (2325 bytes)
       - `OAuth/`
-        - [ ] `src/Greenshot.Base/Core/OAuth/LocalJsonReceiver.cs` (6827 bytes)
-        - [ ] `src/Greenshot.Base/Core/OAuth/LocalServerCodeReceiver.cs` (7633 bytes)
-        - [ ] `src/Greenshot.Base/Core/OAuth/OAuth2AuthorizeMode.cs` (1415 bytes)
-        - [ ] `src/Greenshot.Base/Core/OAuth/OAuth2Helper.cs` (16756 bytes)
-        - [ ] `src/Greenshot.Base/Core/OAuth/OAuth2Settings.cs` (5089 bytes)
+        - [x] `src/Greenshot.Base/Core/OAuth/LocalJsonReceiver.cs` (6827 bytes)
+        - [x] `src/Greenshot.Base/Core/OAuth/LocalServerCodeReceiver.cs` (7633 bytes)
+        - [x] `src/Greenshot.Base/Core/OAuth/OAuth2AuthorizeMode.cs` (1415 bytes)
+        - [x] `src/Greenshot.Base/Core/OAuth/OAuth2Helper.cs` (16756 bytes)
+        - [x] `src/Greenshot.Base/Core/OAuth/OAuth2Settings.cs` (5089 bytes)
         - [ ] `src/Greenshot.Base/Core/OAuth/OAuthSignatureTypes.cs` (1188 bytes)
       - [ ] `src/Greenshot.Base/Core/ObjectExtensions.cs` (4116 bytes)
       - [ ] `src/Greenshot.Base/Core/PluginUtils.cs` (10188 bytes)
@@ -1133,7 +1179,7 @@ Checklist: `[x]` = isi lengkap file diambil dan ditinjau ulang pada sesi ini; `[
       - [ ] `src/Greenshot.Base/Effects/AdjustEffect.cs` (1650 bytes)
       - [ ] `src/Greenshot.Base/Effects/BlurNoise.cs` (4920 bytes)
       - [ ] `src/Greenshot.Base/Effects/BorderEffect.cs` (1599 bytes)
-      - [ ] `src/Greenshot.Base/Effects/CryptoRandomBuffer.cs` (4019 bytes)
+      - [x] `src/Greenshot.Base/Effects/CryptoRandomBuffer.cs` (4019 bytes)
       - [ ] `src/Greenshot.Base/Effects/DropShadowEffect.cs` (1905 bytes)
       - [ ] `src/Greenshot.Base/Effects/GrayscaleEffect.cs` (1388 bytes)
       - [ ] `src/Greenshot.Base/Effects/IEffect.cs` (1819 bytes)
@@ -1162,7 +1208,7 @@ Checklist: `[x]` = isi lengkap file diambil dan ditinjau ulang pada sesi ini; `[
       - [ ] `src/Greenshot.Base/Expressions/VariableProvider.cs` (4872 bytes)
       - [ ] `src/Greenshot.Base/Expressions/VariableResolver.cs` (37854 bytes)
       - [ ] `src/Greenshot.Base/Expressions/VariableScope.cs` (3771 bytes)
-    - [ ] `src/Greenshot.Base/Greenshot.Base.csproj` (3872 bytes)
+    - [x] `src/Greenshot.Base/Greenshot.Base.csproj` (3872 bytes)
     - `Hdr/`
       - [ ] `src/Greenshot.Base/Hdr/HdrContent.cs` (11902 bytes)
       - [ ] `src/Greenshot.Base/Hdr/HdrExport.cs` (6562 bytes)
@@ -1173,12 +1219,12 @@ Checklist: `[x]` = isi lengkap file diambil dan ditinjau ulang pada sesi ini; `[
     - `Help/`
       - [ ] `src/Greenshot.Base/Help/HelpFileLoader.cs` (4598 bytes)
     - `Http/`
-      - [ ] `src/Greenshot.Base/Http/CertificateValidator.cs` (7440 bytes)
+      - [x] `src/Greenshot.Base/Http/CertificateValidator.cs` (7440 bytes)
       - [ ] `src/Greenshot.Base/Http/HttpContents.cs` (6543 bytes)
       - [ ] `src/Greenshot.Base/Http/HttpResult.cs` (3688 bytes)
       - [x] `src/Greenshot.Base/Http/HttpService.cs` (14580 bytes)
       - [ ] `src/Greenshot.Base/Http/ImageDownloader.cs` (8422 bytes)
-      - [ ] `src/Greenshot.Base/Http/ServerCredentials.cs` (2541 bytes)
+      - [x] `src/Greenshot.Base/Http/ServerCredentials.cs` (2541 bytes)
       - [ ] `src/Greenshot.Base/Http/ServerSignIn.cs` (14114 bytes)
       - [ ] `src/Greenshot.Base/Http/ServerSignInOptions.cs` (1930 bytes)
       - [ ] `src/Greenshot.Base/Http/SignInDeniedException.cs` (1871 bytes)
@@ -1375,7 +1421,7 @@ Checklist: `[x]` = isi lengkap file diambil dan ditinjau ulang pada sesi ini; `[
       - [ ] `src/Greenshot.Base/Recipes/IRecipeManager.cs` (6433 bytes)
       - [ ] `src/Greenshot.Base/Recipes/IRecipeOptionsConfiguration.cs` (1572 bytes)
       - `Pipeline/`
-        - [ ] `src/Greenshot.Base/Recipes/Pipeline/CaptureFlowContext.cs` (10986 bytes)
+        - [x] `src/Greenshot.Base/Recipes/Pipeline/CaptureFlowContext.cs` (10986 bytes)
         - [ ] `src/Greenshot.Base/Recipes/Pipeline/CaptureFlowHandle.cs` (3311 bytes)
         - [ ] `src/Greenshot.Base/Recipes/Pipeline/CaptureFlowImages.cs` (5925 bytes)
         - [ ] `src/Greenshot.Base/Recipes/Pipeline/CaptureFlowResult.cs` (3281 bytes)
@@ -1421,15 +1467,15 @@ Checklist: `[x]` = isi lengkap file diambil dan ditinjau ulang pada sesi ini; `[
       - [ ] `src/Greenshot.Base/Recipes/RecipeTextDiff.cs` (5733 bytes)
       - [ ] `src/Greenshot.Base/Recipes/RecipeValidator.cs` (70864 bytes)
       - `Sources/`
-        - [ ] `src/Greenshot.Base/Recipes/Sources/ActiveWindowCaptureSource.cs` (8506 bytes)
-        - [ ] `src/Greenshot.Base/Recipes/Sources/ClipboardCaptureSource.cs` (2136 bytes)
+        - [x] `src/Greenshot.Base/Recipes/Sources/ActiveWindowCaptureSource.cs` (8506 bytes)
+        - [x] `src/Greenshot.Base/Recipes/Sources/ClipboardCaptureSource.cs` (2136 bytes)
         - [ ] `src/Greenshot.Base/Recipes/Sources/CompositeCaptureSource.cs` (2589 bytes)
         - [ ] `src/Greenshot.Base/Recipes/Sources/CurrentEditorCaptureSource.cs` (3193 bytes)
         - [ ] `src/Greenshot.Base/Recipes/Sources/CursorCaptureSource.cs` (2219 bytes)
         - [ ] `src/Greenshot.Base/Recipes/Sources/FileCaptureSource.cs` (10827 bytes)
         - [ ] `src/Greenshot.Base/Recipes/Sources/LastRegionCaptureSource.cs` (3032 bytes)
-        - [ ] `src/Greenshot.Base/Recipes/Sources/LiveScreenCaptureSource.cs` (2835 bytes)
-        - [ ] `src/Greenshot.Base/Recipes/Sources/ScreenCaptureSource.cs` (4547 bytes)
+        - [x] `src/Greenshot.Base/Recipes/Sources/LiveScreenCaptureSource.cs` (2835 bytes)
+        - [x] `src/Greenshot.Base/Recipes/Sources/ScreenCaptureSource.cs` (4547 bytes)
       - `Triggers/`
         - [ ] `src/Greenshot.Base/Recipes/Triggers/AiToolTrigger.cs` (2700 bytes)
         - [ ] `src/Greenshot.Base/Recipes/Triggers/CommandlineArgument.cs` (3332 bytes)
@@ -1483,7 +1529,7 @@ Checklist: `[x]` = isi lengkap file diambil dan ditinjau ulang pada sesi ini; `[
     - `Trust/`
       - [ ] `src/Greenshot.Base/Trust/ContentHash.cs` (2093 bytes)
       - [ ] `src/Greenshot.Base/Trust/FileApprovals.cs` (4760 bytes)
-      - [ ] `src/Greenshot.Base/Trust/ProtectedRecordFile.cs` (5287 bytes)
+      - [x] `src/Greenshot.Base/Trust/ProtectedRecordFile.cs` (5287 bytes)
     - `Video/`
       - [ ] `src/Greenshot.Base/Video/CaptureDeviceRecordingSession.cs` (19014 bytes)
       - [ ] `src/Greenshot.Base/Video/WindowsGraphicsCaptureVideoService.cs` (3089 bytes)
@@ -1909,11 +1955,11 @@ Checklist: `[x]` = isi lengkap file diambil dan ditinjau ulang pada sesi ini; `[
     - [ ] `src/Greenshot.Mcp/RecipeTool.cs` (9395 bytes)
     - [ ] `src/Greenshot.Mcp/RecipeToolSync.cs` (6233 bytes)
   - `Greenshot.Plugin.Atlassian/`
-    - [ ] `src/Greenshot.Plugin.Atlassian/AtlassianPlugin.cs` (5737 bytes)
-    - [ ] `src/Greenshot.Plugin.Atlassian/AtlassianSignIn.cs` (1818 bytes)
+    - [x] `src/Greenshot.Plugin.Atlassian/AtlassianPlugin.cs` (5737 bytes)
+    - [x] `src/Greenshot.Plugin.Atlassian/AtlassianSignIn.cs` (1818 bytes)
     - `Confluence/`
       - `Api/`
-        - [ ] `src/Greenshot.Plugin.Atlassian/Confluence/Api/Confluence.cs` (8737 bytes)
+        - [x] `src/Greenshot.Plugin.Atlassian/Confluence/Api/Confluence.cs` (8737 bytes)
         - [ ] `src/Greenshot.Plugin.Atlassian/Confluence/Api/ConfluenceClient.cs` (12058 bytes)
         - [ ] `src/Greenshot.Plugin.Atlassian/Confluence/Api/ConfluenceEntities.cs` (3723 bytes)
         - `Entities/`
@@ -1921,7 +1967,7 @@ Checklist: `[x]` = isi lengkap file diambil dan ditinjau ulang pada sesi ini; `[
           - [ ] `src/Greenshot.Plugin.Atlassian/Confluence/Api/Entities/Space.cs` (1564 bytes)
       - `Destinations/`
         - [ ] `src/Greenshot.Plugin.Atlassian/Confluence/Destinations/ConfluenceDestination.cs` (12423 bytes)
-      - [ ] `src/Greenshot.Plugin.Atlassian/Confluence/IConfluenceConfiguration.cs` (2838 bytes)
+      - [x] `src/Greenshot.Plugin.Atlassian/Confluence/IConfluenceConfiguration.cs` (2838 bytes)
       - [ ] `src/Greenshot.Plugin.Atlassian/Confluence/IConfluenceLanguage.cs` (4982 bytes)
       - [ ] `src/Greenshot.Plugin.Atlassian/Confluence/MIGRATION_NOTES.md` (1595 bytes)
       - `Recipes/`
@@ -1944,17 +1990,17 @@ Checklist: `[x]` = isi lengkap file diambil dan ditinjau ulang pada sesi ini; `[
     - `Jira/`
       - `Api/`
         - [ ] `src/Greenshot.Plugin.Atlassian/Jira/Api/JiraClient.cs` (11713 bytes)
-        - [ ] `src/Greenshot.Plugin.Atlassian/Jira/Api/JiraConnector.cs` (15133 bytes)
+        - [x] `src/Greenshot.Plugin.Atlassian/Jira/Api/JiraConnector.cs` (15133 bytes)
         - [ ] `src/Greenshot.Plugin.Atlassian/Jira/Api/JiraDetails.cs` (1564 bytes)
         - [ ] `src/Greenshot.Plugin.Atlassian/Jira/Api/JiraEntities.cs` (5321 bytes)
       - `Destinations/`
         - [ ] `src/Greenshot.Plugin.Atlassian/Jira/Destinations/JiraDestination.cs` (10730 bytes)
-      - [ ] `src/Greenshot.Plugin.Atlassian/Jira/IJiraConfiguration.cs` (2040 bytes)
+      - [x] `src/Greenshot.Plugin.Atlassian/Jira/IJiraConfiguration.cs` (2040 bytes)
       - [ ] `src/Greenshot.Plugin.Atlassian/Jira/IJiraLanguage.cs` (4010 bytes)
       - `Monitoring/`
         - [ ] `src/Greenshot.Plugin.Atlassian/Jira/Monitoring/JiraEventArgs.cs` (1200 bytes)
         - [ ] `src/Greenshot.Plugin.Atlassian/Jira/Monitoring/JiraEventTypes.cs` (1073 bytes)
-        - [ ] `src/Greenshot.Plugin.Atlassian/Jira/Monitoring/JiraMonitor.cs` (9403 bytes)
+        - [x] `src/Greenshot.Plugin.Atlassian/Jira/Monitoring/JiraMonitor.cs` (9403 bytes)
       - `Recipes/`
         - [ ] `src/Greenshot.Plugin.Atlassian/Jira/Recipes/JiraStep.cs` (7942 bytes)
       - `Views/`
@@ -2012,13 +2058,13 @@ Checklist: `[x]` = isi lengkap file diambil dan ditinjau ulang pada sesi ini; `[
   - `Greenshot.Plugin.Box/`
     - `Api/`
       - [ ] `src/Greenshot.Plugin.Box/Api/BoxEntities.cs` (2017 bytes)
-      - [ ] `src/Greenshot.Plugin.Box/Api/BoxUtils.cs` (6534 bytes)
+      - [x] `src/Greenshot.Plugin.Box/Api/BoxUtils.cs` (6534 bytes)
     - [ ] `src/Greenshot.Plugin.Box/BoxConfigurationImpl.cs` (2002 bytes)
-    - [ ] `src/Greenshot.Plugin.Box/BoxPlugin.cs` (4345 bytes)
+    - [x] `src/Greenshot.Plugin.Box/BoxPlugin.cs` (4345 bytes)
     - `Destinations/`
       - [ ] `src/Greenshot.Plugin.Box/Destinations/BoxDestination.cs` (2579 bytes)
-    - [ ] `src/Greenshot.Plugin.Box/Greenshot.Plugin.Box.Credentials.template` (1295 bytes)
-    - [ ] `src/Greenshot.Plugin.Box/Greenshot.Plugin.Box.csproj` (1035 bytes)
+    - [x] `src/Greenshot.Plugin.Box/Greenshot.Plugin.Box.Credentials.template` (1295 bytes)
+    - [x] `src/Greenshot.Plugin.Box/Greenshot.Plugin.Box.csproj` (1035 bytes)
     - [ ] `src/Greenshot.Plugin.Box/IBoxConfiguration.cs` (2699 bytes)
     - [ ] `src/Greenshot.Plugin.Box/IBoxLanguage.cs` (2565 bytes)
     - `Images/`
@@ -2166,7 +2212,7 @@ Checklist: `[x]` = isi lengkap file diambil dan ditinjau ulang pada sesi ini; `[
       - [ ] `src/Greenshot.Plugin.Collage/Views/CollageWindow.xaml.cs` (74979 bytes)
   - `Greenshot.Plugin.CustomUploader/`
     - [x] `src/Greenshot.Plugin.CustomUploader/CustomUploaderConfigurationImpl.cs` (1360 bytes)
-    - [ ] `src/Greenshot.Plugin.CustomUploader/CustomUploaderPlugin.cs` (13539 bytes)
+    - [x] `src/Greenshot.Plugin.CustomUploader/CustomUploaderPlugin.cs` (13539 bytes)
     - `Destinations/`
       - [x] `src/Greenshot.Plugin.CustomUploader/Destinations/CustomUploaderDestination.cs` (2847 bytes)
       - [ ] `src/Greenshot.Plugin.CustomUploader/Destinations/CustomUploaderIconProvider.cs` (2260 bytes)
@@ -2219,16 +2265,16 @@ Checklist: `[x]` = isi lengkap file diambil dan ditinjau ulang pada sesi ini; `[
     - `Properties/`
       - [ ] `src/Greenshot.Plugin.CustomUploader/Properties/AssemblyInfo.cs` (1313 bytes)
     - `Recipes/`
-      - [ ] `src/Greenshot.Plugin.CustomUploader/Recipes/CustomUploaderStep.cs` (7012 bytes)
+      - [x] `src/Greenshot.Plugin.CustomUploader/Recipes/CustomUploaderStep.cs` (7012 bytes)
     - [ ] `src/Greenshot.Plugin.CustomUploader/ServiceIcon.cs` (3602 bytes)
     - `Sxcu/`
       - [ ] `src/Greenshot.Plugin.CustomUploader/Sxcu/PlaceholderSyntax.cs` (5038 bytes)
       - [ ] `src/Greenshot.Plugin.CustomUploader/Sxcu/UploaderDefinition.cs` (3010 bytes)
-      - [ ] `src/Greenshot.Plugin.CustomUploader/Sxcu/UploaderFile.cs` (12205 bytes)
+      - [x] `src/Greenshot.Plugin.CustomUploader/Sxcu/UploaderFile.cs` (12205 bytes)
       - [ ] `src/Greenshot.Plugin.CustomUploader/Sxcu/UploaderFileException.cs` (1408 bytes)
-      - [ ] `src/Greenshot.Plugin.CustomUploader/Sxcu/UploaderRequest.cs` (5269 bytes)
+      - [x] `src/Greenshot.Plugin.CustomUploader/Sxcu/UploaderRequest.cs` (5269 bytes)
       - [ ] `src/Greenshot.Plugin.CustomUploader/Sxcu/UploaderResponse.cs` (11327 bytes)
-    - [ ] `src/Greenshot.Plugin.CustomUploader/UploaderStore.cs` (12684 bytes)
+    - [x] `src/Greenshot.Plugin.CustomUploader/UploaderStore.cs` (12684 bytes)
     - `ViewModels/`
       - [ ] `src/Greenshot.Plugin.CustomUploader/ViewModels/CustomUploaderSettingsViewModel.cs` (18511 bytes)
     - `Views/`
@@ -2238,14 +2284,14 @@ Checklist: `[x]` = isi lengkap file diambil dan ditinjau ulang pada sesi ini; `[
       - [ ] `src/Greenshot.Plugin.CustomUploader/Views/UploaderValuesWindow.xaml.cs` (2426 bytes)
   - `Greenshot.Plugin.Dropbox/`
     - `Api/`
-      - [ ] `src/Greenshot.Plugin.Dropbox/Api/DropboxUtils.cs` (5348 bytes)
+      - [x] `src/Greenshot.Plugin.Dropbox/Api/DropboxUtils.cs` (5348 bytes)
     - `Destinations/`
       - [ ] `src/Greenshot.Plugin.Dropbox/Destinations/DropboxDestination.cs` (2895 bytes)
-    - [ ] `src/Greenshot.Plugin.Dropbox/DropboxConfigurationImpl.cs` (2014 bytes)
-    - [ ] `src/Greenshot.Plugin.Dropbox/DropboxPlugin.cs` (4247 bytes)
-    - [ ] `src/Greenshot.Plugin.Dropbox/Greenshot.Plugin.Dropbox.Credentials.template` (1319 bytes)
-    - [ ] `src/Greenshot.Plugin.Dropbox/Greenshot.Plugin.Dropbox.csproj` (1165 bytes)
-    - [ ] `src/Greenshot.Plugin.Dropbox/IDropboxConfiguration.cs` (2415 bytes)
+    - [x] `src/Greenshot.Plugin.Dropbox/DropboxConfigurationImpl.cs` (2014 bytes)
+    - [x] `src/Greenshot.Plugin.Dropbox/DropboxPlugin.cs` (4247 bytes)
+    - [x] `src/Greenshot.Plugin.Dropbox/Greenshot.Plugin.Dropbox.Credentials.template` (1319 bytes)
+    - [x] `src/Greenshot.Plugin.Dropbox/Greenshot.Plugin.Dropbox.csproj` (1165 bytes)
+    - [x] `src/Greenshot.Plugin.Dropbox/IDropboxConfiguration.cs` (2415 bytes)
     - [ ] `src/Greenshot.Plugin.Dropbox/IDropboxLanguage.cs` (2741 bytes)
     - `Images/`
       - [ ] `src/Greenshot.Plugin.Dropbox/Images/Dropbox.gif` (2185 bytes)
