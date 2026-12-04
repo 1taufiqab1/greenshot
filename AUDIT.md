@@ -1,24 +1,93 @@
-# Greenshot Repository Security Audit
+# Greenshot — audit keamanan yang berfokus pada dampak pengguna
 
-## Scope and tracking
+## Cakupan dan snapshot
 
-- Repository: `1taufiqab1/greenshot`
+- Repositori: `1taufiqab1/greenshot`
 - Branch: `main`
-- Tree SHA: `6701d484ce54ffa1b3a00ba59dfe8c9d1c21a5bc` (snapshot for baseline commit `39c4d0f6b6ee98690fa9e1dceaf814bcfc16dab7`)
-- Inventory source: GitHub recursive Git tree API
-- Inventory: 3026 entries (2705 files, 321 directories; 27831630 bytes of blobs).
-- Checklist semantics: `[x]` only after the exact file content was retrieved and reviewed. Directories are listed for structure and are not individually checked.
-- Binary assets are inventoried but cannot be meaningfully source-reviewed as text through this checklist; they require separate binary scanning.
-- Review is static only. No repository code, build scripts, installers, or workflows are executed.
+- Commit/tree SHA: `f9d8d8ce5e02995d180006aa1b48587f872731c3`
+- Snapshot tree diambil ulang pada 5 Desember 2026.
+- Inventaris: 3027 entri (2706 file, 321 direktori; 28,070,929 byte data blob).
+- Audit ini memprioritaskan kode yang dapat merugikan pengguna biasa: file dan gambar yang dibuka, capture layar, clipboard, penyimpanan, data pribadi, kredensial, komunikasi jaringan, plugin, dan tindakan otomatis.
+- Pemeriksaan bersifat statis. Tidak ada kode, installer, atau build script yang dijalankan.
 
-## Review progress
+## Progres pembacaan ulang
 
-- [ ] Full source review of all tracked files (2,705 files; many remain unread)
-- [x] Targeted privacy/data-flow review of selected critical components (partial, not exhaustive)
-- [x] Targeted build, installer, workflow, and supply-chain review (partial, not exhaustive)
-- [x] Preliminary findings and risk summary recorded (not a complete audit)
+- File yang isi lengkapnya diambil dan ditinjau ulang dalam sesi ini: 19 dari 2706.
+- Hanya file yang isi lengkapnya dibaca yang ditandai `[x]`.
+- File lain tetap `[ ]`. Cuplikan kode yang hanya ditinjau sebagian tidak dihitung sebagai file selesai.
+- File gambar/biner dicantumkan dalam tree, tetapi tidak bisa dinilai sebagai source code melalui pembacaan teks.
+- Karena itu, dokumen ini **belum menyatakan seluruh repositori bersih**. Daftar temuan di bawah hanya untuk hal yang sudah punya bukti kode dan relevan terhadap pengguna.
+
+## Ringkasan untuk pengguna
+
+1. **Risiko keamanan yang paling penting:** Greenshot menyertakan ImageSharp 2.1.13. Parser BMP dan PNG pada versi ini termasuk dalam rentang versi yang terdampak advisory High yang diterbitkan pada 24 November 2026. Greenshot memiliki jalur decoder BMP/PNG ImageSharp sebagai fallback ketika decoder Windows WIC tidak berhasil. Dampak advisory adalah penggunaan memori berlebihan atau decoding macet, yang dapat membuat Greenshot hang/crash saat memproses file gambar tertentu. Ini bukan bukti pencurian data atau eksekusi kode.
+2. **Privasi ringan:** pemeriksaan versi otomatis menghubungi server update Greenshot. Server dapat melihat alamat IP dan versi aplikasi dari koneksi/HTTP User-Agent. Tidak ada bukti pada kode pemeriksaan ini bahwa screenshot, clipboard, file pengguna, atau password dikirim.
+3. **Tidak ditemukan bukti terkonfirmasi pada jalur yang ditinjau** bahwa Greenshot mengunggah screenshot atau isi clipboard secara diam-diam saat startup/pemakaian normal. Integrasi AI default-nya nonaktif dan meminta persetujuan; ekspor metadata pribadi juga menampilkan pilihan pengguna.
+
+## Temuan yang berdampak pada pengguna
+
+### F-01 — Parser gambar ImageSharp dapat menghabiskan memori saat membuka file tertentu
+
+**Tingkat: High pada dependensi; jalur Greenshot bersyarat.**
+
+Bukti di repositori:
+
+- `src/Greenshot.ImageSharpDrawing/Greenshot.ImageSharpDrawing.csproj` menetapkan `SixLabors.ImageSharp` versi `2.1.13`.
+- `src/Greenshot.Editor/FileFormatHandlers/ImageSharpFileFormatHandler.cs` mendaftarkan `.bmp` dan `.png` untuk dibaca; decoder dipilih sebagai `BmpDecoder` dan `PngDecoder`, lalu diproses melalui `Image.Load(...)`.
+- `src/Greenshot.Base/Core/FileFormatHandlers/FileFormatHandlerExtensions.cs` mencoba handler menurut urutan prioritas dan dapat melanjutkan ke handler berikutnya ketika pembacaan sebelumnya gagal.
+- `src/Greenshot.Editor/FileFormatHandlers/WicFileFormatHandler.cs` menjadi handler prioritas Windows. ImageSharp sendiri menyatakan dipakai sebagai fallback ketika WIC tidak dapat membaca format/berkas tersebut.
+
+Verifikasi advisories eksternal:
+
+- `GHSA-728h-j83x-rx28` (BMP) menyatakan versi ImageSharp `>=1.0.0-beta0007 sampai 3.2.0` terdampak; versi perbaikan v3 adalah `3.2.1`. 2.1.13 masuk rentang terdampak.
+- `GHSA-44ch-5xxf-8g8f` (PNG) menyatakan versi `>=2.0.0 sampai 3.2.0` terdampak; versi perbaikan v3 adalah `3.2.1`. 2.1.13 masuk rentang terdampak.
+- Kedua advisory menjelaskan potensi alokasi memori berlebihan; kasus PNG juga dapat membuat parsing metadata berputar/macet. Rilis ImageSharp 3.2.1 mencantumkan perbaikan keduanya.
+
+**Dampak bagi pengguna:** file BMP/PNG yang sengaja dibuat khusus dapat membuat proses pembacaan gambar memakai memori sangat besar atau macet. Greenshot bisa hang/crash, dan penggunaan memori dapat mengganggu aplikasi lain. Karena WIC dicoba lebih dulu, ini adalah jalur fallback, bukan berarti setiap gambar BMP/PNG normal pasti memicu kerentanan. Saya belum menjalankan PoC terhadap Greenshot, jadi keberhasilan eksploitasi spesifik di runtime aplikasi belum dibuktikan.
+
+**Untuk build satu kali:** jangan membekukan build dengan dependensi ini tanpa perbaikan. Perbarui ImageSharp ke versi yang telah diperbaiki dan uji kompatibilitas build, atau hilangkan jalur decode ImageSharp yang rentan. Jika build lama tetap dipakai, hindari membuka BMP/PNG dari sumber yang tidak tepercaya. Pemeriksaan update Greenshot tidak akan memperbaiki dependensi di dalam build lama.
+
+### F-02 — Pemeriksaan update mengirim metadata koneksi dasar
+
+**Tingkat: Rendah; transparansi privasi, bukan pengiriman konten.**
+
+Bukti:
+
+- `src/Greenshot/Helpers/UpdateService.cs` memanggil `https://getgreenshot.org/update-feed.json` untuk memeriksa versi. Pengecekan berjalan di background, setelah jeda awal sekitar 20 detik, dengan interval konfigurasi yang secara default 14 hari.
+- `src/Greenshot.Base/Http/HttpService.cs` memasang HTTP User-Agent `Greenshot/{version}`.
+
+Server tujuan dapat melihat alamat IP koneksi dan User-Agent yang menyebut versi Greenshot. Saya tidak menemukan pengiriman screenshot, isi clipboard, dokumen, ataupun kredensial pada fungsi pemeriksaan update ini. Feed hanya dibaca untuk informasi versi; kode yang ditinjau tidak mengunduh atau memasang pembaruan secara diam-diam. Pengguna dapat mematikan pemeriksaan dengan interval `0`.
+
+## Perilaku yang diperiksa dan tidak saya kategorikan sebagai malicious
+
+- **Capture dan clipboard:** dalam jalur yang ditinjau, fungsi capture membaca layar untuk membuat screenshot; tidak terlihat pengiriman hasil capture ke server oleh proses capture itu sendiri.
+- **AI/MCP:** konfigurasi AI tools default-nya nonaktif. Saat digunakan, aplikasi AI perlu diizinkan dan akses capture memerlukan persetujuan; ada pengaturan notifikasi capture. Layanan MCP berkomunikasi dengan Greenshot melalui named pipe lokal yang dibatasi untuk SID pengguna saat ini dan SYSTEM, bukan dengan mengirim capture ke server Greenshot.
+- **Metadata pribadi saat ekspor:** metadata seperti judul jendela, alamat web, teks/OCR, dan barcode dipisahkan sebagai metadata pribadi. Dialog ekspor default-nya memilih “Remove details”; data hanya disimpan jika pengguna memilih untuk mempertahankannya.
+- **Kredensial:** `CredentialStore.cs` menggunakan Windows Credential Manager; fungsi tulis membersihkan buffer secret sebelum membebaskan memorinya.
+- **Auto-start:** kode menulis entri Run untuk Greenshot sendiri. Installer menyediakan task startup, jadi ini bukan bukti persistence tersembunyi oleh kode jahat.
+- **Pelaporan crash:** jalur yang ditinjau membuka halaman GitHub ketika pengguna menekan tombol. Saya tidak menemukan pengiriman otomatis stack trace penuh dari dialog tersebut.
+
+## Catatan privasi saat instalasi
+
+Cuplikan `src/Greenshot-Installer/includes/tasks-icons-reg.iss` yang diperiksa memuat entry [Run] yang membuka halaman thank-you Greenshot dengan parameter bahasa dan versi setelah instalasi. Jika entry ini digunakan oleh installer, situs tersebut menerima kunjungan satu kali yang dapat mencakup alamat IP, bahasa installer, dan versi. Ini terjadi saat pemasangan, bukan transfer berkala screenshot/clipboard. File tersebut baru ditinjau pada bagian terkait dan karena itu checklist-nya tidak ditandai selesai.
+
+## Hal yang tidak dibuktikan oleh audit ini
+
+- Belum ada bukti malicious code, spyware, keylogger, atau upload screenshot/clipboard diam-diam pada komponen yang ditinjau. Ini bukan jaminan untuk semua file karena sebagian besar tree belum dibaca.
+- Advisory ImageSharp yang dibahas berdampak pada ketersediaan (hang/crash/memori), bukan bukti pencurian kredensial, remote code execution, atau perubahan file pribadi.
+- Kode OAuth, seluruh plugin, semua recipe, seluruh format decoder, dan semua file konfigurasi belum ditinjau ulang lengkap pada sesi ini. Isu yang belum dibuktikan dampaknya tidak dimasukkan sebagai temuan final.
+- Tidak ada runtime test, fuzzing, atau pengujian file PoC yang dijalankan.
+
+## Referensi
+
+- Kode proyek: https://github.com/1taufiqab1/greenshot
+- ImageSharp BMP advisory GHSA-728h-j83x-rx28: https://github.com/SixLabors/ImageSharp/security/advisories/GHSA-728h-j83x-rx28
+- ImageSharp PNG advisory GHSA-44ch-5xxf-8g8f: https://github.com/SixLabors/ImageSharp/security/advisories/GHSA-44ch-5xxf-8g8f
+- Rilis ImageSharp v3.2.1 yang mencantumkan perbaikan: https://github.com/SixLabors/ImageSharp/releases/tag/v3.2.1
 
 ## Full repository tree
+
+Checklist: `[x]` = isi lengkap file diambil dan ditinjau ulang pada sesi ini; `[ ]` = belum selesai ditinjau ulang.
 
 - `.config/`
   - [ ] `.config/dotnet-tools.json` (352 bytes)
@@ -39,23 +108,24 @@
     - `release-documentation/`
       - [ ] `.github/skills/release-documentation/SKILL.md` (12284 bytes)
   - `workflows/`
-    - [x] `.github/workflows/choco-publish.yml` (3100 bytes)
-    - [x] `.github/workflows/claude.yml` (953 bytes)
-    - [x] `.github/workflows/issue-hash-batch.yml` (4688 bytes)
-    - [x] `.github/workflows/issue-hash.yml` (5282 bytes)
-    - [x] `.github/workflows/purge-cloudflare-cache.yml` (310 bytes)
-    - [x] `.github/workflows/recipe-catalog.yml` (1195 bytes)
-    - [x] `.github/workflows/recipe-pages.yml` (2803 bytes)
-    - [x] `.github/workflows/release.yml` (12605 bytes)
-    - [x] `.github/workflows/update-gh-pages.yml` (544 bytes)
+    - [ ] `.github/workflows/choco-publish.yml` (3100 bytes)
+    - [ ] `.github/workflows/claude.yml` (953 bytes)
+    - [ ] `.github/workflows/issue-hash-batch.yml` (4688 bytes)
+    - [ ] `.github/workflows/issue-hash.yml` (5282 bytes)
+    - [ ] `.github/workflows/purge-cloudflare-cache.yml` (310 bytes)
+    - [ ] `.github/workflows/recipe-catalog.yml` (1195 bytes)
+    - [ ] `.github/workflows/recipe-pages.yml` (2803 bytes)
+    - [ ] `.github/workflows/release.yml` (12605 bytes)
+    - [ ] `.github/workflows/update-gh-pages.yml` (544 bytes)
 - [ ] `.gitignore` (3926 bytes)
-- [x] `build-and-deploy.ps1` (6118 bytes)
+- [ ] `AUDIT.md` (239299 bytes)
+- [ ] `build-and-deploy.ps1` (6118 bytes)
 - `chocolatey/`
-  - [x] `chocolatey/greenshot.nuspec.template` (1898 bytes)
+  - [ ] `chocolatey/greenshot.nuspec.template` (1898 bytes)
   - `tools/`
-    - [x] `chocolatey/tools/chocolateyBeforeModify.ps1` (77 bytes)
-    - [x] `chocolatey/tools/chocolateyInstall.ps1.template` (543 bytes)
-    - [x] `chocolatey/tools/chocolateyuninstall.ps1` (498 bytes)
+    - [ ] `chocolatey/tools/chocolateyBeforeModify.ps1` (77 bytes)
+    - [ ] `chocolatey/tools/chocolateyInstall.ps1.template` (543 bytes)
+    - [ ] `chocolatey/tools/chocolateyuninstall.ps1` (498 bytes)
 - [ ] `CODE_OF_CONDUCT.md` (3219 bytes)
 - [ ] `CONTRIBUTING.md` (3780 bytes)
 - `docs/`
@@ -146,19 +216,625 @@
     - `Other/`
       - `Source/`
         - [ ] `installer/portable/Other/Source/PortableApps.comInstallerCustom.nsh` (274 bytes)
-  - [x] `installer/validate-installation.ps1` (816 bytes)
+  - [ ] `installer/validate-installation.ps1` (816 bytes)
 - [ ] `LICENSE` (35147 bytes)
 - [ ] `nuget.config` (182 bytes)
-- [x] `prepare-portable.ps1` (3821 bytes)
+- [ ] `prepare-portable.ps1` (3821 bytes)
 - [ ] `README.md` (9962 bytes)
 - [ ] `SECURITY.md` (300 bytes)
 - `src/`
   - [ ] `src/.editorconfig` (4463 bytes)
   - [ ] `src/BannedSymbols.txt` (6594 bytes)
-  - [x] `src/Directory.Build.props` (11297 bytes)
-  - [x] `src/Directory.Build.targets` (4977 bytes)
+  - [ ] `src/Directory.Build.props` (11297 bytes)
+  - [ ] `src/Directory.Build.targets` (4977 bytes)
   - [ ] `src/global.json` (116 bytes)
   - `Greenshot/`
+    - `Ai/`
+      - [ ] `src/Greenshot/Ai/AiRecipeIpcHandler.cs` (40718 bytes)
+      - [ ] `src/Greenshot/Ai/AiToolAccess.cs` (12730 bytes)
+      - [ ] `src/Greenshot/Ai/AiToolCaller.cs` (13302 bytes)
+      - [ ] `src/Greenshot/Ai/AiToolCapture.cs` (8828 bytes)
+      - [ ] `src/Greenshot/Ai/AiToolIpcHandler.cs` (18406 bytes)
+      - [ ] `src/Greenshot/Ai/AiToolRecipes.cs` (6856 bytes)
+      - [ ] `src/Greenshot/Ai/AiToolsIpcExtension.cs` (7282 bytes)
+      - [ ] `src/Greenshot/Ai/AiWindowRefs.cs` (9133 bytes)
+      - [ ] `src/Greenshot/Ai/McpServerStatus.cs` (4949 bytes)
+      - `ViewModels/`
+        - [ ] `src/Greenshot/Ai/ViewModels/AiToolClientViewModel.cs` (3246 bytes)
+        - [ ] `src/Greenshot/Ai/ViewModels/ApprovedRecipeViewModel.cs` (3042 bytes)
+      - `Views/`
+        - [ ] `src/Greenshot/Ai/Views/AiToolsSettingsPage.xaml` (20641 bytes)
+        - [ ] `src/Greenshot/Ai/Views/AiToolsSettingsPage.xaml.cs` (5807 bytes)
+    - [ ] `src/Greenshot/App.config` (610 bytes)
+    - `Capturing/`
+      - [ ] `src/Greenshot/Capturing/CaptureDeviceCaptureSource.cs` (10807 bytes)
+      - [ ] `src/Greenshot/Capturing/CapturePrewarm.cs` (4231 bytes)
+      - `Controls/`
+        - [ ] `src/Greenshot/Capturing/Controls/DrawingLayer.cs` (1962 bytes)
+      - [ ] `src/Greenshot/Capturing/HotspotNumbering.cs` (3496 bytes)
+      - [ ] `src/Greenshot/Capturing/ICaptureWindowPreparer.cs` (1851 bytes)
+      - [ ] `src/Greenshot/Capturing/ImageFeatures.cs` (2795 bytes)
+      - [ ] `src/Greenshot/Capturing/InteractiveCaptureSelector.cs` (9610 bytes)
+      - `Overlays/`
+        - [ ] `src/Greenshot/Capturing/Overlays/HelpOverlay.cs` (3450 bytes)
+        - [ ] `src/Greenshot/Capturing/Overlays/InfoOverlay.cs` (5106 bytes)
+        - [ ] `src/Greenshot/Capturing/Overlays/SelectionPreviewOverlay.cs` (11702 bytes)
+      - [ ] `src/Greenshot/Capturing/PanelPlacement.cs` (7329 bytes)
+      - [ ] `src/Greenshot/Capturing/TitleFix.cs` (2809 bytes)
+      - `Tools/`
+        - [ ] `src/Greenshot/Capturing/Tools/FixedCaptureArea.cs` (8541 bytes)
+        - [ ] `src/Greenshot/Capturing/Tools/FixedSizeCaptureTool.cs` (43081 bytes)
+        - [ ] `src/Greenshot/Capturing/Tools/RegionCaptureTool.cs` (6278 bytes)
+        - [ ] `src/Greenshot/Capturing/Tools/TextCaptureTool.cs` (18401 bytes)
+      - `ViewModels/`
+        - [ ] `src/Greenshot/Capturing/ViewModels/CaptureDevicePreviewViewModel.cs` (14867 bytes)
+        - [ ] `src/Greenshot/Capturing/ViewModels/InfoPanelViewModel.cs` (3912 bytes)
+      - `Views/`
+        - [ ] `src/Greenshot/Capturing/Views/CaptureDevicePreviewWindow.xaml` (6549 bytes)
+        - [ ] `src/Greenshot/Capturing/Views/CaptureDevicePreviewWindow.xaml.cs` (8678 bytes)
+        - [ ] `src/Greenshot/Capturing/Views/CaptureWindow.Hotspots.cs` (15337 bytes)
+        - [ ] `src/Greenshot/Capturing/Views/CaptureWindow.xaml` (11036 bytes)
+        - [ ] `src/Greenshot/Capturing/Views/CaptureWindow.xaml.cs` (101803 bytes)
+        - [ ] `src/Greenshot/Capturing/Views/InfoPanelView.xaml` (2857 bytes)
+        - [ ] `src/Greenshot/Capturing/Views/InfoPanelView.xaml.cs` (1236 bytes)
+      - [ ] `src/Greenshot/Capturing/ZoomerPlacement.cs` (6018 bytes)
+    - `Configuration/`
+      - [ ] `src/Greenshot/Configuration/EditionDefaults.cs` (2478 bytes)
+      - [ ] `src/Greenshot/Configuration/IWin10Configuration.cs` (1582 bytes)
+      - [ ] `src/Greenshot/Configuration/Win10ConfigurationImpl.cs` (1280 bytes)
+    - `Controls/`
+      - [ ] `src/Greenshot/Controls/ListviewWithDestinationComparer.cs` (1753 bytes)
+    - `Destinations/`
+      - [ ] `src/Greenshot/Destinations/ClipboardDestination.cs` (2451 bytes)
+      - [ ] `src/Greenshot/Destinations/DestinationWindowDestination.cs` (5593 bytes)
+      - [ ] `src/Greenshot/Destinations/EmailDestination.cs` (3490 bytes)
+      - [ ] `src/Greenshot/Destinations/FileDestination.cs` (28653 bytes)
+      - [ ] `src/Greenshot/Destinations/FileWithDialogDestination.cs` (2166 bytes)
+      - `ImageSearch/`
+        - [ ] `src/Greenshot/Destinations/ImageSearch/FormPostPage.cs` (4332 bytes)
+        - [ ] `src/Greenshot/Destinations/ImageSearch/ImageSearchDestination.cs` (6096 bytes)
+        - [ ] `src/Greenshot/Destinations/ImageSearch/ImageSearchEngine.cs` (8936 bytes)
+      - [ ] `src/Greenshot/Destinations/PickerDestination.cs` (3054 bytes)
+      - [ ] `src/Greenshot/Destinations/PrinterDestination.cs` (6579 bytes)
+      - [ ] `src/Greenshot/Destinations/Win10OcrDestination.cs` (2953 bytes)
+      - [ ] `src/Greenshot/Destinations/Win10ShareDestination.cs` (4602 bytes)
+    - [ ] `src/Greenshot/Greenshot.Credentials.template` (1241 bytes)
+    - [ ] `src/Greenshot/Greenshot.csproj` (13285 bytes)
+    - [ ] `src/Greenshot/greenshot.manifest` (2511 bytes)
+    - [ ] `src/Greenshot/GreenshotMain.cs` (11200 bytes)
+    - `Helpers/`
+      - [ ] `src/Greenshot/Helpers/ApplicationStartupHelper.cs` (5600 bytes)
+      - [ ] `src/Greenshot/Helpers/CaptureHelper.cs` (4676 bytes)
+      - `Entities/`
+        - [ ] `src/Greenshot/Helpers/Entities/UpdateFeed.cs` (1513 bytes)
+      - [ ] `src/Greenshot/Helpers/GreenshotCommandLine.cs` (13620 bytes)
+      - [ ] `src/Greenshot/Helpers/GreenshotEdition.cs` (1775 bytes)
+      - [ ] `src/Greenshot/Helpers/GreenshotModuleAttribute.cs` (3041 bytes)
+      - [ ] `src/Greenshot/Helpers/IniListener.cs` (3679 bytes)
+      - [ ] `src/Greenshot/Helpers/MailHelper.cs` (21674 bytes)
+      - [ ] `src/Greenshot/Helpers/NotifyIconTextHelper.cs` (2954 bytes)
+      - [ ] `src/Greenshot/Helpers/PrintHelper.cs` (13803 bytes)
+      - [ ] `src/Greenshot/Helpers/PrintOptions.cs` (1799 bytes)
+      - [ ] `src/Greenshot/Helpers/ResourceMutex.cs` (8149 bytes)
+      - [ ] `src/Greenshot/Helpers/RestartManagerHelper.cs` (12683 bytes)
+      - [ ] `src/Greenshot/Helpers/SoundHelper.cs` (4593 bytes)
+      - [x] `src/Greenshot/Helpers/StartupHelper.cs` (13790 bytes)
+      - [x] `src/Greenshot/Helpers/UpdateService.cs` (17458 bytes)
+    - `icons/`
+      - `applicationIcon/`
+        - [ ] `src/Greenshot/icons/applicationIcon/90.png` (8020 bytes)
+        - [ ] `src/Greenshot/icons/applicationIcon/Greenshot-cli.ico` (27680 bytes)
+        - [ ] `src/Greenshot/icons/applicationIcon/Greenshot-cli.svg` (7210 bytes)
+        - [ ] `src/Greenshot/icons/applicationIcon/Greenshot-MCP.ico` (29934 bytes)
+        - [ ] `src/Greenshot/icons/applicationIcon/Greenshot-MCP.svg` (7210 bytes)
+        - [ ] `src/Greenshot/icons/applicationIcon/Greenshot-Proxy.ico` (29783 bytes)
+        - [ ] `src/Greenshot/icons/applicationIcon/Greenshot-Proxy.svg` (7211 bytes)
+        - [ ] `src/Greenshot/icons/applicationIcon/Greenshot.ico` (21505 bytes)
+        - [ ] `src/Greenshot/icons/applicationIcon/Greenshot.svg` (6887 bytes)
+        - [ ] `src/Greenshot/icons/applicationIcon/icon.ico` (15227 bytes)
+        - `png/`
+          - `Greenshot/`
+            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot/Greenshot-16.png` (530 bytes)
+            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot/Greenshot-20.png` (713 bytes)
+            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot/Greenshot-24.png` (887 bytes)
+            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot/Greenshot-256.png` (11611 bytes)
+            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot/Greenshot-32.png` (1211 bytes)
+            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot/Greenshot-40.png` (1628 bytes)
+            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot/Greenshot-48.png` (2040 bytes)
+            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot/Greenshot-64.png` (2751 bytes)
+          - `Greenshot-cli/`
+            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-cli/Greenshot-cli-16.png` (565 bytes)
+            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-cli/Greenshot-cli-20.png` (768 bytes)
+            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-cli/Greenshot-cli-24.png` (1142 bytes)
+            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-cli/Greenshot-cli-256.png` (15450 bytes)
+            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-cli/Greenshot-cli-32.png` (1582 bytes)
+            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-cli/Greenshot-cli-40.png` (2048 bytes)
+            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-cli/Greenshot-cli-48.png` (2487 bytes)
+            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-cli/Greenshot-cli-64.png` (3504 bytes)
+          - `Greenshot-MCP/`
+            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-MCP/Greenshot-MCP-16.png` (565 bytes)
+            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-MCP/Greenshot-MCP-20.png` (763 bytes)
+            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-MCP/Greenshot-MCP-24.png` (1163 bytes)
+            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-MCP/Greenshot-MCP-256.png` (16812 bytes)
+            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-MCP/Greenshot-MCP-32.png` (1580 bytes)
+            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-MCP/Greenshot-MCP-40.png` (2009 bytes)
+            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-MCP/Greenshot-MCP-48.png` (2909 bytes)
+            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-MCP/Greenshot-MCP-64.png` (3999 bytes)
+          - `Greenshot-Proxy/`
+            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-Proxy/Greenshot-Proxy-16.png` (569 bytes)
+            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-Proxy/Greenshot-Proxy-20.png` (762 bytes)
+            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-Proxy/Greenshot-Proxy-24.png` (1086 bytes)
+            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-Proxy/Greenshot-Proxy-256.png` (16785 bytes)
+            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-Proxy/Greenshot-Proxy-32.png` (1478 bytes)
+            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-Proxy/Greenshot-Proxy-40.png` (1912 bytes)
+            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-Proxy/Greenshot-Proxy-48.png` (2946 bytes)
+            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-Proxy/Greenshot-Proxy-64.png` (4111 bytes)
+        - [ ] `src/Greenshot/icons/applicationIcon/preview.png` (134473 bytes)
+      - [ ] `src/Greenshot/icons/arrow_redo.png` (349 bytes)
+      - [ ] `src/Greenshot/icons/arrow_rollback.png` (631 bytes)
+      - [ ] `src/Greenshot/icons/arrow_undo.png` (345 bytes)
+      - [ ] `src/Greenshot/icons/cancel.png` (587 bytes)
+      - [ ] `src/Greenshot/icons/cross.png` (655 bytes)
+      - [ ] `src/Greenshot/icons/cut.png` (648 bytes)
+      - [ ] `src/Greenshot/icons/delete.png` (715 bytes)
+      - [ ] `src/Greenshot/icons/filter_blur.png` (461 bytes)
+      - [ ] `src/Greenshot/icons/filter_pixelate.png` (236 bytes)
+      - [ ] `src/Greenshot/icons/folder_explore.png` (679 bytes)
+      - [ ] `src/Greenshot/icons/folder-open-image.png` (764 bytes)
+      - [ ] `src/Greenshot/icons/font_color.png` (194 bytes)
+      - [ ] `src/Greenshot/icons/freehand.png` (3370 bytes)
+      - `fugue/`
+        - [ ] `src/Greenshot/icons/fugue/arrow-resize.png` (401 bytes)
+        - [ ] `src/Greenshot/icons/fugue/clipboard-paste-image.png` (726 bytes)
+        - [ ] `src/Greenshot/icons/fugue/clipboard.png` (470 bytes)
+        - [ ] `src/Greenshot/icons/fugue/color-swatch.png` (537 bytes)
+        - [ ] `src/Greenshot/icons/fugue/cross.png` (476 bytes)
+        - [ ] `src/Greenshot/icons/fugue/cursor.png` (527 bytes)
+        - [ ] `src/Greenshot/icons/fugue/disk-black.png` (433 bytes)
+        - [ ] `src/Greenshot/icons/fugue/edit-alignment-center.png` (235 bytes)
+        - [ ] `src/Greenshot/icons/fugue/edit-alignment-right.png` (234 bytes)
+        - [ ] `src/Greenshot/icons/fugue/edit-alignment.png` (233 bytes)
+        - [ ] `src/Greenshot/icons/fugue/edit-blur.png` (3436 bytes)
+        - [ ] `src/Greenshot/icons/fugue/edit-bold.png` (258 bytes)
+        - [ ] `src/Greenshot/icons/fugue/edit-italic.png` (219 bytes)
+        - [ ] `src/Greenshot/icons/fugue/edit-pixelate.png` (2941 bytes)
+        - [ ] `src/Greenshot/icons/fugue/edit-underline.png` (260 bytes)
+        - [ ] `src/Greenshot/icons/fugue/edit-vertical-alignment-middle.png` (392 bytes)
+        - [ ] `src/Greenshot/icons/fugue/edit-vertical-alignment-top.png` (342 bytes)
+        - [ ] `src/Greenshot/icons/fugue/edit-vertical-alignment.png` (340 bytes)
+        - [ ] `src/Greenshot/icons/fugue/filter_base.pdn` (11655 bytes)
+        - [ ] `src/Greenshot/icons/fugue/filter_highlight_area.png` (3441 bytes)
+        - [ ] `src/Greenshot/icons/fugue/filter_highlight_grayscale.png` (3031 bytes)
+        - [ ] `src/Greenshot/icons/fugue/filter_highlight_text.png` (3054 bytes)
+        - [ ] `src/Greenshot/icons/fugue/gear.png` (721 bytes)
+        - [ ] `src/Greenshot/icons/fugue/highlighter-color.png` (458 bytes)
+        - [ ] `src/Greenshot/icons/fugue/highlighter-text.png` (594 bytes)
+        - [ ] `src/Greenshot/icons/fugue/image-blur.png` (590 bytes)
+        - [ ] `src/Greenshot/icons/fugue/image-pixelate.png` (3208 bytes)
+        - [ ] `src/Greenshot/icons/fugue/images.png` (657 bytes)
+        - [ ] `src/Greenshot/icons/fugue/layer-shape-arrow.png` (3150 bytes)
+        - [ ] `src/Greenshot/icons/fugue/layer-shape-ellipse.png` (740 bytes)
+        - [ ] `src/Greenshot/icons/fugue/layer-shape-line.png` (414 bytes)
+        - [ ] `src/Greenshot/icons/fugue/layer-shape-text.png` (612 bytes)
+        - [ ] `src/Greenshot/icons/fugue/layer-shape.png` (498 bytes)
+        - [ ] `src/Greenshot/icons/fugue/magnifier-zoom-actual.png` (742 bytes)
+        - [ ] `src/Greenshot/icons/fugue/magnifier-zoom-fit.png` (726 bytes)
+        - [ ] `src/Greenshot/icons/fugue/magnifier-zoom-in.png` (733 bytes)
+        - [ ] `src/Greenshot/icons/fugue/magnifier-zoom-out.png` (707 bytes)
+        - [ ] `src/Greenshot/icons/fugue/magnifier-zoom.png` (676 bytes)
+        - [ ] `src/Greenshot/icons/fugue/magnifier.png` (664 bytes)
+        - [ ] `src/Greenshot/icons/fugue/mail-open-image.png` (766 bytes)
+        - [ ] `src/Greenshot/icons/fugue/minus-circle.png` (623 bytes)
+        - [ ] `src/Greenshot/icons/fugue/money-coin.png` (689 bytes)
+        - [ ] `src/Greenshot/icons/fugue/paint-can-color-bg.png` (654 bytes)
+        - [ ] `src/Greenshot/icons/fugue/paint-can-color.png` (684 bytes)
+        - [ ] `src/Greenshot/icons/fugue/pencil-color-bg.png` (485 bytes)
+        - [ ] `src/Greenshot/icons/fugue/pencil-color.png` (561 bytes)
+        - [ ] `src/Greenshot/icons/fugue/printer.png` (722 bytes)
+        - [ ] `src/Greenshot/icons/fugue/question.png` (750 bytes)
+        - [ ] `src/Greenshot/icons/fugue/ruler-crop.png` (690 bytes)
+        - [ ] `src/Greenshot/icons/fugue/scissors.png` (676 bytes)
+        - [ ] `src/Greenshot/icons/fugue/slash.png` (752 bytes)
+        - [ ] `src/Greenshot/icons/fugue/tick.png` (634 bytes)
+      - [ ] `src/Greenshot/icons/heart.png` (775 bytes)
+      - [ ] `src/Greenshot/icons/help.png` (786 bytes)
+      - [ ] `src/Greenshot/icons/highlighter.png` (440 bytes)
+      - [ ] `src/Greenshot/icons/layer-rotate-left.png` (608 bytes)
+      - [ ] `src/Greenshot/icons/layer-rotate.png` (614 bytes)
+      - [ ] `src/Greenshot/icons/page_copy.png` (663 bytes)
+      - [ ] `src/Greenshot/icons/palette.png` (856 bytes)
+      - [ ] `src/Greenshot/icons/picture_save.png` (755 bytes)
+      - [ ] `src/Greenshot/icons/picture_saveas.png` (829 bytes)
+      - [ ] `src/Greenshot/icons/picture_to_clipboard.png` (672 bytes)
+      - [ ] `src/Greenshot/icons/pipette.png` (543 bytes)
+      - [ ] `src/Greenshot/icons/printer.png` (731 bytes)
+      - [ ] `src/Greenshot/icons/propertyitemcontainer.gif` (75 bytes)
+      - [ ] `src/Greenshot/icons/redo.png` (791 bytes)
+      - [ ] `src/Greenshot/icons/ruler-crop.png` (690 bytes)
+      - [ ] `src/Greenshot/icons/shadow.png` (1289 bytes)
+      - [ ] `src/Greenshot/icons/shape_arrow_add.png` (468 bytes)
+      - [ ] `src/Greenshot/icons/shape_arrowheads.png` (298 bytes)
+      - [ ] `src/Greenshot/icons/shape_copy.png` (482 bytes)
+      - [ ] `src/Greenshot/icons/shape_ellipse_add.png` (652 bytes)
+      - [ ] `src/Greenshot/icons/shape_ellipse_delete.png` (657 bytes)
+      - [ ] `src/Greenshot/icons/shape_line.png` (455 bytes)
+      - [ ] `src/Greenshot/icons/shape_paste.png` (574 bytes)
+      - [ ] `src/Greenshot/icons/shape_square_add.png` (539 bytes)
+      - [ ] `src/Greenshot/icons/shape_square_bordercolor.png` (546 bytes)
+      - [ ] `src/Greenshot/icons/shape_square_delete.png` (537 bytes)
+      - [ ] `src/Greenshot/icons/shape_square_fillcolor.png` (551 bytes)
+      - [ ] `src/Greenshot/icons/text_bold.png` (304 bytes)
+      - [ ] `src/Greenshot/icons/text_dropcaps.png` (314 bytes)
+      - [ ] `src/Greenshot/icons/text_italic.png` (223 bytes)
+      - [ ] `src/Greenshot/icons/text_underline.png` (273 bytes)
+      - [ ] `src/Greenshot/icons/textfield_delete.png` (335 bytes)
+      - [ ] `src/Greenshot/icons/undo.png` (803 bytes)
+      - [ ] `src/Greenshot/icons/wand-hat.png` (686 bytes)
+      - [ ] `src/Greenshot/icons/wrench_orange.png` (584 bytes)
+      - [ ] `src/Greenshot/icons/wrench.png` (610 bytes)
+      - [ ] `src/Greenshot/icons/zoom.png` (692 bytes)
+    - `Ipc/`
+      - `BrowserExtension/`
+        - [ ] `src/Greenshot/Ipc/BrowserExtension/BrowserContextTracker.cs` (5583 bytes)
+        - [ ] `src/Greenshot/Ipc/BrowserExtension/BrowserExtensionIpcExtension.cs` (8665 bytes)
+        - [ ] `src/Greenshot/Ipc/BrowserExtension/BrowserExtensionRecipes.cs` (2332 bytes)
+        - [ ] `src/Greenshot/Ipc/BrowserExtension/ExtensionOriginPolicy.cs` (6689 bytes)
+        - [ ] `src/Greenshot/Ipc/BrowserExtension/ImportCaptureDecoder.cs` (5658 bytes)
+      - `Cli/`
+        - [ ] `src/Greenshot/Ipc/Cli/CliCommandParser.cs` (12711 bytes)
+        - [ ] `src/Greenshot/Ipc/Cli/CliTextRenderer.cs` (11725 bytes)
+        - [ ] `src/Greenshot/Ipc/Cli/CommandlineArgumentBinder.cs` (13719 bytes)
+      - [ ] `src/Greenshot/Ipc/IIpcCommandExtension.cs` (2623 bytes)
+      - [ ] `src/Greenshot/Ipc/IpcClientVerifier.cs` (3946 bytes)
+      - [ ] `src/Greenshot/Ipc/IpcEnvelope.cs` (9832 bytes)
+      - [ ] `src/Greenshot/Ipc/IpcParsedCommand.cs` (1261 bytes)
+      - [ ] `src/Greenshot/Ipc/IpcRequestContext.cs` (15062 bytes)
+      - [ ] `src/Greenshot/Ipc/IpcSecurityDispatcher.cs` (70069 bytes)
+      - [ ] `src/Greenshot/Ipc/NamedPipeClient.cs` (3332 bytes)
+      - [x] `src/Greenshot/Ipc/NamedPipeEndpoint.cs` (3049 bytes)
+      - [ ] `src/Greenshot/Ipc/NamedPipeServer.cs` (23981 bytes)
+      - [ ] `src/Greenshot/Ipc/PipeClientProcess.cs` (3601 bytes)
+    - `Languages/`
+      - [ ] `src/Greenshot/Languages/greenshot.ar-SY.ini` (105499 bytes)
+      - [ ] `src/Greenshot/Languages/greenshot.ca-CA.ini` (88348 bytes)
+      - [ ] `src/Greenshot/Languages/greenshot.cs-CZ.ini` (85953 bytes)
+      - [ ] `src/Greenshot/Languages/greenshot.da-DK.ini` (82737 bytes)
+      - [ ] `src/Greenshot/Languages/greenshot.de-DE.ini` (91339 bytes)
+      - [ ] `src/Greenshot/Languages/greenshot.de-x-franconia.ini` (83143 bytes)
+      - [ ] `src/Greenshot/Languages/greenshot.el-GR.ini` (138762 bytes)
+      - [ ] `src/Greenshot/Languages/greenshot.en-US.ini` (83367 bytes)
+      - [ ] `src/Greenshot/Languages/greenshot.es-ES.ini` (88448 bytes)
+      - [ ] `src/Greenshot/Languages/greenshot.et-EE.ini` (82572 bytes)
+      - [ ] `src/Greenshot/Languages/greenshot.fa-IR.ini` (116363 bytes)
+      - [ ] `src/Greenshot/Languages/greenshot.fi-FI.ini` (86227 bytes)
+      - [ ] `src/Greenshot/Languages/greenshot.fr-FR.ini` (93659 bytes)
+      - [ ] `src/Greenshot/Languages/greenshot.fr-QC.ini` (93366 bytes)
+      - [ ] `src/Greenshot/Languages/greenshot.he-IL.ini` (98752 bytes)
+      - [ ] `src/Greenshot/Languages/greenshot.hu-HU.ini` (91824 bytes)
+      - [ ] `src/Greenshot/Languages/greenshot.id-ID.ini` (82499 bytes)
+      - [ ] `src/Greenshot/Languages/greenshot.it-IT.ini` (88842 bytes)
+      - [ ] `src/Greenshot/Languages/greenshot.ja-JP.ini` (102720 bytes)
+      - [ ] `src/Greenshot/Languages/greenshot.kab-DZ.ini` (83961 bytes)
+      - [ ] `src/Greenshot/Languages/greenshot.ko-KR.ini` (89628 bytes)
+      - [ ] `src/Greenshot/Languages/greenshot.lt-LT.ini` (86979 bytes)
+      - [ ] `src/Greenshot/Languages/greenshot.lv-LV.ini` (86324 bytes)
+      - [ ] `src/Greenshot/Languages/greenshot.nl-NL.ini` (85244 bytes)
+      - [ ] `src/Greenshot/Languages/greenshot.nn-NO.ini` (81986 bytes)
+      - [ ] `src/Greenshot/Languages/greenshot.pl-PL.ini` (87031 bytes)
+      - [ ] `src/Greenshot/Languages/greenshot.pt-BR.ini` (88419 bytes)
+      - [ ] `src/Greenshot/Languages/greenshot.pt-PT.ini` (88797 bytes)
+      - [ ] `src/Greenshot/Languages/greenshot.ro-RO.ini` (89314 bytes)
+      - [ ] `src/Greenshot/Languages/greenshot.ru-RU.ini` (124740 bytes)
+      - [ ] `src/Greenshot/Languages/greenshot.sk-SK.ini` (86357 bytes)
+      - [ ] `src/Greenshot/Languages/greenshot.sl-SI.ini` (81818 bytes)
+      - [ ] `src/Greenshot/Languages/greenshot.sr-RS.ini` (120881 bytes)
+      - [ ] `src/Greenshot/Languages/greenshot.sv-SE.ini` (84005 bytes)
+      - [ ] `src/Greenshot/Languages/greenshot.tr-TR.ini` (86878 bytes)
+      - [ ] `src/Greenshot/Languages/greenshot.uk-UA.ini` (123908 bytes)
+      - [ ] `src/Greenshot/Languages/greenshot.va-VA.ini` (88339 bytes)
+      - [ ] `src/Greenshot/Languages/greenshot.vi-VN.ini` (94861 bytes)
+      - [ ] `src/Greenshot/Languages/greenshot.zh-CN.ini` (77319 bytes)
+      - [ ] `src/Greenshot/Languages/greenshot.zh-TW.ini` (77693 bytes)
+      - [ ] `src/Greenshot/Languages/help-ar-SY.html` (31940 bytes)
+      - [ ] `src/Greenshot/Languages/help-ca-CA.html` (27210 bytes)
+      - [ ] `src/Greenshot/Languages/help-cs-CZ.html` (26680 bytes)
+      - [ ] `src/Greenshot/Languages/help-da-DK.html` (26202 bytes)
+      - [ ] `src/Greenshot/Languages/help-de-DE.html` (27882 bytes)
+      - [ ] `src/Greenshot/Languages/help-de-x-franconia.html` (27168 bytes)
+      - [ ] `src/Greenshot/Languages/help-el-GR.html` (40726 bytes)
+      - [ ] `src/Greenshot/Languages/help-en-US.html` (25350 bytes)
+      - [ ] `src/Greenshot/Languages/help-es-ES.html` (27165 bytes)
+      - [ ] `src/Greenshot/Languages/help-et-EE.html` (25916 bytes)
+      - [ ] `src/Greenshot/Languages/help-fa-IR.html` (35702 bytes)
+      - [ ] `src/Greenshot/Languages/help-fi-FI.html` (27048 bytes)
+      - [ ] `src/Greenshot/Languages/help-fr-FR.html` (28080 bytes)
+      - [ ] `src/Greenshot/Languages/help-fr-QC.html` (27932 bytes)
+      - [ ] `src/Greenshot/Languages/help-he-IL.html` (30664 bytes)
+      - [ ] `src/Greenshot/Languages/help-hu-HU.html` (28701 bytes)
+      - [ ] `src/Greenshot/Languages/help-id-ID.html` (26272 bytes)
+      - [ ] `src/Greenshot/Languages/help-it-IT.html` (27016 bytes)
+      - [ ] `src/Greenshot/Languages/help-ja-JP.html` (31092 bytes)
+      - [ ] `src/Greenshot/Languages/help-kab-DZ.html` (26639 bytes)
+      - [ ] `src/Greenshot/Languages/help-ko-KR.html` (27854 bytes)
+      - [ ] `src/Greenshot/Languages/help-lt-LT.html` (27235 bytes)
+      - [ ] `src/Greenshot/Languages/help-lv-LV.html` (26742 bytes)
+      - [ ] `src/Greenshot/Languages/help-nl-NL.html` (27149 bytes)
+      - [ ] `src/Greenshot/Languages/help-nn-NO.html` (25576 bytes)
+      - [ ] `src/Greenshot/Languages/help-pl-PL.html` (26382 bytes)
+      - [ ] `src/Greenshot/Languages/help-pt-BR.html` (26649 bytes)
+      - [ ] `src/Greenshot/Languages/help-pt-PT.html` (26863 bytes)
+      - [ ] `src/Greenshot/Languages/help-ro-RO.html` (27348 bytes)
+      - [ ] `src/Greenshot/Languages/help-ru-RU.html` (37908 bytes)
+      - [ ] `src/Greenshot/Languages/help-sk-SK.html` (26594 bytes)
+      - [ ] `src/Greenshot/Languages/help-sl-SI.html` (25769 bytes)
+      - [ ] `src/Greenshot/Languages/help-sr-RS.html` (34919 bytes)
+      - [ ] `src/Greenshot/Languages/help-sv-SE.html` (26686 bytes)
+      - [ ] `src/Greenshot/Languages/help-tr-TR.html` (27685 bytes)
+      - [ ] `src/Greenshot/Languages/help-uk-UA.html` (37622 bytes)
+      - [ ] `src/Greenshot/Languages/help-va-VA.html` (27358 bytes)
+      - [ ] `src/Greenshot/Languages/help-vi-VN.html` (29145 bytes)
+      - [ ] `src/Greenshot/Languages/help-zh-CN.html` (25238 bytes)
+      - [ ] `src/Greenshot/Languages/help-zh-TW.html` (25608 bytes)
+      - `installer/`
+        - [ ] `src/Greenshot/Languages/installer/language-installer-de-DE.xml` (821 bytes)
+        - [ ] `src/Greenshot/Languages/installer/language-installer-en-US.xml` (801 bytes)
+        - [ ] `src/Greenshot/Languages/installer/language-installer-es-ES.xml` (846 bytes)
+        - [ ] `src/Greenshot/Languages/installer/language-installer-fi-FI.xml` (860 bytes)
+        - [ ] `src/Greenshot/Languages/installer/language-installer-fr-FR.xml` (853 bytes)
+        - [ ] `src/Greenshot/Languages/installer/language-installer-it-IT.xml` (804 bytes)
+        - [ ] `src/Greenshot/Languages/installer/language-installer-ja-JP.xml` (942 bytes)
+        - [ ] `src/Greenshot/Languages/installer/language-installer-lv-LV.xml` (892 bytes)
+        - [ ] `src/Greenshot/Languages/installer/language-installer-nl-NL.xml` (798 bytes)
+        - [ ] `src/Greenshot/Languages/installer/language-installer-nn-NO.xml` (810 bytes)
+        - [ ] `src/Greenshot/Languages/installer/language-installer-sr-RS.xml` (963 bytes)
+        - [ ] `src/Greenshot/Languages/installer/language-installer-sv-SE.xml` (830 bytes)
+        - [ ] `src/Greenshot/Languages/installer/language-installer-tr-TR.xml` (837 bytes)
+        - [ ] `src/Greenshot/Languages/installer/language-installer-uk-UA.xml` (983 bytes)
+        - [ ] `src/Greenshot/Languages/installer/language-installer-zh-CN.xml` (803 bytes)
+        - [ ] `src/Greenshot/Languages/installer/language-installer-zh-TW.xml` (836 bytes)
+      - `website/`
+        - [ ] `src/Greenshot/Languages/website/language-website-de-DE.xml` (2588 bytes)
+        - [ ] `src/Greenshot/Languages/website/language-website-en-US.xml` (2384 bytes)
+        - [ ] `src/Greenshot/Languages/website/language-website-es-ES.xml` (2560 bytes)
+        - [ ] `src/Greenshot/Languages/website/language-website-fr-FR.xml` (2804 bytes)
+        - [ ] `src/Greenshot/Languages/website/language-website-it-IT.xml` (2523 bytes)
+        - [ ] `src/Greenshot/Languages/website/language-website-lv-LV.xml` (2748 bytes)
+        - [ ] `src/Greenshot/Languages/website/language-website-nn-NO.xml` (2082 bytes)
+        - [ ] `src/Greenshot/Languages/website/language-website-pt-BR.xml` (2641 bytes)
+        - [ ] `src/Greenshot/Languages/website/language-website-sv-SE.xml` (2541 bytes)
+        - [ ] `src/Greenshot/Languages/website/language-website-uk-UA.xml` (3846 bytes)
+        - [ ] `src/Greenshot/Languages/website/language-website-zh-TW.xml` (2336 bytes)
+    - [ ] `src/Greenshot/log4net-debug.xml` (1583 bytes)
+    - [ ] `src/Greenshot/log4net-portable.xml` (751 bytes)
+    - [ ] `src/Greenshot/log4net-release.xml` (1038 bytes)
+    - [ ] `src/Greenshot/log4net-zip.xml` (736 bytes)
+    - `Native/`
+      - [ ] `src/Greenshot/Native/DataTransferManagerHelper.cs` (2703 bytes)
+      - [ ] `src/Greenshot/Native/IDataTransferManagerInterOp.cs` (2325 bytes)
+      - `Internal/`
+        - [ ] `src/Greenshot/Native/Internal/MemoryRandomAccessStream.cs` (3045 bytes)
+        - [ ] `src/Greenshot/Native/Internal/ShareInfo.cs` (1730 bytes)
+      - [ ] `src/Greenshot/Native/OcrEngineSelector.cs` (10021 bytes)
+      - [ ] `src/Greenshot/Native/ToastNotificationService.cs` (18628 bytes)
+      - [ ] `src/Greenshot/Native/Win10OcrProvider.cs` (19673 bytes)
+    - `Notifications/`
+      - [ ] `src/Greenshot/Notifications/NotificationButtons.cs` (5229 bytes)
+      - [ ] `src/Greenshot/Notifications/NotificationCaptures.cs` (13539 bytes)
+      - [ ] `src/Greenshot/Notifications/NotificationIcons.cs` (6433 bytes)
+      - [ ] `src/Greenshot/Notifications/NotificationRecipes.cs` (2364 bytes)
+    - `Plugins/`
+      - [ ] `src/Greenshot/Plugins/PluginHelper.cs` (23124 bytes)
+      - [ ] `src/Greenshot/Plugins/PluginSignatureGate.cs` (10252 bytes)
+      - `ViewModels/`
+        - [ ] `src/Greenshot/Plugins/ViewModels/PluginViewModel.cs` (4370 bytes)
+      - `Views/`
+        - [ ] `src/Greenshot/Plugins/Views/PluginsSettingsPage.xaml` (8272 bytes)
+        - [ ] `src/Greenshot/Plugins/Views/PluginsSettingsPage.xaml.cs` (1613 bytes)
+    - `Policies/`
+      - [ ] `src/Greenshot/Policies/PoliciesSectionViewModel.cs` (5394 bytes)
+      - [ ] `src/Greenshot/Policies/PoliciesView.xaml` (3357 bytes)
+      - [ ] `src/Greenshot/Policies/PoliciesView.xaml.cs` (3255 bytes)
+      - [ ] `src/Greenshot/Policies/PolicyTemplates.cs` (9115 bytes)
+    - `Recipes/`
+      - `Approval/`
+        - [ ] `src/Greenshot/Recipes/Approval/ApprovalResult.cs` (2017 bytes)
+        - [ ] `src/Greenshot/Recipes/Approval/RecipeApprovalMode.cs` (1190 bytes)
+        - [ ] `src/Greenshot/Recipes/Approval/RecipeApprovalPolicy.cs` (4871 bytes)
+        - [ ] `src/Greenshot/Recipes/Approval/RecipeApprovalRequest.cs` (4976 bytes)
+        - [ ] `src/Greenshot/Recipes/Approval/RecipeEditApproval.cs` (8084 bytes)
+        - [ ] `src/Greenshot/Recipes/Approval/RecipeTrustRecord.cs` (5334 bytes)
+        - [ ] `src/Greenshot/Recipes/Approval/RecipeTrustStore.cs` (12221 bytes)
+      - [ ] `src/Greenshot/Recipes/BuiltInExtensions.cs` (9841 bytes)
+      - `Catalog/`
+        - [ ] `src/Greenshot/Recipes/Catalog/RecipeCatalogClient.cs` (8153 bytes)
+        - [ ] `src/Greenshot/Recipes/Catalog/RecipeCatalogIndex.cs` (3526 bytes)
+        - [ ] `src/Greenshot/Recipes/Catalog/RecipeCatalogInstaller.cs` (30259 bytes)
+        - [ ] `src/Greenshot/Recipes/Catalog/RecipeCatalogService.cs` (1848 bytes)
+        - [ ] `src/Greenshot/Recipes/Catalog/RecipeCatalogSignature.cs` (7341 bytes)
+      - `Pipeline/`
+        - [ ] `src/Greenshot/Recipes/Pipeline/CaptureFlowRunner.cs` (11167 bytes)
+        - [ ] `src/Greenshot/Recipes/Pipeline/CapturePipeline.cs` (13664 bytes)
+        - [ ] `src/Greenshot/Recipes/Pipeline/DagExecutionEngine.cs` (41282 bytes)
+        - [ ] `src/Greenshot/Recipes/Pipeline/DestinationDispatcher.cs` (17249 bytes)
+        - [ ] `src/Greenshot/Recipes/Pipeline/ExportNotification.cs` (13525 bytes)
+        - [ ] `src/Greenshot/Recipes/Pipeline/IDestinationDispatcher.cs` (1590 bytes)
+      - [ ] `src/Greenshot/Recipes/RecipeDescriber.cs` (26738 bytes)
+      - [ ] `src/Greenshot/Recipes/RecipeHotkey.cs` (3626 bytes)
+      - [ ] `src/Greenshot/Recipes/RecipeManager.cs` (47711 bytes)
+      - [ ] `src/Greenshot/Recipes/RecipeManager.ExtensionFiles.cs` (19557 bytes)
+      - [ ] `src/Greenshot/Recipes/RecipeManager.Light.cs` (3228 bytes)
+      - [ ] `src/Greenshot/Recipes/RecipeManager.RecipeFiles.cs` (43391 bytes)
+      - `Steps/`
+        - [ ] `src/Greenshot/Recipes/Steps/CaptureCountdown.cs` (4375 bytes)
+        - [ ] `src/Greenshot/Recipes/Steps/ConditionalStep.cs` (2526 bytes)
+        - [ ] `src/Greenshot/Recipes/Steps/DelayStep.cs` (7641 bytes)
+        - [ ] `src/Greenshot/Recipes/Steps/DestinationExportStep.cs` (32270 bytes)
+        - [ ] `src/Greenshot/Recipes/Steps/DrawableStep.cs` (39269 bytes)
+        - [ ] `src/Greenshot/Recipes/Steps/DynamicDestinationStep.cs` (7046 bytes)
+        - [ ] `src/Greenshot/Recipes/Steps/EffectCaptureStep.cs` (13939 bytes)
+        - [ ] `src/Greenshot/Recipes/Steps/ImmediateFeedbackStep.cs` (5277 bytes)
+        - [ ] `src/Greenshot/Recipes/Steps/InteractiveSelectionStep.cs` (17115 bytes)
+        - [ ] `src/Greenshot/Recipes/Steps/NotificationStep.cs` (6606 bytes)
+        - [ ] `src/Greenshot/Recipes/Steps/OcrStep.cs` (5801 bytes)
+        - [ ] `src/Greenshot/Recipes/Steps/OpenWindowStep.cs` (4795 bytes)
+        - [ ] `src/Greenshot/Recipes/Steps/RecordVideoRecipeStep.cs` (22253 bytes)
+        - [ ] `src/Greenshot/Recipes/Steps/SetMetadataStep.cs` (6571 bytes)
+        - [ ] `src/Greenshot/Recipes/Steps/SetVariableStep.cs` (3629 bytes)
+        - [ ] `src/Greenshot/Recipes/Steps/ShowInExplorerStep.cs` (5644 bytes)
+        - [ ] `src/Greenshot/Recipes/Steps/SlotStep.cs` (2486 bytes)
+        - [ ] `src/Greenshot/Recipes/Steps/SourceAcquisitionStep.cs` (34130 bytes)
+        - [ ] `src/Greenshot/Recipes/Steps/StderrStep.cs` (4465 bytes)
+        - [ ] `src/Greenshot/Recipes/Steps/StdoutStep.cs` (4112 bytes)
+        - [ ] `src/Greenshot/Recipes/Steps/TextEffectStep.cs` (19582 bytes)
+        - [ ] `src/Greenshot/Recipes/Steps/UserPromptStep.cs` (6956 bytes)
+      - [ ] `src/Greenshot/Recipes/TrayClickRecipes.cs` (6303 bytes)
+      - `Triggers/`
+        - [ ] `src/Greenshot/Recipes/Triggers/ClipboardTrigger.cs` (8845 bytes)
+        - [ ] `src/Greenshot/Recipes/Triggers/ContextMenuTrigger.cs` (3291 bytes)
+        - [ ] `src/Greenshot/Recipes/Triggers/EditorTrigger.cs` (3518 bytes)
+        - [ ] `src/Greenshot/Recipes/Triggers/HotkeyTrigger.cs` (3958 bytes)
+        - [ ] `src/Greenshot/Recipes/Triggers/ManualTrigger.cs` (1672 bytes)
+        - [ ] `src/Greenshot/Recipes/Triggers/TriggerManager.cs` (17593 bytes)
+      - `ViewModels/`
+        - [ ] `src/Greenshot/Recipes/ViewModels/ApprovalSwitchViewModel.cs` (2230 bytes)
+        - [ ] `src/Greenshot/Recipes/ViewModels/DelayCountdownViewModel.cs` (3091 bytes)
+        - [ ] `src/Greenshot/Recipes/ViewModels/DestinationTileViewModel.cs` (3856 bytes)
+        - [ ] `src/Greenshot/Recipes/ViewModels/GateApprovalViewModel.cs` (1440 bytes)
+        - [ ] `src/Greenshot/Recipes/ViewModels/PromptButtonViewModel.cs` (1295 bytes)
+        - [ ] `src/Greenshot/Recipes/ViewModels/RecipeValidationErrorViewModel.cs` (4233 bytes)
+        - [ ] `src/Greenshot/Recipes/ViewModels/StepLineViewModel.cs` (1385 bytes)
+        - [ ] `src/Greenshot/Recipes/ViewModels/TriggerApprovalViewModel.cs` (1372 bytes)
+        - [ ] `src/Greenshot/Recipes/ViewModels/TriggerBadgeViewModel.cs` (1363 bytes)
+      - `Views/`
+        - [ ] `src/Greenshot/Recipes/Views/DelayCountdownWindow.xaml` (2336 bytes)
+        - [ ] `src/Greenshot/Recipes/Views/DelayCountdownWindow.xaml.cs` (3979 bytes)
+        - [ ] `src/Greenshot/Recipes/Views/DynamicDestinationWindow.xaml` (26121 bytes)
+        - [ ] `src/Greenshot/Recipes/Views/DynamicDestinationWindow.xaml.cs` (29311 bytes)
+        - [ ] `src/Greenshot/Recipes/Views/EditableCapture.cs` (5868 bytes)
+        - [ ] `src/Greenshot/Recipes/Views/RecipeApprovalWindow.xaml` (56069 bytes)
+        - [ ] `src/Greenshot/Recipes/Views/RecipeApprovalWindow.xaml.cs` (57375 bytes)
+        - [ ] `src/Greenshot/Recipes/Views/RecipeExtensionScopeWindow.xaml` (7253 bytes)
+        - [ ] `src/Greenshot/Recipes/Views/RecipeExtensionScopeWindow.xaml.cs` (5344 bytes)
+        - [ ] `src/Greenshot/Recipes/Views/RecipeOptionsView.xaml` (6426 bytes)
+        - [ ] `src/Greenshot/Recipes/Views/RecipeOptionsView.xaml.cs` (3663 bytes)
+        - [ ] `src/Greenshot/Recipes/Views/RecipeUserPromptWindow.xaml` (5127 bytes)
+        - [ ] `src/Greenshot/Recipes/Views/RecipeUserPromptWindow.xaml.cs` (9985 bytes)
+    - `Resources/`
+      - `Tray/`
+        - [ ] `src/Greenshot/Resources/Tray/contextmenu_capturearea.Image.png` (271 bytes)
+        - [ ] `src/Greenshot/Resources/Tray/contextmenu_captureclipboard.Image.png` (781 bytes)
+        - [ ] `src/Greenshot/Resources/Tray/contextmenu_capturefullscreen.Image.png` (651 bytes)
+        - [ ] `src/Greenshot/Resources/Tray/contextmenu_capturelastregion.Image.png` (635 bytes)
+        - [ ] `src/Greenshot/Resources/Tray/contextmenu_capturewindow.Image.png` (654 bytes)
+        - [ ] `src/Greenshot/Resources/Tray/contextmenu_donate.Image.png` (744 bytes)
+        - [ ] `src/Greenshot/Resources/Tray/contextmenu_exit.Image.png` (451 bytes)
+        - [ ] `src/Greenshot/Resources/Tray/contextmenu_help.Image.png` (741 bytes)
+        - [ ] `src/Greenshot/Resources/Tray/contextmenu_openfile.Image.png` (816 bytes)
+        - [ ] `src/Greenshot/Resources/Tray/contextmenu_present.Image.png` (830 bytes)
+        - [ ] `src/Greenshot/Resources/Tray/contextmenu_settings.Image.png` (649 bytes)
+    - `SelfService/`
+      - `Imgur/`
+        - [ ] `src/Greenshot/SelfService/Imgur/IImgurConfiguration.cs` (1701 bytes)
+        - [ ] `src/Greenshot/SelfService/Imgur/ImgurApi.cs` (6529 bytes)
+      - [ ] `src/Greenshot/SelfService/LogSearch.cs` (4024 bytes)
+      - [ ] `src/Greenshot/SelfService/LogViewerAppender.cs` (3933 bytes)
+      - [ ] `src/Greenshot/SelfService/OutputPathCheck.cs` (15389 bytes)
+      - `ViewModels/`
+        - [ ] `src/Greenshot/SelfService/ViewModels/ChecksumSectionViewModel.cs` (40937 bytes)
+        - [ ] `src/Greenshot/SelfService/ViewModels/ClipboardSectionViewModel.cs` (30756 bytes)
+        - [ ] `src/Greenshot/SelfService/ViewModels/FileInfoSectionViewModel.cs` (15236 bytes)
+        - [ ] `src/Greenshot/SelfService/ViewModels/HotkeySectionViewModel.cs` (22876 bytes)
+        - [ ] `src/Greenshot/SelfService/ViewModels/ImgurSectionViewModel.cs` (6520 bytes)
+        - [ ] `src/Greenshot/SelfService/ViewModels/ImgurUploadViewModel.cs` (2964 bytes)
+        - [ ] `src/Greenshot/SelfService/ViewModels/IntegrationDebugSectionViewModel.cs` (14692 bytes)
+        - [ ] `src/Greenshot/SelfService/ViewModels/OutputPathCheckRow.cs` (2971 bytes)
+        - [ ] `src/Greenshot/SelfService/ViewModels/SelfServiceSectionViewModel.cs` (3991 bytes)
+        - [ ] `src/Greenshot/SelfService/ViewModels/SelfServiceViewModel.cs` (8528 bytes)
+        - [ ] `src/Greenshot/SelfService/ViewModels/SetupSectionViewModel.cs` (14280 bytes)
+        - [ ] `src/Greenshot/SelfService/ViewModels/SystemInfoSectionViewModel.cs` (8900 bytes)
+      - `Views/`
+        - [ ] `src/Greenshot/SelfService/Views/ImgurUploadsView.xaml` (3417 bytes)
+        - [ ] `src/Greenshot/SelfService/Views/ImgurUploadsView.xaml.cs` (4259 bytes)
+        - [ ] `src/Greenshot/SelfService/Views/LogViewerWindow.xaml` (11319 bytes)
+        - [ ] `src/Greenshot/SelfService/Views/LogViewerWindow.xaml.cs` (26059 bytes)
+        - [ ] `src/Greenshot/SelfService/Views/SelfServiceWindow.xaml` (127584 bytes)
+        - [ ] `src/Greenshot/SelfService/Views/SelfServiceWindow.xaml.cs` (19005 bytes)
+    - `Settings/`
+      - [ ] `src/Greenshot/Settings/QuickSettings.cs` (17151 bytes)
+      - [ ] `src/Greenshot/Settings/RecipeOptionColors.cs` (1876 bytes)
+      - `ViewModels/`
+        - [ ] `src/Greenshot/Settings/ViewModels/ClipboardFormatViewModel.cs` (1653 bytes)
+        - [ ] `src/Greenshot/Settings/ViewModels/DestinationViewModel.cs` (3465 bytes)
+        - [ ] `src/Greenshot/Settings/ViewModels/ImageFormatViewModel.cs` (1178 bytes)
+        - [ ] `src/Greenshot/Settings/ViewModels/MemoryProfileOption.cs` (1410 bytes)
+        - [ ] `src/Greenshot/Settings/ViewModels/QuickSettingGroupViewModel.cs` (2879 bytes)
+        - [ ] `src/Greenshot/Settings/ViewModels/QuickSettingsViewModel.cs` (2494 bytes)
+        - [ ] `src/Greenshot/Settings/ViewModels/QuickSettingViewModel.cs` (3140 bytes)
+        - [ ] `src/Greenshot/Settings/ViewModels/RecipeChangeViewModel.cs` (1379 bytes)
+        - [ ] `src/Greenshot/Settings/ViewModels/RecipeOptionGroupViewModel.cs` (10562 bytes)
+        - [ ] `src/Greenshot/Settings/ViewModels/RecipeOptionViewModel.cs` (7704 bytes)
+        - [ ] `src/Greenshot/Settings/ViewModels/RecipeScopeViewModel.cs` (1898 bytes)
+        - [ ] `src/Greenshot/Settings/ViewModels/SettingsViewModel.AiTools.cs` (9333 bytes)
+        - [ ] `src/Greenshot/Settings/ViewModels/SettingsViewModel.cs` (22717 bytes)
+        - [ ] `src/Greenshot/Settings/ViewModels/SettingsViewModel.ExportMetadata.cs` (4365 bytes)
+        - [ ] `src/Greenshot/Settings/ViewModels/SettingsViewModel.FixedCapture.cs` (9481 bytes)
+        - [ ] `src/Greenshot/Settings/ViewModels/SettingsViewModel.Hotkeys.cs` (8822 bytes)
+        - [ ] `src/Greenshot/Settings/ViewModels/SettingsViewModel.Memory.cs` (4386 bytes)
+        - [ ] `src/Greenshot/Settings/ViewModels/SettingsViewModel.Notifications.cs` (4005 bytes)
+        - [ ] `src/Greenshot/Settings/ViewModels/SettingsViewModel.Ocr.cs` (8855 bytes)
+        - [ ] `src/Greenshot/Settings/ViewModels/SettingsViewModel.Plugins.cs` (11596 bytes)
+        - [ ] `src/Greenshot/Settings/ViewModels/SettingsViewModel.RecipeOptions.cs` (5875 bytes)
+        - [ ] `src/Greenshot/Settings/ViewModels/SettingsViewModel.Restrictions.cs` (8387 bytes)
+        - [ ] `src/Greenshot/Settings/ViewModels/SettingsViewModel.Theme.cs` (2191 bytes)
+        - [ ] `src/Greenshot/Settings/ViewModels/SettingsViewModel.TrayIcon.cs` (5212 bytes)
+        - [ ] `src/Greenshot/Settings/ViewModels/SettingsViewModel.Updates.cs` (5998 bytes)
+        - [ ] `src/Greenshot/Settings/ViewModels/ThemeChoice.cs` (1360 bytes)
+      - `Views/`
+        - [ ] `src/Greenshot/Settings/Views/AdministratorSettingsWindow.xaml` (5025 bytes)
+        - [ ] `src/Greenshot/Settings/Views/AdministratorSettingsWindow.xaml.cs` (4965 bytes)
+        - [ ] `src/Greenshot/Settings/Views/QuickSettingsWindow.xaml` (6515 bytes)
+        - [ ] `src/Greenshot/Settings/Views/QuickSettingsWindow.xaml.cs` (4078 bytes)
+        - [ ] `src/Greenshot/Settings/Views/SettingsWindow.xaml` (124910 bytes)
+        - [ ] `src/Greenshot/Settings/Views/SettingsWindow.xaml.cs` (27296 bytes)
+    - `Shell/`
+      - [ ] `src/Greenshot/Shell/GreenshotApplication.cs` (14217 bytes)
+      - [ ] `src/Greenshot/Shell/GreenshotShell.cs` (29570 bytes)
+      - [ ] `src/Greenshot/Shell/NotificationServiceFactory.cs` (1903 bytes)
+      - [ ] `src/Greenshot/Shell/TrayActions.cs` (4317 bytes)
+      - [ ] `src/Greenshot/Shell/TrayIcon.cs` (9498 bytes)
+      - [ ] `src/Greenshot/Shell/TrayMenu.cs` (26257 bytes)
+      - [ ] `src/Greenshot/Shell/TrayNotificationService.cs` (4821 bytes)
+    - `sounds/`
+      - [ ] `src/Greenshot/sounds/camera.wav` (16428 bytes)
+    - `Viewer/`
+      - [ ] `src/Greenshot/Viewer/IViewerConfiguration.cs` (3301 bytes)
+      - [ ] `src/Greenshot/Viewer/ViewerConfigurationImpl.cs` (1277 bytes)
+      - [ ] `src/Greenshot/Viewer/ViewerDestination.cs` (3327 bytes)
+      - `ViewModels/`
+        - [ ] `src/Greenshot/Viewer/ViewModels/ViewerViewModel.cs` (10168 bytes)
+      - `Views/`
+        - [ ] `src/Greenshot/Viewer/Views/ViewerWindow.xaml` (10430 bytes)
+        - [ ] `src/Greenshot/Viewer/Views/ViewerWindow.xaml.cs` (35299 bytes)
+    - `ViewModels/`
+      - [ ] `src/Greenshot/ViewModels/BugReportViewModel.cs` (16986 bytes)
+      - [ ] `src/Greenshot/ViewModels/RunningInstanceViewModel.cs` (1220 bytes)
+      - [ ] `src/Greenshot/ViewModels/WelcomeHotkeyViewModel.cs` (1626 bytes)
+    - `Views/`
+      - [ ] `src/Greenshot/Views/AboutWindow.xaml` (17573 bytes)
+      - [ ] `src/Greenshot/Views/AboutWindow.xaml.cs` (14497 bytes)
+      - [ ] `src/Greenshot/Views/AnimatedLogo.xaml` (58483 bytes)
+      - [ ] `src/Greenshot/Views/AnimatedLogo.xaml.cs` (6944 bytes)
+      - [ ] `src/Greenshot/Views/BugReportWindow.xaml` (23476 bytes)
+      - [ ] `src/Greenshot/Views/BugReportWindow.xaml.cs` (5189 bytes)
+      - [ ] `src/Greenshot/Views/ErrorDetailsWindow.xaml` (2644 bytes)
+      - [ ] `src/Greenshot/Views/ErrorDetailsWindow.xaml.cs` (2390 bytes)
+      - [ ] `src/Greenshot/Views/InstanceRunningWindow.xaml` (6117 bytes)
+      - [ ] `src/Greenshot/Views/InstanceRunningWindow.xaml.cs` (2778 bytes)
+      - [ ] `src/Greenshot/Views/PrintOptionsWindow.xaml` (4657 bytes)
+      - [ ] `src/Greenshot/Views/PrintOptionsWindow.xaml.cs` (4204 bytes)
+      - [ ] `src/Greenshot/Views/ShareHostWindow.cs` (12776 bytes)
+      - [ ] `src/Greenshot/Views/WelcomeWindow.xaml` (17723 bytes)
+      - [ ] `src/Greenshot/Views/WelcomeWindow.xaml.cs` (15038 bytes)
   - `Greenshot-Installer/`
     - `additional_files/`
       - [ ] `src/Greenshot-Installer/additional_files/autostart.inf` (608 bytes)
@@ -171,10 +847,10 @@
     - [ ] `src/Greenshot-Installer/Greenshot-Installer.csproj` (8657 bytes)
     - `includes/`
       - [ ] `src/Greenshot-Installer/includes/browser-extension.iss` (1403 bytes)
-      - [ ] `src/Greenshot-Installer/includes/cleanup.iss` (6637 bytes)
+      - [x] `src/Greenshot-Installer/includes/cleanup.iss` (6637 bytes)
       - [ ] `src/Greenshot-Installer/includes/code.iss` (15695 bytes)
       - [ ] `src/Greenshot-Installer/includes/core-files.iss` (8252 bytes)
-      - [ ] `src/Greenshot-Installer/includes/defines.iss` (911 bytes)
+      - [x] `src/Greenshot-Installer/includes/defines.iss` (911 bytes)
       - [ ] `src/Greenshot-Installer/includes/languages.iss` (13549 bytes)
       - `plugins/`
         - [ ] `src/Greenshot-Installer/includes/plugins/all-plugins.iss` (432 bytes)
@@ -191,7 +867,7 @@
         - [ ] `src/Greenshot-Installer/includes/plugins/recipeeditor.iss` (791 bytes)
         - [ ] `src/Greenshot-Installer/includes/plugins/stamps.iss` (642 bytes)
         - [ ] `src/Greenshot-Installer/includes/plugins/zxing.iss` (1224 bytes)
-      - [ ] `src/Greenshot-Installer/includes/setup-header.iss` (2814 bytes)
+      - [x] `src/Greenshot-Installer/includes/setup-header.iss` (2814 bytes)
       - [ ] `src/Greenshot-Installer/includes/tasks-icons-reg.iss` (43098 bytes)
       - [ ] `src/Greenshot-Installer/includes/types.iss` (224 bytes)
       - [ ] `src/Greenshot-Installer/includes/url-protocol.iss` (1150 bytes)
@@ -280,8 +956,8 @@
       - [ ] `src/Greenshot-Installer/scripts/lcid.iss` (360 bytes)
       - [ ] `src/Greenshot-Installer/scripts/prune-plugin-files.ps1` (1811 bytes)
       - [ ] `src/Greenshot-Installer/scripts/sign-files.ps1` (979 bytes)
-    - [ ] `src/Greenshot-Installer/setup-light.iss` (829 bytes)
-    - [ ] `src/Greenshot-Installer/setup.iss` (579 bytes)
+    - [x] `src/Greenshot-Installer/setup-light.iss` (829 bytes)
+    - [x] `src/Greenshot-Installer/setup.iss` (579 bytes)
   - `greenshot-proxy/`
     - [ ] `src/greenshot-proxy/common.h` (1536 bytes)
     - [ ] `src/greenshot-proxy/crt_helpers.c` (1447 bytes)
@@ -370,8 +1046,8 @@
         - [ ] `src/Greenshot.Base/Core/Export/DestinationExporter.cs` (5810 bytes)
         - [ ] `src/Greenshot.Base/Core/Export/ExportFiles.cs` (9600 bytes)
         - [ ] `src/Greenshot.Base/Core/Export/ExportResultHandler.cs` (4575 bytes)
-        - [ ] `src/Greenshot.Base/Core/Export/PrivateMetadataRequest.cs` (5283 bytes)
-        - [ ] `src/Greenshot.Base/Core/Export/SurfaceExportSource.cs` (13779 bytes)
+        - [x] `src/Greenshot.Base/Core/Export/PrivateMetadataRequest.cs` (5283 bytes)
+        - [x] `src/Greenshot.Base/Core/Export/SurfaceExportSource.cs` (13779 bytes)
       - `FileFormat/`
         - [ ] `src/Greenshot.Base/Core/FileFormat/CoreFileFormats.cs` (2381 bytes)
         - [ ] `src/Greenshot.Base/Core/FileFormat/ExportImageMetadata.cs` (18840 bytes)
@@ -383,7 +1059,7 @@
         - [ ] `src/Greenshot.Base/Core/FileFormat/SaveableFileFormatIds.cs` (1839 bytes)
         - [ ] `src/Greenshot.Base/Core/FileFormat/WellKnownFileFormats.cs` (2655 bytes)
       - `FileFormatHandlers/`
-        - [ ] `src/Greenshot.Base/Core/FileFormatHandlers/FileFormatHandlerExtensions.cs` (11205 bytes)
+        - [x] `src/Greenshot.Base/Core/FileFormatHandlers/FileFormatHandlerExtensions.cs` (11205 bytes)
       - [ ] `src/Greenshot.Base/Core/FilenameHelper.cs` (13470 bytes)
       - [ ] `src/Greenshot.Base/Core/FileOpeners.cs` (3125 bytes)
       - [ ] `src/Greenshot.Base/Core/Fraction.cs` (5333 bytes)
@@ -399,7 +1075,7 @@
       - [ ] `src/Greenshot.Base/Core/ImageFileContent.cs` (5006 bytes)
       - [ ] `src/Greenshot.Base/Core/ImageHelper.cs` (66484 bytes)
       - [ ] `src/Greenshot.Base/Core/ImageIO.cs` (33551 bytes)
-      - [x] `src/Greenshot.Base/Core/ImageSharpHelper.cs` (12967 bytes)
+      - [ ] `src/Greenshot.Base/Core/ImageSharpHelper.cs` (12967 bytes)
       - [ ] `src/Greenshot.Base/Core/IniConfigHelper.cs` (8908 bytes)
       - [ ] `src/Greenshot.Base/Core/IniValueConverters.cs` (10669 bytes)
       - [ ] `src/Greenshot.Base/Core/InputState.cs` (2713 bytes)
@@ -407,18 +1083,18 @@
       - [ ] `src/Greenshot.Base/Core/JitPrewarm.cs` (4628 bytes)
       - [ ] `src/Greenshot.Base/Core/KeyChord.cs` (12563 bytes)
       - [ ] `src/Greenshot.Base/Core/LogHelper.cs` (8870 bytes)
-      - [x] `src/Greenshot.Base/Core/LogSanitizer.cs` (4676 bytes)
+      - [ ] `src/Greenshot.Base/Core/LogSanitizer.cs` (4676 bytes)
       - [ ] `src/Greenshot.Base/Core/MemoryProfile.cs` (1949 bytes)
       - [ ] `src/Greenshot.Base/Core/MemoryProfiles.cs` (6471 bytes)
       - [ ] `src/Greenshot.Base/Core/MenuHelper.cs` (3594 bytes)
       - [ ] `src/Greenshot.Base/Core/ModifierLocation.cs` (1178 bytes)
       - [ ] `src/Greenshot.Base/Core/NumberedFileNames.cs` (2325 bytes)
       - `OAuth/`
-        - [x] `src/Greenshot.Base/Core/OAuth/LocalJsonReceiver.cs` (6827 bytes)
-        - [x] `src/Greenshot.Base/Core/OAuth/LocalServerCodeReceiver.cs` (7633 bytes)
+        - [ ] `src/Greenshot.Base/Core/OAuth/LocalJsonReceiver.cs` (6827 bytes)
+        - [ ] `src/Greenshot.Base/Core/OAuth/LocalServerCodeReceiver.cs` (7633 bytes)
         - [ ] `src/Greenshot.Base/Core/OAuth/OAuth2AuthorizeMode.cs` (1415 bytes)
-        - [x] `src/Greenshot.Base/Core/OAuth/OAuth2Helper.cs` (16756 bytes)
-        - [x] `src/Greenshot.Base/Core/OAuth/OAuth2Settings.cs` (5089 bytes)
+        - [ ] `src/Greenshot.Base/Core/OAuth/OAuth2Helper.cs` (16756 bytes)
+        - [ ] `src/Greenshot.Base/Core/OAuth/OAuth2Settings.cs` (5089 bytes)
         - [ ] `src/Greenshot.Base/Core/OAuth/OAuthSignatureTypes.cs` (1188 bytes)
       - [ ] `src/Greenshot.Base/Core/ObjectExtensions.cs` (4116 bytes)
       - [ ] `src/Greenshot.Base/Core/PluginUtils.cs` (10188 bytes)
@@ -433,7 +1109,7 @@
       - [ ] `src/Greenshot.Base/Core/SettingsDrafts.cs` (4986 bytes)
       - [ ] `src/Greenshot.Base/Core/SimpleServiceProvider.cs` (4934 bytes)
       - [ ] `src/Greenshot.Base/Core/SizedIconCache.cs` (13343 bytes)
-      - [x] `src/Greenshot.Base/Core/StringExtensions.cs` (8194 bytes)
+      - [ ] `src/Greenshot.Base/Core/StringExtensions.cs` (8194 bytes)
       - [ ] `src/Greenshot.Base/Core/UserInteraction.cs` (1364 bytes)
       - [ ] `src/Greenshot.Base/Core/WindowCapture.cs` (10810 bytes)
       - [ ] `src/Greenshot.Base/Core/WindowFeature.cs` (2361 bytes)
@@ -497,7 +1173,7 @@
     - `Help/`
       - [ ] `src/Greenshot.Base/Help/HelpFileLoader.cs` (4598 bytes)
     - `Http/`
-      - [x] `src/Greenshot.Base/Http/CertificateValidator.cs` (7440 bytes)
+      - [ ] `src/Greenshot.Base/Http/CertificateValidator.cs` (7440 bytes)
       - [ ] `src/Greenshot.Base/Http/HttpContents.cs` (6543 bytes)
       - [ ] `src/Greenshot.Base/Http/HttpResult.cs` (3688 bytes)
       - [x] `src/Greenshot.Base/Http/HttpService.cs` (14580 bytes)
@@ -1226,11 +1902,11 @@
   - `Greenshot.Mcp/`
     - [ ] `src/Greenshot.Mcp/Greenshot.Mcp.csproj` (1742 bytes)
     - [x] `src/Greenshot.Mcp/GreenshotConnection.cs` (12522 bytes)
-    - [x] `src/Greenshot.Mcp/GreenshotTools.cs` (6777 bytes)
+    - [ ] `src/Greenshot.Mcp/GreenshotTools.cs` (6777 bytes)
     - [ ] `src/Greenshot.Mcp/GreenshotWatch.cs` (6146 bytes)
     - [x] `src/Greenshot.Mcp/Program.cs` (3522 bytes)
     - [ ] `src/Greenshot.Mcp/RecipeAuthoringTools.cs` (9944 bytes)
-    - [x] `src/Greenshot.Mcp/RecipeTool.cs` (9395 bytes)
+    - [ ] `src/Greenshot.Mcp/RecipeTool.cs` (9395 bytes)
     - [ ] `src/Greenshot.Mcp/RecipeToolSync.cs` (6233 bytes)
   - `Greenshot.Plugin.Atlassian/`
     - [ ] `src/Greenshot.Plugin.Atlassian/AtlassianPlugin.cs` (5737 bytes)
@@ -1489,8 +2165,8 @@
       - [ ] `src/Greenshot.Plugin.Collage/Views/CollageWindow.xaml` (88889 bytes)
       - [ ] `src/Greenshot.Plugin.Collage/Views/CollageWindow.xaml.cs` (74979 bytes)
   - `Greenshot.Plugin.CustomUploader/`
-    - [ ] `src/Greenshot.Plugin.CustomUploader/CustomUploaderConfigurationImpl.cs` (1360 bytes)
-    - [x] `src/Greenshot.Plugin.CustomUploader/CustomUploaderPlugin.cs` (13539 bytes)
+    - [x] `src/Greenshot.Plugin.CustomUploader/CustomUploaderConfigurationImpl.cs` (1360 bytes)
+    - [ ] `src/Greenshot.Plugin.CustomUploader/CustomUploaderPlugin.cs` (13539 bytes)
     - `Destinations/`
       - [x] `src/Greenshot.Plugin.CustomUploader/Destinations/CustomUploaderDestination.cs` (2847 bytes)
       - [ ] `src/Greenshot.Plugin.CustomUploader/Destinations/CustomUploaderIconProvider.cs` (2260 bytes)
@@ -1543,16 +2219,16 @@
     - `Properties/`
       - [ ] `src/Greenshot.Plugin.CustomUploader/Properties/AssemblyInfo.cs` (1313 bytes)
     - `Recipes/`
-      - [x] `src/Greenshot.Plugin.CustomUploader/Recipes/CustomUploaderStep.cs` (7012 bytes)
+      - [ ] `src/Greenshot.Plugin.CustomUploader/Recipes/CustomUploaderStep.cs` (7012 bytes)
     - [ ] `src/Greenshot.Plugin.CustomUploader/ServiceIcon.cs` (3602 bytes)
     - `Sxcu/`
       - [ ] `src/Greenshot.Plugin.CustomUploader/Sxcu/PlaceholderSyntax.cs` (5038 bytes)
       - [ ] `src/Greenshot.Plugin.CustomUploader/Sxcu/UploaderDefinition.cs` (3010 bytes)
-      - [x] `src/Greenshot.Plugin.CustomUploader/Sxcu/UploaderFile.cs` (12205 bytes)
+      - [ ] `src/Greenshot.Plugin.CustomUploader/Sxcu/UploaderFile.cs` (12205 bytes)
       - [ ] `src/Greenshot.Plugin.CustomUploader/Sxcu/UploaderFileException.cs` (1408 bytes)
-      - [x] `src/Greenshot.Plugin.CustomUploader/Sxcu/UploaderRequest.cs` (5269 bytes)
-      - [x] `src/Greenshot.Plugin.CustomUploader/Sxcu/UploaderResponse.cs` (11327 bytes)
-    - [x] `src/Greenshot.Plugin.CustomUploader/UploaderStore.cs` (12684 bytes)
+      - [ ] `src/Greenshot.Plugin.CustomUploader/Sxcu/UploaderRequest.cs` (5269 bytes)
+      - [ ] `src/Greenshot.Plugin.CustomUploader/Sxcu/UploaderResponse.cs` (11327 bytes)
+    - [ ] `src/Greenshot.Plugin.CustomUploader/UploaderStore.cs` (12684 bytes)
     - `ViewModels/`
       - [ ] `src/Greenshot.Plugin.CustomUploader/ViewModels/CustomUploaderSettingsViewModel.cs` (18511 bytes)
     - `Views/`
@@ -1678,8 +2354,8 @@
       - [ ] `src/Greenshot.Plugin.ExternalCommand/Recipes/ExternalCommandStep.cs` (21707 bytes)
     - `Running/`
       - [ ] `src/Greenshot.Plugin.ExternalCommand/Running/CommandDefinition.cs` (14486 bytes)
-      - [x] `src/Greenshot.Plugin.ExternalCommand/Running/CommandDefinitions.cs` (16267 bytes)
-      - [x] `src/Greenshot.Plugin.ExternalCommand/Running/CommandRunner.cs` (18028 bytes)
+      - [ ] `src/Greenshot.Plugin.ExternalCommand/Running/CommandDefinitions.cs` (16267 bytes)
+      - [ ] `src/Greenshot.Plugin.ExternalCommand/Running/CommandRunner.cs` (18028 bytes)
       - [ ] `src/Greenshot.Plugin.ExternalCommand/Running/InstalledApps.cs` (12769 bytes)
     - `ViewModels/`
       - [ ] `src/Greenshot.Plugin.ExternalCommand/ViewModels/AppPickerViewModel.cs` (4943 bytes)
@@ -2429,612 +3105,6 @@
       - [ ] `src/Greenshot.Tests/Threading/UserQuestionsTests.cs` (2645 bytes)
     - `Wpf/`
       - [ ] `src/Greenshot.Tests/Wpf/SliderValueBoxTests.cs` (3152 bytes)
-    - `Ai/`
-      - [ ] `src/Greenshot/Ai/AiRecipeIpcHandler.cs` (40718 bytes)
-      - [x] `src/Greenshot/Ai/AiToolAccess.cs` (12730 bytes)
-      - [ ] `src/Greenshot/Ai/AiToolCaller.cs` (13302 bytes)
-      - [ ] `src/Greenshot/Ai/AiToolCapture.cs` (8828 bytes)
-      - [x] `src/Greenshot/Ai/AiToolIpcHandler.cs` (18406 bytes)
-      - [ ] `src/Greenshot/Ai/AiToolRecipes.cs` (6856 bytes)
-      - [ ] `src/Greenshot/Ai/AiToolsIpcExtension.cs` (7282 bytes)
-      - [ ] `src/Greenshot/Ai/AiWindowRefs.cs` (9133 bytes)
-      - [ ] `src/Greenshot/Ai/McpServerStatus.cs` (4949 bytes)
-      - `ViewModels/`
-        - [ ] `src/Greenshot/Ai/ViewModels/AiToolClientViewModel.cs` (3246 bytes)
-        - [ ] `src/Greenshot/Ai/ViewModels/ApprovedRecipeViewModel.cs` (3042 bytes)
-      - `Views/`
-        - [ ] `src/Greenshot/Ai/Views/AiToolsSettingsPage.xaml` (20641 bytes)
-        - [ ] `src/Greenshot/Ai/Views/AiToolsSettingsPage.xaml.cs` (5807 bytes)
-    - [ ] `src/Greenshot/App.config` (610 bytes)
-    - `Capturing/`
-      - [ ] `src/Greenshot/Capturing/CaptureDeviceCaptureSource.cs` (10807 bytes)
-      - [ ] `src/Greenshot/Capturing/CapturePrewarm.cs` (4231 bytes)
-      - `Controls/`
-        - [ ] `src/Greenshot/Capturing/Controls/DrawingLayer.cs` (1962 bytes)
-      - [ ] `src/Greenshot/Capturing/HotspotNumbering.cs` (3496 bytes)
-      - [ ] `src/Greenshot/Capturing/ICaptureWindowPreparer.cs` (1851 bytes)
-      - [ ] `src/Greenshot/Capturing/ImageFeatures.cs` (2795 bytes)
-      - [ ] `src/Greenshot/Capturing/InteractiveCaptureSelector.cs` (9610 bytes)
-      - `Overlays/`
-        - [ ] `src/Greenshot/Capturing/Overlays/HelpOverlay.cs` (3450 bytes)
-        - [ ] `src/Greenshot/Capturing/Overlays/InfoOverlay.cs` (5106 bytes)
-        - [ ] `src/Greenshot/Capturing/Overlays/SelectionPreviewOverlay.cs` (11702 bytes)
-      - [ ] `src/Greenshot/Capturing/PanelPlacement.cs` (7329 bytes)
-      - [ ] `src/Greenshot/Capturing/TitleFix.cs` (2809 bytes)
-      - `Tools/`
-        - [ ] `src/Greenshot/Capturing/Tools/FixedCaptureArea.cs` (8541 bytes)
-        - [ ] `src/Greenshot/Capturing/Tools/FixedSizeCaptureTool.cs` (43081 bytes)
-        - [ ] `src/Greenshot/Capturing/Tools/RegionCaptureTool.cs` (6278 bytes)
-        - [ ] `src/Greenshot/Capturing/Tools/TextCaptureTool.cs` (18401 bytes)
-      - `ViewModels/`
-        - [ ] `src/Greenshot/Capturing/ViewModels/CaptureDevicePreviewViewModel.cs` (14867 bytes)
-        - [ ] `src/Greenshot/Capturing/ViewModels/InfoPanelViewModel.cs` (3912 bytes)
-      - `Views/`
-        - [ ] `src/Greenshot/Capturing/Views/CaptureDevicePreviewWindow.xaml` (6549 bytes)
-        - [ ] `src/Greenshot/Capturing/Views/CaptureDevicePreviewWindow.xaml.cs` (8678 bytes)
-        - [ ] `src/Greenshot/Capturing/Views/CaptureWindow.Hotspots.cs` (15337 bytes)
-        - [ ] `src/Greenshot/Capturing/Views/CaptureWindow.xaml` (11036 bytes)
-        - [ ] `src/Greenshot/Capturing/Views/CaptureWindow.xaml.cs` (101803 bytes)
-        - [ ] `src/Greenshot/Capturing/Views/InfoPanelView.xaml` (2857 bytes)
-        - [ ] `src/Greenshot/Capturing/Views/InfoPanelView.xaml.cs` (1236 bytes)
-      - [ ] `src/Greenshot/Capturing/ZoomerPlacement.cs` (6018 bytes)
-    - `Configuration/`
-      - [ ] `src/Greenshot/Configuration/EditionDefaults.cs` (2478 bytes)
-      - [ ] `src/Greenshot/Configuration/IWin10Configuration.cs` (1582 bytes)
-      - [ ] `src/Greenshot/Configuration/Win10ConfigurationImpl.cs` (1280 bytes)
-    - `Controls/`
-      - [ ] `src/Greenshot/Controls/ListviewWithDestinationComparer.cs` (1753 bytes)
-    - `Destinations/`
-      - [ ] `src/Greenshot/Destinations/ClipboardDestination.cs` (2451 bytes)
-      - [ ] `src/Greenshot/Destinations/DestinationWindowDestination.cs` (5593 bytes)
-      - [ ] `src/Greenshot/Destinations/EmailDestination.cs` (3490 bytes)
-      - [ ] `src/Greenshot/Destinations/FileDestination.cs` (28653 bytes)
-      - [ ] `src/Greenshot/Destinations/FileWithDialogDestination.cs` (2166 bytes)
-      - `ImageSearch/`
-        - [ ] `src/Greenshot/Destinations/ImageSearch/FormPostPage.cs` (4332 bytes)
-        - [ ] `src/Greenshot/Destinations/ImageSearch/ImageSearchDestination.cs` (6096 bytes)
-        - [ ] `src/Greenshot/Destinations/ImageSearch/ImageSearchEngine.cs` (8936 bytes)
-      - [ ] `src/Greenshot/Destinations/PickerDestination.cs` (3054 bytes)
-      - [ ] `src/Greenshot/Destinations/PrinterDestination.cs` (6579 bytes)
-      - [ ] `src/Greenshot/Destinations/Win10OcrDestination.cs` (2953 bytes)
-      - [ ] `src/Greenshot/Destinations/Win10ShareDestination.cs` (4602 bytes)
-    - [ ] `src/Greenshot/Greenshot.Credentials.template` (1241 bytes)
-    - [ ] `src/Greenshot/Greenshot.csproj` (13285 bytes)
-    - [ ] `src/Greenshot/greenshot.manifest` (2511 bytes)
-    - [ ] `src/Greenshot/GreenshotMain.cs` (11200 bytes)
-    - `Helpers/`
-      - [ ] `src/Greenshot/Helpers/ApplicationStartupHelper.cs` (5600 bytes)
-      - [ ] `src/Greenshot/Helpers/CaptureHelper.cs` (4676 bytes)
-      - `Entities/`
-        - [ ] `src/Greenshot/Helpers/Entities/UpdateFeed.cs` (1513 bytes)
-      - [ ] `src/Greenshot/Helpers/GreenshotCommandLine.cs` (13620 bytes)
-      - [ ] `src/Greenshot/Helpers/GreenshotEdition.cs` (1775 bytes)
-      - [ ] `src/Greenshot/Helpers/GreenshotModuleAttribute.cs` (3041 bytes)
-      - [ ] `src/Greenshot/Helpers/IniListener.cs` (3679 bytes)
-      - [ ] `src/Greenshot/Helpers/MailHelper.cs` (21674 bytes)
-      - [ ] `src/Greenshot/Helpers/NotifyIconTextHelper.cs` (2954 bytes)
-      - [ ] `src/Greenshot/Helpers/PrintHelper.cs` (13803 bytes)
-      - [ ] `src/Greenshot/Helpers/PrintOptions.cs` (1799 bytes)
-      - [ ] `src/Greenshot/Helpers/ResourceMutex.cs` (8149 bytes)
-      - [ ] `src/Greenshot/Helpers/RestartManagerHelper.cs` (12683 bytes)
-      - [ ] `src/Greenshot/Helpers/SoundHelper.cs` (4593 bytes)
-      - [ ] `src/Greenshot/Helpers/StartupHelper.cs` (13790 bytes)
-      - [x] `src/Greenshot/Helpers/UpdateService.cs` (17458 bytes)
-    - `icons/`
-      - `applicationIcon/`
-        - [ ] `src/Greenshot/icons/applicationIcon/90.png` (8020 bytes)
-        - [ ] `src/Greenshot/icons/applicationIcon/Greenshot-cli.ico` (27680 bytes)
-        - [ ] `src/Greenshot/icons/applicationIcon/Greenshot-cli.svg` (7210 bytes)
-        - [ ] `src/Greenshot/icons/applicationIcon/Greenshot-MCP.ico` (29934 bytes)
-        - [ ] `src/Greenshot/icons/applicationIcon/Greenshot-MCP.svg` (7210 bytes)
-        - [ ] `src/Greenshot/icons/applicationIcon/Greenshot-Proxy.ico` (29783 bytes)
-        - [ ] `src/Greenshot/icons/applicationIcon/Greenshot-Proxy.svg` (7211 bytes)
-        - [ ] `src/Greenshot/icons/applicationIcon/Greenshot.ico` (21505 bytes)
-        - [ ] `src/Greenshot/icons/applicationIcon/Greenshot.svg` (6887 bytes)
-        - [ ] `src/Greenshot/icons/applicationIcon/icon.ico` (15227 bytes)
-        - `png/`
-          - `Greenshot/`
-          - `Greenshot-cli/`
-            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-cli/Greenshot-cli-16.png` (565 bytes)
-            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-cli/Greenshot-cli-20.png` (768 bytes)
-            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-cli/Greenshot-cli-24.png` (1142 bytes)
-            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-cli/Greenshot-cli-256.png` (15450 bytes)
-            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-cli/Greenshot-cli-32.png` (1582 bytes)
-            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-cli/Greenshot-cli-40.png` (2048 bytes)
-            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-cli/Greenshot-cli-48.png` (2487 bytes)
-            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-cli/Greenshot-cli-64.png` (3504 bytes)
-          - `Greenshot-MCP/`
-            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-MCP/Greenshot-MCP-16.png` (565 bytes)
-            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-MCP/Greenshot-MCP-20.png` (763 bytes)
-            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-MCP/Greenshot-MCP-24.png` (1163 bytes)
-            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-MCP/Greenshot-MCP-256.png` (16812 bytes)
-            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-MCP/Greenshot-MCP-32.png` (1580 bytes)
-            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-MCP/Greenshot-MCP-40.png` (2009 bytes)
-            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-MCP/Greenshot-MCP-48.png` (2909 bytes)
-            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-MCP/Greenshot-MCP-64.png` (3999 bytes)
-          - `Greenshot-Proxy/`
-            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-Proxy/Greenshot-Proxy-16.png` (569 bytes)
-            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-Proxy/Greenshot-Proxy-20.png` (762 bytes)
-            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-Proxy/Greenshot-Proxy-24.png` (1086 bytes)
-            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-Proxy/Greenshot-Proxy-256.png` (16785 bytes)
-            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-Proxy/Greenshot-Proxy-32.png` (1478 bytes)
-            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-Proxy/Greenshot-Proxy-40.png` (1912 bytes)
-            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-Proxy/Greenshot-Proxy-48.png` (2946 bytes)
-            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-Proxy/Greenshot-Proxy-64.png` (4111 bytes)
-            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot/Greenshot-16.png` (530 bytes)
-            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot/Greenshot-20.png` (713 bytes)
-            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot/Greenshot-24.png` (887 bytes)
-            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot/Greenshot-256.png` (11611 bytes)
-            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot/Greenshot-32.png` (1211 bytes)
-            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot/Greenshot-40.png` (1628 bytes)
-            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot/Greenshot-48.png` (2040 bytes)
-            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot/Greenshot-64.png` (2751 bytes)
-        - [ ] `src/Greenshot/icons/applicationIcon/preview.png` (134473 bytes)
-      - [ ] `src/Greenshot/icons/arrow_redo.png` (349 bytes)
-      - [ ] `src/Greenshot/icons/arrow_rollback.png` (631 bytes)
-      - [ ] `src/Greenshot/icons/arrow_undo.png` (345 bytes)
-      - [ ] `src/Greenshot/icons/cancel.png` (587 bytes)
-      - [ ] `src/Greenshot/icons/cross.png` (655 bytes)
-      - [ ] `src/Greenshot/icons/cut.png` (648 bytes)
-      - [ ] `src/Greenshot/icons/delete.png` (715 bytes)
-      - [ ] `src/Greenshot/icons/filter_blur.png` (461 bytes)
-      - [ ] `src/Greenshot/icons/filter_pixelate.png` (236 bytes)
-      - [ ] `src/Greenshot/icons/folder_explore.png` (679 bytes)
-      - [ ] `src/Greenshot/icons/folder-open-image.png` (764 bytes)
-      - [ ] `src/Greenshot/icons/font_color.png` (194 bytes)
-      - [ ] `src/Greenshot/icons/freehand.png` (3370 bytes)
-      - `fugue/`
-        - [ ] `src/Greenshot/icons/fugue/arrow-resize.png` (401 bytes)
-        - [ ] `src/Greenshot/icons/fugue/clipboard-paste-image.png` (726 bytes)
-        - [ ] `src/Greenshot/icons/fugue/clipboard.png` (470 bytes)
-        - [ ] `src/Greenshot/icons/fugue/color-swatch.png` (537 bytes)
-        - [ ] `src/Greenshot/icons/fugue/cross.png` (476 bytes)
-        - [ ] `src/Greenshot/icons/fugue/cursor.png` (527 bytes)
-        - [ ] `src/Greenshot/icons/fugue/disk-black.png` (433 bytes)
-        - [ ] `src/Greenshot/icons/fugue/edit-alignment-center.png` (235 bytes)
-        - [ ] `src/Greenshot/icons/fugue/edit-alignment-right.png` (234 bytes)
-        - [ ] `src/Greenshot/icons/fugue/edit-alignment.png` (233 bytes)
-        - [ ] `src/Greenshot/icons/fugue/edit-blur.png` (3436 bytes)
-        - [ ] `src/Greenshot/icons/fugue/edit-bold.png` (258 bytes)
-        - [ ] `src/Greenshot/icons/fugue/edit-italic.png` (219 bytes)
-        - [ ] `src/Greenshot/icons/fugue/edit-pixelate.png` (2941 bytes)
-        - [ ] `src/Greenshot/icons/fugue/edit-underline.png` (260 bytes)
-        - [ ] `src/Greenshot/icons/fugue/edit-vertical-alignment-middle.png` (392 bytes)
-        - [ ] `src/Greenshot/icons/fugue/edit-vertical-alignment-top.png` (342 bytes)
-        - [ ] `src/Greenshot/icons/fugue/edit-vertical-alignment.png` (340 bytes)
-        - [ ] `src/Greenshot/icons/fugue/filter_base.pdn` (11655 bytes)
-        - [ ] `src/Greenshot/icons/fugue/filter_highlight_area.png` (3441 bytes)
-        - [ ] `src/Greenshot/icons/fugue/filter_highlight_grayscale.png` (3031 bytes)
-        - [ ] `src/Greenshot/icons/fugue/filter_highlight_text.png` (3054 bytes)
-        - [ ] `src/Greenshot/icons/fugue/gear.png` (721 bytes)
-        - [ ] `src/Greenshot/icons/fugue/highlighter-color.png` (458 bytes)
-        - [ ] `src/Greenshot/icons/fugue/highlighter-text.png` (594 bytes)
-        - [ ] `src/Greenshot/icons/fugue/image-blur.png` (590 bytes)
-        - [ ] `src/Greenshot/icons/fugue/image-pixelate.png` (3208 bytes)
-        - [ ] `src/Greenshot/icons/fugue/images.png` (657 bytes)
-        - [ ] `src/Greenshot/icons/fugue/layer-shape-arrow.png` (3150 bytes)
-        - [ ] `src/Greenshot/icons/fugue/layer-shape-ellipse.png` (740 bytes)
-        - [ ] `src/Greenshot/icons/fugue/layer-shape-line.png` (414 bytes)
-        - [ ] `src/Greenshot/icons/fugue/layer-shape-text.png` (612 bytes)
-        - [ ] `src/Greenshot/icons/fugue/layer-shape.png` (498 bytes)
-        - [ ] `src/Greenshot/icons/fugue/magnifier-zoom-actual.png` (742 bytes)
-        - [ ] `src/Greenshot/icons/fugue/magnifier-zoom-fit.png` (726 bytes)
-        - [ ] `src/Greenshot/icons/fugue/magnifier-zoom-in.png` (733 bytes)
-        - [ ] `src/Greenshot/icons/fugue/magnifier-zoom-out.png` (707 bytes)
-        - [ ] `src/Greenshot/icons/fugue/magnifier-zoom.png` (676 bytes)
-        - [ ] `src/Greenshot/icons/fugue/magnifier.png` (664 bytes)
-        - [ ] `src/Greenshot/icons/fugue/mail-open-image.png` (766 bytes)
-        - [ ] `src/Greenshot/icons/fugue/minus-circle.png` (623 bytes)
-        - [ ] `src/Greenshot/icons/fugue/money-coin.png` (689 bytes)
-        - [ ] `src/Greenshot/icons/fugue/paint-can-color-bg.png` (654 bytes)
-        - [ ] `src/Greenshot/icons/fugue/paint-can-color.png` (684 bytes)
-        - [ ] `src/Greenshot/icons/fugue/pencil-color-bg.png` (485 bytes)
-        - [ ] `src/Greenshot/icons/fugue/pencil-color.png` (561 bytes)
-        - [ ] `src/Greenshot/icons/fugue/printer.png` (722 bytes)
-        - [ ] `src/Greenshot/icons/fugue/question.png` (750 bytes)
-        - [ ] `src/Greenshot/icons/fugue/ruler-crop.png` (690 bytes)
-        - [ ] `src/Greenshot/icons/fugue/scissors.png` (676 bytes)
-        - [ ] `src/Greenshot/icons/fugue/slash.png` (752 bytes)
-        - [ ] `src/Greenshot/icons/fugue/tick.png` (634 bytes)
-      - [ ] `src/Greenshot/icons/heart.png` (775 bytes)
-      - [ ] `src/Greenshot/icons/help.png` (786 bytes)
-      - [ ] `src/Greenshot/icons/highlighter.png` (440 bytes)
-      - [ ] `src/Greenshot/icons/layer-rotate-left.png` (608 bytes)
-      - [ ] `src/Greenshot/icons/layer-rotate.png` (614 bytes)
-      - [ ] `src/Greenshot/icons/page_copy.png` (663 bytes)
-      - [ ] `src/Greenshot/icons/palette.png` (856 bytes)
-      - [ ] `src/Greenshot/icons/picture_save.png` (755 bytes)
-      - [ ] `src/Greenshot/icons/picture_saveas.png` (829 bytes)
-      - [ ] `src/Greenshot/icons/picture_to_clipboard.png` (672 bytes)
-      - [ ] `src/Greenshot/icons/pipette.png` (543 bytes)
-      - [ ] `src/Greenshot/icons/printer.png` (731 bytes)
-      - [ ] `src/Greenshot/icons/propertyitemcontainer.gif` (75 bytes)
-      - [ ] `src/Greenshot/icons/redo.png` (791 bytes)
-      - [ ] `src/Greenshot/icons/ruler-crop.png` (690 bytes)
-      - [ ] `src/Greenshot/icons/shadow.png` (1289 bytes)
-      - [ ] `src/Greenshot/icons/shape_arrow_add.png` (468 bytes)
-      - [ ] `src/Greenshot/icons/shape_arrowheads.png` (298 bytes)
-      - [ ] `src/Greenshot/icons/shape_copy.png` (482 bytes)
-      - [ ] `src/Greenshot/icons/shape_ellipse_add.png` (652 bytes)
-      - [ ] `src/Greenshot/icons/shape_ellipse_delete.png` (657 bytes)
-      - [ ] `src/Greenshot/icons/shape_line.png` (455 bytes)
-      - [ ] `src/Greenshot/icons/shape_paste.png` (574 bytes)
-      - [ ] `src/Greenshot/icons/shape_square_add.png` (539 bytes)
-      - [ ] `src/Greenshot/icons/shape_square_bordercolor.png` (546 bytes)
-      - [ ] `src/Greenshot/icons/shape_square_delete.png` (537 bytes)
-      - [ ] `src/Greenshot/icons/shape_square_fillcolor.png` (551 bytes)
-      - [ ] `src/Greenshot/icons/text_bold.png` (304 bytes)
-      - [ ] `src/Greenshot/icons/text_dropcaps.png` (314 bytes)
-      - [ ] `src/Greenshot/icons/text_italic.png` (223 bytes)
-      - [ ] `src/Greenshot/icons/text_underline.png` (273 bytes)
-      - [ ] `src/Greenshot/icons/textfield_delete.png` (335 bytes)
-      - [ ] `src/Greenshot/icons/undo.png` (803 bytes)
-      - [ ] `src/Greenshot/icons/wand-hat.png` (686 bytes)
-      - [ ] `src/Greenshot/icons/wrench_orange.png` (584 bytes)
-      - [ ] `src/Greenshot/icons/wrench.png` (610 bytes)
-      - [ ] `src/Greenshot/icons/zoom.png` (692 bytes)
-    - `Ipc/`
-      - `BrowserExtension/`
-        - [ ] `src/Greenshot/Ipc/BrowserExtension/BrowserContextTracker.cs` (5583 bytes)
-        - [x] `src/Greenshot/Ipc/BrowserExtension/BrowserExtensionIpcExtension.cs` (8665 bytes)
-        - [ ] `src/Greenshot/Ipc/BrowserExtension/BrowserExtensionRecipes.cs` (2332 bytes)
-        - [x] `src/Greenshot/Ipc/BrowserExtension/ExtensionOriginPolicy.cs` (6689 bytes)
-        - [ ] `src/Greenshot/Ipc/BrowserExtension/ImportCaptureDecoder.cs` (5658 bytes)
-      - `Cli/`
-        - [ ] `src/Greenshot/Ipc/Cli/CliCommandParser.cs` (12711 bytes)
-        - [ ] `src/Greenshot/Ipc/Cli/CliTextRenderer.cs` (11725 bytes)
-        - [ ] `src/Greenshot/Ipc/Cli/CommandlineArgumentBinder.cs` (13719 bytes)
-      - [ ] `src/Greenshot/Ipc/IIpcCommandExtension.cs` (2623 bytes)
-      - [x] `src/Greenshot/Ipc/IpcClientVerifier.cs` (3946 bytes)
-      - [ ] `src/Greenshot/Ipc/IpcEnvelope.cs` (9832 bytes)
-      - [ ] `src/Greenshot/Ipc/IpcParsedCommand.cs` (1261 bytes)
-      - [ ] `src/Greenshot/Ipc/IpcRequestContext.cs` (15062 bytes)
-      - [ ] `src/Greenshot/Ipc/IpcSecurityDispatcher.cs` (70069 bytes)
-      - [x] `src/Greenshot/Ipc/NamedPipeClient.cs` (3332 bytes)
-      - [x] `src/Greenshot/Ipc/NamedPipeEndpoint.cs` (3049 bytes)
-      - [x] `src/Greenshot/Ipc/NamedPipeServer.cs` (23981 bytes)
-      - [x] `src/Greenshot/Ipc/PipeClientProcess.cs` (3601 bytes)
-    - `Languages/`
-      - [ ] `src/Greenshot/Languages/greenshot.ar-SY.ini` (105499 bytes)
-      - [ ] `src/Greenshot/Languages/greenshot.ca-CA.ini` (88348 bytes)
-      - [ ] `src/Greenshot/Languages/greenshot.cs-CZ.ini` (85953 bytes)
-      - [ ] `src/Greenshot/Languages/greenshot.da-DK.ini` (82737 bytes)
-      - [ ] `src/Greenshot/Languages/greenshot.de-DE.ini` (91339 bytes)
-      - [ ] `src/Greenshot/Languages/greenshot.de-x-franconia.ini` (83143 bytes)
-      - [ ] `src/Greenshot/Languages/greenshot.el-GR.ini` (138762 bytes)
-      - [ ] `src/Greenshot/Languages/greenshot.en-US.ini` (83367 bytes)
-      - [ ] `src/Greenshot/Languages/greenshot.es-ES.ini` (88448 bytes)
-      - [ ] `src/Greenshot/Languages/greenshot.et-EE.ini` (82572 bytes)
-      - [ ] `src/Greenshot/Languages/greenshot.fa-IR.ini` (116363 bytes)
-      - [ ] `src/Greenshot/Languages/greenshot.fi-FI.ini` (86227 bytes)
-      - [ ] `src/Greenshot/Languages/greenshot.fr-FR.ini` (93659 bytes)
-      - [ ] `src/Greenshot/Languages/greenshot.fr-QC.ini` (93366 bytes)
-      - [ ] `src/Greenshot/Languages/greenshot.he-IL.ini` (98752 bytes)
-      - [ ] `src/Greenshot/Languages/greenshot.hu-HU.ini` (91824 bytes)
-      - [ ] `src/Greenshot/Languages/greenshot.id-ID.ini` (82499 bytes)
-      - [ ] `src/Greenshot/Languages/greenshot.it-IT.ini` (88842 bytes)
-      - [ ] `src/Greenshot/Languages/greenshot.ja-JP.ini` (102720 bytes)
-      - [ ] `src/Greenshot/Languages/greenshot.kab-DZ.ini` (83961 bytes)
-      - [ ] `src/Greenshot/Languages/greenshot.ko-KR.ini` (89628 bytes)
-      - [ ] `src/Greenshot/Languages/greenshot.lt-LT.ini` (86979 bytes)
-      - [ ] `src/Greenshot/Languages/greenshot.lv-LV.ini` (86324 bytes)
-      - [ ] `src/Greenshot/Languages/greenshot.nl-NL.ini` (85244 bytes)
-      - [ ] `src/Greenshot/Languages/greenshot.nn-NO.ini` (81986 bytes)
-      - [ ] `src/Greenshot/Languages/greenshot.pl-PL.ini` (87031 bytes)
-      - [ ] `src/Greenshot/Languages/greenshot.pt-BR.ini` (88419 bytes)
-      - [ ] `src/Greenshot/Languages/greenshot.pt-PT.ini` (88797 bytes)
-      - [ ] `src/Greenshot/Languages/greenshot.ro-RO.ini` (89314 bytes)
-      - [ ] `src/Greenshot/Languages/greenshot.ru-RU.ini` (124740 bytes)
-      - [ ] `src/Greenshot/Languages/greenshot.sk-SK.ini` (86357 bytes)
-      - [ ] `src/Greenshot/Languages/greenshot.sl-SI.ini` (81818 bytes)
-      - [ ] `src/Greenshot/Languages/greenshot.sr-RS.ini` (120881 bytes)
-      - [ ] `src/Greenshot/Languages/greenshot.sv-SE.ini` (84005 bytes)
-      - [ ] `src/Greenshot/Languages/greenshot.tr-TR.ini` (86878 bytes)
-      - [ ] `src/Greenshot/Languages/greenshot.uk-UA.ini` (123908 bytes)
-      - [ ] `src/Greenshot/Languages/greenshot.va-VA.ini` (88339 bytes)
-      - [ ] `src/Greenshot/Languages/greenshot.vi-VN.ini` (94861 bytes)
-      - [ ] `src/Greenshot/Languages/greenshot.zh-CN.ini` (77319 bytes)
-      - [ ] `src/Greenshot/Languages/greenshot.zh-TW.ini` (77693 bytes)
-      - [ ] `src/Greenshot/Languages/help-ar-SY.html` (31940 bytes)
-      - [ ] `src/Greenshot/Languages/help-ca-CA.html` (27210 bytes)
-      - [ ] `src/Greenshot/Languages/help-cs-CZ.html` (26680 bytes)
-      - [ ] `src/Greenshot/Languages/help-da-DK.html` (26202 bytes)
-      - [ ] `src/Greenshot/Languages/help-de-DE.html` (27882 bytes)
-      - [ ] `src/Greenshot/Languages/help-de-x-franconia.html` (27168 bytes)
-      - [ ] `src/Greenshot/Languages/help-el-GR.html` (40726 bytes)
-      - [ ] `src/Greenshot/Languages/help-en-US.html` (25350 bytes)
-      - [ ] `src/Greenshot/Languages/help-es-ES.html` (27165 bytes)
-      - [ ] `src/Greenshot/Languages/help-et-EE.html` (25916 bytes)
-      - [ ] `src/Greenshot/Languages/help-fa-IR.html` (35702 bytes)
-      - [ ] `src/Greenshot/Languages/help-fi-FI.html` (27048 bytes)
-      - [ ] `src/Greenshot/Languages/help-fr-FR.html` (28080 bytes)
-      - [ ] `src/Greenshot/Languages/help-fr-QC.html` (27932 bytes)
-      - [ ] `src/Greenshot/Languages/help-he-IL.html` (30664 bytes)
-      - [ ] `src/Greenshot/Languages/help-hu-HU.html` (28701 bytes)
-      - [ ] `src/Greenshot/Languages/help-id-ID.html` (26272 bytes)
-      - [ ] `src/Greenshot/Languages/help-it-IT.html` (27016 bytes)
-      - [ ] `src/Greenshot/Languages/help-ja-JP.html` (31092 bytes)
-      - [ ] `src/Greenshot/Languages/help-kab-DZ.html` (26639 bytes)
-      - [ ] `src/Greenshot/Languages/help-ko-KR.html` (27854 bytes)
-      - [ ] `src/Greenshot/Languages/help-lt-LT.html` (27235 bytes)
-      - [ ] `src/Greenshot/Languages/help-lv-LV.html` (26742 bytes)
-      - [ ] `src/Greenshot/Languages/help-nl-NL.html` (27149 bytes)
-      - [ ] `src/Greenshot/Languages/help-nn-NO.html` (25576 bytes)
-      - [ ] `src/Greenshot/Languages/help-pl-PL.html` (26382 bytes)
-      - [ ] `src/Greenshot/Languages/help-pt-BR.html` (26649 bytes)
-      - [ ] `src/Greenshot/Languages/help-pt-PT.html` (26863 bytes)
-      - [ ] `src/Greenshot/Languages/help-ro-RO.html` (27348 bytes)
-      - [ ] `src/Greenshot/Languages/help-ru-RU.html` (37908 bytes)
-      - [ ] `src/Greenshot/Languages/help-sk-SK.html` (26594 bytes)
-      - [ ] `src/Greenshot/Languages/help-sl-SI.html` (25769 bytes)
-      - [ ] `src/Greenshot/Languages/help-sr-RS.html` (34919 bytes)
-      - [ ] `src/Greenshot/Languages/help-sv-SE.html` (26686 bytes)
-      - [ ] `src/Greenshot/Languages/help-tr-TR.html` (27685 bytes)
-      - [ ] `src/Greenshot/Languages/help-uk-UA.html` (37622 bytes)
-      - [ ] `src/Greenshot/Languages/help-va-VA.html` (27358 bytes)
-      - [ ] `src/Greenshot/Languages/help-vi-VN.html` (29145 bytes)
-      - [ ] `src/Greenshot/Languages/help-zh-CN.html` (25238 bytes)
-      - [ ] `src/Greenshot/Languages/help-zh-TW.html` (25608 bytes)
-      - `installer/`
-        - [ ] `src/Greenshot/Languages/installer/language-installer-de-DE.xml` (821 bytes)
-        - [ ] `src/Greenshot/Languages/installer/language-installer-en-US.xml` (801 bytes)
-        - [ ] `src/Greenshot/Languages/installer/language-installer-es-ES.xml` (846 bytes)
-        - [ ] `src/Greenshot/Languages/installer/language-installer-fi-FI.xml` (860 bytes)
-        - [ ] `src/Greenshot/Languages/installer/language-installer-fr-FR.xml` (853 bytes)
-        - [ ] `src/Greenshot/Languages/installer/language-installer-it-IT.xml` (804 bytes)
-        - [ ] `src/Greenshot/Languages/installer/language-installer-ja-JP.xml` (942 bytes)
-        - [ ] `src/Greenshot/Languages/installer/language-installer-lv-LV.xml` (892 bytes)
-        - [ ] `src/Greenshot/Languages/installer/language-installer-nl-NL.xml` (798 bytes)
-        - [ ] `src/Greenshot/Languages/installer/language-installer-nn-NO.xml` (810 bytes)
-        - [ ] `src/Greenshot/Languages/installer/language-installer-sr-RS.xml` (963 bytes)
-        - [ ] `src/Greenshot/Languages/installer/language-installer-sv-SE.xml` (830 bytes)
-        - [ ] `src/Greenshot/Languages/installer/language-installer-tr-TR.xml` (837 bytes)
-        - [ ] `src/Greenshot/Languages/installer/language-installer-uk-UA.xml` (983 bytes)
-        - [ ] `src/Greenshot/Languages/installer/language-installer-zh-CN.xml` (803 bytes)
-        - [ ] `src/Greenshot/Languages/installer/language-installer-zh-TW.xml` (836 bytes)
-      - `website/`
-        - [ ] `src/Greenshot/Languages/website/language-website-de-DE.xml` (2588 bytes)
-        - [ ] `src/Greenshot/Languages/website/language-website-en-US.xml` (2384 bytes)
-        - [ ] `src/Greenshot/Languages/website/language-website-es-ES.xml` (2560 bytes)
-        - [ ] `src/Greenshot/Languages/website/language-website-fr-FR.xml` (2804 bytes)
-        - [ ] `src/Greenshot/Languages/website/language-website-it-IT.xml` (2523 bytes)
-        - [ ] `src/Greenshot/Languages/website/language-website-lv-LV.xml` (2748 bytes)
-        - [ ] `src/Greenshot/Languages/website/language-website-nn-NO.xml` (2082 bytes)
-        - [ ] `src/Greenshot/Languages/website/language-website-pt-BR.xml` (2641 bytes)
-        - [ ] `src/Greenshot/Languages/website/language-website-sv-SE.xml` (2541 bytes)
-        - [ ] `src/Greenshot/Languages/website/language-website-uk-UA.xml` (3846 bytes)
-        - [ ] `src/Greenshot/Languages/website/language-website-zh-TW.xml` (2336 bytes)
-    - [ ] `src/Greenshot/log4net-debug.xml` (1583 bytes)
-    - [ ] `src/Greenshot/log4net-portable.xml` (751 bytes)
-    - [x] `src/Greenshot/log4net-release.xml` (1038 bytes)
-    - [ ] `src/Greenshot/log4net-zip.xml` (736 bytes)
-    - `Native/`
-      - [ ] `src/Greenshot/Native/DataTransferManagerHelper.cs` (2703 bytes)
-      - [ ] `src/Greenshot/Native/IDataTransferManagerInterOp.cs` (2325 bytes)
-      - `Internal/`
-        - [ ] `src/Greenshot/Native/Internal/MemoryRandomAccessStream.cs` (3045 bytes)
-        - [ ] `src/Greenshot/Native/Internal/ShareInfo.cs` (1730 bytes)
-      - [ ] `src/Greenshot/Native/OcrEngineSelector.cs` (10021 bytes)
-      - [ ] `src/Greenshot/Native/ToastNotificationService.cs` (18628 bytes)
-      - [ ] `src/Greenshot/Native/Win10OcrProvider.cs` (19673 bytes)
-    - `Notifications/`
-      - [ ] `src/Greenshot/Notifications/NotificationButtons.cs` (5229 bytes)
-      - [ ] `src/Greenshot/Notifications/NotificationCaptures.cs` (13539 bytes)
-      - [ ] `src/Greenshot/Notifications/NotificationIcons.cs` (6433 bytes)
-      - [ ] `src/Greenshot/Notifications/NotificationRecipes.cs` (2364 bytes)
-    - `Plugins/`
-      - [x] `src/Greenshot/Plugins/PluginHelper.cs` (23124 bytes)
-      - [x] `src/Greenshot/Plugins/PluginSignatureGate.cs` (10252 bytes)
-      - `ViewModels/`
-        - [ ] `src/Greenshot/Plugins/ViewModels/PluginViewModel.cs` (4370 bytes)
-      - `Views/`
-        - [ ] `src/Greenshot/Plugins/Views/PluginsSettingsPage.xaml` (8272 bytes)
-        - [ ] `src/Greenshot/Plugins/Views/PluginsSettingsPage.xaml.cs` (1613 bytes)
-    - `Policies/`
-      - [ ] `src/Greenshot/Policies/PoliciesSectionViewModel.cs` (5394 bytes)
-      - [ ] `src/Greenshot/Policies/PoliciesView.xaml` (3357 bytes)
-      - [ ] `src/Greenshot/Policies/PoliciesView.xaml.cs` (3255 bytes)
-      - [ ] `src/Greenshot/Policies/PolicyTemplates.cs` (9115 bytes)
-    - `Recipes/`
-      - `Approval/`
-        - [ ] `src/Greenshot/Recipes/Approval/ApprovalResult.cs` (2017 bytes)
-        - [ ] `src/Greenshot/Recipes/Approval/RecipeApprovalMode.cs` (1190 bytes)
-        - [x] `src/Greenshot/Recipes/Approval/RecipeApprovalPolicy.cs` (4871 bytes)
-        - [x] `src/Greenshot/Recipes/Approval/RecipeApprovalRequest.cs` (4976 bytes)
-        - [ ] `src/Greenshot/Recipes/Approval/RecipeEditApproval.cs` (8084 bytes)
-        - [ ] `src/Greenshot/Recipes/Approval/RecipeTrustRecord.cs` (5334 bytes)
-        - [x] `src/Greenshot/Recipes/Approval/RecipeTrustStore.cs` (12221 bytes)
-      - [ ] `src/Greenshot/Recipes/BuiltInExtensions.cs` (9841 bytes)
-      - `Catalog/`
-        - [x] `src/Greenshot/Recipes/Catalog/RecipeCatalogClient.cs` (8153 bytes)
-        - [ ] `src/Greenshot/Recipes/Catalog/RecipeCatalogIndex.cs` (3526 bytes)
-        - [x] `src/Greenshot/Recipes/Catalog/RecipeCatalogInstaller.cs` (30259 bytes)
-        - [ ] `src/Greenshot/Recipes/Catalog/RecipeCatalogService.cs` (1848 bytes)
-        - [x] `src/Greenshot/Recipes/Catalog/RecipeCatalogSignature.cs` (7341 bytes)
-      - `Pipeline/`
-        - [ ] `src/Greenshot/Recipes/Pipeline/CaptureFlowRunner.cs` (11167 bytes)
-        - [ ] `src/Greenshot/Recipes/Pipeline/CapturePipeline.cs` (13664 bytes)
-        - [ ] `src/Greenshot/Recipes/Pipeline/DagExecutionEngine.cs` (41282 bytes)
-        - [ ] `src/Greenshot/Recipes/Pipeline/DestinationDispatcher.cs` (17249 bytes)
-        - [ ] `src/Greenshot/Recipes/Pipeline/ExportNotification.cs` (13525 bytes)
-        - [ ] `src/Greenshot/Recipes/Pipeline/IDestinationDispatcher.cs` (1590 bytes)
-      - [ ] `src/Greenshot/Recipes/RecipeDescriber.cs` (26738 bytes)
-      - [ ] `src/Greenshot/Recipes/RecipeHotkey.cs` (3626 bytes)
-      - [ ] `src/Greenshot/Recipes/RecipeManager.cs` (47711 bytes)
-      - [ ] `src/Greenshot/Recipes/RecipeManager.ExtensionFiles.cs` (19557 bytes)
-      - [ ] `src/Greenshot/Recipes/RecipeManager.Light.cs` (3228 bytes)
-      - [ ] `src/Greenshot/Recipes/RecipeManager.RecipeFiles.cs` (43391 bytes)
-      - `Steps/`
-        - [ ] `src/Greenshot/Recipes/Steps/CaptureCountdown.cs` (4375 bytes)
-        - [ ] `src/Greenshot/Recipes/Steps/ConditionalStep.cs` (2526 bytes)
-        - [ ] `src/Greenshot/Recipes/Steps/DelayStep.cs` (7641 bytes)
-        - [ ] `src/Greenshot/Recipes/Steps/DestinationExportStep.cs` (32270 bytes)
-        - [ ] `src/Greenshot/Recipes/Steps/DrawableStep.cs` (39269 bytes)
-        - [ ] `src/Greenshot/Recipes/Steps/DynamicDestinationStep.cs` (7046 bytes)
-        - [ ] `src/Greenshot/Recipes/Steps/EffectCaptureStep.cs` (13939 bytes)
-        - [ ] `src/Greenshot/Recipes/Steps/ImmediateFeedbackStep.cs` (5277 bytes)
-        - [ ] `src/Greenshot/Recipes/Steps/InteractiveSelectionStep.cs` (17115 bytes)
-        - [ ] `src/Greenshot/Recipes/Steps/NotificationStep.cs` (6606 bytes)
-        - [ ] `src/Greenshot/Recipes/Steps/OcrStep.cs` (5801 bytes)
-        - [ ] `src/Greenshot/Recipes/Steps/OpenWindowStep.cs` (4795 bytes)
-        - [ ] `src/Greenshot/Recipes/Steps/RecordVideoRecipeStep.cs` (22253 bytes)
-        - [ ] `src/Greenshot/Recipes/Steps/SetMetadataStep.cs` (6571 bytes)
-        - [ ] `src/Greenshot/Recipes/Steps/SetVariableStep.cs` (3629 bytes)
-        - [ ] `src/Greenshot/Recipes/Steps/ShowInExplorerStep.cs` (5644 bytes)
-        - [ ] `src/Greenshot/Recipes/Steps/SlotStep.cs` (2486 bytes)
-        - [ ] `src/Greenshot/Recipes/Steps/SourceAcquisitionStep.cs` (34130 bytes)
-        - [ ] `src/Greenshot/Recipes/Steps/StderrStep.cs` (4465 bytes)
-        - [ ] `src/Greenshot/Recipes/Steps/StdoutStep.cs` (4112 bytes)
-        - [ ] `src/Greenshot/Recipes/Steps/TextEffectStep.cs` (19582 bytes)
-        - [ ] `src/Greenshot/Recipes/Steps/UserPromptStep.cs` (6956 bytes)
-      - [ ] `src/Greenshot/Recipes/TrayClickRecipes.cs` (6303 bytes)
-      - `Triggers/`
-        - [ ] `src/Greenshot/Recipes/Triggers/ClipboardTrigger.cs` (8845 bytes)
-        - [ ] `src/Greenshot/Recipes/Triggers/ContextMenuTrigger.cs` (3291 bytes)
-        - [ ] `src/Greenshot/Recipes/Triggers/EditorTrigger.cs` (3518 bytes)
-        - [ ] `src/Greenshot/Recipes/Triggers/HotkeyTrigger.cs` (3958 bytes)
-        - [ ] `src/Greenshot/Recipes/Triggers/ManualTrigger.cs` (1672 bytes)
-        - [ ] `src/Greenshot/Recipes/Triggers/TriggerManager.cs` (17593 bytes)
-      - `ViewModels/`
-        - [ ] `src/Greenshot/Recipes/ViewModels/ApprovalSwitchViewModel.cs` (2230 bytes)
-        - [ ] `src/Greenshot/Recipes/ViewModels/DelayCountdownViewModel.cs` (3091 bytes)
-        - [ ] `src/Greenshot/Recipes/ViewModels/DestinationTileViewModel.cs` (3856 bytes)
-        - [ ] `src/Greenshot/Recipes/ViewModels/GateApprovalViewModel.cs` (1440 bytes)
-        - [ ] `src/Greenshot/Recipes/ViewModels/PromptButtonViewModel.cs` (1295 bytes)
-        - [ ] `src/Greenshot/Recipes/ViewModels/RecipeValidationErrorViewModel.cs` (4233 bytes)
-        - [ ] `src/Greenshot/Recipes/ViewModels/StepLineViewModel.cs` (1385 bytes)
-        - [ ] `src/Greenshot/Recipes/ViewModels/TriggerApprovalViewModel.cs` (1372 bytes)
-        - [ ] `src/Greenshot/Recipes/ViewModels/TriggerBadgeViewModel.cs` (1363 bytes)
-      - `Views/`
-        - [ ] `src/Greenshot/Recipes/Views/DelayCountdownWindow.xaml` (2336 bytes)
-        - [ ] `src/Greenshot/Recipes/Views/DelayCountdownWindow.xaml.cs` (3979 bytes)
-        - [ ] `src/Greenshot/Recipes/Views/DynamicDestinationWindow.xaml` (26121 bytes)
-        - [ ] `src/Greenshot/Recipes/Views/DynamicDestinationWindow.xaml.cs` (29311 bytes)
-        - [ ] `src/Greenshot/Recipes/Views/EditableCapture.cs` (5868 bytes)
-        - [ ] `src/Greenshot/Recipes/Views/RecipeApprovalWindow.xaml` (56069 bytes)
-        - [ ] `src/Greenshot/Recipes/Views/RecipeApprovalWindow.xaml.cs` (57375 bytes)
-        - [ ] `src/Greenshot/Recipes/Views/RecipeExtensionScopeWindow.xaml` (7253 bytes)
-        - [ ] `src/Greenshot/Recipes/Views/RecipeExtensionScopeWindow.xaml.cs` (5344 bytes)
-        - [ ] `src/Greenshot/Recipes/Views/RecipeOptionsView.xaml` (6426 bytes)
-        - [ ] `src/Greenshot/Recipes/Views/RecipeOptionsView.xaml.cs` (3663 bytes)
-        - [ ] `src/Greenshot/Recipes/Views/RecipeUserPromptWindow.xaml` (5127 bytes)
-        - [ ] `src/Greenshot/Recipes/Views/RecipeUserPromptWindow.xaml.cs` (9985 bytes)
-    - `Resources/`
-      - `Tray/`
-        - [ ] `src/Greenshot/Resources/Tray/contextmenu_capturearea.Image.png` (271 bytes)
-        - [ ] `src/Greenshot/Resources/Tray/contextmenu_captureclipboard.Image.png` (781 bytes)
-        - [ ] `src/Greenshot/Resources/Tray/contextmenu_capturefullscreen.Image.png` (651 bytes)
-        - [ ] `src/Greenshot/Resources/Tray/contextmenu_capturelastregion.Image.png` (635 bytes)
-        - [ ] `src/Greenshot/Resources/Tray/contextmenu_capturewindow.Image.png` (654 bytes)
-        - [ ] `src/Greenshot/Resources/Tray/contextmenu_donate.Image.png` (744 bytes)
-        - [ ] `src/Greenshot/Resources/Tray/contextmenu_exit.Image.png` (451 bytes)
-        - [ ] `src/Greenshot/Resources/Tray/contextmenu_help.Image.png` (741 bytes)
-        - [ ] `src/Greenshot/Resources/Tray/contextmenu_openfile.Image.png` (816 bytes)
-        - [ ] `src/Greenshot/Resources/Tray/contextmenu_present.Image.png` (830 bytes)
-        - [ ] `src/Greenshot/Resources/Tray/contextmenu_settings.Image.png` (649 bytes)
-    - `SelfService/`
-      - `Imgur/`
-        - [ ] `src/Greenshot/SelfService/Imgur/IImgurConfiguration.cs` (1701 bytes)
-        - [ ] `src/Greenshot/SelfService/Imgur/ImgurApi.cs` (6529 bytes)
-      - [ ] `src/Greenshot/SelfService/LogSearch.cs` (4024 bytes)
-      - [x] `src/Greenshot/SelfService/LogViewerAppender.cs` (3933 bytes)
-      - [ ] `src/Greenshot/SelfService/OutputPathCheck.cs` (15389 bytes)
-      - `ViewModels/`
-        - [ ] `src/Greenshot/SelfService/ViewModels/ChecksumSectionViewModel.cs` (40937 bytes)
-        - [ ] `src/Greenshot/SelfService/ViewModels/ClipboardSectionViewModel.cs` (30756 bytes)
-        - [ ] `src/Greenshot/SelfService/ViewModels/FileInfoSectionViewModel.cs` (15236 bytes)
-        - [ ] `src/Greenshot/SelfService/ViewModels/HotkeySectionViewModel.cs` (22876 bytes)
-        - [ ] `src/Greenshot/SelfService/ViewModels/ImgurSectionViewModel.cs` (6520 bytes)
-        - [ ] `src/Greenshot/SelfService/ViewModels/ImgurUploadViewModel.cs` (2964 bytes)
-        - [ ] `src/Greenshot/SelfService/ViewModels/IntegrationDebugSectionViewModel.cs` (14692 bytes)
-        - [ ] `src/Greenshot/SelfService/ViewModels/OutputPathCheckRow.cs` (2971 bytes)
-        - [ ] `src/Greenshot/SelfService/ViewModels/SelfServiceSectionViewModel.cs` (3991 bytes)
-        - [ ] `src/Greenshot/SelfService/ViewModels/SelfServiceViewModel.cs` (8528 bytes)
-        - [ ] `src/Greenshot/SelfService/ViewModels/SetupSectionViewModel.cs` (14280 bytes)
-        - [ ] `src/Greenshot/SelfService/ViewModels/SystemInfoSectionViewModel.cs` (8900 bytes)
-      - `Views/`
-        - [ ] `src/Greenshot/SelfService/Views/ImgurUploadsView.xaml` (3417 bytes)
-        - [ ] `src/Greenshot/SelfService/Views/ImgurUploadsView.xaml.cs` (4259 bytes)
-        - [ ] `src/Greenshot/SelfService/Views/LogViewerWindow.xaml` (11319 bytes)
-        - [ ] `src/Greenshot/SelfService/Views/LogViewerWindow.xaml.cs` (26059 bytes)
-        - [ ] `src/Greenshot/SelfService/Views/SelfServiceWindow.xaml` (127584 bytes)
-        - [ ] `src/Greenshot/SelfService/Views/SelfServiceWindow.xaml.cs` (19005 bytes)
-    - `Settings/`
-      - [ ] `src/Greenshot/Settings/QuickSettings.cs` (17151 bytes)
-      - [ ] `src/Greenshot/Settings/RecipeOptionColors.cs` (1876 bytes)
-      - `ViewModels/`
-        - [ ] `src/Greenshot/Settings/ViewModels/ClipboardFormatViewModel.cs` (1653 bytes)
-        - [ ] `src/Greenshot/Settings/ViewModels/DestinationViewModel.cs` (3465 bytes)
-        - [ ] `src/Greenshot/Settings/ViewModels/ImageFormatViewModel.cs` (1178 bytes)
-        - [ ] `src/Greenshot/Settings/ViewModels/MemoryProfileOption.cs` (1410 bytes)
-        - [ ] `src/Greenshot/Settings/ViewModels/QuickSettingGroupViewModel.cs` (2879 bytes)
-        - [ ] `src/Greenshot/Settings/ViewModels/QuickSettingsViewModel.cs` (2494 bytes)
-        - [ ] `src/Greenshot/Settings/ViewModels/QuickSettingViewModel.cs` (3140 bytes)
-        - [ ] `src/Greenshot/Settings/ViewModels/RecipeChangeViewModel.cs` (1379 bytes)
-        - [ ] `src/Greenshot/Settings/ViewModels/RecipeOptionGroupViewModel.cs` (10562 bytes)
-        - [ ] `src/Greenshot/Settings/ViewModels/RecipeOptionViewModel.cs` (7704 bytes)
-        - [ ] `src/Greenshot/Settings/ViewModels/RecipeScopeViewModel.cs` (1898 bytes)
-        - [ ] `src/Greenshot/Settings/ViewModels/SettingsViewModel.AiTools.cs` (9333 bytes)
-        - [ ] `src/Greenshot/Settings/ViewModels/SettingsViewModel.cs` (22717 bytes)
-        - [ ] `src/Greenshot/Settings/ViewModels/SettingsViewModel.ExportMetadata.cs` (4365 bytes)
-        - [ ] `src/Greenshot/Settings/ViewModels/SettingsViewModel.FixedCapture.cs` (9481 bytes)
-        - [ ] `src/Greenshot/Settings/ViewModels/SettingsViewModel.Hotkeys.cs` (8822 bytes)
-        - [ ] `src/Greenshot/Settings/ViewModels/SettingsViewModel.Memory.cs` (4386 bytes)
-        - [ ] `src/Greenshot/Settings/ViewModels/SettingsViewModel.Notifications.cs` (4005 bytes)
-        - [ ] `src/Greenshot/Settings/ViewModels/SettingsViewModel.Ocr.cs` (8855 bytes)
-        - [ ] `src/Greenshot/Settings/ViewModels/SettingsViewModel.Plugins.cs` (11596 bytes)
-        - [ ] `src/Greenshot/Settings/ViewModels/SettingsViewModel.RecipeOptions.cs` (5875 bytes)
-        - [ ] `src/Greenshot/Settings/ViewModels/SettingsViewModel.Restrictions.cs` (8387 bytes)
-        - [ ] `src/Greenshot/Settings/ViewModels/SettingsViewModel.Theme.cs` (2191 bytes)
-        - [ ] `src/Greenshot/Settings/ViewModels/SettingsViewModel.TrayIcon.cs` (5212 bytes)
-        - [ ] `src/Greenshot/Settings/ViewModels/SettingsViewModel.Updates.cs` (5998 bytes)
-        - [ ] `src/Greenshot/Settings/ViewModels/ThemeChoice.cs` (1360 bytes)
-      - `Views/`
-        - [ ] `src/Greenshot/Settings/Views/AdministratorSettingsWindow.xaml` (5025 bytes)
-        - [ ] `src/Greenshot/Settings/Views/AdministratorSettingsWindow.xaml.cs` (4965 bytes)
-        - [ ] `src/Greenshot/Settings/Views/QuickSettingsWindow.xaml` (6515 bytes)
-        - [ ] `src/Greenshot/Settings/Views/QuickSettingsWindow.xaml.cs` (4078 bytes)
-        - [ ] `src/Greenshot/Settings/Views/SettingsWindow.xaml` (124910 bytes)
-        - [ ] `src/Greenshot/Settings/Views/SettingsWindow.xaml.cs` (27296 bytes)
-    - `Shell/`
-      - [ ] `src/Greenshot/Shell/GreenshotApplication.cs` (14217 bytes)
-      - [ ] `src/Greenshot/Shell/GreenshotShell.cs` (29570 bytes)
-      - [ ] `src/Greenshot/Shell/NotificationServiceFactory.cs` (1903 bytes)
-      - [ ] `src/Greenshot/Shell/TrayActions.cs` (4317 bytes)
-      - [ ] `src/Greenshot/Shell/TrayIcon.cs` (9498 bytes)
-      - [ ] `src/Greenshot/Shell/TrayMenu.cs` (26257 bytes)
-      - [ ] `src/Greenshot/Shell/TrayNotificationService.cs` (4821 bytes)
-    - `sounds/`
-      - [ ] `src/Greenshot/sounds/camera.wav` (16428 bytes)
-    - `Viewer/`
-      - [ ] `src/Greenshot/Viewer/IViewerConfiguration.cs` (3301 bytes)
-      - [ ] `src/Greenshot/Viewer/ViewerConfigurationImpl.cs` (1277 bytes)
-      - [ ] `src/Greenshot/Viewer/ViewerDestination.cs` (3327 bytes)
-      - `ViewModels/`
-        - [ ] `src/Greenshot/Viewer/ViewModels/ViewerViewModel.cs` (10168 bytes)
-      - `Views/`
-        - [ ] `src/Greenshot/Viewer/Views/ViewerWindow.xaml` (10430 bytes)
-        - [ ] `src/Greenshot/Viewer/Views/ViewerWindow.xaml.cs` (35299 bytes)
-    - `ViewModels/`
-      - [ ] `src/Greenshot/ViewModels/BugReportViewModel.cs` (16986 bytes)
-      - [ ] `src/Greenshot/ViewModels/RunningInstanceViewModel.cs` (1220 bytes)
-      - [ ] `src/Greenshot/ViewModels/WelcomeHotkeyViewModel.cs` (1626 bytes)
-    - `Views/`
-      - [ ] `src/Greenshot/Views/AboutWindow.xaml` (17573 bytes)
-      - [ ] `src/Greenshot/Views/AboutWindow.xaml.cs` (14497 bytes)
-      - [ ] `src/Greenshot/Views/AnimatedLogo.xaml` (58483 bytes)
-      - [ ] `src/Greenshot/Views/AnimatedLogo.xaml.cs` (6944 bytes)
-      - [ ] `src/Greenshot/Views/BugReportWindow.xaml` (23476 bytes)
-      - [ ] `src/Greenshot/Views/BugReportWindow.xaml.cs` (5189 bytes)
-      - [ ] `src/Greenshot/Views/ErrorDetailsWindow.xaml` (2644 bytes)
-      - [ ] `src/Greenshot/Views/ErrorDetailsWindow.xaml.cs` (2390 bytes)
-      - [ ] `src/Greenshot/Views/InstanceRunningWindow.xaml` (6117 bytes)
-      - [ ] `src/Greenshot/Views/InstanceRunningWindow.xaml.cs` (2778 bytes)
-      - [ ] `src/Greenshot/Views/PrintOptionsWindow.xaml` (4657 bytes)
-      - [ ] `src/Greenshot/Views/PrintOptionsWindow.xaml.cs` (4204 bytes)
-      - [ ] `src/Greenshot/Views/ShareHostWindow.cs` (12776 bytes)
-      - [ ] `src/Greenshot/Views/WelcomeWindow.xaml` (17723 bytes)
-      - [ ] `src/Greenshot/Views/WelcomeWindow.xaml.cs` (15038 bytes)
   - [ ] `src/NuGet.config` (185 bytes)
   - [ ] `src/version.json` (495 bytes)
 - `tools/`
@@ -3046,125 +3116,4 @@
       - [ ] `tools/website/recipes/index.html` (4577 bytes)
       - [ ] `tools/website/recipes/recipe.html` (2214 bytes)
       - [ ] `tools/website/recipes/recipes.css` (3751 bytes)
-
-## Findings
-
-## Summary
-
-- Review baseline commit: `39c4d0f6b6ee98690fa9e1dceaf814bcfc16dab7` (upstream `greenshot/greenshot:main`, 2026-12-04).
-- Original recursive tree SHA: `6701d484ce54ffa1b3a00ba59dfe8c9d1c21a5bc`.
-- The target branch had no code changes relative to the upstream baseline. GitHub compare reported only this audit document as an added file. The target should therefore be treated as the upstream Greenshot codebase for this review.
-- Reviewed files marked `[x]`: 61. Remaining files are not reviewed; this checklist is not a clean bill of health.
-- No repo code was executed. Binary assets, generated outputs, and dependencies were not exhaustively inspected.
-
-## Findings
-
-### F-01 — OAuth callback does not validate the returned state
-**Severity: Low–Medium (needs threat-model confirmation).**
-
-Files:
-- `src/Greenshot.Base/Core/OAuth/OAuth2Helper.cs`
-- `src/Greenshot.Base/Core/OAuth/OAuth2Settings.cs`
-- `src/Greenshot.Base/Core/OAuth/LocalJsonReceiver.cs`
-- `src/Greenshot.Base/Core/OAuth/LocalServerCodeReceiver.cs`
-
-The OAuth settings create a state value, but the two callback flows do not compare the returned `state` with the value generated for the current authorization attempt before accepting an authorization code or tokens. In the JSON receiver flow, the listener also returns `Access-Control-Allow-Origin: *` and accepts a JSON body without checking the origin. This weakens the normal OAuth CSRF/callback-binding protection. I did not establish a working exploit or account takeover; practical impact depends on the cloud-service OAuth flow and whether an attacker can race or cause a request to the loopback listener.
-
-**Recommendation:** Generate a fresh cryptographically random state (at least 128 bits) for each attempt, require and constant-time-compare the exact returned state before processing any callback fields, reject missing/mismatched state, and narrow/remove wildcard CORS where not required.
-
-### F-02 — Floating third-party GitHub Action in a secret-bearing workflow
-**Severity: Medium supply-chain risk.**
-
-File: `.github/workflows/purge-cloudflare-cache.yml`
-
-The workflow calls `jakejarvis/cloudflare-purge-action@master` while providing a Cloudflare API token and zone information. A mutable branch reference can change independently of this repository; a compromised or malicious upstream change could access the workflow secret.
-
-**Recommendation:** Pin the action to a reviewed full commit SHA, keep the Cloudflare token scoped to only the required zone/purge capability, and rotate it if the action or its upstream repository is compromised.
-
-### F-03 — Remote installer script executed in Chocolatey release workflow
-**Severity: Medium supply-chain exposure; guarded to upstream repository.**
-
-File: `.github/workflows/choco-publish.yml`
-
-The release workflow bootstraps Chocolatey by downloading an install script from `community.chocolatey.org` and executing it with PowerShell `iex`. The workflow is guarded to the official `greenshot/greenshot` repository, which reduces exposure, but the downloaded script is not pinned by an immutable digest in this workflow.
-
-**Recommendation:** Prefer a pinned and verified bootstrap artifact, validate its digest/signature before execution, and keep release workflow permissions and API keys as narrow as possible.
-
-### F-04 — AI-assisted repository workflow has broad write permissions
-**Severity: Medium, conditional on its trigger and action behavior.**
-
-File: `.github/workflows/claude.yml`
-
-The workflow grants `contents: write`, `pull-requests: write`, `issues: write`, and `id-token: write`, and passes an OAuth token to an AI coding action. The trigger is restricted to an explicit maintainer allowlist and requires an `@claude` comment, which is a meaningful mitigation. Nevertheless, PR text, issue text, and repository content are untrusted prompt input; an AI action operating with write access can make consequential changes if induced to follow malicious instructions.
-
-**Recommendation:** Pin the action to a full commit SHA; remove permissions not strictly needed (especially `id-token: write` unless demonstrably required); separate read-only analysis from write-capable tasks; require human review before changes are merged; and treat PR/issue content as untrusted input.
-
-### F-05 — Sensitive screen contents may be intentionally shared with an allowed MCP client
-**Severity: Privacy / design risk; user-configurable.**
-
-Files:
-- `src/Greenshot/Ai/AiToolAccess.cs`
-- `src/Greenshot/Ai/AiToolIpcHandler.cs`
-- `src/Greenshot.Mcp/GreenshotTools.cs`
-- `src/Greenshot.Mcp/RecipeTool.cs`
-- `src/Greenshot/Ipc/NamedPipeEndpoint.cs`
-
-The MCP feature can expose window titles/process names and send capture images, OCR text, and capture metadata to a connected AI client when the user enables AI tools and allows that client. The implementation includes useful controls: AI tools are opt-in, client consent is requested, process exclusions exist, and the named pipe is scoped to the current user/SYSTEM. This is not evidence of silent exfiltration by Greenshot; however, the AI application/provider may receive sensitive visible information according to its own configuration and privacy policy.
-
-**Recommendation:** Leave AI tools disabled unless needed, approve only trusted client executables, configure exclusions for sensitive apps, and review the AI provider's data handling before enabling screenshot/OCR sharing.
-
-### F-06 — PAT handling in local publishing script
-**Severity: Low hardening issue.**
-
-File: `build-and-deploy.ps1`
-
-The script converts a `SecureString` PAT to a managed plaintext string for API requests. The unmanaged BSTR created during conversion is not visibly zeroed/freed in a `finally` block. The script also clears files under its relative `artifacts` directory before building. No evidence suggests credential exfiltration, but the secret remains exposed in process memory longer than necessary and the cleanup is destructive within that directory.
-
-**Recommendation:** Minimize token lifetime, zero/free unmanaged buffers in `finally`, prefer short-lived least-privilege tokens, and validate the target artifacts path before deleting files.
-
-### F-07 — Third-party plugins and recipes are powerful by design
-**Severity: User-consent / supply-chain risk.**
-
-Relevant files:
-- `src/Greenshot/Plugins/PluginSignatureGate.cs`
-- `src/Greenshot/Recipes/Catalog/RecipeCatalogClient.cs`
-- `src/Greenshot/Recipes/Catalog/RecipeCatalogInstaller.cs`
-- `src/Greenshot/Recipes/Approval/RecipeTrustStore.cs`
-
-Plugins execute in-process with the application's permissions once loaded. Recipe catalog downloads are checked against a signed index and SHA-256, and the catalog install path presents an approval step. AI-authored recipes are also shown for approval and start with triggers disabled. These are positive controls, but approval of a plugin/recipe/uploader is still a trust decision: an approved item may access files, execute allowed external commands, or upload a capture according to the permissions granted.
-
-**Recommendation:** Install only plugins/recipes from sources you trust, inspect the destination and gated actions shown in approval prompts, and do not approve network/external-command/file permissions unless needed.
-
-### F-08 — ImageSharp dependency advisory status requires continued monitoring
-**Severity: Unconfirmed dependency risk; no exploitability finding.**
-
-Files:
-- `src/Greenshot.ImageSharpDrawing/Greenshot.ImageSharpDrawing.csproj`
-- `src/Greenshot.Editor/FileFormatHandlers/ImageSharpFileFormatHandler.cs`
-- `src/Greenshot.Base/Core/ImageSharpHelper.cs`
-- `src/Directory.Build.props`
-
-The inspected drawing project references ImageSharp `2.1.13`. Greenshot's upstream README documents several suppressed ImageSharp advisories and explains feature/path mitigations (for example, not decoding TIFF through ImageSharp). Additional ImageSharp advisories were published in November 2026, but I did not verify their precise affected-version ranges against `2.1.13`; they should be treated as an open dependency-review item, not as confirmed vulnerabilities in this build.
-
-**Recommendation:** Check every current GHSA affected-version range against the resolved dependency graph/SBOM and update or apply a documented mitigation where applicable. Do not suppress advisories solely because the feature is thought unused without tests proving the vulnerable path is unreachable.
-
-## Positive controls observed
-
-- MCP is stdio-based; its desktop IPC uses a user-SID named pipe, with a DACL for the current user and SYSTEM and an explicit deny for network SID.
-- Browser native-messaging origins are checked against official/installed allowlists; wildcard origins are rejected.
-- MCP clients are identified by process path/parent process and require user opt-in/consent before accessing sensitive capture functions.
-- Recipe catalog index signatures are verified and downloaded recipe bytes are checked against the index SHA-256; catalog installation prompts for user approval.
-- Custom uploader definitions restrict the destination host and use HTTPS (except loopback HTTP), validate headers/placeholders, use a no-redirect HTTP client, and encrypt stored uploader secrets with Windows DPAPI.
-- The inspected update service directs users to an official download page; no silent binary download/install path was identified in that file.
-
-## Scope and limitations
-
-This is a targeted static review, not a complete source audit or penetration test. Only files explicitly checked above are marked `[x]`. The rest of the 2,705-file snapshot remains unreviewed. Binary files, all third-party package source, all generated/release artifacts, runtime network behavior, and the full test suite were not exhaustively examined. No code was executed. Absence of a finding in reviewed files is not proof that the repository is safe.
-
-## References
-
-- Upstream repository: https://github.com/greenshot/greenshot
-- OAuth 2.0 Security Best Current Practice (RFC 9700): https://www.rfc-editor.org/rfc/rfc9700
-- ImageSharp security advisories: https://github.com/SixLabors/ImageSharp/security/advisories
-- ImageSharp version used in inspected project: see `src/Greenshot.ImageSharpDrawing/Greenshot.ImageSharpDrawing.csproj`
 
