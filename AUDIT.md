@@ -12,7 +12,7 @@
 
 ## Progres pembacaan ulang
 
-- File yang isi lengkapnya diambil dan ditinjau ulang dalam audit ini: 71 dari 2706.
+- File yang isi lengkapnya diambil dan ditinjau ulang dalam audit ini: 100 dari 2706.
 - Hanya file yang isi lengkapnya dibaca yang ditandai `[x]`.
 - File lain tetap `[ ]`. Cuplikan kode yang hanya ditinjau sebagian tidak dihitung sebagai file selesai.
 - File gambar/biner dicantumkan dalam tree, tetapi tidak bisa dinilai sebagai source code melalui pembacaan teks.
@@ -21,8 +21,11 @@
 ## Ringkasan untuk pengguna
 
 1. **Risiko keamanan yang paling penting:** Greenshot menyertakan ImageSharp 2.1.13. Parser BMP dan PNG pada versi ini termasuk dalam rentang versi yang terdampak advisory High yang diterbitkan pada 24 November 2026. Greenshot memiliki jalur decoder BMP/PNG ImageSharp sebagai fallback ketika decoder Windows WIC tidak berhasil. Dampak advisory adalah penggunaan memori berlebihan atau decoding macet, yang dapat membuat Greenshot hang/crash saat memproses file gambar tertentu. Ini bukan bukti pencurian data atau eksekusi kode.
-2. **Privasi ringan:** pemeriksaan versi otomatis menghubungi server update Greenshot. Server dapat melihat alamat IP dan versi aplikasi dari koneksi/HTTP User-Agent. Tidak ada bukti pada kode pemeriksaan ini bahwa screenshot, clipboard, file pengguna, atau password dikirim.
-3. **Tidak ditemukan bukti terkonfirmasi pada jalur yang ditinjau** bahwa Greenshot mengunggah screenshot atau isi clipboard secara diam-diam saat startup/pemakaian normal. Integrasi AI default-nya nonaktif dan meminta persetujuan; ekspor metadata pribadi juga menampilkan pilihan pengguna.
+2. **Risiko privasi berbagi Box:** kode meminta shared link `access: "open"` secara default. Box mendefinisikan akses ini sebagai siapa pun yang memiliki URL dapat membuka file tanpa akun Box. Pengaturan ini tidak tersedia di halaman konfigurasi Box yang ditinjau.
+3. **Risiko kredensial kondisional:** URL Jira/Confluence kustom tidak dipaksa menggunakan HTTPS. Default konfigurasi memang HTTPS, tetapi URL HTTP yang dikonfigurasi pengguna akan menerima kredensial dan upload tanpa TLS.
+4. **Privasi lokal:** log Release menyimpan subject email dan nama pengguna Outlook pada level INFO; log Debug dapat menyimpan struktur nama notebook/page OneNote.
+5. **Pemeriksaan update:** server Greenshot dapat melihat alamat IP dan versi aplikasi. Tidak ditemukan pengiriman screenshot, clipboard, file pengguna, atau password pada fungsi pemeriksaan update.
+6. **Tidak ditemukan bukti terkonfirmasi pada jalur yang ditinjau** bahwa Greenshot mengunggah screenshot atau isi clipboard secara diam-diam saat startup/pemakaian normal. Integrasi AI default-nya nonaktif dan meminta persetujuan; ekspor metadata pribadi juga menampilkan pilihan pengguna.
 
 ## Temuan yang berdampak pada pengguna
 
@@ -96,6 +99,69 @@ Sebagai pembanding, klien Jira dan Confluence secara eksplisit memakai `HttpServ
 
 **Rekomendasi:** gunakan `WithoutRedirects` untuk token exchange/refresh dan semua upload yang membawa gambar atau secret, atau implementasikan redirect manual dengan allowlist host tujuan dan skema HTTPS yang ketat. Jangan mengikuti redirect lintas-host untuk POST sensitif secara otomatis.
 
+### F-05 — Upload Box meminta shared link dengan akses "open" secara default
+
+**Tingkat: Medium–High untuk kerahasiaan file; hanya ketika pengguna mengunggah ke Box dan kebijakan Box mengizinkan akses tersebut.**
+
+File:
+- `src/Greenshot.Plugin.Box/IBoxConfiguration.cs`
+- `src/Greenshot.Plugin.Box/Api/BoxUtils.cs`
+- `src/Greenshot.Plugin.Box/Views/BoxConfigurationView.xaml`
+- `src/Greenshot.Plugin.Box/BoxPlugin.cs`
+- `src/Greenshot.Plugin.Box/Destinations/BoxDestination.cs`
+
+Bukti:
+- `IBoxConfiguration.UseSharedLink` memiliki `[DefaultValue(true)]`.
+- `BoxUtils.UploadToBoxAsync` membuat shared link dengan body `{"shared_link":{"access":"open"}}` saat `UseSharedLink` true.
+- `BoxConfigurationView.xaml` tidak menampilkan `UseSharedLink` sebagai pilihan konfigurasi; UI hanya menampilkan format upload dan pilihan menyalin link ke clipboard.
+- `AfterUploadLinkToClipBoard` juga default true, sehingga link hasil upload dapat langsung disalin ke clipboard.
+
+Box menjelaskan bahwa shared link dengan akses "People with the link"/"open" dapat dibuka oleh siapa pun yang memperoleh URL tanpa harus memiliki akun Box. Jadi gambar yang dikirim ke Box dapat menjadi file yang bisa diakses melalui URL oleh orang di luar akun pengguna. Ini bukan berarti link otomatis dipublikasikan ke mesin pencari atau tersebar ke semua orang; siapa pun yang mendapatkan link dapat mengaksesnya. Kebijakan administrator Box dapat pula membatasi atau menolak akses open.
+
+Upload tetap dipicu oleh pengguna yang memilih destination Box atau recipe yang mempunyai izin network. Karena itu ini bukan upload screenshot tersembunyi, tetapi default berbagi yang terlalu terbuka dan tidak dikendalikan dengan jelas dari halaman pengaturan yang diperiksa.
+
+**Rekomendasi:** default `UseSharedLink` harus false/private. Jika pengguna memilih tautan terbuka, tampilkan peringatan eksplisit "Anyone with the link can access this file without a Box account", sediakan pengaturan akses yang terlihat, dan pertimbangkan dukungan expiry/password sesuai kebijakan Box.
+
+### F-06 — Form login Atlassian mengizinkan URL HTTP tanpa TLS untuk server kustom
+
+**Tingkat: Medium; bersyarat pada pengguna mengonfigurasi server non-HTTPS.**
+
+File:
+- `src/Greenshot.Plugin.Atlassian/Jira/Views/JiraConfigurationView.xaml`
+- `src/Greenshot.Plugin.Atlassian/Confluence/Views/ConfluenceConfigurationView.xaml`
+- `src/Greenshot.Plugin.Atlassian/Jira/IJiraConfiguration.cs`
+- `src/Greenshot.Plugin.Atlassian/Confluence/IConfluenceConfiguration.cs`
+- `src/Greenshot.Base/Http/ServerSignIn.cs`
+- `src/Greenshot.Base/Wpf/ViewModels/ServerSignInViewModel.cs`
+- `src/Greenshot.Plugin.Atlassian/Jira/Api/JiraClient.cs`
+- `src/Greenshot.Plugin.Atlassian/Confluence/Api/ConfluenceClient.cs`
+
+URL Jira/Confluence adalah TextBox yang dapat diedit pengguna. Validasi konfigurasi mewajibkan URL tetapi tidak mewajibkan skema HTTPS. Dialog sign-in menerima URL tersebut tanpa memeriksa scheme. Connector membuat `new Uri(url)`; JiraClient dan ConfluenceClient lalu memasang header Authorization Basic/Bearer untuk request ke URL itu. Mereka menggunakan `HttpService.WithoutRedirects`, yang melindungi dari kebocoran karena redirect, tetapi tidak mengenkripsi request HTTP biasa.
+
+Default konfigurasi adalah `https://jira` dan `https://confluence`, jadi default-nya HTTPS. Risikonya muncul bila pengguna atau konfigurasi organisasi menetapkan `http://...`: password/API token dan gambar yang diunggah dapat melewati jaringan tanpa TLS dan bisa diamati pihak di jalur jaringan.
+
+**Rekomendasi:** tolak HTTP untuk host non-loopback; bila HTTP loopback atau server lab benar-benar perlu, beri peringatan interaktif yang jelas dan jangan menyimpan kredensial secara default pada koneksi tanpa TLS.
+
+### F-07 — File log lokal menyimpan metadata pribadi Office
+
+**Tingkat: Low; kebocoran lokal pada mesin yang sama, bukan pengiriman ke server.**
+
+File:
+- `src/Greenshot.Plugin.Office/OfficeExport/OutlookEmailExporter.cs`
+- `src/Greenshot.Plugin.Office/OfficeExport/OneNoteExporter.cs`
+- `src/Greenshot/log4net-release.xml`
+- `src/Greenshot/log4net-debug.xml`
+- `src/Greenshot/Greenshot.csproj`
+
+Bukti:
+- `OutlookEmailExporter` menulis subject email aktif ke log pada level INFO (`Item '{0}' has format...`) dan nama pengguna MAPI (`Current user: {0}`) pada level INFO.
+- Build Release menyalin `log4net-release.xml`, yang mengaktifkan root level INFO dan menyimpan ke `%LOCALAPPDATA%\\Greenshot\\Greenshot.log` dengan sampai tiga file backup.
+- `OneNoteExporter` menulis XML hierarki notebook/page melalui `LOG.Debug(notebookXml)`. Ini mencakup metadata struktur seperti nama notebook, section dan halaman. Konfigurasi Release INFO tidak merekam DEBUG tersebut; konfigurasi Debug mengaktifkan DEBUG dan file log lokal.
+
+Akibatnya, subject email, nama akun MAPI, dan pada build Debug metadata struktur OneNote dapat tertinggal dalam log lokal. Saya tidak menemukan kode yang mengirim log itu ke Greenshot atau server pihak ketiga. Namun, program lain yang berjalan dengan akun Windows yang sama dapat membaca file log jika tidak ada perlindungan tambahan.
+
+**Rekomendasi:** jangan tulis subject dan nama akun secara verbatim; redaksi metadata pribadi; jangan pernah log seluruh XML OneNote, cukup jumlah halaman atau status operasi. Pertimbangkan opsi diagnostik yang menjelaskan bahwa log dapat memuat metadata dokumen.
+
 ## Perilaku yang diperiksa dan tidak saya kategorikan sebagai malicious
 
 - **Pemantauan Jira:** setelah pengguna berhasil login ke Jira, `JiraConnector` memasang `JiraMonitor` untuk mengamati perubahan judul semua jendela. Monitor hanya mengekstrak issue key yang cocok dengan proyek Jira yang dikonfigurasi dan meminta detail issue itu dari server Jira. Judul jendela lengkap tidak dikirim. Logout atau pemutusan konektor menghentikan monitor. Ini fitur integrasi yang relevan dengan privasi, bukan bukti spyware.
@@ -105,6 +171,10 @@ Sebagai pembanding, klien Jira dan Confluence secara eksplisit memakai `HttpServ
 - **Katalog resep:** indeks ECDSA P-256/SHA-256 ditandatangani dengan public key yang dibundel; file recipe harus cocok dengan SHA-256 di indeks dan tetap memerlukan approval dialog. Katalog tidak melewati approval pengguna.
 - **Uploader khusus:** fitur beta-only. File `.sxcu` dibatasi 256 KB; host request harus tetap/tidak memiliki placeholder, HTTPS wajib kecuali loopback HTTP, metode dibatasi POST/PUT/PATCH, placeholder request hanya filename/base64, header diperiksa, dan upload memakai `HttpService.WithoutRedirects`. Kunci uploader dan deletion URL disimpan terenkripsi melalui proteksi Windows pengguna.
 - **Capture sources:** pembacaan penuh pada screen, active-window, clipboard dan live-screen sources hanya membuat payload lokal dari sumber yang diminta. Pengiriman terjadi pada destination/recipe, bukan source capture itu sendiri.
+- **Box sharing:** pengguna memilih Box sebagai destination, tetapi bila shared link diaktifkan (nilai default), kode meminta akses `open`; halaman pengaturan yang diperiksa tidak menampilkan saklar untuk menonaktifkannya.
+- **Atlassian:** nilai URL server kustom berasal dari pengguna dan dapat berisi HTTP; default yang disediakan adalah HTTPS. Klien memakai no-redirect, tetapi tidak menolak HTTP.
+- **Office/Outlook:** plugin menggunakan COM lokal. Export Outlook membuat draft yang ditampilkan melalui `Display(false)`; source yang dibaca tidak memanggil `.Send()`. Tidak ada pengiriman email otomatis yang terlihat.
+- **Logging:** Release menyimpan log INFO lokal; Debug mengaktifkan DEBUG dan menambahkan trace. Log bukan telemetri keluar pada jalur yang ditinjau.
 
 - **Capture dan clipboard:** dalam jalur yang ditinjau, fungsi capture membaca layar untuk membuat screenshot; tidak terlihat pengiriman hasil capture ke server oleh proses capture itu sendiri.
 - **AI/MCP:** konfigurasi AI tools default-nya nonaktif. Saat digunakan, aplikasi AI perlu diizinkan dan akses capture memerlukan persetujuan; ada pengaturan notifikasi capture. Layanan MCP berkomunikasi dengan Greenshot melalui named pipe lokal yang dibatasi untuk SID pengguna saat ini dan SYSTEM, bukan dengan mengirim capture ke server Greenshot.
@@ -121,7 +191,7 @@ Cuplikan `src/Greenshot-Installer/includes/tasks-icons-reg.iss` yang diperiksa m
 
 - Belum ada bukti malicious code, spyware, keylogger, atau upload screenshot/clipboard diam-diam pada komponen yang ditinjau. Ini bukan jaminan untuk semua file karena sebagian besar tree belum dibaca.
 - Advisory ImageSharp yang dibahas berdampak pada ketersediaan (hang/crash/memori), bukan bukti pencurian kredensial, remote code execution, atau perubahan file pribadi.
-- Pemeriksaan masih bukan audit menyeluruh: ratusan/ribuan file belum dibaca, termasuk banyak implementasi plugin, format decoder, file konfigurasi, dokumentasi, test, dan aset biner. File yang bertanda [x] saja yang isinya dibaca penuh atau dalam potongan lengkap yang berkesinambungan. Isu OAuth dan redirect di atas dinilai dari aliran kode statis; tidak ada PoC atau uji runtime yang dijalankan.
+- Pemeriksaan masih bukan audit menyeluruh: ribuan file masih belum dibaca, termasuk implementasi plugin yang lain, format decoder, konfigurasi, dokumentasi, test, dan aset biner. File yang bertanda [x] saja yang isinya dibaca penuh atau dalam potongan lengkap yang berkesinambungan. OAuth, redirect, tautan Box, URL HTTP Atlassian dan logging dinilai secara statis; tidak ada PoC atau uji runtime yang dijalankan.
 - Tidak ada runtime test, fuzzing, atau pengujian file PoC yang dijalankan.
 
 ## Referensi
@@ -130,6 +200,8 @@ Cuplikan `src/Greenshot-Installer/includes/tasks-icons-reg.iss` yang diperiksa m
 - ImageSharp BMP advisory GHSA-728h-j83x-rx28: https://github.com/SixLabors/ImageSharp/security/advisories/GHSA-728h-j83x-rx28
 - ImageSharp PNG advisory GHSA-44ch-5xxf-8g8f: https://github.com/SixLabors/ImageSharp/security/advisories/GHSA-44ch-5xxf-8g8f
 - Rilis ImageSharp v3.2.1 yang mencantumkan perbaikan: https://github.com/SixLabors/ImageSharp/releases/tag/v3.2.1
+- Box shared link access levels: https://support.box.com/hc/en-us/articles/360043696954-Securing-Shared-Links
+- Box developer shared links guide: https://github.com/box/developer.box.com/blob/main/content/guides/shared-links/index.md
 
 ## Full repository tree
 
@@ -291,7 +363,7 @@ Checklist: `[x]` = isi lengkap file diambil dan ditinjau ulang pada sesi ini; `[
       - `Views/`
         - [ ] `src/Greenshot/Ai/Views/AiToolsSettingsPage.xaml` (20641 bytes)
         - [ ] `src/Greenshot/Ai/Views/AiToolsSettingsPage.xaml.cs` (5807 bytes)
-    - [ ] `src/Greenshot/App.config` (610 bytes)
+    - [x] `src/Greenshot/App.config` (610 bytes)
     - `Capturing/`
       - [ ] `src/Greenshot/Capturing/CaptureDeviceCaptureSource.cs` (10807 bytes)
       - [ ] `src/Greenshot/Capturing/CapturePrewarm.cs` (4231 bytes)
@@ -650,9 +722,9 @@ Checklist: `[x]` = isi lengkap file diambil dan ditinjau ulang pada sesi ini; `[
         - [ ] `src/Greenshot/Languages/website/language-website-sv-SE.xml` (2541 bytes)
         - [ ] `src/Greenshot/Languages/website/language-website-uk-UA.xml` (3846 bytes)
         - [ ] `src/Greenshot/Languages/website/language-website-zh-TW.xml` (2336 bytes)
-    - [ ] `src/Greenshot/log4net-debug.xml` (1583 bytes)
-    - [ ] `src/Greenshot/log4net-portable.xml` (751 bytes)
-    - [ ] `src/Greenshot/log4net-release.xml` (1038 bytes)
+    - [x] `src/Greenshot/log4net-debug.xml` (1583 bytes)
+    - [x] `src/Greenshot/log4net-portable.xml` (751 bytes)
+    - [x] `src/Greenshot/log4net-release.xml` (1038 bytes)
     - [ ] `src/Greenshot/log4net-zip.xml` (736 bytes)
     - `Native/`
       - [ ] `src/Greenshot/Native/DataTransferManagerHelper.cs` (2703 bytes)
@@ -1225,8 +1297,8 @@ Checklist: `[x]` = isi lengkap file diambil dan ditinjau ulang pada sesi ini; `[
       - [x] `src/Greenshot.Base/Http/HttpService.cs` (14580 bytes)
       - [ ] `src/Greenshot.Base/Http/ImageDownloader.cs` (8422 bytes)
       - [x] `src/Greenshot.Base/Http/ServerCredentials.cs` (2541 bytes)
-      - [ ] `src/Greenshot.Base/Http/ServerSignIn.cs` (14114 bytes)
-      - [ ] `src/Greenshot.Base/Http/ServerSignInOptions.cs` (1930 bytes)
+      - [x] `src/Greenshot.Base/Http/ServerSignIn.cs` (14114 bytes)
+      - [x] `src/Greenshot.Base/Http/ServerSignInOptions.cs` (1930 bytes)
       - [ ] `src/Greenshot.Base/Http/SignInDeniedException.cs` (1871 bytes)
       - [ ] `src/Greenshot.Base/Http/SiteIcon.cs` (11235 bytes)
     - `ImageSharpDrawing/`
@@ -1580,7 +1652,7 @@ Checklist: `[x]` = isi lengkap file diambil dan ditinjau ulang pada sesi ini; `[
         - [ ] `src/Greenshot.Base/Wpf/ViewModels/ChordStepViewModel.cs` (2757 bytes)
         - [ ] `src/Greenshot.Base/Wpf/ViewModels/HotkeyEditorViewModel.cs` (20137 bytes)
         - [ ] `src/Greenshot.Base/Wpf/ViewModels/ServerAccountViewModel.cs` (5102 bytes)
-        - [ ] `src/Greenshot.Base/Wpf/ViewModels/ServerSignInViewModel.cs` (8559 bytes)
+        - [x] `src/Greenshot.Base/Wpf/ViewModels/ServerSignInViewModel.cs` (8559 bytes)
       - `Views/`
         - [ ] `src/Greenshot.Base/Wpf/Views/DefinitionApprovalWindow.xaml` (4808 bytes)
         - [ ] `src/Greenshot.Base/Wpf/Views/DefinitionApprovalWindow.xaml.cs` (5288 bytes)
@@ -1600,7 +1672,7 @@ Checklist: `[x]` = isi lengkap file diambil dan ditinjau ulang pada sesi ini; `[
         - [ ] `src/Greenshot.Base/Wpf/Views/ServerAccountView.xaml` (2268 bytes)
         - [ ] `src/Greenshot.Base/Wpf/Views/ServerAccountView.xaml.cs` (2886 bytes)
         - [ ] `src/Greenshot.Base/Wpf/Views/ServerSignInWindow.xaml` (5275 bytes)
-        - [ ] `src/Greenshot.Base/Wpf/Views/ServerSignInWindow.xaml.cs` (3748 bytes)
+        - [x] `src/Greenshot.Base/Wpf/Views/ServerSignInWindow.xaml.cs` (3748 bytes)
       - [ ] `src/Greenshot.Base/Wpf/WindowFrameTheme.cs` (13885 bytes)
       - [ ] `src/Greenshot.Base/Wpf/WindowsAccent.cs` (2567 bytes)
       - [ ] `src/Greenshot.Base/Wpf/WindowsTextScale.cs` (2271 bytes)
@@ -1960,7 +2032,7 @@ Checklist: `[x]` = isi lengkap file diambil dan ditinjau ulang pada sesi ini; `[
     - `Confluence/`
       - `Api/`
         - [x] `src/Greenshot.Plugin.Atlassian/Confluence/Api/Confluence.cs` (8737 bytes)
-        - [ ] `src/Greenshot.Plugin.Atlassian/Confluence/Api/ConfluenceClient.cs` (12058 bytes)
+        - [x] `src/Greenshot.Plugin.Atlassian/Confluence/Api/ConfluenceClient.cs` (12058 bytes)
         - [ ] `src/Greenshot.Plugin.Atlassian/Confluence/Api/ConfluenceEntities.cs` (3723 bytes)
         - `Entities/`
           - [ ] `src/Greenshot.Plugin.Atlassian/Confluence/Api/Entities/Page.cs` (1409 bytes)
@@ -1975,8 +2047,8 @@ Checklist: `[x]` = isi lengkap file diambil dan ditinjau ulang pada sesi ini; `[
       - `Views/`
         - [ ] `src/Greenshot.Plugin.Atlassian/Confluence/Views/ConfluenceAttachmentExistsWindow.xaml` (2638 bytes)
         - [ ] `src/Greenshot.Plugin.Atlassian/Confluence/Views/ConfluenceAttachmentExistsWindow.xaml.cs` (2933 bytes)
-        - [ ] `src/Greenshot.Plugin.Atlassian/Confluence/Views/ConfluenceConfigurationView.xaml` (2845 bytes)
-        - [ ] `src/Greenshot.Plugin.Atlassian/Confluence/Views/ConfluenceConfigurationView.xaml.cs` (2495 bytes)
+        - [x] `src/Greenshot.Plugin.Atlassian/Confluence/Views/ConfluenceConfigurationView.xaml` (2845 bytes)
+        - [x] `src/Greenshot.Plugin.Atlassian/Confluence/Views/ConfluenceConfigurationView.xaml.cs` (2495 bytes)
         - [ ] `src/Greenshot.Plugin.Atlassian/Confluence/Views/ConfluenceSearchPage.xaml` (2701 bytes)
         - [ ] `src/Greenshot.Plugin.Atlassian/Confluence/Views/ConfluenceSearchPage.xaml.cs` (4484 bytes)
         - [ ] `src/Greenshot.Plugin.Atlassian/Confluence/Views/ConfluenceTreePickerPage.xaml` (1255 bytes)
@@ -1989,7 +2061,7 @@ Checklist: `[x]` = isi lengkap file diambil dan ditinjau ulang pada sesi ini; `[
       - [ ] `src/Greenshot.Plugin.Atlassian/Images/Jira.png` (501 bytes)
     - `Jira/`
       - `Api/`
-        - [ ] `src/Greenshot.Plugin.Atlassian/Jira/Api/JiraClient.cs` (11713 bytes)
+        - [x] `src/Greenshot.Plugin.Atlassian/Jira/Api/JiraClient.cs` (11713 bytes)
         - [x] `src/Greenshot.Plugin.Atlassian/Jira/Api/JiraConnector.cs` (15133 bytes)
         - [ ] `src/Greenshot.Plugin.Atlassian/Jira/Api/JiraDetails.cs` (1564 bytes)
         - [ ] `src/Greenshot.Plugin.Atlassian/Jira/Api/JiraEntities.cs` (5321 bytes)
@@ -2004,8 +2076,8 @@ Checklist: `[x]` = isi lengkap file diambil dan ditinjau ulang pada sesi ini; `[
       - `Recipes/`
         - [ ] `src/Greenshot.Plugin.Atlassian/Jira/Recipes/JiraStep.cs` (7942 bytes)
       - `Views/`
-        - [ ] `src/Greenshot.Plugin.Atlassian/Jira/Views/JiraConfigurationView.xaml` (2031 bytes)
-        - [ ] `src/Greenshot.Plugin.Atlassian/Jira/Views/JiraConfigurationView.xaml.cs` (2542 bytes)
+        - [x] `src/Greenshot.Plugin.Atlassian/Jira/Views/JiraConfigurationView.xaml` (2031 bytes)
+        - [x] `src/Greenshot.Plugin.Atlassian/Jira/Views/JiraConfigurationView.xaml.cs` (2542 bytes)
         - [ ] `src/Greenshot.Plugin.Atlassian/Jira/Views/JiraUploadWindow.xaml` (5874 bytes)
         - [ ] `src/Greenshot.Plugin.Atlassian/Jira/Views/JiraUploadWindow.xaml.cs` (12742 bytes)
     - `Languages/`
@@ -2054,18 +2126,18 @@ Checklist: `[x]` = isi lengkap file diambil dan ditinjau ulang pada sesi ini; `[
     - `Views/`
       - [ ] `src/Greenshot.Plugin.Atlassian/Views/AtlassianConfigurationView.xaml` (977 bytes)
       - [ ] `src/Greenshot.Plugin.Atlassian/Views/AtlassianConfigurationView.xaml.cs` (1552 bytes)
-      - [ ] `src/Greenshot.Plugin.Atlassian/Views/AtlassianSettingsViewModel.cs` (1483 bytes)
+      - [x] `src/Greenshot.Plugin.Atlassian/Views/AtlassianSettingsViewModel.cs` (1483 bytes)
   - `Greenshot.Plugin.Box/`
     - `Api/`
       - [ ] `src/Greenshot.Plugin.Box/Api/BoxEntities.cs` (2017 bytes)
       - [x] `src/Greenshot.Plugin.Box/Api/BoxUtils.cs` (6534 bytes)
-    - [ ] `src/Greenshot.Plugin.Box/BoxConfigurationImpl.cs` (2002 bytes)
+    - [x] `src/Greenshot.Plugin.Box/BoxConfigurationImpl.cs` (2002 bytes)
     - [x] `src/Greenshot.Plugin.Box/BoxPlugin.cs` (4345 bytes)
     - `Destinations/`
-      - [ ] `src/Greenshot.Plugin.Box/Destinations/BoxDestination.cs` (2579 bytes)
+      - [x] `src/Greenshot.Plugin.Box/Destinations/BoxDestination.cs` (2579 bytes)
     - [x] `src/Greenshot.Plugin.Box/Greenshot.Plugin.Box.Credentials.template` (1295 bytes)
     - [x] `src/Greenshot.Plugin.Box/Greenshot.Plugin.Box.csproj` (1035 bytes)
-    - [ ] `src/Greenshot.Plugin.Box/IBoxConfiguration.cs` (2699 bytes)
+    - [x] `src/Greenshot.Plugin.Box/IBoxConfiguration.cs` (2699 bytes)
     - [ ] `src/Greenshot.Plugin.Box/IBoxLanguage.cs` (2565 bytes)
     - `Images/`
       - [ ] `src/Greenshot.Plugin.Box/Images/Box.png` (571 bytes)
@@ -2115,8 +2187,8 @@ Checklist: `[x]` = isi lengkap file diambil dan ditinjau ulang pada sesi ini; `[
     - `Recipes/`
       - [ ] `src/Greenshot.Plugin.Box/Recipes/BoxStep.cs` (5633 bytes)
     - `Views/`
-      - [ ] `src/Greenshot.Plugin.Box/Views/BoxConfigurationView.xaml` (1534 bytes)
-      - [ ] `src/Greenshot.Plugin.Box/Views/BoxConfigurationView.xaml.cs` (1579 bytes)
+      - [x] `src/Greenshot.Plugin.Box/Views/BoxConfigurationView.xaml` (1534 bytes)
+      - [x] `src/Greenshot.Plugin.Box/Views/BoxConfigurationView.xaml.cs` (1579 bytes)
   - `Greenshot.Plugin.Collage/`
     - [ ] `src/Greenshot.Plugin.Collage/CollageExport.cs` (8392 bytes)
     - [ ] `src/Greenshot.Plugin.Collage/CollagePlugin.cs` (6056 bytes)
@@ -2416,7 +2488,7 @@ Checklist: `[x]` = isi lengkap file diambil dan ditinjau ulang pada sesi ini; `[
       - [ ] `src/Greenshot.Plugin.ExternalCommand/Views/CommandSettingsView.xaml.cs` (6853 bytes)
   - `Greenshot.Plugin.GreenBoard/`
     - [ ] `src/Greenshot.Plugin.GreenBoard/GreenBoardIconProvider.cs` (4388 bytes)
-    - [ ] `src/Greenshot.Plugin.GreenBoard/GreenBoardPlugin.cs` (2676 bytes)
+    - [x] `src/Greenshot.Plugin.GreenBoard/GreenBoardPlugin.cs` (2676 bytes)
     - [ ] `src/Greenshot.Plugin.GreenBoard/Greenshot.Plugin.GreenBoard.csproj` (1205 bytes)
     - [ ] `src/Greenshot.Plugin.GreenBoard/IGreenBoardConfiguration.cs` (3043 bytes)
     - [ ] `src/Greenshot.Plugin.GreenBoard/IGreenBoardLanguage.cs` (24831 bytes)
@@ -2474,9 +2546,9 @@ Checklist: `[x]` = isi lengkap file diambil dan ditinjau ulang pada sesi ini; `[
   - `Greenshot.Plugin.Office/`
     - `Destinations/`
       - [ ] `src/Greenshot.Plugin.Office/Destinations/ExcelDestination.cs` (3801 bytes)
-      - [ ] `src/Greenshot.Plugin.Office/Destinations/OfficeDestinationBase.cs` (7241 bytes)
+      - [x] `src/Greenshot.Plugin.Office/Destinations/OfficeDestinationBase.cs` (7241 bytes)
       - [ ] `src/Greenshot.Plugin.Office/Destinations/OneNoteDestination.cs` (3836 bytes)
-      - [ ] `src/Greenshot.Plugin.Office/Destinations/OutlookDestination.cs` (7544 bytes)
+      - [x] `src/Greenshot.Plugin.Office/Destinations/OutlookDestination.cs` (7544 bytes)
       - [ ] `src/Greenshot.Plugin.Office/Destinations/PowerpointDestination.cs` (4532 bytes)
       - [ ] `src/Greenshot.Plugin.Office/Destinations/WordDestination.cs` (4311 bytes)
     - [ ] `src/Greenshot.Plugin.Office/Greenshot.Plugin.Office.csproj` (892 bytes)
@@ -2529,8 +2601,8 @@ Checklist: `[x]` = isi lengkap file diambil dan ditinjau ulang pada sesi ini; `[
         - [ ] `src/Greenshot.Plugin.Office/OfficeExport/Entities/OneNotePage.cs` (1881 bytes)
         - [ ] `src/Greenshot.Plugin.Office/OfficeExport/Entities/OneNoteSection.cs` (1519 bytes)
       - [ ] `src/Greenshot.Plugin.Office/OfficeExport/ExcelExporter.cs` (6283 bytes)
-      - [ ] `src/Greenshot.Plugin.Office/OfficeExport/OneNoteExporter.cs` (13851 bytes)
-      - [ ] `src/Greenshot.Plugin.Office/OfficeExport/OutlookEmailExporter.cs` (25290 bytes)
+      - [x] `src/Greenshot.Plugin.Office/OfficeExport/OneNoteExporter.cs` (13851 bytes)
+      - [x] `src/Greenshot.Plugin.Office/OfficeExport/OutlookEmailExporter.cs` (25290 bytes)
       - [ ] `src/Greenshot.Plugin.Office/OfficeExport/PowerpointExporter.cs` (13472 bytes)
       - [ ] `src/Greenshot.Plugin.Office/OfficeExport/WordExporter.cs` (9288 bytes)
     - `OfficeInterop/`
@@ -2538,14 +2610,14 @@ Checklist: `[x]` = isi lengkap file diambil dan ditinjau ulang pada sesi ini; `[
       - [ ] `src/Greenshot.Plugin.Office/OfficeInterop/Excel.cs` (2967 bytes)
       - [ ] `src/Greenshot.Plugin.Office/OfficeInterop/OfficeApplication.cs` (4683 bytes)
       - [ ] `src/Greenshot.Plugin.Office/OfficeInterop/OneNote.cs` (3532 bytes)
-      - [ ] `src/Greenshot.Plugin.Office/OfficeInterop/Outlook.cs` (5288 bytes)
+      - [x] `src/Greenshot.Plugin.Office/OfficeInterop/Outlook.cs` (5288 bytes)
       - [ ] `src/Greenshot.Plugin.Office/OfficeInterop/PowerPoint.cs` (6255 bytes)
       - [ ] `src/Greenshot.Plugin.Office/OfficeInterop/Word.cs` (3740 bytes)
-    - [ ] `src/Greenshot.Plugin.Office/OfficePlugin.cs` (4916 bytes)
+    - [x] `src/Greenshot.Plugin.Office/OfficePlugin.cs` (4916 bytes)
     - `Properties/`
       - [ ] `src/Greenshot.Plugin.Office/Properties/AssemblyInfo.cs` (1543 bytes)
     - `Recipes/`
-      - [ ] `src/Greenshot.Plugin.Office/Recipes/OfficeStep.cs` (5782 bytes)
+      - [x] `src/Greenshot.Plugin.Office/Recipes/OfficeStep.cs` (5782 bytes)
     - `Views/`
       - [ ] `src/Greenshot.Plugin.Office/Views/OfficeConfigurationView.xaml` (10932 bytes)
       - [ ] `src/Greenshot.Plugin.Office/Views/OfficeConfigurationView.xaml.cs` (5068 bytes)
@@ -3028,7 +3100,7 @@ Checklist: `[x]` = isi lengkap file diambil dan ditinjau ulang pada sesi ini; `[
       - [ ] `src/Greenshot.Tests/Http/HttpContentsTests.cs` (4717 bytes)
       - [ ] `src/Greenshot.Tests/Http/HttpServiceTests.cs` (10935 bytes)
       - [ ] `src/Greenshot.Tests/Http/ImageDownloaderTests.cs` (4601 bytes)
-      - [ ] `src/Greenshot.Tests/Http/ServerSignInTests.cs` (8930 bytes)
+      - [x] `src/Greenshot.Tests/Http/ServerSignInTests.cs` (8930 bytes)
       - [ ] `src/Greenshot.Tests/Http/SiteIconTests.cs` (4002 bytes)
     - `ImageSharpDrawing/`
       - [ ] `src/Greenshot.Tests/ImageSharpDrawing/CutAndCursorDrawingTests.cs` (5604 bytes)
