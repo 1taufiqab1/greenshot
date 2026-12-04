@@ -39,23 +39,23 @@
     - `release-documentation/`
       - [ ] `.github/skills/release-documentation/SKILL.md` (12284 bytes)
   - `workflows/`
-    - [ ] `.github/workflows/choco-publish.yml` (3100 bytes)
-    - [ ] `.github/workflows/claude.yml` (953 bytes)
-    - [ ] `.github/workflows/issue-hash-batch.yml` (4688 bytes)
-    - [ ] `.github/workflows/issue-hash.yml` (5282 bytes)
-    - [ ] `.github/workflows/purge-cloudflare-cache.yml` (310 bytes)
-    - [ ] `.github/workflows/recipe-catalog.yml` (1195 bytes)
-    - [ ] `.github/workflows/recipe-pages.yml` (2803 bytes)
-    - [ ] `.github/workflows/release.yml` (12605 bytes)
-    - [ ] `.github/workflows/update-gh-pages.yml` (544 bytes)
+    - [x] `.github/workflows/choco-publish.yml` (3100 bytes)
+    - [x] `.github/workflows/claude.yml` (953 bytes)
+    - [x] `.github/workflows/issue-hash-batch.yml` (4688 bytes)
+    - [x] `.github/workflows/issue-hash.yml` (5282 bytes)
+    - [x] `.github/workflows/purge-cloudflare-cache.yml` (310 bytes)
+    - [x] `.github/workflows/recipe-catalog.yml` (1195 bytes)
+    - [x] `.github/workflows/recipe-pages.yml` (2803 bytes)
+    - [x] `.github/workflows/release.yml` (12605 bytes)
+    - [x] `.github/workflows/update-gh-pages.yml` (544 bytes)
 - [ ] `.gitignore` (3926 bytes)
 - [x] `build-and-deploy.ps1` (6118 bytes)
 - `chocolatey/`
-  - [ ] `chocolatey/greenshot.nuspec.template` (1898 bytes)
+  - [x] `chocolatey/greenshot.nuspec.template` (1898 bytes)
   - `tools/`
-    - [ ] `chocolatey/tools/chocolateyBeforeModify.ps1` (77 bytes)
-    - [ ] `chocolatey/tools/chocolateyInstall.ps1.template` (543 bytes)
-    - [ ] `chocolatey/tools/chocolateyuninstall.ps1` (498 bytes)
+    - [x] `chocolatey/tools/chocolateyBeforeModify.ps1` (77 bytes)
+    - [x] `chocolatey/tools/chocolateyInstall.ps1.template` (543 bytes)
+    - [x] `chocolatey/tools/chocolateyuninstall.ps1` (498 bytes)
 - [ ] `CODE_OF_CONDUCT.md` (3219 bytes)
 - [ ] `CONTRIBUTING.md` (3780 bytes)
 - `docs/`
@@ -146,7 +146,7 @@
     - `Other/`
       - `Source/`
         - [ ] `installer/portable/Other/Source/PortableApps.comInstallerCustom.nsh` (274 bytes)
-  - [ ] `installer/validate-installation.ps1` (816 bytes)
+  - [x] `installer/validate-installation.ps1` (816 bytes)
 - [ ] `LICENSE` (35147 bytes)
 - [ ] `nuget.config` (182 bytes)
 - [x] `prepare-portable.ps1` (3821 bytes)
@@ -155,8 +155,8 @@
 - `src/`
   - [ ] `src/.editorconfig` (4463 bytes)
   - [ ] `src/BannedSymbols.txt` (6594 bytes)
-  - [ ] `src/Directory.Build.props` (11297 bytes)
-  - [ ] `src/Directory.Build.targets` (4977 bytes)
+  - [x] `src/Directory.Build.props` (11297 bytes)
+  - [x] `src/Directory.Build.targets` (4977 bytes)
   - [ ] `src/global.json` (116 bytes)
   - `Greenshot/`
   - `Greenshot-Installer/`
@@ -341,7 +341,7 @@
       - [ ] `src/Greenshot.Base/Core/ClipboardService.cs` (7029 bytes)
       - [ ] `src/Greenshot.Base/Core/ConfigurationRestrictions.cs` (10788 bytes)
       - [ ] `src/Greenshot.Base/Core/CoreConfigurationImpl.cs` (27785 bytes)
-      - [ ] `src/Greenshot.Base/Core/CredentialStore.cs` (6388 bytes)
+      - [x] `src/Greenshot.Base/Core/CredentialStore.cs` (6388 bytes)
       - [ ] `src/Greenshot.Base/Core/DestinationBase.cs` (3425 bytes)
       - [ ] `src/Greenshot.Base/Core/DestinationExportException.cs` (1698 bytes)
       - [ ] `src/Greenshot.Base/Core/DestinationHelper.cs` (6174 bytes)
@@ -399,7 +399,7 @@
       - [ ] `src/Greenshot.Base/Core/ImageFileContent.cs` (5006 bytes)
       - [ ] `src/Greenshot.Base/Core/ImageHelper.cs` (66484 bytes)
       - [ ] `src/Greenshot.Base/Core/ImageIO.cs` (33551 bytes)
-      - [ ] `src/Greenshot.Base/Core/ImageSharpHelper.cs` (12967 bytes)
+      - [x] `src/Greenshot.Base/Core/ImageSharpHelper.cs` (12967 bytes)
       - [ ] `src/Greenshot.Base/Core/IniConfigHelper.cs` (8908 bytes)
       - [ ] `src/Greenshot.Base/Core/IniValueConverters.cs` (10669 bytes)
       - [ ] `src/Greenshot.Base/Core/InputState.cs` (2713 bytes)
@@ -407,18 +407,18 @@
       - [ ] `src/Greenshot.Base/Core/JitPrewarm.cs` (4628 bytes)
       - [ ] `src/Greenshot.Base/Core/KeyChord.cs` (12563 bytes)
       - [ ] `src/Greenshot.Base/Core/LogHelper.cs` (8870 bytes)
-      - [ ] `src/Greenshot.Base/Core/LogSanitizer.cs` (4676 bytes)
+      - [x] `src/Greenshot.Base/Core/LogSanitizer.cs` (4676 bytes)
       - [ ] `src/Greenshot.Base/Core/MemoryProfile.cs` (1949 bytes)
       - [ ] `src/Greenshot.Base/Core/MemoryProfiles.cs` (6471 bytes)
       - [ ] `src/Greenshot.Base/Core/MenuHelper.cs` (3594 bytes)
       - [ ] `src/Greenshot.Base/Core/ModifierLocation.cs` (1178 bytes)
       - [ ] `src/Greenshot.Base/Core/NumberedFileNames.cs` (2325 bytes)
       - `OAuth/`
-        - [ ] `src/Greenshot.Base/Core/OAuth/LocalJsonReceiver.cs` (6827 bytes)
-        - [ ] `src/Greenshot.Base/Core/OAuth/LocalServerCodeReceiver.cs` (7633 bytes)
+        - [x] `src/Greenshot.Base/Core/OAuth/LocalJsonReceiver.cs` (6827 bytes)
+        - [x] `src/Greenshot.Base/Core/OAuth/LocalServerCodeReceiver.cs` (7633 bytes)
         - [ ] `src/Greenshot.Base/Core/OAuth/OAuth2AuthorizeMode.cs` (1415 bytes)
-        - [ ] `src/Greenshot.Base/Core/OAuth/OAuth2Helper.cs` (16756 bytes)
-        - [ ] `src/Greenshot.Base/Core/OAuth/OAuth2Settings.cs` (5089 bytes)
+        - [x] `src/Greenshot.Base/Core/OAuth/OAuth2Helper.cs` (16756 bytes)
+        - [x] `src/Greenshot.Base/Core/OAuth/OAuth2Settings.cs` (5089 bytes)
         - [ ] `src/Greenshot.Base/Core/OAuth/OAuthSignatureTypes.cs` (1188 bytes)
       - [ ] `src/Greenshot.Base/Core/ObjectExtensions.cs` (4116 bytes)
       - [ ] `src/Greenshot.Base/Core/PluginUtils.cs` (10188 bytes)
@@ -433,7 +433,7 @@
       - [ ] `src/Greenshot.Base/Core/SettingsDrafts.cs` (4986 bytes)
       - [ ] `src/Greenshot.Base/Core/SimpleServiceProvider.cs` (4934 bytes)
       - [ ] `src/Greenshot.Base/Core/SizedIconCache.cs` (13343 bytes)
-      - [ ] `src/Greenshot.Base/Core/StringExtensions.cs` (8194 bytes)
+      - [x] `src/Greenshot.Base/Core/StringExtensions.cs` (8194 bytes)
       - [ ] `src/Greenshot.Base/Core/UserInteraction.cs` (1364 bytes)
       - [ ] `src/Greenshot.Base/Core/WindowCapture.cs` (10810 bytes)
       - [ ] `src/Greenshot.Base/Core/WindowFeature.cs` (2361 bytes)
@@ -497,10 +497,10 @@
     - `Help/`
       - [ ] `src/Greenshot.Base/Help/HelpFileLoader.cs` (4598 bytes)
     - `Http/`
-      - [ ] `src/Greenshot.Base/Http/CertificateValidator.cs` (7440 bytes)
+      - [x] `src/Greenshot.Base/Http/CertificateValidator.cs` (7440 bytes)
       - [ ] `src/Greenshot.Base/Http/HttpContents.cs` (6543 bytes)
       - [ ] `src/Greenshot.Base/Http/HttpResult.cs` (3688 bytes)
-      - [ ] `src/Greenshot.Base/Http/HttpService.cs` (14580 bytes)
+      - [x] `src/Greenshot.Base/Http/HttpService.cs` (14580 bytes)
       - [ ] `src/Greenshot.Base/Http/ImageDownloader.cs` (8422 bytes)
       - [ ] `src/Greenshot.Base/Http/ServerCredentials.cs` (2541 bytes)
       - [ ] `src/Greenshot.Base/Http/ServerSignIn.cs` (14114 bytes)
@@ -1012,7 +1012,7 @@
       - [ ] `src/Greenshot.Editor/FileFormatHandlers/DibFileFormatHandler.cs` (5577 bytes)
       - [ ] `src/Greenshot.Editor/FileFormatHandlers/GreenshotFileFormatHandler.cs` (5906 bytes)
       - [ ] `src/Greenshot.Editor/FileFormatHandlers/IconFileFormatHandler.cs` (8841 bytes)
-      - [ ] `src/Greenshot.Editor/FileFormatHandlers/ImageSharpFileFormatHandler.cs` (9071 bytes)
+      - [x] `src/Greenshot.Editor/FileFormatHandlers/ImageSharpFileFormatHandler.cs` (9071 bytes)
       - [ ] `src/Greenshot.Editor/FileFormatHandlers/MetaFileFormatHandler.cs` (3564 bytes)
       - [ ] `src/Greenshot.Editor/FileFormatHandlers/SvgFileFormatHandler.cs` (4072 bytes)
       - [ ] `src/Greenshot.Editor/FileFormatHandlers/WicFileFormatHandler.cs` (20735 bytes)
@@ -1212,7 +1212,7 @@
     - [ ] `src/Greenshot.ImageSharpDrawing/Coverage.cs` (3112 bytes)
     - [ ] `src/Greenshot.ImageSharpDrawing/CutDrawing.cs` (12597 bytes)
     - [ ] `src/Greenshot.ImageSharpDrawing/FloatPixels.cs` (6935 bytes)
-    - [ ] `src/Greenshot.ImageSharpDrawing/Greenshot.ImageSharpDrawing.csproj` (838 bytes)
+    - [x] `src/Greenshot.ImageSharpDrawing/Greenshot.ImageSharpDrawing.csproj` (838 bytes)
     - [ ] `src/Greenshot.ImageSharpDrawing/ImageValues.cs` (3994 bytes)
     - [ ] `src/Greenshot.ImageSharpDrawing/LinearColorEffects.cs` (10522 bytes)
     - [ ] `src/Greenshot.ImageSharpDrawing/Lines.cs` (7745 bytes)
@@ -1225,12 +1225,12 @@
     - [ ] `src/Greenshot.ImageSharpDrawing/Texts.cs` (11510 bytes)
   - `Greenshot.Mcp/`
     - [ ] `src/Greenshot.Mcp/Greenshot.Mcp.csproj` (1742 bytes)
-    - [ ] `src/Greenshot.Mcp/GreenshotConnection.cs` (12522 bytes)
-    - [ ] `src/Greenshot.Mcp/GreenshotTools.cs` (6777 bytes)
+    - [x] `src/Greenshot.Mcp/GreenshotConnection.cs` (12522 bytes)
+    - [x] `src/Greenshot.Mcp/GreenshotTools.cs` (6777 bytes)
     - [ ] `src/Greenshot.Mcp/GreenshotWatch.cs` (6146 bytes)
-    - [ ] `src/Greenshot.Mcp/Program.cs` (3522 bytes)
+    - [x] `src/Greenshot.Mcp/Program.cs` (3522 bytes)
     - [ ] `src/Greenshot.Mcp/RecipeAuthoringTools.cs` (9944 bytes)
-    - [ ] `src/Greenshot.Mcp/RecipeTool.cs` (9395 bytes)
+    - [x] `src/Greenshot.Mcp/RecipeTool.cs` (9395 bytes)
     - [ ] `src/Greenshot.Mcp/RecipeToolSync.cs` (6233 bytes)
   - `Greenshot.Plugin.Atlassian/`
     - [ ] `src/Greenshot.Plugin.Atlassian/AtlassianPlugin.cs` (5737 bytes)
@@ -1490,9 +1490,9 @@
       - [ ] `src/Greenshot.Plugin.Collage/Views/CollageWindow.xaml.cs` (74979 bytes)
   - `Greenshot.Plugin.CustomUploader/`
     - [ ] `src/Greenshot.Plugin.CustomUploader/CustomUploaderConfigurationImpl.cs` (1360 bytes)
-    - [ ] `src/Greenshot.Plugin.CustomUploader/CustomUploaderPlugin.cs` (13539 bytes)
+    - [x] `src/Greenshot.Plugin.CustomUploader/CustomUploaderPlugin.cs` (13539 bytes)
     - `Destinations/`
-      - [ ] `src/Greenshot.Plugin.CustomUploader/Destinations/CustomUploaderDestination.cs` (2847 bytes)
+      - [x] `src/Greenshot.Plugin.CustomUploader/Destinations/CustomUploaderDestination.cs` (2847 bytes)
       - [ ] `src/Greenshot.Plugin.CustomUploader/Destinations/CustomUploaderIconProvider.cs` (2260 bytes)
     - [ ] `src/Greenshot.Plugin.CustomUploader/Greenshot.Plugin.CustomUploader.csproj` (1245 bytes)
     - [ ] `src/Greenshot.Plugin.CustomUploader/ICustomUploaderConfiguration.cs` (2074 bytes)
@@ -1543,16 +1543,16 @@
     - `Properties/`
       - [ ] `src/Greenshot.Plugin.CustomUploader/Properties/AssemblyInfo.cs` (1313 bytes)
     - `Recipes/`
-      - [ ] `src/Greenshot.Plugin.CustomUploader/Recipes/CustomUploaderStep.cs` (7012 bytes)
+      - [x] `src/Greenshot.Plugin.CustomUploader/Recipes/CustomUploaderStep.cs` (7012 bytes)
     - [ ] `src/Greenshot.Plugin.CustomUploader/ServiceIcon.cs` (3602 bytes)
     - `Sxcu/`
       - [ ] `src/Greenshot.Plugin.CustomUploader/Sxcu/PlaceholderSyntax.cs` (5038 bytes)
       - [ ] `src/Greenshot.Plugin.CustomUploader/Sxcu/UploaderDefinition.cs` (3010 bytes)
-      - [ ] `src/Greenshot.Plugin.CustomUploader/Sxcu/UploaderFile.cs` (12205 bytes)
+      - [x] `src/Greenshot.Plugin.CustomUploader/Sxcu/UploaderFile.cs` (12205 bytes)
       - [ ] `src/Greenshot.Plugin.CustomUploader/Sxcu/UploaderFileException.cs` (1408 bytes)
-      - [ ] `src/Greenshot.Plugin.CustomUploader/Sxcu/UploaderRequest.cs` (5269 bytes)
-      - [ ] `src/Greenshot.Plugin.CustomUploader/Sxcu/UploaderResponse.cs` (11327 bytes)
-    - [ ] `src/Greenshot.Plugin.CustomUploader/UploaderStore.cs` (12684 bytes)
+      - [x] `src/Greenshot.Plugin.CustomUploader/Sxcu/UploaderRequest.cs` (5269 bytes)
+      - [x] `src/Greenshot.Plugin.CustomUploader/Sxcu/UploaderResponse.cs` (11327 bytes)
+    - [x] `src/Greenshot.Plugin.CustomUploader/UploaderStore.cs` (12684 bytes)
     - `ViewModels/`
       - [ ] `src/Greenshot.Plugin.CustomUploader/ViewModels/CustomUploaderSettingsViewModel.cs` (18511 bytes)
     - `Views/`
@@ -1678,8 +1678,8 @@
       - [ ] `src/Greenshot.Plugin.ExternalCommand/Recipes/ExternalCommandStep.cs` (21707 bytes)
     - `Running/`
       - [ ] `src/Greenshot.Plugin.ExternalCommand/Running/CommandDefinition.cs` (14486 bytes)
-      - [ ] `src/Greenshot.Plugin.ExternalCommand/Running/CommandDefinitions.cs` (16267 bytes)
-      - [ ] `src/Greenshot.Plugin.ExternalCommand/Running/CommandRunner.cs` (18028 bytes)
+      - [x] `src/Greenshot.Plugin.ExternalCommand/Running/CommandDefinitions.cs` (16267 bytes)
+      - [x] `src/Greenshot.Plugin.ExternalCommand/Running/CommandRunner.cs` (18028 bytes)
       - [ ] `src/Greenshot.Plugin.ExternalCommand/Running/InstalledApps.cs` (12769 bytes)
     - `ViewModels/`
       - [ ] `src/Greenshot.Plugin.ExternalCommand/ViewModels/AppPickerViewModel.cs` (4943 bytes)
@@ -2431,10 +2431,10 @@
       - [ ] `src/Greenshot.Tests/Wpf/SliderValueBoxTests.cs` (3152 bytes)
     - `Ai/`
       - [ ] `src/Greenshot/Ai/AiRecipeIpcHandler.cs` (40718 bytes)
-      - [ ] `src/Greenshot/Ai/AiToolAccess.cs` (12730 bytes)
+      - [x] `src/Greenshot/Ai/AiToolAccess.cs` (12730 bytes)
       - [ ] `src/Greenshot/Ai/AiToolCaller.cs` (13302 bytes)
       - [ ] `src/Greenshot/Ai/AiToolCapture.cs` (8828 bytes)
-      - [ ] `src/Greenshot/Ai/AiToolIpcHandler.cs` (18406 bytes)
+      - [x] `src/Greenshot/Ai/AiToolIpcHandler.cs` (18406 bytes)
       - [ ] `src/Greenshot/Ai/AiToolRecipes.cs` (6856 bytes)
       - [ ] `src/Greenshot/Ai/AiToolsIpcExtension.cs` (7282 bytes)
       - [ ] `src/Greenshot/Ai/AiWindowRefs.cs` (9133 bytes)
@@ -2519,7 +2519,7 @@
       - [ ] `src/Greenshot/Helpers/RestartManagerHelper.cs` (12683 bytes)
       - [ ] `src/Greenshot/Helpers/SoundHelper.cs` (4593 bytes)
       - [ ] `src/Greenshot/Helpers/StartupHelper.cs` (13790 bytes)
-      - [ ] `src/Greenshot/Helpers/UpdateService.cs` (17458 bytes)
+      - [x] `src/Greenshot/Helpers/UpdateService.cs` (17458 bytes)
     - `icons/`
       - `applicationIcon/`
         - [ ] `src/Greenshot/icons/applicationIcon/90.png` (8020 bytes)
@@ -2676,24 +2676,24 @@
     - `Ipc/`
       - `BrowserExtension/`
         - [ ] `src/Greenshot/Ipc/BrowserExtension/BrowserContextTracker.cs` (5583 bytes)
-        - [ ] `src/Greenshot/Ipc/BrowserExtension/BrowserExtensionIpcExtension.cs` (8665 bytes)
+        - [x] `src/Greenshot/Ipc/BrowserExtension/BrowserExtensionIpcExtension.cs` (8665 bytes)
         - [ ] `src/Greenshot/Ipc/BrowserExtension/BrowserExtensionRecipes.cs` (2332 bytes)
-        - [ ] `src/Greenshot/Ipc/BrowserExtension/ExtensionOriginPolicy.cs` (6689 bytes)
+        - [x] `src/Greenshot/Ipc/BrowserExtension/ExtensionOriginPolicy.cs` (6689 bytes)
         - [ ] `src/Greenshot/Ipc/BrowserExtension/ImportCaptureDecoder.cs` (5658 bytes)
       - `Cli/`
         - [ ] `src/Greenshot/Ipc/Cli/CliCommandParser.cs` (12711 bytes)
         - [ ] `src/Greenshot/Ipc/Cli/CliTextRenderer.cs` (11725 bytes)
         - [ ] `src/Greenshot/Ipc/Cli/CommandlineArgumentBinder.cs` (13719 bytes)
       - [ ] `src/Greenshot/Ipc/IIpcCommandExtension.cs` (2623 bytes)
-      - [ ] `src/Greenshot/Ipc/IpcClientVerifier.cs` (3946 bytes)
+      - [x] `src/Greenshot/Ipc/IpcClientVerifier.cs` (3946 bytes)
       - [ ] `src/Greenshot/Ipc/IpcEnvelope.cs` (9832 bytes)
       - [ ] `src/Greenshot/Ipc/IpcParsedCommand.cs` (1261 bytes)
       - [ ] `src/Greenshot/Ipc/IpcRequestContext.cs` (15062 bytes)
       - [ ] `src/Greenshot/Ipc/IpcSecurityDispatcher.cs` (70069 bytes)
-      - [ ] `src/Greenshot/Ipc/NamedPipeClient.cs` (3332 bytes)
-      - [ ] `src/Greenshot/Ipc/NamedPipeEndpoint.cs` (3049 bytes)
-      - [ ] `src/Greenshot/Ipc/NamedPipeServer.cs` (23981 bytes)
-      - [ ] `src/Greenshot/Ipc/PipeClientProcess.cs` (3601 bytes)
+      - [x] `src/Greenshot/Ipc/NamedPipeClient.cs` (3332 bytes)
+      - [x] `src/Greenshot/Ipc/NamedPipeEndpoint.cs` (3049 bytes)
+      - [x] `src/Greenshot/Ipc/NamedPipeServer.cs` (23981 bytes)
+      - [x] `src/Greenshot/Ipc/PipeClientProcess.cs` (3601 bytes)
     - `Languages/`
       - [ ] `src/Greenshot/Languages/greenshot.ar-SY.ini` (105499 bytes)
       - [ ] `src/Greenshot/Languages/greenshot.ca-CA.ini` (88348 bytes)
@@ -2806,7 +2806,7 @@
         - [ ] `src/Greenshot/Languages/website/language-website-zh-TW.xml` (2336 bytes)
     - [ ] `src/Greenshot/log4net-debug.xml` (1583 bytes)
     - [ ] `src/Greenshot/log4net-portable.xml` (751 bytes)
-    - [ ] `src/Greenshot/log4net-release.xml` (1038 bytes)
+    - [x] `src/Greenshot/log4net-release.xml` (1038 bytes)
     - [ ] `src/Greenshot/log4net-zip.xml` (736 bytes)
     - `Native/`
       - [ ] `src/Greenshot/Native/DataTransferManagerHelper.cs` (2703 bytes)
@@ -2823,8 +2823,8 @@
       - [ ] `src/Greenshot/Notifications/NotificationIcons.cs` (6433 bytes)
       - [ ] `src/Greenshot/Notifications/NotificationRecipes.cs` (2364 bytes)
     - `Plugins/`
-      - [ ] `src/Greenshot/Plugins/PluginHelper.cs` (23124 bytes)
-      - [ ] `src/Greenshot/Plugins/PluginSignatureGate.cs` (10252 bytes)
+      - [x] `src/Greenshot/Plugins/PluginHelper.cs` (23124 bytes)
+      - [x] `src/Greenshot/Plugins/PluginSignatureGate.cs` (10252 bytes)
       - `ViewModels/`
         - [ ] `src/Greenshot/Plugins/ViewModels/PluginViewModel.cs` (4370 bytes)
       - `Views/`
@@ -2839,18 +2839,18 @@
       - `Approval/`
         - [ ] `src/Greenshot/Recipes/Approval/ApprovalResult.cs` (2017 bytes)
         - [ ] `src/Greenshot/Recipes/Approval/RecipeApprovalMode.cs` (1190 bytes)
-        - [ ] `src/Greenshot/Recipes/Approval/RecipeApprovalPolicy.cs` (4871 bytes)
-        - [ ] `src/Greenshot/Recipes/Approval/RecipeApprovalRequest.cs` (4976 bytes)
+        - [x] `src/Greenshot/Recipes/Approval/RecipeApprovalPolicy.cs` (4871 bytes)
+        - [x] `src/Greenshot/Recipes/Approval/RecipeApprovalRequest.cs` (4976 bytes)
         - [ ] `src/Greenshot/Recipes/Approval/RecipeEditApproval.cs` (8084 bytes)
         - [ ] `src/Greenshot/Recipes/Approval/RecipeTrustRecord.cs` (5334 bytes)
-        - [ ] `src/Greenshot/Recipes/Approval/RecipeTrustStore.cs` (12221 bytes)
+        - [x] `src/Greenshot/Recipes/Approval/RecipeTrustStore.cs` (12221 bytes)
       - [ ] `src/Greenshot/Recipes/BuiltInExtensions.cs` (9841 bytes)
       - `Catalog/`
-        - [ ] `src/Greenshot/Recipes/Catalog/RecipeCatalogClient.cs` (8153 bytes)
+        - [x] `src/Greenshot/Recipes/Catalog/RecipeCatalogClient.cs` (8153 bytes)
         - [ ] `src/Greenshot/Recipes/Catalog/RecipeCatalogIndex.cs` (3526 bytes)
-        - [ ] `src/Greenshot/Recipes/Catalog/RecipeCatalogInstaller.cs` (30259 bytes)
+        - [x] `src/Greenshot/Recipes/Catalog/RecipeCatalogInstaller.cs` (30259 bytes)
         - [ ] `src/Greenshot/Recipes/Catalog/RecipeCatalogService.cs` (1848 bytes)
-        - [ ] `src/Greenshot/Recipes/Catalog/RecipeCatalogSignature.cs` (7341 bytes)
+        - [x] `src/Greenshot/Recipes/Catalog/RecipeCatalogSignature.cs` (7341 bytes)
       - `Pipeline/`
         - [ ] `src/Greenshot/Recipes/Pipeline/CaptureFlowRunner.cs` (11167 bytes)
         - [ ] `src/Greenshot/Recipes/Pipeline/CapturePipeline.cs` (13664 bytes)
@@ -2937,7 +2937,7 @@
         - [ ] `src/Greenshot/SelfService/Imgur/IImgurConfiguration.cs` (1701 bytes)
         - [ ] `src/Greenshot/SelfService/Imgur/ImgurApi.cs` (6529 bytes)
       - [ ] `src/Greenshot/SelfService/LogSearch.cs` (4024 bytes)
-      - [ ] `src/Greenshot/SelfService/LogViewerAppender.cs` (3933 bytes)
+      - [x] `src/Greenshot/SelfService/LogViewerAppender.cs` (3933 bytes)
       - [ ] `src/Greenshot/SelfService/OutputPathCheck.cs` (15389 bytes)
       - `ViewModels/`
         - [ ] `src/Greenshot/SelfService/ViewModels/ChecksumSectionViewModel.cs` (40937 bytes)
@@ -3054,7 +3054,7 @@
 - Review baseline commit: `39c4d0f6b6ee98690fa9e1dceaf814bcfc16dab7` (upstream `greenshot/greenshot:main`, 2026-12-04).
 - Original recursive tree SHA: `6701d484ce54ffa1b3a00ba59dfe8c9d1c21a5bc`.
 - The target branch had no code changes relative to the upstream baseline. GitHub compare reported only this audit document as an added file. The target should therefore be treated as the upstream Greenshot codebase for this review.
-- Reviewed files marked `[x]`: 2. Remaining files are not reviewed; this checklist is not a clean bill of health.
+- Reviewed files marked `[x]`: 61. Remaining files are not reviewed; this checklist is not a clean bill of health.
 - No repo code was executed. Binary assets, generated outputs, and dependencies were not exhaustively inspected.
 
 ## Findings
