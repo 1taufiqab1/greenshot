@@ -12,7 +12,7 @@
 
 ## Progres pembacaan ulang
 
-- File yang isi lengkapnya diambil dan ditinjau ulang dalam audit ini: 100 dari 2706.
+- File yang isi lengkapnya diambil dan ditinjau ulang dalam audit ini: 118 dari 2706.
 - Hanya file yang isi lengkapnya dibaca yang ditandai `[x]`.
 - File lain tetap `[ ]`. Cuplikan kode yang hanya ditinjau sebagian tidak dihitung sebagai file selesai.
 - File gambar/biner dicantumkan dalam tree, tetapi tidak bisa dinilai sebagai source code melalui pembacaan teks.
@@ -20,12 +20,15 @@
 
 ## Ringkasan untuk pengguna
 
-1. **Risiko keamanan yang paling penting:** Greenshot menyertakan ImageSharp 2.1.13. Parser BMP dan PNG pada versi ini termasuk dalam rentang versi yang terdampak advisory High yang diterbitkan pada 24 November 2026. Greenshot memiliki jalur decoder BMP/PNG ImageSharp sebagai fallback ketika decoder Windows WIC tidak berhasil. Dampak advisory adalah penggunaan memori berlebihan atau decoding macet, yang dapat membuat Greenshot hang/crash saat memproses file gambar tertentu. Ini bukan bukti pencurian data atau eksekusi kode.
-2. **Risiko privasi berbagi Box:** kode meminta shared link `access: "open"` secara default. Box mendefinisikan akses ini sebagai siapa pun yang memiliki URL dapat membuka file tanpa akun Box. Pengaturan ini tidak tersedia di halaman konfigurasi Box yang ditinjau.
-3. **Risiko kredensial kondisional:** URL Jira/Confluence kustom tidak dipaksa menggunakan HTTPS. Default konfigurasi memang HTTPS, tetapi URL HTTP yang dikonfigurasi pengguna akan menerima kredensial dan upload tanpa TLS.
-4. **Privasi lokal:** log Release menyimpan subject email dan nama pengguna Outlook pada level INFO; log Debug dapat menyimpan struktur nama notebook/page OneNote.
-5. **Pemeriksaan update:** server Greenshot dapat melihat alamat IP dan versi aplikasi. Tidak ditemukan pengiriman screenshot, clipboard, file pengguna, atau password pada fungsi pemeriksaan update.
-6. **Tidak ditemukan bukti terkonfirmasi pada jalur yang ditinjau** bahwa Greenshot mengunggah screenshot atau isi clipboard secara diam-diam saat startup/pemakaian normal. Integrasi AI default-nya nonaktif dan meminta persetujuan; ekspor metadata pribadi juga menampilkan pilihan pengguna.
+1. **Risiko keamanan paling penting:** Greenshot menyertakan ImageSharp 2.1.13. Parser BMP dan PNG pada versi ini termasuk dalam rentang versi terdampak advisory High yang diterbitkan pada 24 November 2026. Jalur decoder ImageSharp merupakan fallback ketika Windows WIC tidak berhasil membaca file; dampaknya dapat berupa penggunaan memori berlebihan atau decoding macet saat memproses file tertentu. Ini bukan bukti pencurian data atau eksekusi kode.
+2. **Risiko kehabisan memori tambahan:** file collage `.gscz` membatasi satu gambar hingga 512 MiB, tetapi tidak membatasi jumlah gambar atau total byte. File yang dirancang khusus dapat membuat proses kehabisan memori saat dibuka.
+3. **Risiko privasi berbagi Box:** kode meminta shared link `access: "open"` secara default. Siapa pun yang mendapat URL dapat membuka file, dan pengaturan ini tidak tersedia di halaman konfigurasi Box yang ditinjau.
+4. **Path sumber di collage:** arsip `.gscz` menyimpan path file asli gambar di `collage.json`; path absolut dapat mengungkap nama user/folder/proyek saat arsip dibagikan.
+5. **Risiko kredensial kondisional:** URL Jira/Confluence kustom tidak dipaksa menggunakan HTTPS. Default konfigurasi memang HTTPS, tetapi URL HTTP yang dikonfigurasi pengguna akan menerima kredensial dan upload tanpa TLS.
+6. **Metadata lain:** PDF dapat menyimpan judul dan filename capture; pemindaian QR otomatis aktif secara default dan menyimpan hasil decode secara lokal di capture details.
+7. **Privasi lokal:** log Release menyimpan subject email dan nama pengguna Outlook pada level INFO; log Debug dapat menyimpan struktur nama notebook/page OneNote.
+8. **Pemeriksaan update:** server Greenshot dapat melihat alamat IP dan versi aplikasi. Tidak ditemukan pengiriman screenshot, clipboard, file pengguna, atau password pada fungsi pemeriksaan update.
+9. **Tidak ditemukan bukti terkonfirmasi pada jalur yang ditinjau** bahwa Greenshot mengunggah screenshot atau isi clipboard secara diam-diam saat startup/pemakaian normal. Integrasi AI default-nya nonaktif dan meminta persetujuan; beberapa integrasi cloud tetap mengunggah ketika pengguna memilih destination terkait.
 
 ## Temuan yang berdampak pada pengguna
 
@@ -162,6 +165,72 @@ Akibatnya, subject email, nama akun MAPI, dan pada build Debug metadata struktur
 
 **Rekomendasi:** jangan tulis subject dan nama akun secara verbatim; redaksi metadata pribadi; jangan pernah log seluruh XML OneNote, cukup jumlah halaman atau status operasi. Pertimbangkan opsi diagnostik yang menjelaskan bahwa log dapat memuat metadata dokumen.
 
+## Temuan tambahan: Collage, QR, dan PDF
+
+### F-08 — File collage dapat menghabiskan memori ketika dibuka
+
+**Tingkat: Medium; denial-of-service lokal, dipicu saat pengguna membuka file `.gscz` yang dibuat khusus.**
+
+File:
+- `src/Greenshot.Plugin.Collage/Files/CollageFile.cs`
+- `src/Greenshot.Plugin.Collage/Rendering/CollageImages.cs`
+- `src/Greenshot.Plugin.Collage/CollagePlugin.cs`
+
+Bukti:
+- `CollageFile.MaxImageBytes` membatasi satu entry gambar hingga 512 MiB.
+- `ReadCollage` memproses seluruh daftar `document.Images` tanpa batas jumlah gambar atau total byte kumulatif.
+- `ReadLimited` menaruh isi setiap gambar ke `MemoryStream` lalu `ToArray()`.
+- `CollageImages.FromBytes` mendekode byte tersebut ke `BitmapSource` dan juga menyimpan byte aslinya pada `CollageImageData.Encoded`.
+- Seluruh hasil ditambahkan ke daftar gambar collage. Tidak ada batas total memori yang terlihat pada alur ini.
+
+Batas 512 MiB per gambar tidak mencegah arsip berisi banyak gambar yang masing-masing berada di bawah batas. Seluruh byte terkompresi/terdekode dapat tertahan bersama bitmap hasil decode, sehingga satu file collage yang disiapkan secara khusus dapat menghabiskan RAM dan membuat Greenshot atau Windows tidak responsif/crash.
+
+**Rekomendasi:** batasi ukuran JSON, jumlah gambar, total compressed/uncompressed bytes, dan jumlah total pixel yang akan didekode. Terapkan batas akumulatif sebelum mengalokasikan atau mendekode gambar.
+
+### F-09 — Arsip collage menyimpan path sumber file gambar
+
+**Tingkat: Low–Medium; kebocoran metadata lokal saat file collage dibagikan.**
+
+File:
+- `src/Greenshot.Plugin.Collage/Rendering/CollageImages.cs`
+- `src/Greenshot.Plugin.Collage/Files/CollageFile.cs`
+
+`CollageImages.FromFile(path)` menyimpan nilai path yang diterimanya di `CollageImageData.FilePath`. Saat menyimpan collage, `CollageFile.ToDocument` menulis nilai itu ke `ImageDocument.Source` pada `collage.json` di dalam arsip `.gscz`. Nilai tersebut disimpan tanpa pemotongan atau sanitasi yang terlihat. Ketika path masukan adalah path absolut (seperti path yang lazim diperoleh dari dialog file Windows), arsip dapat mengungkap nama folder pengguna, struktur direktori, atau nama proyek/pelanggan kepada penerima file collage.
+
+Ini bukan upload otomatis. Informasi tersebut ikut berada di file yang pengguna simpan atau bagikan.
+
+**Rekomendasi:** jangan menyimpan `FilePath` asli ke dalam arsip. Gunakan nama dasar saja atau hilangkan properti `Source` dari dokumen ekspor kecuali pengguna secara eksplisit memilih menyertakannya.
+
+### F-10 — QR scanner membaca isi QR pada capture secara default
+
+**Tingkat: Low; perilaku pemrosesan lokal dengan implikasi privasi.**
+
+File:
+- `src/Greenshot.Plugin.Zxing/IZxingConfiguration.cs`
+- `src/Greenshot.Plugin.Zxing/Processing/ZxingCaptureProcessor.cs`
+- `src/Greenshot.Plugin.Zxing/Recipes/ZxingStep.cs`
+- `src/Greenshot.Plugin.Zxing/Destinations/ZxingQrDestination.cs`
+
+`ScanOnCapture` memiliki default `true`. Processor membaca setiap capture di background untuk mendeteksi QR code, lalu menambahkan hasil decode ke `CaptureDetails.Features` sebagai fitur barcode. Hasilnya dapat ditampilkan sebagai hotspot/tooltip saat pengguna meninjau capture. QR dapat berisi data sensitif seperti kata sandi Wi-Fi, URL privat, kontak atau informasi pembayaran.
+
+Saya tidak menemukan pengiriman otomatis hasil scan ke internet dalam processor ini. Recipe step `BarcodeScan` menyimpan hasil di payload/variabel pipeline; salin ke clipboard default-nya false. Destination `QR Code Actions` menyalin teks hanya ketika pengguna memilih tindakan tersebut.
+
+**Rekomendasi:** jelaskan pemindaian otomatis secara jelas di pengaturan, pertimbangkan default off untuk pengguna yang mengutamakan privasi, dan pastikan teks QR tetap diperlakukan sebagai metadata pribadi saat ekspor/sharing.
+
+### F-11 — Metadata PDF menyertakan judul dan nama file capture
+
+**Tingkat: Low; metadata ikut tersimpan pada PDF yang pengguna ekspor.**
+
+File:
+- `src/Greenshot.Plugin.Pdf/PdfDocumentWriter.cs`
+- `src/Greenshot.Plugin.Pdf/Configuration/IPdfConfiguration.cs`
+
+`PdfDocumentWriter.CreateInfoDictionary` menambahkan `CaptureDetails.Title` sebagai `/Title` dan `CaptureDetails.Filename` sebagai `/Filename`, serta waktu capture dan nama Greenshot sebagai creator. Konfigurasi plugin PDF yang dibaca hanya mengatur ukuran halaman, margin dan scaling; tidak menyediakan opsi untuk menghapus field metadata tersebut.
+
+Akibatnya, PDF yang dibagikan dapat mengungkap nama jendela/aplikasi atau filename sumber pada properti dokumen. Ini adalah metadata lokal di berkas PDF, bukan pengiriman otomatis ke server.
+
+**Rekomendasi:** sediakan pilihan metadata PDF, default minimalkan metadata pribadi, atau minta persetujuan sebelum menyertakan judul dan filename capture.
+
 ## Perilaku yang diperiksa dan tidak saya kategorikan sebagai malicious
 
 - **Pemantauan Jira:** setelah pengguna berhasil login ke Jira, `JiraConnector` memasang `JiraMonitor` untuk mengamati perubahan judul semua jendela. Monitor hanya mengekstrak issue key yang cocok dengan proyek Jira yang dikonfigurasi dan meminta detail issue itu dari server Jira. Judul jendela lengkap tidak dikirim. Logout atau pemutusan konektor menghentikan monitor. Ini fitur integrasi yang relevan dengan privasi, bukan bukti spyware.
@@ -171,6 +240,10 @@ Akibatnya, subject email, nama akun MAPI, dan pada build Debug metadata struktur
 - **Katalog resep:** indeks ECDSA P-256/SHA-256 ditandatangani dengan public key yang dibundel; file recipe harus cocok dengan SHA-256 di indeks dan tetap memerlukan approval dialog. Katalog tidak melewati approval pengguna.
 - **Uploader khusus:** fitur beta-only. File `.sxcu` dibatasi 256 KB; host request harus tetap/tidak memiliki placeholder, HTTPS wajib kecuali loopback HTTP, metode dibatasi POST/PUT/PATCH, placeholder request hanya filename/base64, header diperiksa, dan upload memakai `HttpService.WithoutRedirects`. Kunci uploader dan deletion URL disimpan terenkripsi melalui proteksi Windows pengguna.
 - **Capture sources:** pembacaan penuh pada screen, active-window, clipboard dan live-screen sources hanya membuat payload lokal dari sumber yang diminta. Pengiriman terjadi pada destination/recipe, bukan source capture itu sendiri.
+- **QR scanner:** konfigurasi `ScanOnCapture` default true, sehingga capture dipindai lokal untuk QR code dan decoded text ditambahkan sebagai capture feature. Tidak ditemukan pengiriman otomatis hasil scan ke internet; penyalinan ke clipboard hanya melalui tindakan destination atau recipe yang dikonfigurasi.
+- **Collage:** arsip `.gscz` berisi gambar sumber dan metadata; field `Source` menyimpan path gambar asal. Saat membuka archive, kode hanya membaca entry yang disebut pada JSON dan tidak mengekstrak arbitrary paths ke luar ZIP. Meskipun demikian, batas 512 MiB hanya per gambar, bukan agregat.
+- **PDF:** writer menyimpan title, filename, capture date, dan creator dalam Info dictionary PDF. Ini dapat diperiksa melalui properties PDF setelah ekspor.
+- **Stamps:** fitur beta-only; library menyimpan image files dan `stamps.json` di folder lokal. Saat dibuka, SVG mematikan resolusi external images/elements/XML entities; tidak ada upload otomatis yang terlihat pada pengelolaan stamp.
 - **Box sharing:** pengguna memilih Box sebagai destination, tetapi bila shared link diaktifkan (nilai default), kode meminta akses `open`; halaman pengaturan yang diperiksa tidak menampilkan saklar untuk menonaktifkannya.
 - **Atlassian:** nilai URL server kustom berasal dari pengguna dan dapat berisi HTTP; default yang disediakan adalah HTTPS. Klien memakai no-redirect, tetapi tidak menolak HTTP.
 - **Office/Outlook:** plugin menggunakan COM lokal. Export Outlook membuat draft yang ditampilkan melalui `Display(false)`; source yang dibaca tidak memanggil `.Send()`. Tidak ada pengiriman email otomatis yang terlihat.
@@ -191,7 +264,7 @@ Cuplikan `src/Greenshot-Installer/includes/tasks-icons-reg.iss` yang diperiksa m
 
 - Belum ada bukti malicious code, spyware, keylogger, atau upload screenshot/clipboard diam-diam pada komponen yang ditinjau. Ini bukan jaminan untuk semua file karena sebagian besar tree belum dibaca.
 - Advisory ImageSharp yang dibahas berdampak pada ketersediaan (hang/crash/memori), bukan bukti pencurian kredensial, remote code execution, atau perubahan file pribadi.
-- Pemeriksaan masih bukan audit menyeluruh: ribuan file masih belum dibaca, termasuk implementasi plugin yang lain, format decoder, konfigurasi, dokumentasi, test, dan aset biner. File yang bertanda [x] saja yang isinya dibaca penuh atau dalam potongan lengkap yang berkesinambungan. OAuth, redirect, tautan Box, URL HTTP Atlassian dan logging dinilai secara statis; tidak ada PoC atau uji runtime yang dijalankan.
+- Pemeriksaan masih bukan audit menyeluruh: lebih dari 2.500 file masih belum dibaca, termasuk implementasi plugin yang lain, format decoder, konfigurasi, dokumentasi, test, dan aset biner. File yang bertanda [x] saja yang isinya dibaca penuh atau dalam potongan lengkap yang berkesinambungan. OAuth, redirect, tautan Box, URL HTTP Atlassian, logging, collage archive, dan metadata PDF dinilai secara statis; tidak ada PoC atau uji runtime yang dijalankan.
 - Tidak ada runtime test, fuzzing, atau pengujian file PoC yang dijalankan.
 
 ## Referensi
@@ -2191,12 +2264,12 @@ Checklist: `[x]` = isi lengkap file diambil dan ditinjau ulang pada sesi ini; `[
       - [x] `src/Greenshot.Plugin.Box/Views/BoxConfigurationView.xaml.cs` (1579 bytes)
   - `Greenshot.Plugin.Collage/`
     - [ ] `src/Greenshot.Plugin.Collage/CollageExport.cs` (8392 bytes)
-    - [ ] `src/Greenshot.Plugin.Collage/CollagePlugin.cs` (6056 bytes)
+    - [x] `src/Greenshot.Plugin.Collage/CollagePlugin.cs` (6056 bytes)
     - `Destinations/`
       - [ ] `src/Greenshot.Plugin.Collage/Destinations/CollageDestination.cs` (3222 bytes)
       - [ ] `src/Greenshot.Plugin.Collage/Destinations/CollageIconProvider.cs` (5565 bytes)
     - `Files/`
-      - [ ] `src/Greenshot.Plugin.Collage/Files/CollageFile.cs` (28415 bytes)
+      - [x] `src/Greenshot.Plugin.Collage/Files/CollageFile.cs` (28415 bytes)
       - [ ] `src/Greenshot.Plugin.Collage/Files/CollageFileOpener.cs` (1833 bytes)
     - [ ] `src/Greenshot.Plugin.Collage/Greenshot.Plugin.Collage.csproj` (1149 bytes)
     - [ ] `src/Greenshot.Plugin.Collage/ICollageConfiguration.cs` (6060 bytes)
@@ -2258,11 +2331,11 @@ Checklist: `[x]` = isi lengkap file diambil dan ditinjau ulang pada sesi ini; `[
       - [ ] `src/Greenshot.Plugin.Collage/Properties/AssemblyInfo.cs` (1297 bytes)
     - `Recipes/`
       - [ ] `src/Greenshot.Plugin.Collage/Recipes/CollageRecipes.cs` (2677 bytes)
-      - [ ] `src/Greenshot.Plugin.Collage/Recipes/CollageStep.cs` (2200 bytes)
+      - [x] `src/Greenshot.Plugin.Collage/Recipes/CollageStep.cs` (2200 bytes)
     - `Rendering/`
       - [ ] `src/Greenshot.Plugin.Collage/Rendering/CollageBorders.cs` (6199 bytes)
       - [ ] `src/Greenshot.Plugin.Collage/Rendering/CollageEffects.cs` (3692 bytes)
-      - [ ] `src/Greenshot.Plugin.Collage/Rendering/CollageImages.cs` (13580 bytes)
+      - [x] `src/Greenshot.Plugin.Collage/Rendering/CollageImages.cs` (13580 bytes)
       - [ ] `src/Greenshot.Plugin.Collage/Rendering/CollageRenderer.cs` (24606 bytes)
       - [ ] `src/Greenshot.Plugin.Collage/Rendering/CollageShapes.cs` (5341 bytes)
       - [ ] `src/Greenshot.Plugin.Collage/Rendering/CollageText.cs` (7420 bytes)
@@ -2623,7 +2696,7 @@ Checklist: `[x]` = isi lengkap file diambil dan ditinjau ulang pada sesi ini; `[
       - [ ] `src/Greenshot.Plugin.Office/Views/OfficeConfigurationView.xaml.cs` (5068 bytes)
   - `Greenshot.Plugin.Pdf/`
     - `Configuration/`
-      - [ ] `src/Greenshot.Plugin.Pdf/Configuration/IPdfConfiguration.cs` (2554 bytes)
+      - [x] `src/Greenshot.Plugin.Pdf/Configuration/IPdfConfiguration.cs` (2554 bytes)
       - [ ] `src/Greenshot.Plugin.Pdf/Configuration/PdfMeasurementUnits.cs` (1140 bytes)
       - [ ] `src/Greenshot.Plugin.Pdf/Configuration/PdfPageSizes.cs` (2855 bytes)
       - [ ] `src/Greenshot.Plugin.Pdf/Configuration/PdfScalingModes.cs` (1131 bytes)
@@ -2674,7 +2747,7 @@ Checklist: `[x]` = isi lengkap file diambil dan ditinjau ulang pada sesi ini; `[
       - [ ] `src/Greenshot.Plugin.Pdf/Languages/greenshot.pdf.vi-VN.ini` (680 bytes)
       - [ ] `src/Greenshot.Plugin.Pdf/Languages/greenshot.pdf.zh-CN.ini` (592 bytes)
       - [ ] `src/Greenshot.Plugin.Pdf/Languages/greenshot.pdf.zh-TW.ini` (598 bytes)
-    - [ ] `src/Greenshot.Plugin.Pdf/PdfDocumentWriter.cs` (21916 bytes)
+    - [x] `src/Greenshot.Plugin.Pdf/PdfDocumentWriter.cs` (21916 bytes)
     - [ ] `src/Greenshot.Plugin.Pdf/PdfPlugin.cs` (2544 bytes)
     - `Properties/`
       - [ ] `src/Greenshot.Plugin.Pdf/Properties/AssemblyInfo.cs` (1265 bytes)
@@ -2840,15 +2913,15 @@ Checklist: `[x]` = isi lengkap file diambil dan ditinjau ulang pada sesi ini; `[
     - `Languages/`
       - [ ] `src/Greenshot.Plugin.Stamps/Languages/greenshot.stamps.en-US.ini` (1455 bytes)
     - `Library/`
-      - [ ] `src/Greenshot.Plugin.Stamps/Library/DroppedImages.cs` (5073 bytes)
-      - [ ] `src/Greenshot.Plugin.Stamps/Library/Stamp.cs` (3465 bytes)
-      - [ ] `src/Greenshot.Plugin.Stamps/Library/StampImages.cs` (7657 bytes)
-      - [ ] `src/Greenshot.Plugin.Stamps/Library/StampLibrary.cs` (17098 bytes)
-      - [ ] `src/Greenshot.Plugin.Stamps/Library/StampProvider.cs` (2403 bytes)
+      - [x] `src/Greenshot.Plugin.Stamps/Library/DroppedImages.cs` (5073 bytes)
+      - [x] `src/Greenshot.Plugin.Stamps/Library/Stamp.cs` (3465 bytes)
+      - [x] `src/Greenshot.Plugin.Stamps/Library/StampImages.cs` (7657 bytes)
+      - [x] `src/Greenshot.Plugin.Stamps/Library/StampLibrary.cs` (17098 bytes)
+      - [x] `src/Greenshot.Plugin.Stamps/Library/StampProvider.cs` (2403 bytes)
     - `Properties/`
       - [ ] `src/Greenshot.Plugin.Stamps/Properties/AssemblyInfo.cs` (1306 bytes)
     - [ ] `src/Greenshot.Plugin.Stamps/StampsPanel.cs` (2546 bytes)
-    - [ ] `src/Greenshot.Plugin.Stamps/StampsPlugin.cs` (4993 bytes)
+    - [x] `src/Greenshot.Plugin.Stamps/StampsPlugin.cs` (4993 bytes)
     - `ViewModels/`
       - [ ] `src/Greenshot.Plugin.Stamps/ViewModels/StampsViewModel.cs` (28871 bytes)
       - [ ] `src/Greenshot.Plugin.Stamps/ViewModels/StampViewModel.cs` (5329 bytes)
@@ -2861,13 +2934,13 @@ Checklist: `[x]` = isi lengkap file diambil dan ditinjau ulang pada sesi ini; `[
     - [ ] `src/Greenshot.Plugin.Zxing/BarcodePanel.cs` (2179 bytes)
     - [ ] `src/Greenshot.Plugin.Zxing/BarcodeSection.cs` (2162 bytes)
     - `Destinations/`
-      - [ ] `src/Greenshot.Plugin.Zxing/Destinations/ZxingQrDestination.cs` (10233 bytes)
+      - [x] `src/Greenshot.Plugin.Zxing/Destinations/ZxingQrDestination.cs` (10233 bytes)
     - `Drawing/`
       - [ ] `src/Greenshot.Plugin.Zxing/Drawing/BarcodeChangeMemento.cs` (2821 bytes)
       - [ ] `src/Greenshot.Plugin.Zxing/Drawing/BarcodeContainer.cs` (8643 bytes)
       - [ ] `src/Greenshot.Plugin.Zxing/Drawing/ZxingModel.cs` (9250 bytes)
     - [ ] `src/Greenshot.Plugin.Zxing/Greenshot.Plugin.Zxing.csproj` (1114 bytes)
-    - [ ] `src/Greenshot.Plugin.Zxing/IZxingConfiguration.cs` (1351 bytes)
+    - [x] `src/Greenshot.Plugin.Zxing/IZxingConfiguration.cs` (1351 bytes)
     - [ ] `src/Greenshot.Plugin.Zxing/IZxingLanguage.cs` (9718 bytes)
     - `Languages/`
       - [ ] `src/Greenshot.Plugin.Zxing/Languages/greenshot.zxing.ar-SY.ini` (3066 bytes)
@@ -2912,12 +2985,12 @@ Checklist: `[x]` = isi lengkap file diambil dan ditinjau ulang pada sesi ini; `[
       - [ ] `src/Greenshot.Plugin.Zxing/Languages/greenshot.zxing.zh-TW.ini` (2233 bytes)
     - `Processing/`
       - [ ] `src/Greenshot.Plugin.Zxing/Processing/BarcodeLayout.cs` (2803 bytes)
-      - [ ] `src/Greenshot.Plugin.Zxing/Processing/DetectedBarcode.cs` (1636 bytes)
-      - [ ] `src/Greenshot.Plugin.Zxing/Processing/ZxingBarcodeGenerator.cs` (17402 bytes)
-      - [ ] `src/Greenshot.Plugin.Zxing/Processing/ZxingCaptureProcessor.cs` (6853 bytes)
+      - [x] `src/Greenshot.Plugin.Zxing/Processing/DetectedBarcode.cs` (1636 bytes)
+      - [x] `src/Greenshot.Plugin.Zxing/Processing/ZxingBarcodeGenerator.cs` (17402 bytes)
+      - [x] `src/Greenshot.Plugin.Zxing/Processing/ZxingCaptureProcessor.cs` (6853 bytes)
       - [ ] `src/Greenshot.Plugin.Zxing/Processing/ZxingHotspotTransformer.cs` (3152 bytes)
     - `Recipes/`
-      - [ ] `src/Greenshot.Plugin.Zxing/Recipes/ZxingStep.cs` (7377 bytes)
+      - [x] `src/Greenshot.Plugin.Zxing/Recipes/ZxingStep.cs` (7377 bytes)
     - `ViewModels/`
       - [ ] `src/Greenshot.Plugin.Zxing/ViewModels/BarcodeEditorViewModel.cs` (14395 bytes)
       - [ ] `src/Greenshot.Plugin.Zxing/ViewModels/BarcodePanelViewModel.cs` (4034 bytes)
