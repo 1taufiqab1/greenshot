@@ -883,17 +883,17 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Base/Wpf/WindowsAccent.cs`
       - [ ] `src/Greenshot.Base/Wpf/WindowsTextScale.cs`
   - 📁 `src/Greenshot.BrowserExtension/`
-    - [ ] `src/Greenshot.BrowserExtension/background.js`
+    - [x] `src/Greenshot.BrowserExtension/background.js`
     - 📁 `src/Greenshot.BrowserExtension/icons/`
       - [ ] `src/Greenshot.BrowserExtension/icons/g.svg`
       - [ ] `src/Greenshot.BrowserExtension/icons/icon-128.png`
       - [ ] `src/Greenshot.BrowserExtension/icons/icon-16.png`
       - [ ] `src/Greenshot.BrowserExtension/icons/icon-32.png`
       - [ ] `src/Greenshot.BrowserExtension/icons/icon-48.png`
-    - [ ] `src/Greenshot.BrowserExtension/manifest.json`
+    - [x] `src/Greenshot.BrowserExtension/manifest.json`
     - 📁 `src/Greenshot.BrowserExtension/options/`
-      - [ ] `src/Greenshot.BrowserExtension/options/options.html`
-      - [ ] `src/Greenshot.BrowserExtension/options/options.js`
+      - [x] `src/Greenshot.BrowserExtension/options/options.html`
+      - [x] `src/Greenshot.BrowserExtension/options/options.js`
     - 📁 `src/Greenshot.BrowserExtension/popup/`
       - [ ] `src/Greenshot.BrowserExtension/popup/popup.css`
       - [ ] `src/Greenshot.BrowserExtension/popup/popup.html`
@@ -2679,17 +2679,17 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot/icons/zoom.png`
     - 📁 `src/Greenshot/Ipc/`
       - 📁 `src/Greenshot/Ipc/BrowserExtension/`
-        - [ ] `src/Greenshot/Ipc/BrowserExtension/BrowserContextTracker.cs`
-        - [ ] `src/Greenshot/Ipc/BrowserExtension/BrowserExtensionIpcExtension.cs`
+        - [x] `src/Greenshot/Ipc/BrowserExtension/BrowserContextTracker.cs`
+        - [x] `src/Greenshot/Ipc/BrowserExtension/BrowserExtensionIpcExtension.cs`
         - [ ] `src/Greenshot/Ipc/BrowserExtension/BrowserExtensionRecipes.cs`
-        - [ ] `src/Greenshot/Ipc/BrowserExtension/ExtensionOriginPolicy.cs`
+        - [x] `src/Greenshot/Ipc/BrowserExtension/ExtensionOriginPolicy.cs`
         - [ ] `src/Greenshot/Ipc/BrowserExtension/ImportCaptureDecoder.cs`
       - 📁 `src/Greenshot/Ipc/Cli/`
         - [ ] `src/Greenshot/Ipc/Cli/CliCommandParser.cs`
         - [ ] `src/Greenshot/Ipc/Cli/CliTextRenderer.cs`
         - [ ] `src/Greenshot/Ipc/Cli/CommandlineArgumentBinder.cs`
       - [ ] `src/Greenshot/Ipc/IIpcCommandExtension.cs`
-      - [ ] `src/Greenshot/Ipc/IpcClientVerifier.cs`
+      - [x] `src/Greenshot/Ipc/IpcClientVerifier.cs`
       - [ ] `src/Greenshot/Ipc/IpcEnvelope.cs`
       - [ ] `src/Greenshot/Ipc/IpcParsedCommand.cs`
       - [ ] `src/Greenshot/Ipc/IpcRequestContext.cs`
@@ -2697,7 +2697,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot/Ipc/NamedPipeClient.cs`
       - [ ] `src/Greenshot/Ipc/NamedPipeEndpoint.cs`
       - [ ] `src/Greenshot/Ipc/NamedPipeServer.cs`
-      - [ ] `src/Greenshot/Ipc/PipeClientProcess.cs`
+      - [x] `src/Greenshot/Ipc/PipeClientProcess.cs`
     - 📁 `src/Greenshot/Languages/`
       - [ ] `src/Greenshot/Languages/greenshot.ar-SY.ini`
       - [ ] `src/Greenshot/Languages/greenshot.ca-CA.ini`
@@ -2810,7 +2810,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
         - [ ] `src/Greenshot/Languages/website/language-website-zh-TW.xml`
     - [ ] `src/Greenshot/log4net-debug.xml`
     - [ ] `src/Greenshot/log4net-portable.xml`
-    - [ ] `src/Greenshot/log4net-release.xml`
+    - [x] `src/Greenshot/log4net-release.xml`
     - [ ] `src/Greenshot/log4net-zip.xml`
     - 📁 `src/Greenshot/Native/`
       - [ ] `src/Greenshot/Native/DataTransferManagerHelper.cs`
@@ -3096,6 +3096,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
 - AI tools/MCP mati secara default dan meminta persetujuan program klien. Custom uploader hanya aktif untuk beta tester, file uploader luar harus diimpor/disetujui, server harus HTTPS (kecuali localhost), dan request memakai service tanpa redirect.
 - Pemeriksaan update periodik adalah GET feed versi; tidak ditemukan mekanisme unduh/pasang update secara diam-diam pada `UpdateService`. Interval default 14 hari dan nilai 0 menonaktifkan pemeriksaan.
 - Image search adalah fitur beta yang memerlukan pemilihan destination dan konfirmasi awal dengan preview; Yandex menyimpan gambar yang dikirim pada alamat publik, sebagaimana dijelaskan di prompt fitur.
+- Bila Companion browser extension dipasang, izin `tabs` dan `<all_urls>` dipakai; `track_tab_urls` aktif secara default dan mengirim URL/judul tab aktif ke Greenshot lokal setiap ada perubahan tab. Ini tidak dikirim langsung ke server eksternal pada kode ekstensi yang diperiksa. Pengaturan itu bisa dimatikan pada opsi ekstensi. Dalam konfigurasi log rilis, level default `INFO`, sehingga log `DEBUG` dari tracker tidak dicatat.
 
 | `src/Greenshot.Base/Core/Export/DestinationExporter.cs` | `b7088feba02160066e881e575200ebc85a2234de` | 113 | 5808 | "" (baris terakhir kosong) |
 | `src/Greenshot.Base/Core/Export/ExportResultHandler.cs` | `896acdac80a8858b694b32e37a2a94c1ad8d1b6d` | 112 | 4575 | "" (baris terakhir kosong) |
@@ -3125,6 +3126,17 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
 | `src/Greenshot/Destinations/FileWithDialogDestination.cs` | `18a92c7fafb8574064253c421f52bacda94f952f` | 50 | 2166 | "" (baris terakhir kosong) |
 | `src/Greenshot.Base/Expressions/OutputTemplates.cs` | `ea2e87a3c6aad978b460f429806e12ce66d96373` | 204 | 9243 | "" (baris terakhir kosong) |
 | `src/Greenshot.Base/Core/Enums/FileExistsAction.cs` | `a66c14a5d9b0512eaf35599b0dae2749825e3d31` | 43 | 1532 | "" (baris terakhir kosong) |
+
+| `src/Greenshot/Ipc/IpcClientVerifier.cs` | `3bc6a7a9ff59bac965171680c88a4dba5b2c2bad` | 82 | 3946 | "" (baris terakhir kosong) |
+| `src/Greenshot/Ipc/PipeClientProcess.cs` | `87d3b6a3ffe54474bcbe79f34f2edc8490349d4e` | 93 | 3601 | "" (baris terakhir kosong) |
+| `src/Greenshot/Ipc/BrowserExtension/ExtensionOriginPolicy.cs` | `8fbeb9efd27f9b77f85ff97f570a3618cfca8446` | 164 | 6689 | "" (baris terakhir kosong) |
+| `src/Greenshot/Ipc/BrowserExtension/BrowserExtensionIpcExtension.cs` | `4ba4c90dde61f62b90b3e0ce06685b77c00d56bd` | 221 | 8665 | "" (baris terakhir kosong) |
+| `src/Greenshot.BrowserExtension/background.js` | `fe608d7c1edfb4700fc12ec59032f1195763259f` | 299 | 7672 | "" (baris terakhir kosong) |
+| `src/Greenshot.BrowserExtension/manifest.json` | `34fdc7d7d780e5af9b13edb1228c0247a9902607` | 42 | 902 | "" (baris terakhir kosong) |
+| `src/Greenshot.BrowserExtension/options/options.js` | `535cf426fb1d74a10fec06dfe5a3126eaab1d34f` | 38 | 1148 | "" (baris terakhir kosong) |
+| `src/Greenshot.BrowserExtension/options/options.html` | `2e00b96a380499ee53dfb4ac3a12abece0d984f6` | 133 | 3082 | "" (baris terakhir kosong) |
+| `src/Greenshot/Ipc/BrowserExtension/BrowserContextTracker.cs` | `e6e8cde9c815fdcb1f526af165e45952f50f990d` | 159 | 5583 | "" (baris terakhir kosong) |
+| `src/Greenshot/log4net-release.xml` | `17f1beb4fa6e2f6fdba0435e0051adcba03d63fa` | 28 | 1036 | `</configuration>` |
 
 ## File yang belum dapat dicentang
 
