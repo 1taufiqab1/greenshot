@@ -99,7 +99,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
     - [ ] `docs/vNext/live-capture-for-plugins.md`
     - [ ] `docs/vNext/mcp-server.md`
     - [ ] `docs/vNext/notifications.md`
-    - [ ] `docs/vNext/plugin-loading.md`
+    - [x] `docs/vNext/plugin-loading.md`
     - [ ] `docs/vNext/plugins-and-destinations.md`
     - [ ] `docs/vNext/policies.md`
     - [ ] `docs/vNext/policy-templates-readme.txt`
@@ -3191,6 +3191,8 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
 
 | `docs/vNext/autostart.md` | `0c292fea7cad74bcd8554dcb9042a7534afecdee` | 277 | 16941 | "" (baris terakhir kosong) |
 | `src/Greenshot/Plugins/PluginHelper.cs` | `67d1b994ff755c3dd1a3191ad78833e0313a4ebe` | 512 | 23020 | "" (baris terakhir kosong) |
+
+| `docs/vNext/plugin-loading.md` | `515792768bac57c2a5e37b6b66d342f8a59f47e0` | 99 | 6493 | "" (baris terakhir kosong) |
 
 ## File yang belum dapat dicentang
 
