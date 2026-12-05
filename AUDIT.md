@@ -92,7 +92,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
     - [ ] `docs/vNext/hiding-text.md`
     - [ ] `docs/vNext/http.md`
     - [ ] `docs/vNext/image-formats.md`
-    - [ ] `docs/vNext/image-search.md`
+    - [x] `docs/vNext/image-search.md`
     - 📁 `docs/vNext/images/`
       - [ ] `docs/vNext/images/blur-noise-comparison.png`
     - [ ] `docs/vNext/insert-providers.md`
@@ -100,7 +100,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
     - [ ] `docs/vNext/mcp-server.md`
     - [ ] `docs/vNext/notifications.md`
     - [x] `docs/vNext/plugin-loading.md`
-    - [ ] `docs/vNext/plugins-and-destinations.md`
+    - [x] `docs/vNext/plugins-and-destinations.md`
     - [ ] `docs/vNext/policies.md`
     - [ ] `docs/vNext/policy-templates-readme.txt`
     - [ ] `docs/vNext/README.md`
@@ -3193,6 +3193,9 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
 | `src/Greenshot/Plugins/PluginHelper.cs` | `67d1b994ff755c3dd1a3191ad78833e0313a4ebe` | 512 | 23020 | "" (baris terakhir kosong) |
 
 | `docs/vNext/plugin-loading.md` | `515792768bac57c2a5e37b6b66d342f8a59f47e0` | 99 | 6493 | "" (baris terakhir kosong) |
+
+| `docs/vNext/plugins-and-destinations.md` | `fccc505caf367104afae581dd77d6295d94d1e5c` | 89 | 6799 | "" (baris terakhir kosong) |
+| `docs/vNext/image-search.md` | `d74fa983c92f3e19c101bb00723a597cd1893979` | 29 | 1920 | "" (baris terakhir kosong) |
 
 ## File yang belum dapat dicentang
 
