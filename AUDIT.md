@@ -159,7 +159,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
   - 📁 `src/Greenshot/`
   - 📁 `src/Greenshot-Installer/`
     - 📁 `src/Greenshot-Installer/additional_files/`
-      - [ ] `src/Greenshot-Installer/additional_files/autostart.inf`
+      - [x] `src/Greenshot-Installer/additional_files/autostart.inf`
       - [ ] `src/Greenshot-Installer/additional_files/gpl-3.0.rtf`
       - [ ] `src/Greenshot-Installer/additional_files/installer.txt`
       - [ ] `src/Greenshot-Installer/additional_files/license.txt`
@@ -169,10 +169,10 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
     - [ ] `src/Greenshot-Installer/Greenshot-Installer.csproj`
     - 📁 `src/Greenshot-Installer/includes/`
       - [ ] `src/Greenshot-Installer/includes/browser-extension.iss`
-      - [ ] `src/Greenshot-Installer/includes/cleanup.iss`
-      - [ ] `src/Greenshot-Installer/includes/code.iss`
-      - [ ] `src/Greenshot-Installer/includes/core-files.iss`
-      - [ ] `src/Greenshot-Installer/includes/defines.iss`
+      - [x] `src/Greenshot-Installer/includes/cleanup.iss`
+      - [x] `src/Greenshot-Installer/includes/code.iss`
+      - [x] `src/Greenshot-Installer/includes/core-files.iss`
+      - [x] `src/Greenshot-Installer/includes/defines.iss`
       - [ ] `src/Greenshot-Installer/includes/languages.iss`
       - 📁 `src/Greenshot-Installer/includes/plugins/`
         - [ ] `src/Greenshot-Installer/includes/plugins/all-plugins.iss`
@@ -189,10 +189,10 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
         - [ ] `src/Greenshot-Installer/includes/plugins/recipeeditor.iss`
         - [ ] `src/Greenshot-Installer/includes/plugins/stamps.iss`
         - [ ] `src/Greenshot-Installer/includes/plugins/zxing.iss`
-      - [ ] `src/Greenshot-Installer/includes/setup-header.iss`
+      - [x] `src/Greenshot-Installer/includes/setup-header.iss`
       - [ ] `src/Greenshot-Installer/includes/tasks-icons-reg.iss`
-      - [ ] `src/Greenshot-Installer/includes/types.iss`
-      - [ ] `src/Greenshot-Installer/includes/url-protocol.iss`
+      - [x] `src/Greenshot-Installer/includes/types.iss`
+      - [x] `src/Greenshot-Installer/includes/url-protocol.iss`
     - [ ] `src/Greenshot-Installer/installer-large.bmp`
     - [ ] `src/Greenshot-Installer/installer-small.bmp`
     - 📁 `src/Greenshot-Installer/Languages/`
@@ -278,8 +278,8 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot-Installer/scripts/lcid.iss`
       - [ ] `src/Greenshot-Installer/scripts/prune-plugin-files.ps1`
       - [ ] `src/Greenshot-Installer/scripts/sign-files.ps1`
-    - [ ] `src/Greenshot-Installer/setup-light.iss`
-    - [ ] `src/Greenshot-Installer/setup.iss`
+    - [x] `src/Greenshot-Installer/setup-light.iss`
+    - [x] `src/Greenshot-Installer/setup.iss`
   - 📁 `src/greenshot-proxy/`
     - [x] `src/greenshot-proxy/common.h`
     - [x] `src/greenshot-proxy/crt_helpers.c`
@@ -3156,7 +3156,19 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
 | `src/greenshot-proxy/rt.h` | `73d5fca9022ffbd3c044f2932f6a2fc54eda2267` | 43 | 1778 | "" (baris terakhir kosong) |
 | `src/greenshot-proxy/crt_helpers.c` | `f3f609df51ef59468ec999ddab19fe4833d90188` | 49 | 1447 | "" (baris terakhir kosong) |
 
+| `src/Greenshot-Installer/setup.iss` | `0370b9a675b336085f4d2577f15fb8a5742a792f` | 17 | 579 | "" (baris terakhir kosong) |
+| `src/Greenshot-Installer/includes/setup-header.iss` | `dd981852bf5dedc51b87ea0fa465cf55c9a6c685` | 64 | 2814 | "" (baris terakhir kosong) |
+| `src/Greenshot-Installer/includes/cleanup.iss` | `cfdcacb5a028822bff8ea93ef6b636aeeb70535e` | 107 | 6637 | "" (baris terakhir kosong) |
+| `src/Greenshot-Installer/includes/code.iss` | `46aa5924cf4666cb99852d160135046f4f9105a6` | 404 | 15695 | "" (baris terakhir kosong) |
+| `src/Greenshot-Installer/additional_files/autostart.inf` | `f3be263ac716acd171fb8a2d00092c5906798090` | 12 | 608 | "" (baris terakhir kosong) |
+| `src/Greenshot-Installer/includes/url-protocol.iss` | `7a6b28a2de487fc4177cc854924b627dee090278` | 12 | 1150 | "" (baris terakhir kosong) |
+| `src/Greenshot-Installer/includes/core-files.iss` | `5e64dcea53c65476530cba7d1e8701db51aa5b66` | 78 | 8252 | "" (baris terakhir kosong) |
+| `src/Greenshot-Installer/setup-light.iss` | `7833afe6f1af5df3e5661773c49426e5763a0464` | 18 | 829 | "" (baris terakhir kosong) |
+| `src/Greenshot-Installer/includes/types.iss` | `d1f5209de4eb7e3c8f24470657946edc34834dc2` | 6 | 224 | "" (baris terakhir kosong) |
+| `src/Greenshot-Installer/includes/defines.iss` | `5e31bb0084c76bceb646c788c3eb37a5111edbbc` | 25 | 911 | "" (baris terakhir kosong) |
+
 ## File yang belum dapat dicentang
 
 - `src/Greenshot/Recipes/RecipeManager.cs`: satu kali pengambilan utuh menghasilkan output terpotong di tengah file. File ini sengaja tetap `[ ]`; tidak dihitung sebagai pembacaan lengkap.
 - `src/Greenshot/Recipes/RecipeManager.RecipeFiles.cs`: satu kali pengambilan utuh menghasilkan output terpotong di tengah file. File ini sengaja tetap `[ ]`; tidak dihitung sebagai pembacaan lengkap.
+- `src/Greenshot-Installer/includes/tasks-icons-reg.iss`: pengambilan utuh tersedia, tetapi keluaran konten terpotong. File ini sengaja tetap `[ ]`.
