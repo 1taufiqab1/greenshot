@@ -2,8 +2,8 @@
 
 - Repository: https://github.com/1taufiqab1/greenshot
 - Branch: main
-- Commit yang diaudit: 33ca2fe4fbcca9678d1f1dc287b97fe0d12c760d
-- Root tree SHA: 8d20263e003aa309b2bc91083e687435953c6f32
+- Commit yang diaudit: f6d340bee74e69998a9e2f62a971671ad6b9bef3
+- Root tree SHA: 5f142c19cd7d94c7fc895b6ea4345e8a9eb901a0
 - Tree entries: 3033 (321 direktori, 2712 file)
 - Total ukuran blob terdaftar: 28582298 byte
 
@@ -14,7 +14,7 @@
 - Jika keluaran tampilan terpotong, isi tetap diambil utuh tanpa rentang baris dan dicetak ulang berurutan menurut rentang karakter dari awal sampai akhir; pada setiap pengambilan ulang SHA harus tetap cocok. File baru dicentang setelah seluruh rentang terlihat di konteks, tanpa bagian terlewat.
 - File biner tidak dianggap terbaca penuh hanya dari nama, metadata, atau pointer; file tersebut tetap tidak dicentang sampai konten dapat diperiksa dengan utuh.
 - Tidak ada file yang dianggap aman hanya karena belum ditemukan dalam pemeriksaan.
-- Status pada snapshot ini: 210 dari 2.712 file tercatat selesai dibaca; 2.502 file tetap belum dicentang. `AUDIT.md` sendiri tetap belum dicentang karena blob final setelah pembaruan ini belum dibaca ulang penuh.
+- Status pada snapshot ini: 213 dari 2.712 file tercatat selesai dibaca; 2.499 file tetap belum dicentang. `AUDIT.md` sendiri tetap belum dicentang karena blob final setelah pembaruan ini belum dibaca ulang penuh.
 
 ## File tree lengkap
 
@@ -2152,7 +2152,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
     - 📁 `src/Greenshot.Plugin.CustomUploader/Properties/`
       - [ ] `src/Greenshot.Plugin.CustomUploader/Properties/AssemblyInfo.cs`
     - 📁 `src/Greenshot.Plugin.CustomUploader/Recipes/`
-      - [ ] `src/Greenshot.Plugin.CustomUploader/Recipes/CustomUploaderStep.cs`
+      - [x] `src/Greenshot.Plugin.CustomUploader/Recipes/CustomUploaderStep.cs`
     - [ ] `src/Greenshot.Plugin.CustomUploader/ServiceIcon.cs`
     - 📁 `src/Greenshot.Plugin.CustomUploader/Sxcu/`
       - [ ] `src/Greenshot.Plugin.CustomUploader/Sxcu/PlaceholderSyntax.cs`
@@ -2163,10 +2163,10 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Plugin.CustomUploader/Sxcu/UploaderResponse.cs`
     - [x] `src/Greenshot.Plugin.CustomUploader/UploaderStore.cs`
     - 📁 `src/Greenshot.Plugin.CustomUploader/ViewModels/`
-      - [ ] `src/Greenshot.Plugin.CustomUploader/ViewModels/CustomUploaderSettingsViewModel.cs`
+      - [x] `src/Greenshot.Plugin.CustomUploader/ViewModels/CustomUploaderSettingsViewModel.cs`
     - 📁 `src/Greenshot.Plugin.CustomUploader/Views/`
       - [ ] `src/Greenshot.Plugin.CustomUploader/Views/CustomUploaderSettingsView.xaml`
-      - [ ] `src/Greenshot.Plugin.CustomUploader/Views/CustomUploaderSettingsView.xaml.cs`
+      - [x] `src/Greenshot.Plugin.CustomUploader/Views/CustomUploaderSettingsView.xaml.cs`
       - [ ] `src/Greenshot.Plugin.CustomUploader/Views/UploaderValuesWindow.xaml`
       - [ ] `src/Greenshot.Plugin.CustomUploader/Views/UploaderValuesWindow.xaml.cs`
   - 📁 `src/Greenshot.Plugin.Dropbox/`
@@ -3375,6 +3375,21 @@ File ini diambil utuh menggunakan satu `fetch_file` tanpa rentang baris. Blob SH
 | `src/Greenshot/Recipes/Views/DynamicDestinationWindow.xaml.cs` | `a37146c3f03222a1e78d52d80f7370b2b3f42bb8` | 703 | 29302 | "" (baris terakhir kosong) |
 
 Catatan: jendela tujuan ekspor menampilkan destination yang tersedia dan menutup tanpa pilihan bila waktu habis. Dalam kondisi itu `SelectedDestination` tetap `null`; tidak ada destination fallback yang dijalankan.
+
+## Pembacaan penuh tambahan keempat pada snapshot f6d340bee74e69998a9e2f62a971671ad6b9bef3
+
+Tiga file berikut belum tercatat selesai pada audit sebelumnya. Masing-masing diambil melalui satu fetch_file tanpa rentang baris, SHA hasil fetch cocok dengan blob Git tree, dan isi keseluruhan dikeluarkan ke konteks tanpa bagian terlewat.
+
+| File | Blob SHA | Baris | Karakter | Kutipan baris terakhir |
+|---|---|---:|---:|---|
+| `src/Greenshot.Plugin.CustomUploader/Recipes/CustomUploaderStep.cs` | `3dbc4d74b614c674780a0c2ae70fd3eb9597a11f` | 149 | 7012 | "" (baris terakhir kosong) |
+| `src/Greenshot.Plugin.CustomUploader/Views/CustomUploaderSettingsView.xaml.cs` | `c9d2c842d4521c57727a025b8121fba75ff995a8` | 202 | 8994 | "" (baris terakhir kosong) |
+| `src/Greenshot.Plugin.CustomUploader/ViewModels/CustomUploaderSettingsViewModel.cs` | `500cbfb44dfc2b6fd71add2be793d2776bab6c1a` | 478 | 18511 | "" (baris terakhir kosong) |
+
+Catatan hasil pemeriksaan:
+- Halaman pengaturan Custom Uploader mengimpor file secara manual, meminta pengguna melihat server tujuan dan konfirmasi, dan meminta konfirmasi lagi untuk uploader yang ditambahkan/diubah di luar Greenshot. Penghapusan uploader dan pelupaan riwayat upload juga dilakukan lewat UI.
+- Upload capture tidak dipicu oleh halaman pengaturan; jalur eksekusi terdapat pada recipe step/destination dan harus mengikuti otorisasi recipe. Untuk uploader tanpa tautan hapus, proses import menawarkan pengingat dengan preview sebelum setiap upload, tetapi pengguna dapat memilih import tanpa pengingat.
+
 ## File yang belum dapat dicentang
 
 - `AUDIT.md`: versi sebelum pembaruan pertama pada sesi ini (SHA `8e78d6e46c3ab48276e0914750a2801754f195e0`) telah dibaca penuh: 3.311 baris dan 236.340 karakter. Versi yang lebih baru ditulis oleh audit ini tetapi tidak dibaca ulang penuh sampai karakter terakhir; karena itu checklist `AUDIT.md` tetap `[ ]`.
