@@ -14,7 +14,7 @@
 - Jika keluaran tampilan terpotong, isi tetap diambil utuh tanpa rentang baris dan dicetak ulang berurutan menurut rentang karakter dari awal sampai akhir; pada setiap pengambilan ulang SHA harus tetap cocok. File baru dicentang setelah seluruh rentang terlihat di konteks, tanpa bagian terlewat.
 - File biner tidak dianggap terbaca penuh hanya dari nama, metadata, atau pointer; file tersebut tetap tidak dicentang sampai konten dapat diperiksa dengan utuh.
 - Tidak ada file yang dianggap aman hanya karena belum ditemukan dalam pemeriksaan.
-- Status pada snapshot ini: 201 dari 2.712 file tercatat selesai dibaca; 2.511 file tetap belum dicentang. `AUDIT.md` sendiri tetap belum dicentang karena blob final setelah pembaruan ini belum dibaca ulang penuh.
+- Status pada snapshot ini: 207 dari 2.712 file tercatat selesai dibaca; 2.505 file tetap belum dicentang. `AUDIT.md` sendiri tetap belum dicentang karena blob final setelah pembaruan ini belum dibaca ulang penuh.
 
 ## File tree lengkap
 
@@ -161,7 +161,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
   - [ ] `src/global.json`
   - 📁 `src/Greenshot/`
     - 📁 `src/Greenshot/Ai/`
-      - [ ] `src/Greenshot/Ai/AiRecipeIpcHandler.cs`
+      - [x] `src/Greenshot/Ai/AiRecipeIpcHandler.cs`
       - [x] `src/Greenshot/Ai/AiToolAccess.cs`
       - [x] `src/Greenshot/Ai/AiToolCaller.cs`
       - [x] `src/Greenshot/Ai/AiToolCapture.cs`
@@ -585,14 +585,14 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - 📁 `src/Greenshot/Recipes/Pipeline/`
         - [x] `src/Greenshot/Recipes/Pipeline/CaptureFlowRunner.cs`
         - [x] `src/Greenshot/Recipes/Pipeline/CapturePipeline.cs`
-        - [ ] `src/Greenshot/Recipes/Pipeline/DagExecutionEngine.cs`
+        - [x] `src/Greenshot/Recipes/Pipeline/DagExecutionEngine.cs`
         - [x] `src/Greenshot/Recipes/Pipeline/DestinationDispatcher.cs`
         - [ ] `src/Greenshot/Recipes/Pipeline/ExportNotification.cs`
         - [ ] `src/Greenshot/Recipes/Pipeline/IDestinationDispatcher.cs`
-      - [ ] `src/Greenshot/Recipes/RecipeDescriber.cs`
+      - [x] `src/Greenshot/Recipes/RecipeDescriber.cs`
       - [ ] `src/Greenshot/Recipes/RecipeHotkey.cs`
       - [x] `src/Greenshot/Recipes/RecipeManager.cs`
-      - [ ] `src/Greenshot/Recipes/RecipeManager.ExtensionFiles.cs`
+      - [x] `src/Greenshot/Recipes/RecipeManager.ExtensionFiles.cs`
       - [ ] `src/Greenshot/Recipes/RecipeManager.Light.cs`
       - [x] `src/Greenshot/Recipes/RecipeManager.RecipeFiles.cs`
       - 📁 `src/Greenshot/Recipes/Steps/`
@@ -1325,7 +1325,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
         - [ ] `src/Greenshot.Base/Recipes/Pipeline/IEvaluatesOwnParameters.cs`
         - [ ] `src/Greenshot.Base/Recipes/Pipeline/IInteractiveCaptureSelector.cs`
         - [ ] `src/Greenshot.Base/Recipes/Pipeline/IRecipeStepProvider.cs`
-        - [ ] `src/Greenshot.Base/Recipes/Pipeline/IRequiresExternalCommandAuthorization.cs`
+        - [x] `src/Greenshot.Base/Recipes/Pipeline/IRequiresExternalCommandAuthorization.cs`
         - [ ] `src/Greenshot.Base/Recipes/Pipeline/IStepCondition.cs`
         - [ ] `src/Greenshot.Base/Recipes/Pipeline/IStepRegistry.cs`
         - [ ] `src/Greenshot.Base/Recipes/Pipeline/IUsesDestinations.cs`
@@ -1351,7 +1351,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Base/Recipes/RecipeStepConfig.cs`
       - [ ] `src/Greenshot.Base/Recipes/RecipeText.cs`
       - [ ] `src/Greenshot.Base/Recipes/RecipeTextDiff.cs`
-      - [ ] `src/Greenshot.Base/Recipes/RecipeValidator.cs`
+      - [x] `src/Greenshot.Base/Recipes/RecipeValidator.cs`
       - 📁 `src/Greenshot.Base/Recipes/Sources/`
         - [ ] `src/Greenshot.Base/Recipes/Sources/ActiveWindowCaptureSource.cs`
         - [x] `src/Greenshot.Base/Recipes/Sources/ClipboardCaptureSource.cs`
@@ -3343,7 +3343,26 @@ Dua puluh enam file tambahan di bawah diambil menggunakan satu `fetch_file` tanp
 | `src/Greenshot/Recipes/Approval/RecipeEditApproval.cs` | `4738d6390e05f2ac4ce7a05affe3848a184c223d` | 181 | 8084 | "" (baris terakhir kosong) |
 | `src/Greenshot/Recipes/Steps/DynamicDestinationStep.cs` | `b9a146656575006e89657ca77b174ca441a64a72` | 150 | 7046 | "" (baris terakhir kosong) |
 | `src/Greenshot/Recipes/Steps/UserPromptStep.cs` | `e96bf4a49eb11dc2a7fd6f6eb6f3792aefbc4317` | 150 | 6956 | "" (baris terakhir kosong) |
+## Pembacaan penuh tambahan kedua pada snapshot ff9a7264aa17a4246b7ccec92ba67f6650b87548
+
+Enam file berikut diambil utuh dengan satu `fetch_file` tanpa rentang baris per file. Masing-masing blob SHA cocok dengan Git tree. Isi setiap file dikeluarkan ke konteks secara utuh; bila output terpotong, sisa isi dikeluarkan melalui chunk karakter berurutan tanpa celah.
+
+| File | Blob SHA | Baris | Karakter | Kutipan baris terakhir |
+|---|---|---:|---:|---|
+| `src/Greenshot/Ai/AiRecipeIpcHandler.cs` | `a6d065559885dff1c88eb9c3fec60dea2bf46aeb` | 835 | 40716 | "" (baris terakhir kosong) |
+| `src/Greenshot.Base/Recipes/RecipeValidator.cs` | `db30f25e1f04ca37e214044b3c00bddc560bf952` | 1388 | 70864 | "" (baris terakhir kosong) |
+| `src/Greenshot/Recipes/Pipeline/DagExecutionEngine.cs` | `3da436d1365c25c29553582e0ae2c12e95705801` | 869 | 41282 | "" (baris terakhir kosong) |
+| `src/Greenshot/Recipes/RecipeDescriber.cs` | `1b8837b8dd1e5e151252734b6025240e429c4de1` | 607 | 26738 | "" (baris terakhir kosong) |
+| `src/Greenshot/Recipes/RecipeManager.ExtensionFiles.cs` | `3c8d083e096a388836d457fc70425a91a883741a` | 424 | 19557 | "" (baris terakhir kosong) |
+| `src/Greenshot.Base/Recipes/Pipeline/IRequiresExternalCommandAuthorization.cs` | `f6d3106b9379603f8535e3785280b8848a2623c1` | 108 | 3858 | "" (baris terakhir kosong) |
+
+Catatan hasil pemeriksaan:
+- Proposal recipe dari AI memerlukan klien yang sudah diizinkan, validasi recipe, dan persetujuan melalui dialog. Trigger proposal AI dimulai dalam keadaan nonaktif; extension otomatis juga tetap nonaktif sampai pengguna mengaktifkannya.
+- Validator memeriksa parameter/kontrak, referensi option, transisi flow, serta menolak siklus. Ia juga membatasi recipe extension agar tidak mengambil capture sendiri atau memakai destination sebelum tahap AfterExport.
+- Mesin DAG melewati destination yang dinonaktifkan/diblokir dan memberi konteks/payload terpisah pada cabang paralel yang independen.
+- Uraian persetujuan dibentuk dari definisi recipe, termasuk langkah upload/perintah/file-system serta risiko trigger clipboard, schedule, command line, file-open, browser, dan AI.
+- Extension recipe yang berubah tidak dipercaya hanya karena nama/path sama: loader memvalidasi isi dan mencocokkan hash SHA-256 serta gate izin; file yang berubah dilepas sampai disetujui lagi.
 ## File yang belum dapat dicentang
 
-- `AUDIT.md`: versi sebelum pembaruan ini (SHA `8e78d6e46c3ab48276e0914750a2801754f195e0`) telah dibaca penuh: 3.311 baris dan 236.340 karakter, dari awal sampai karakter terakhir. Perubahan ini menghasilkan blob baru; versi final belum dibaca ulang penuh, jadi checklist `AUDIT.md` sengaja tetap `[ ]`.
+- `AUDIT.md`: versi sebelum pembaruan pertama pada sesi ini (SHA `8e78d6e46c3ab48276e0914750a2801754f195e0`) telah dibaca penuh: 3.311 baris dan 236.340 karakter. Versi yang lebih baru ditulis oleh audit ini tetapi tidak dibaca ulang penuh sampai karakter terakhir; karena itu checklist `AUDIT.md` tetap `[ ]`.
 - Seluruh file lain yang masih `[ ]` pada tree belum boleh dianggap telah dibaca atau aman.
