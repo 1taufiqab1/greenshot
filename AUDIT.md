@@ -14,7 +14,7 @@
 - Jika keluaran tampilan terpotong, isi tetap diambil utuh tanpa rentang baris dan dicetak ulang berurutan menurut rentang karakter dari awal sampai akhir; pada setiap pengambilan ulang SHA harus tetap cocok. File baru dicentang setelah seluruh rentang terlihat di konteks, tanpa bagian terlewat.
 - File biner tidak dianggap terbaca penuh hanya dari nama, metadata, atau pointer; file tersebut tetap tidak dicentang sampai konten dapat diperiksa dengan utuh.
 - Tidak ada file yang dianggap aman hanya karena belum ditemukan dalam pemeriksaan.
-- Status pada snapshot ini: 136 dari 2.712 file tercatat selesai dibaca; 2.576 file tetap belum dicentang. `AUDIT.md` sendiri juga belum dicentang karena keluaran lengkapnya belum berhasil dimasukkan seluruhnya ke konteks.
+- Status pada snapshot ini: 142 dari 2.712 file tercatat selesai dibaca; 2.570 file tetap belum dicentang. `AUDIT.md` sendiri juga belum dicentang karena keluaran lengkapnya belum berhasil dimasukkan seluruhnya ke konteks.
 
 ## File tree lengkap
 
@@ -23,18 +23,18 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
 - 📁 `.config/`
   - [ ] `.config/dotnet-tools.json`
 - 📁 `.github/`
-  - [ ] `.github/FUNDING.yml`
-  - 📁 `.github/ISSUE_TEMPLATE/`
-    - [ ] `.github/ISSUE_TEMPLATE/bug_report.yml`
-    - [ ] `.github/ISSUE_TEMPLATE/config.yml`
-    - [ ] `.github/ISSUE_TEMPLATE/developer-enhancement-report.yml`
-    - [ ] `.github/ISSUE_TEMPLATE/feature_request.yml`
   - 📁 `.github/agents/`
     - [ ] `.github/agents/release-documentation-specialist.agent.md`
     - [ ] `.github/agents/translation-manager.agent.md`
     - [ ] `.github/agents/translation-manager.md`
   - [ ] `.github/copilot-instructions.md`
+  - [ ] `.github/FUNDING.yml`
   - [ ] `.github/github-app.yml`
+  - 📁 `.github/ISSUE_TEMPLATE/`
+    - [ ] `.github/ISSUE_TEMPLATE/bug_report.yml`
+    - [ ] `.github/ISSUE_TEMPLATE/config.yml`
+    - [ ] `.github/ISSUE_TEMPLATE/developer-enhancement-report.yml`
+    - [ ] `.github/ISSUE_TEMPLATE/feature_request.yml`
   - 📁 `.github/skills/`
     - 📁 `.github/skills/release-documentation/`
       - [ ] `.github/skills/release-documentation/SKILL.md`
@@ -50,11 +50,6 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
     - [ ] `.github/workflows/update-gh-pages.yml`
 - [ ] `.gitignore`
 - [ ] `AUDIT.md`
-- [ ] `CODE_OF_CONDUCT.md`
-- [ ] `CONTRIBUTING.md`
-- [ ] `LICENSE`
-- [ ] `README.md`
-- [ ] `SECURITY.md`
 - [x] `build-and-deploy.ps1`
 - 📁 `chocolatey/`
   - [ ] `chocolatey/greenshot.nuspec.template`
@@ -62,16 +57,17 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
     - [ ] `chocolatey/tools/chocolateyBeforeModify.ps1`
     - [ ] `chocolatey/tools/chocolateyInstall.ps1.template`
     - [ ] `chocolatey/tools/chocolateyuninstall.ps1`
+- [ ] `CODE_OF_CONDUCT.md`
+- [ ] `CONTRIBUTING.md`
 - 📁 `docs/`
-  - [ ] `docs/README.md`
   - [ ] `docs/capture-user-guide.md`
   - 📁 `docs/changelogs/`
     - [ ] `docs/changelogs/CHANGELOG-1.3.md`
     - [ ] `docs/changelogs/CHANGELOG-1.4.md`
     - [ ] `docs/changelogs/README.md`
+  - [ ] `docs/README.md`
   - [ ] `docs/release-management.md`
   - 📁 `docs/vNext/`
-    - [ ] `docs/vNext/README.md`
     - [ ] `docs/vNext/accessibility.md`
     - [ ] `docs/vNext/async-threading-roadmap.md`
     - [x] `docs/vNext/autostart.md`
@@ -110,6 +106,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
     - [x] `docs/vNext/plugins-and-destinations.md`
     - [ ] `docs/vNext/policies.md`
     - [ ] `docs/vNext/policy-templates-readme.txt`
+    - [ ] `docs/vNext/README.md`
     - [ ] `docs/vNext/recipe-contracts-cli-query-plan.md`
     - [ ] `docs/vNext/recipe.schema.json`
     - [ ] `docs/vNext/rubber-band-selection.md`
@@ -134,9 +131,9 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
   - 📁 `installer/portable/`
     - 📁 `installer/portable/App/`
       - 📁 `installer/portable/App/AppInfo/`
-        - [ ] `installer/portable/App/AppInfo/appicon.ico`
         - [ ] `installer/portable/App/AppInfo/appicon_16.png`
         - [ ] `installer/portable/App/AppInfo/appicon_32.png`
+        - [ ] `installer/portable/App/AppInfo/appicon.ico`
       - 📁 `installer/portable/App/DefaultData/`
         - 📁 `installer/portable/App/DefaultData/Greenshots/`
           - [ ] `installer/portable/App/DefaultData/Greenshots/dummy.txt`
@@ -151,13 +148,17 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - 📁 `installer/portable/Other/Source/`
         - [ ] `installer/portable/Other/Source/PortableApps.comInstallerCustom.nsh`
   - [ ] `installer/validate-installation.ps1`
+- [ ] `LICENSE`
 - [ ] `nuget.config`
 - [x] `prepare-portable.ps1`
+- [ ] `README.md`
+- [ ] `SECURITY.md`
 - 📁 `src/`
   - [ ] `src/.editorconfig`
   - [ ] `src/BannedSymbols.txt`
   - [ ] `src/Directory.Build.props`
   - [ ] `src/Directory.Build.targets`
+  - [ ] `src/global.json`
   - 📁 `src/Greenshot/`
     - 📁 `src/Greenshot/Ai/`
       - [ ] `src/Greenshot/Ai/AiRecipeIpcHandler.cs`
@@ -230,6 +231,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot/Destinations/Win10ShareDestination.cs`
     - [ ] `src/Greenshot/Greenshot.Credentials.template`
     - [ ] `src/Greenshot/Greenshot.csproj`
+    - [ ] `src/Greenshot/greenshot.manifest`
     - [x] `src/Greenshot/GreenshotMain.cs`
     - 📁 `src/Greenshot/Helpers/`
       - [x] `src/Greenshot/Helpers/ApplicationStartupHelper.cs`
@@ -249,6 +251,159 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot/Helpers/SoundHelper.cs`
       - [x] `src/Greenshot/Helpers/StartupHelper.cs`
       - [x] `src/Greenshot/Helpers/UpdateService.cs`
+    - 📁 `src/Greenshot/icons/`
+      - 📁 `src/Greenshot/icons/applicationIcon/`
+        - [ ] `src/Greenshot/icons/applicationIcon/90.png`
+        - [ ] `src/Greenshot/icons/applicationIcon/Greenshot-cli.ico`
+        - [ ] `src/Greenshot/icons/applicationIcon/Greenshot-cli.svg`
+        - [ ] `src/Greenshot/icons/applicationIcon/Greenshot-MCP.ico`
+        - [ ] `src/Greenshot/icons/applicationIcon/Greenshot-MCP.svg`
+        - [ ] `src/Greenshot/icons/applicationIcon/Greenshot-Proxy.ico`
+        - [ ] `src/Greenshot/icons/applicationIcon/Greenshot-Proxy.svg`
+        - [ ] `src/Greenshot/icons/applicationIcon/Greenshot.ico`
+        - [ ] `src/Greenshot/icons/applicationIcon/Greenshot.svg`
+        - [ ] `src/Greenshot/icons/applicationIcon/icon.ico`
+        - 📁 `src/Greenshot/icons/applicationIcon/png/`
+          - 📁 `src/Greenshot/icons/applicationIcon/png/Greenshot/`
+            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot/Greenshot-16.png`
+            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot/Greenshot-20.png`
+            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot/Greenshot-24.png`
+            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot/Greenshot-256.png`
+            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot/Greenshot-32.png`
+            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot/Greenshot-40.png`
+            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot/Greenshot-48.png`
+            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot/Greenshot-64.png`
+          - 📁 `src/Greenshot/icons/applicationIcon/png/Greenshot-cli/`
+            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-cli/Greenshot-cli-16.png`
+            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-cli/Greenshot-cli-20.png`
+            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-cli/Greenshot-cli-24.png`
+            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-cli/Greenshot-cli-256.png`
+            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-cli/Greenshot-cli-32.png`
+            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-cli/Greenshot-cli-40.png`
+            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-cli/Greenshot-cli-48.png`
+            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-cli/Greenshot-cli-64.png`
+          - 📁 `src/Greenshot/icons/applicationIcon/png/Greenshot-MCP/`
+            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-MCP/Greenshot-MCP-16.png`
+            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-MCP/Greenshot-MCP-20.png`
+            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-MCP/Greenshot-MCP-24.png`
+            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-MCP/Greenshot-MCP-256.png`
+            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-MCP/Greenshot-MCP-32.png`
+            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-MCP/Greenshot-MCP-40.png`
+            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-MCP/Greenshot-MCP-48.png`
+            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-MCP/Greenshot-MCP-64.png`
+          - 📁 `src/Greenshot/icons/applicationIcon/png/Greenshot-Proxy/`
+            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-Proxy/Greenshot-Proxy-16.png`
+            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-Proxy/Greenshot-Proxy-20.png`
+            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-Proxy/Greenshot-Proxy-24.png`
+            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-Proxy/Greenshot-Proxy-256.png`
+            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-Proxy/Greenshot-Proxy-32.png`
+            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-Proxy/Greenshot-Proxy-40.png`
+            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-Proxy/Greenshot-Proxy-48.png`
+            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-Proxy/Greenshot-Proxy-64.png`
+        - [ ] `src/Greenshot/icons/applicationIcon/preview.png`
+      - [ ] `src/Greenshot/icons/arrow_redo.png`
+      - [ ] `src/Greenshot/icons/arrow_rollback.png`
+      - [ ] `src/Greenshot/icons/arrow_undo.png`
+      - [ ] `src/Greenshot/icons/cancel.png`
+      - [ ] `src/Greenshot/icons/cross.png`
+      - [ ] `src/Greenshot/icons/cut.png`
+      - [ ] `src/Greenshot/icons/delete.png`
+      - [ ] `src/Greenshot/icons/filter_blur.png`
+      - [ ] `src/Greenshot/icons/filter_pixelate.png`
+      - [ ] `src/Greenshot/icons/folder_explore.png`
+      - [ ] `src/Greenshot/icons/folder-open-image.png`
+      - [ ] `src/Greenshot/icons/font_color.png`
+      - [ ] `src/Greenshot/icons/freehand.png`
+      - 📁 `src/Greenshot/icons/fugue/`
+        - [ ] `src/Greenshot/icons/fugue/arrow-resize.png`
+        - [ ] `src/Greenshot/icons/fugue/clipboard-paste-image.png`
+        - [ ] `src/Greenshot/icons/fugue/clipboard.png`
+        - [ ] `src/Greenshot/icons/fugue/color-swatch.png`
+        - [ ] `src/Greenshot/icons/fugue/cross.png`
+        - [ ] `src/Greenshot/icons/fugue/cursor.png`
+        - [ ] `src/Greenshot/icons/fugue/disk-black.png`
+        - [ ] `src/Greenshot/icons/fugue/edit-alignment-center.png`
+        - [ ] `src/Greenshot/icons/fugue/edit-alignment-right.png`
+        - [ ] `src/Greenshot/icons/fugue/edit-alignment.png`
+        - [ ] `src/Greenshot/icons/fugue/edit-blur.png`
+        - [ ] `src/Greenshot/icons/fugue/edit-bold.png`
+        - [ ] `src/Greenshot/icons/fugue/edit-italic.png`
+        - [ ] `src/Greenshot/icons/fugue/edit-pixelate.png`
+        - [ ] `src/Greenshot/icons/fugue/edit-underline.png`
+        - [ ] `src/Greenshot/icons/fugue/edit-vertical-alignment-middle.png`
+        - [ ] `src/Greenshot/icons/fugue/edit-vertical-alignment-top.png`
+        - [ ] `src/Greenshot/icons/fugue/edit-vertical-alignment.png`
+        - [ ] `src/Greenshot/icons/fugue/filter_base.pdn`
+        - [ ] `src/Greenshot/icons/fugue/filter_highlight_area.png`
+        - [ ] `src/Greenshot/icons/fugue/filter_highlight_grayscale.png`
+        - [ ] `src/Greenshot/icons/fugue/filter_highlight_text.png`
+        - [ ] `src/Greenshot/icons/fugue/gear.png`
+        - [ ] `src/Greenshot/icons/fugue/highlighter-color.png`
+        - [ ] `src/Greenshot/icons/fugue/highlighter-text.png`
+        - [ ] `src/Greenshot/icons/fugue/image-blur.png`
+        - [ ] `src/Greenshot/icons/fugue/image-pixelate.png`
+        - [ ] `src/Greenshot/icons/fugue/images.png`
+        - [ ] `src/Greenshot/icons/fugue/layer-shape-arrow.png`
+        - [ ] `src/Greenshot/icons/fugue/layer-shape-ellipse.png`
+        - [ ] `src/Greenshot/icons/fugue/layer-shape-line.png`
+        - [ ] `src/Greenshot/icons/fugue/layer-shape-text.png`
+        - [ ] `src/Greenshot/icons/fugue/layer-shape.png`
+        - [ ] `src/Greenshot/icons/fugue/magnifier-zoom-actual.png`
+        - [ ] `src/Greenshot/icons/fugue/magnifier-zoom-fit.png`
+        - [ ] `src/Greenshot/icons/fugue/magnifier-zoom-in.png`
+        - [ ] `src/Greenshot/icons/fugue/magnifier-zoom-out.png`
+        - [ ] `src/Greenshot/icons/fugue/magnifier-zoom.png`
+        - [ ] `src/Greenshot/icons/fugue/magnifier.png`
+        - [ ] `src/Greenshot/icons/fugue/mail-open-image.png`
+        - [ ] `src/Greenshot/icons/fugue/minus-circle.png`
+        - [ ] `src/Greenshot/icons/fugue/money-coin.png`
+        - [ ] `src/Greenshot/icons/fugue/paint-can-color-bg.png`
+        - [ ] `src/Greenshot/icons/fugue/paint-can-color.png`
+        - [ ] `src/Greenshot/icons/fugue/pencil-color-bg.png`
+        - [ ] `src/Greenshot/icons/fugue/pencil-color.png`
+        - [ ] `src/Greenshot/icons/fugue/printer.png`
+        - [ ] `src/Greenshot/icons/fugue/question.png`
+        - [ ] `src/Greenshot/icons/fugue/ruler-crop.png`
+        - [ ] `src/Greenshot/icons/fugue/scissors.png`
+        - [ ] `src/Greenshot/icons/fugue/slash.png`
+        - [ ] `src/Greenshot/icons/fugue/tick.png`
+      - [ ] `src/Greenshot/icons/heart.png`
+      - [ ] `src/Greenshot/icons/help.png`
+      - [ ] `src/Greenshot/icons/highlighter.png`
+      - [ ] `src/Greenshot/icons/layer-rotate-left.png`
+      - [ ] `src/Greenshot/icons/layer-rotate.png`
+      - [ ] `src/Greenshot/icons/page_copy.png`
+      - [ ] `src/Greenshot/icons/palette.png`
+      - [ ] `src/Greenshot/icons/picture_save.png`
+      - [ ] `src/Greenshot/icons/picture_saveas.png`
+      - [ ] `src/Greenshot/icons/picture_to_clipboard.png`
+      - [ ] `src/Greenshot/icons/pipette.png`
+      - [ ] `src/Greenshot/icons/printer.png`
+      - [ ] `src/Greenshot/icons/propertyitemcontainer.gif`
+      - [ ] `src/Greenshot/icons/redo.png`
+      - [ ] `src/Greenshot/icons/ruler-crop.png`
+      - [ ] `src/Greenshot/icons/shadow.png`
+      - [ ] `src/Greenshot/icons/shape_arrow_add.png`
+      - [ ] `src/Greenshot/icons/shape_arrowheads.png`
+      - [ ] `src/Greenshot/icons/shape_copy.png`
+      - [ ] `src/Greenshot/icons/shape_ellipse_add.png`
+      - [ ] `src/Greenshot/icons/shape_ellipse_delete.png`
+      - [ ] `src/Greenshot/icons/shape_line.png`
+      - [ ] `src/Greenshot/icons/shape_paste.png`
+      - [ ] `src/Greenshot/icons/shape_square_add.png`
+      - [ ] `src/Greenshot/icons/shape_square_bordercolor.png`
+      - [ ] `src/Greenshot/icons/shape_square_delete.png`
+      - [ ] `src/Greenshot/icons/shape_square_fillcolor.png`
+      - [ ] `src/Greenshot/icons/text_bold.png`
+      - [ ] `src/Greenshot/icons/text_dropcaps.png`
+      - [ ] `src/Greenshot/icons/text_italic.png`
+      - [ ] `src/Greenshot/icons/text_underline.png`
+      - [ ] `src/Greenshot/icons/textfield_delete.png`
+      - [ ] `src/Greenshot/icons/undo.png`
+      - [ ] `src/Greenshot/icons/wand-hat.png`
+      - [ ] `src/Greenshot/icons/wrench_orange.png`
+      - [ ] `src/Greenshot/icons/wrench.png`
+      - [ ] `src/Greenshot/icons/zoom.png`
     - 📁 `src/Greenshot/Ipc/`
       - 📁 `src/Greenshot/Ipc/BrowserExtension/`
         - [x] `src/Greenshot/Ipc/BrowserExtension/BrowserContextTracker.cs`
@@ -380,6 +535,10 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
         - [ ] `src/Greenshot/Languages/website/language-website-sv-SE.xml`
         - [ ] `src/Greenshot/Languages/website/language-website-uk-UA.xml`
         - [ ] `src/Greenshot/Languages/website/language-website-zh-TW.xml`
+    - [ ] `src/Greenshot/log4net-debug.xml`
+    - [ ] `src/Greenshot/log4net-portable.xml`
+    - [x] `src/Greenshot/log4net-release.xml`
+    - [ ] `src/Greenshot/log4net-zip.xml`
     - 📁 `src/Greenshot/Native/`
       - [ ] `src/Greenshot/Native/DataTransferManagerHelper.cs`
       - [ ] `src/Greenshot/Native/IDataTransferManagerInterOp.cs`
@@ -432,10 +591,10 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
         - [ ] `src/Greenshot/Recipes/Pipeline/IDestinationDispatcher.cs`
       - [ ] `src/Greenshot/Recipes/RecipeDescriber.cs`
       - [ ] `src/Greenshot/Recipes/RecipeHotkey.cs`
+      - [x] `src/Greenshot/Recipes/RecipeManager.cs`
       - [ ] `src/Greenshot/Recipes/RecipeManager.ExtensionFiles.cs`
       - [ ] `src/Greenshot/Recipes/RecipeManager.Light.cs`
       - [x] `src/Greenshot/Recipes/RecipeManager.RecipeFiles.cs`
-      - [x] `src/Greenshot/Recipes/RecipeManager.cs`
       - 📁 `src/Greenshot/Recipes/Steps/`
         - [ ] `src/Greenshot/Recipes/Steps/CaptureCountdown.cs`
         - [ ] `src/Greenshot/Recipes/Steps/ConditionalStep.cs`
@@ -540,13 +699,14 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
         - [ ] `src/Greenshot/Settings/ViewModels/ImageFormatViewModel.cs`
         - [ ] `src/Greenshot/Settings/ViewModels/MemoryProfileOption.cs`
         - [ ] `src/Greenshot/Settings/ViewModels/QuickSettingGroupViewModel.cs`
-        - [ ] `src/Greenshot/Settings/ViewModels/QuickSettingViewModel.cs`
         - [ ] `src/Greenshot/Settings/ViewModels/QuickSettingsViewModel.cs`
+        - [ ] `src/Greenshot/Settings/ViewModels/QuickSettingViewModel.cs`
         - [ ] `src/Greenshot/Settings/ViewModels/RecipeChangeViewModel.cs`
         - [ ] `src/Greenshot/Settings/ViewModels/RecipeOptionGroupViewModel.cs`
         - [ ] `src/Greenshot/Settings/ViewModels/RecipeOptionViewModel.cs`
         - [ ] `src/Greenshot/Settings/ViewModels/RecipeScopeViewModel.cs`
         - [ ] `src/Greenshot/Settings/ViewModels/SettingsViewModel.AiTools.cs`
+        - [ ] `src/Greenshot/Settings/ViewModels/SettingsViewModel.cs`
         - [ ] `src/Greenshot/Settings/ViewModels/SettingsViewModel.ExportMetadata.cs`
         - [ ] `src/Greenshot/Settings/ViewModels/SettingsViewModel.FixedCapture.cs`
         - [ ] `src/Greenshot/Settings/ViewModels/SettingsViewModel.Hotkeys.cs`
@@ -559,7 +719,6 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
         - [ ] `src/Greenshot/Settings/ViewModels/SettingsViewModel.Theme.cs`
         - [ ] `src/Greenshot/Settings/ViewModels/SettingsViewModel.TrayIcon.cs`
         - [ ] `src/Greenshot/Settings/ViewModels/SettingsViewModel.Updates.cs`
-        - [ ] `src/Greenshot/Settings/ViewModels/SettingsViewModel.cs`
         - [ ] `src/Greenshot/Settings/ViewModels/ThemeChoice.cs`
       - 📁 `src/Greenshot/Settings/Views/`
         - [ ] `src/Greenshot/Settings/Views/AdministratorSettingsWindow.xaml`
@@ -576,19 +735,21 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot/Shell/TrayIcon.cs`
       - [ ] `src/Greenshot/Shell/TrayMenu.cs`
       - [ ] `src/Greenshot/Shell/TrayNotificationService.cs`
+    - 📁 `src/Greenshot/sounds/`
+      - [ ] `src/Greenshot/sounds/camera.wav`
+    - 📁 `src/Greenshot/Viewer/`
+      - [ ] `src/Greenshot/Viewer/IViewerConfiguration.cs`
+      - [ ] `src/Greenshot/Viewer/ViewerConfigurationImpl.cs`
+      - [ ] `src/Greenshot/Viewer/ViewerDestination.cs`
+      - 📁 `src/Greenshot/Viewer/ViewModels/`
+        - [ ] `src/Greenshot/Viewer/ViewModels/ViewerViewModel.cs`
+      - 📁 `src/Greenshot/Viewer/Views/`
+        - [ ] `src/Greenshot/Viewer/Views/ViewerWindow.xaml`
+        - [ ] `src/Greenshot/Viewer/Views/ViewerWindow.xaml.cs`
     - 📁 `src/Greenshot/ViewModels/`
       - [x] `src/Greenshot/ViewModels/BugReportViewModel.cs`
       - [ ] `src/Greenshot/ViewModels/RunningInstanceViewModel.cs`
       - [ ] `src/Greenshot/ViewModels/WelcomeHotkeyViewModel.cs`
-    - 📁 `src/Greenshot/Viewer/`
-      - [ ] `src/Greenshot/Viewer/IViewerConfiguration.cs`
-      - 📁 `src/Greenshot/Viewer/ViewModels/`
-        - [ ] `src/Greenshot/Viewer/ViewModels/ViewerViewModel.cs`
-      - [ ] `src/Greenshot/Viewer/ViewerConfigurationImpl.cs`
-      - [ ] `src/Greenshot/Viewer/ViewerDestination.cs`
-      - 📁 `src/Greenshot/Viewer/Views/`
-        - [ ] `src/Greenshot/Viewer/Views/ViewerWindow.xaml`
-        - [ ] `src/Greenshot/Viewer/Views/ViewerWindow.xaml.cs`
     - 📁 `src/Greenshot/Views/`
       - [ ] `src/Greenshot/Views/AboutWindow.xaml`
       - [ ] `src/Greenshot/Views/AboutWindow.xaml.cs`
@@ -605,168 +766,44 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot/Views/ShareHostWindow.cs`
       - [ ] `src/Greenshot/Views/WelcomeWindow.xaml`
       - [ ] `src/Greenshot/Views/WelcomeWindow.xaml.cs`
-    - [ ] `src/Greenshot/greenshot.manifest`
-    - 📁 `src/Greenshot/icons/`
-      - 📁 `src/Greenshot/icons/applicationIcon/`
-        - [ ] `src/Greenshot/icons/applicationIcon/90.png`
-        - [ ] `src/Greenshot/icons/applicationIcon/Greenshot-MCP.ico`
-        - [ ] `src/Greenshot/icons/applicationIcon/Greenshot-MCP.svg`
-        - [ ] `src/Greenshot/icons/applicationIcon/Greenshot-Proxy.ico`
-        - [ ] `src/Greenshot/icons/applicationIcon/Greenshot-Proxy.svg`
-        - [ ] `src/Greenshot/icons/applicationIcon/Greenshot-cli.ico`
-        - [ ] `src/Greenshot/icons/applicationIcon/Greenshot-cli.svg`
-        - [ ] `src/Greenshot/icons/applicationIcon/Greenshot.ico`
-        - [ ] `src/Greenshot/icons/applicationIcon/Greenshot.svg`
-        - [ ] `src/Greenshot/icons/applicationIcon/icon.ico`
-        - 📁 `src/Greenshot/icons/applicationIcon/png/`
-          - 📁 `src/Greenshot/icons/applicationIcon/png/Greenshot/`
-            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot/Greenshot-16.png`
-            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot/Greenshot-20.png`
-            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot/Greenshot-24.png`
-            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot/Greenshot-256.png`
-            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot/Greenshot-32.png`
-            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot/Greenshot-40.png`
-            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot/Greenshot-48.png`
-            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot/Greenshot-64.png`
-          - 📁 `src/Greenshot/icons/applicationIcon/png/Greenshot-MCP/`
-            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-MCP/Greenshot-MCP-16.png`
-            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-MCP/Greenshot-MCP-20.png`
-            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-MCP/Greenshot-MCP-24.png`
-            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-MCP/Greenshot-MCP-256.png`
-            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-MCP/Greenshot-MCP-32.png`
-            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-MCP/Greenshot-MCP-40.png`
-            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-MCP/Greenshot-MCP-48.png`
-            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-MCP/Greenshot-MCP-64.png`
-          - 📁 `src/Greenshot/icons/applicationIcon/png/Greenshot-Proxy/`
-            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-Proxy/Greenshot-Proxy-16.png`
-            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-Proxy/Greenshot-Proxy-20.png`
-            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-Proxy/Greenshot-Proxy-24.png`
-            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-Proxy/Greenshot-Proxy-256.png`
-            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-Proxy/Greenshot-Proxy-32.png`
-            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-Proxy/Greenshot-Proxy-40.png`
-            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-Proxy/Greenshot-Proxy-48.png`
-            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-Proxy/Greenshot-Proxy-64.png`
-          - 📁 `src/Greenshot/icons/applicationIcon/png/Greenshot-cli/`
-            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-cli/Greenshot-cli-16.png`
-            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-cli/Greenshot-cli-20.png`
-            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-cli/Greenshot-cli-24.png`
-            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-cli/Greenshot-cli-256.png`
-            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-cli/Greenshot-cli-32.png`
-            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-cli/Greenshot-cli-40.png`
-            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-cli/Greenshot-cli-48.png`
-            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-cli/Greenshot-cli-64.png`
-        - [ ] `src/Greenshot/icons/applicationIcon/preview.png`
-      - [ ] `src/Greenshot/icons/arrow_redo.png`
-      - [ ] `src/Greenshot/icons/arrow_rollback.png`
-      - [ ] `src/Greenshot/icons/arrow_undo.png`
-      - [ ] `src/Greenshot/icons/cancel.png`
-      - [ ] `src/Greenshot/icons/cross.png`
-      - [ ] `src/Greenshot/icons/cut.png`
-      - [ ] `src/Greenshot/icons/delete.png`
-      - [ ] `src/Greenshot/icons/filter_blur.png`
-      - [ ] `src/Greenshot/icons/filter_pixelate.png`
-      - [ ] `src/Greenshot/icons/folder-open-image.png`
-      - [ ] `src/Greenshot/icons/folder_explore.png`
-      - [ ] `src/Greenshot/icons/font_color.png`
-      - [ ] `src/Greenshot/icons/freehand.png`
-      - 📁 `src/Greenshot/icons/fugue/`
-        - [ ] `src/Greenshot/icons/fugue/arrow-resize.png`
-        - [ ] `src/Greenshot/icons/fugue/clipboard-paste-image.png`
-        - [ ] `src/Greenshot/icons/fugue/clipboard.png`
-        - [ ] `src/Greenshot/icons/fugue/color-swatch.png`
-        - [ ] `src/Greenshot/icons/fugue/cross.png`
-        - [ ] `src/Greenshot/icons/fugue/cursor.png`
-        - [ ] `src/Greenshot/icons/fugue/disk-black.png`
-        - [ ] `src/Greenshot/icons/fugue/edit-alignment-center.png`
-        - [ ] `src/Greenshot/icons/fugue/edit-alignment-right.png`
-        - [ ] `src/Greenshot/icons/fugue/edit-alignment.png`
-        - [ ] `src/Greenshot/icons/fugue/edit-blur.png`
-        - [ ] `src/Greenshot/icons/fugue/edit-bold.png`
-        - [ ] `src/Greenshot/icons/fugue/edit-italic.png`
-        - [ ] `src/Greenshot/icons/fugue/edit-pixelate.png`
-        - [ ] `src/Greenshot/icons/fugue/edit-underline.png`
-        - [ ] `src/Greenshot/icons/fugue/edit-vertical-alignment-middle.png`
-        - [ ] `src/Greenshot/icons/fugue/edit-vertical-alignment-top.png`
-        - [ ] `src/Greenshot/icons/fugue/edit-vertical-alignment.png`
-        - [ ] `src/Greenshot/icons/fugue/filter_base.pdn`
-        - [ ] `src/Greenshot/icons/fugue/filter_highlight_area.png`
-        - [ ] `src/Greenshot/icons/fugue/filter_highlight_grayscale.png`
-        - [ ] `src/Greenshot/icons/fugue/filter_highlight_text.png`
-        - [ ] `src/Greenshot/icons/fugue/gear.png`
-        - [ ] `src/Greenshot/icons/fugue/highlighter-color.png`
-        - [ ] `src/Greenshot/icons/fugue/highlighter-text.png`
-        - [ ] `src/Greenshot/icons/fugue/image-blur.png`
-        - [ ] `src/Greenshot/icons/fugue/image-pixelate.png`
-        - [ ] `src/Greenshot/icons/fugue/images.png`
-        - [ ] `src/Greenshot/icons/fugue/layer-shape-arrow.png`
-        - [ ] `src/Greenshot/icons/fugue/layer-shape-ellipse.png`
-        - [ ] `src/Greenshot/icons/fugue/layer-shape-line.png`
-        - [ ] `src/Greenshot/icons/fugue/layer-shape-text.png`
-        - [ ] `src/Greenshot/icons/fugue/layer-shape.png`
-        - [ ] `src/Greenshot/icons/fugue/magnifier-zoom-actual.png`
-        - [ ] `src/Greenshot/icons/fugue/magnifier-zoom-fit.png`
-        - [ ] `src/Greenshot/icons/fugue/magnifier-zoom-in.png`
-        - [ ] `src/Greenshot/icons/fugue/magnifier-zoom-out.png`
-        - [ ] `src/Greenshot/icons/fugue/magnifier-zoom.png`
-        - [ ] `src/Greenshot/icons/fugue/magnifier.png`
-        - [ ] `src/Greenshot/icons/fugue/mail-open-image.png`
-        - [ ] `src/Greenshot/icons/fugue/minus-circle.png`
-        - [ ] `src/Greenshot/icons/fugue/money-coin.png`
-        - [ ] `src/Greenshot/icons/fugue/paint-can-color-bg.png`
-        - [ ] `src/Greenshot/icons/fugue/paint-can-color.png`
-        - [ ] `src/Greenshot/icons/fugue/pencil-color-bg.png`
-        - [ ] `src/Greenshot/icons/fugue/pencil-color.png`
-        - [ ] `src/Greenshot/icons/fugue/printer.png`
-        - [ ] `src/Greenshot/icons/fugue/question.png`
-        - [ ] `src/Greenshot/icons/fugue/ruler-crop.png`
-        - [ ] `src/Greenshot/icons/fugue/scissors.png`
-        - [ ] `src/Greenshot/icons/fugue/slash.png`
-        - [ ] `src/Greenshot/icons/fugue/tick.png`
-      - [ ] `src/Greenshot/icons/heart.png`
-      - [ ] `src/Greenshot/icons/help.png`
-      - [ ] `src/Greenshot/icons/highlighter.png`
-      - [ ] `src/Greenshot/icons/layer-rotate-left.png`
-      - [ ] `src/Greenshot/icons/layer-rotate.png`
-      - [ ] `src/Greenshot/icons/page_copy.png`
-      - [ ] `src/Greenshot/icons/palette.png`
-      - [ ] `src/Greenshot/icons/picture_save.png`
-      - [ ] `src/Greenshot/icons/picture_saveas.png`
-      - [ ] `src/Greenshot/icons/picture_to_clipboard.png`
-      - [ ] `src/Greenshot/icons/pipette.png`
-      - [ ] `src/Greenshot/icons/printer.png`
-      - [ ] `src/Greenshot/icons/propertyitemcontainer.gif`
-      - [ ] `src/Greenshot/icons/redo.png`
-      - [ ] `src/Greenshot/icons/ruler-crop.png`
-      - [ ] `src/Greenshot/icons/shadow.png`
-      - [ ] `src/Greenshot/icons/shape_arrow_add.png`
-      - [ ] `src/Greenshot/icons/shape_arrowheads.png`
-      - [ ] `src/Greenshot/icons/shape_copy.png`
-      - [ ] `src/Greenshot/icons/shape_ellipse_add.png`
-      - [ ] `src/Greenshot/icons/shape_ellipse_delete.png`
-      - [ ] `src/Greenshot/icons/shape_line.png`
-      - [ ] `src/Greenshot/icons/shape_paste.png`
-      - [ ] `src/Greenshot/icons/shape_square_add.png`
-      - [ ] `src/Greenshot/icons/shape_square_bordercolor.png`
-      - [ ] `src/Greenshot/icons/shape_square_delete.png`
-      - [ ] `src/Greenshot/icons/shape_square_fillcolor.png`
-      - [ ] `src/Greenshot/icons/text_bold.png`
-      - [ ] `src/Greenshot/icons/text_dropcaps.png`
-      - [ ] `src/Greenshot/icons/text_italic.png`
-      - [ ] `src/Greenshot/icons/text_underline.png`
-      - [ ] `src/Greenshot/icons/textfield_delete.png`
-      - [ ] `src/Greenshot/icons/undo.png`
-      - [ ] `src/Greenshot/icons/wand-hat.png`
-      - [ ] `src/Greenshot/icons/wrench.png`
-      - [ ] `src/Greenshot/icons/wrench_orange.png`
-      - [ ] `src/Greenshot/icons/zoom.png`
-    - [ ] `src/Greenshot/log4net-debug.xml`
-    - [ ] `src/Greenshot/log4net-portable.xml`
-    - [x] `src/Greenshot/log4net-release.xml`
-    - [ ] `src/Greenshot/log4net-zip.xml`
-    - 📁 `src/Greenshot/sounds/`
-      - [ ] `src/Greenshot/sounds/camera.wav`
   - 📁 `src/Greenshot-Installer/`
+    - 📁 `src/Greenshot-Installer/additional_files/`
+      - [x] `src/Greenshot-Installer/additional_files/autostart.inf`
+      - [ ] `src/Greenshot-Installer/additional_files/gpl-3.0.rtf`
+      - [ ] `src/Greenshot-Installer/additional_files/installer.txt`
+      - [ ] `src/Greenshot-Installer/additional_files/license.txt`
+      - [ ] `src/Greenshot-Installer/additional_files/org.greenshot.proxy-firefox.json`
+      - [ ] `src/Greenshot-Installer/additional_files/org.greenshot.proxy.json`
+      - [ ] `src/Greenshot-Installer/additional_files/readme.txt`
     - [ ] `src/Greenshot-Installer/Greenshot-Installer.csproj`
+    - 📁 `src/Greenshot-Installer/includes/`
+      - [ ] `src/Greenshot-Installer/includes/browser-extension.iss`
+      - [x] `src/Greenshot-Installer/includes/cleanup.iss`
+      - [x] `src/Greenshot-Installer/includes/code.iss`
+      - [x] `src/Greenshot-Installer/includes/core-files.iss`
+      - [x] `src/Greenshot-Installer/includes/defines.iss`
+      - [ ] `src/Greenshot-Installer/includes/languages.iss`
+      - 📁 `src/Greenshot-Installer/includes/plugins/`
+        - [x] `src/Greenshot-Installer/includes/plugins/all-plugins.iss`
+        - [ ] `src/Greenshot-Installer/includes/plugins/atlassian.iss`
+        - [ ] `src/Greenshot-Installer/includes/plugins/box.iss`
+        - [ ] `src/Greenshot-Installer/includes/plugins/collage.iss`
+        - [x] `src/Greenshot-Installer/includes/plugins/customuploader.iss`
+        - [ ] `src/Greenshot-Installer/includes/plugins/dropbox.iss`
+        - [x] `src/Greenshot-Installer/includes/plugins/externalcommand.iss`
+        - [ ] `src/Greenshot-Installer/includes/plugins/greenboard.iss`
+        - [ ] `src/Greenshot-Installer/includes/plugins/office.iss`
+        - [ ] `src/Greenshot-Installer/includes/plugins/pdf.iss`
+        - [ ] `src/Greenshot-Installer/includes/plugins/rapidocr.iss`
+        - [ ] `src/Greenshot-Installer/includes/plugins/recipeeditor.iss`
+        - [ ] `src/Greenshot-Installer/includes/plugins/stamps.iss`
+        - [ ] `src/Greenshot-Installer/includes/plugins/zxing.iss`
+      - [x] `src/Greenshot-Installer/includes/setup-header.iss`
+      - [x] `src/Greenshot-Installer/includes/tasks-icons-reg.iss`
+      - [x] `src/Greenshot-Installer/includes/types.iss`
+      - [x] `src/Greenshot-Installer/includes/url-protocol.iss`
+    - [ ] `src/Greenshot-Installer/installer-large.bmp`
+    - [ ] `src/Greenshot-Installer/installer-small.bmp`
     - 📁 `src/Greenshot-Installer/Languages/`
       - [ ] `src/Greenshot-Installer/Languages/Afrikaans.isl`
       - [ ] `src/Greenshot-Installer/Languages/Albanian.isl`
@@ -842,42 +879,6 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot-Installer/Languages/Uzbek.isl`
       - [ ] `src/Greenshot-Installer/Languages/Valencian.isl`
       - [ ] `src/Greenshot-Installer/Languages/Vietnamese.isl`
-    - 📁 `src/Greenshot-Installer/additional_files/`
-      - [x] `src/Greenshot-Installer/additional_files/autostart.inf`
-      - [ ] `src/Greenshot-Installer/additional_files/gpl-3.0.rtf`
-      - [ ] `src/Greenshot-Installer/additional_files/installer.txt`
-      - [ ] `src/Greenshot-Installer/additional_files/license.txt`
-      - [ ] `src/Greenshot-Installer/additional_files/org.greenshot.proxy-firefox.json`
-      - [ ] `src/Greenshot-Installer/additional_files/org.greenshot.proxy.json`
-      - [ ] `src/Greenshot-Installer/additional_files/readme.txt`
-    - 📁 `src/Greenshot-Installer/includes/`
-      - [ ] `src/Greenshot-Installer/includes/browser-extension.iss`
-      - [x] `src/Greenshot-Installer/includes/cleanup.iss`
-      - [x] `src/Greenshot-Installer/includes/code.iss`
-      - [x] `src/Greenshot-Installer/includes/core-files.iss`
-      - [x] `src/Greenshot-Installer/includes/defines.iss`
-      - [ ] `src/Greenshot-Installer/includes/languages.iss`
-      - 📁 `src/Greenshot-Installer/includes/plugins/`
-        - [x] `src/Greenshot-Installer/includes/plugins/all-plugins.iss`
-        - [ ] `src/Greenshot-Installer/includes/plugins/atlassian.iss`
-        - [ ] `src/Greenshot-Installer/includes/plugins/box.iss`
-        - [ ] `src/Greenshot-Installer/includes/plugins/collage.iss`
-        - [x] `src/Greenshot-Installer/includes/plugins/customuploader.iss`
-        - [ ] `src/Greenshot-Installer/includes/plugins/dropbox.iss`
-        - [x] `src/Greenshot-Installer/includes/plugins/externalcommand.iss`
-        - [ ] `src/Greenshot-Installer/includes/plugins/greenboard.iss`
-        - [ ] `src/Greenshot-Installer/includes/plugins/office.iss`
-        - [ ] `src/Greenshot-Installer/includes/plugins/pdf.iss`
-        - [ ] `src/Greenshot-Installer/includes/plugins/rapidocr.iss`
-        - [ ] `src/Greenshot-Installer/includes/plugins/recipeeditor.iss`
-        - [ ] `src/Greenshot-Installer/includes/plugins/stamps.iss`
-        - [ ] `src/Greenshot-Installer/includes/plugins/zxing.iss`
-      - [x] `src/Greenshot-Installer/includes/setup-header.iss`
-      - [x] `src/Greenshot-Installer/includes/tasks-icons-reg.iss`
-      - [x] `src/Greenshot-Installer/includes/types.iss`
-      - [x] `src/Greenshot-Installer/includes/url-protocol.iss`
-    - [ ] `src/Greenshot-Installer/installer-large.bmp`
-    - [ ] `src/Greenshot-Installer/installer-small.bmp`
     - 📁 `src/Greenshot-Installer/scripts/`
       - [ ] `src/Greenshot-Installer/scripts/check-core-files.ps1`
       - [ ] `src/Greenshot-Installer/scripts/create-portable-zips.ps1`
@@ -888,6 +889,25 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot-Installer/scripts/sign-files.ps1`
     - [x] `src/Greenshot-Installer/setup-light.iss`
     - [x] `src/Greenshot-Installer/setup.iss`
+  - 📁 `src/greenshot-proxy/`
+    - [x] `src/greenshot-proxy/common.h`
+    - [x] `src/greenshot-proxy/crt_helpers.c`
+    - [x] `src/greenshot-proxy/extension_relay.c`
+    - [x] `src/greenshot-proxy/extension_relay.h`
+    - [x] `src/greenshot-proxy/framing.c`
+    - [x] `src/greenshot-proxy/framing.h`
+    - [ ] `src/greenshot-proxy/greenshot-cli.rc`
+    - [ ] `src/greenshot-proxy/greenshot-cli.vcxproj`
+    - [ ] `src/greenshot-proxy/greenshot-proxy.rc`
+    - [ ] `src/greenshot-proxy/greenshot-proxy.vcxproj`
+    - [x] `src/greenshot-proxy/main_cli.c`
+    - [x] `src/greenshot-proxy/main_proxy.c`
+    - [x] `src/greenshot-proxy/pipe_utils.c`
+    - [x] `src/greenshot-proxy/pipe_utils.h`
+    - [x] `src/greenshot-proxy/protocol.c`
+    - [x] `src/greenshot-proxy/protocol.h`
+    - [x] `src/greenshot-proxy/rt.c`
+    - [x] `src/greenshot-proxy/rt.h`
   - 📁 `src/Greenshot.Base/`
     - 📁 `src/Greenshot.Base/Capturing/`
       - [ ] `src/Greenshot.Base/Capturing/ApplicationText.cs`
@@ -909,8 +929,8 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
     - 📁 `src/Greenshot.Base/Controls/`
       - [ ] `src/Greenshot.Base/Controls/FileDialogs.cs`
       - [ ] `src/Greenshot.Base/Controls/GreenshotForm.cs`
-      - [ ] `src/Greenshot.Base/Controls/IIconDecorator.cs`
       - [ ] `src/Greenshot.Base/Controls/IconBinder.cs`
+      - [ ] `src/Greenshot.Base/Controls/IIconDecorator.cs`
       - [ ] `src/Greenshot.Base/Controls/InteractiveUserInteraction.cs`
       - [ ] `src/Greenshot.Base/Controls/SaveImageFileDialog.cs`
     - 📁 `src/Greenshot.Base/Core/`
@@ -971,18 +991,18 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
         - [ ] `src/Greenshot.Base/Core/FileFormat/WellKnownFileFormats.cs`
       - 📁 `src/Greenshot.Base/Core/FileFormatHandlers/`
         - [ ] `src/Greenshot.Base/Core/FileFormatHandlers/FileFormatHandlerExtensions.cs`
-      - [ ] `src/Greenshot.Base/Core/FileOpeners.cs`
       - [ ] `src/Greenshot.Base/Core/FilenameHelper.cs`
+      - [ ] `src/Greenshot.Base/Core/FileOpeners.cs`
       - [ ] `src/Greenshot.Base/Core/Fraction.cs`
       - [ ] `src/Greenshot.Base/Core/GreenshotEnvironment.cs`
       - [ ] `src/Greenshot.Base/Core/GreenshotResources.cs`
       - [ ] `src/Greenshot.Base/Core/HeadlessUserInteraction.cs`
       - [ ] `src/Greenshot.Base/Core/HotkeyManager.cs`
       - [ ] `src/Greenshot.Base/Core/HotkeySequence.cs`
-      - [x] `src/Greenshot.Base/Core/ICoreConfiguration.cs`
-      - [ ] `src/Greenshot.Base/Core/IImage.cs`
       - [ ] `src/Greenshot.Base/Core/IconSizing.cs`
       - [ ] `src/Greenshot.Base/Core/IconSource.cs`
+      - [x] `src/Greenshot.Base/Core/ICoreConfiguration.cs`
+      - [ ] `src/Greenshot.Base/Core/IImage.cs`
       - [ ] `src/Greenshot.Base/Core/ImageFileContent.cs`
       - [ ] `src/Greenshot.Base/Core/ImageHelper.cs`
       - [ ] `src/Greenshot.Base/Core/ImageIO.cs`
@@ -1026,7 +1046,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Base/Core/WindowFeature.cs`
       - [ ] `src/Greenshot.Base/Core/WindowHelper.cs`
       - [ ] `src/Greenshot.Base/Core/WindowsAppHelper.cs`
-      - [ ] `src/Greenshot.Base/Core/WindowsAppLauncher.cs`
+      - [x] `src/Greenshot.Base/Core/WindowsAppLauncher.cs`
       - [ ] `src/Greenshot.Base/Core/WindowsVersion.cs`
       - [ ] `src/Greenshot.Base/Core/WndProcDefaults.cs`
     - 📁 `src/Greenshot.Base/Definitions/`
@@ -1226,6 +1246,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Base/Languages/IWelcomeLanguage.cs`
       - [ ] `src/Greenshot.Base/Languages/LanguageLogListener.cs`
       - [ ] `src/Greenshot.Base/Languages/Texts.cs`
+    - [ ] `src/Greenshot.Base/log4net-embedded.xml`
     - 📁 `src/Greenshot.Base/Native/`
       - [ ] `src/Greenshot.Base/Native/AppUserModelId.cs`
       - 📁 `src/Greenshot.Base/Native/Audio/`
@@ -1244,9 +1265,9 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
         - [ ] `src/Greenshot.Base/Native/DirectX/ID3D11DeviceContext.cs`
         - [ ] `src/Greenshot.Base/Native/DirectX/ID3D11Resource.cs`
         - [ ] `src/Greenshot.Base/Native/DirectX/ID3D11Texture2D.cs`
+        - [ ] `src/Greenshot.Base/Native/DirectX/IDirect3DDxgiInterfaceAccess.cs`
         - [ ] `src/Greenshot.Base/Native/DirectX/IDXGIDevice.cs`
         - [ ] `src/Greenshot.Base/Native/DirectX/IDXGISurface.cs`
-        - [ ] `src/Greenshot.Base/Native/DirectX/IDirect3DDxgiInterfaceAccess.cs`
         - [ ] `src/Greenshot.Base/Native/DirectX/IGraphicsCaptureItemInterop.cs`
         - [ ] `src/Greenshot.Base/Native/DirectX/IGraphicsCaptureSession3.cs`
         - [ ] `src/Greenshot.Base/Native/DirectX/SharedFrameInterop.cs`
@@ -1320,8 +1341,8 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Base/Recipes/RecipeFlowConfig.cs`
       - [ ] `src/Greenshot.Base/Recipes/RecipeNodeConfig.cs`
       - [ ] `src/Greenshot.Base/Recipes/RecipeOption.cs`
-      - [ ] `src/Greenshot.Base/Recipes/RecipeOptionStore.cs`
       - [ ] `src/Greenshot.Base/Recipes/RecipeOptionsConfigurationImpl.cs`
+      - [ ] `src/Greenshot.Base/Recipes/RecipeOptionStore.cs`
       - [ ] `src/Greenshot.Base/Recipes/RecipeParameterJsonContext.cs`
       - [ ] `src/Greenshot.Base/Recipes/RecipeParameterTypes.cs`
       - [ ] `src/Greenshot.Base/Recipes/RecipeRequirement.cs`
@@ -1374,9 +1395,9 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Base/Threading/FlowDiagnostics.cs`
       - [ ] `src/Greenshot.Base/Threading/HousekeepingService.cs`
       - [ ] `src/Greenshot.Base/Threading/IHousekeeping.cs`
+      - [ ] `src/Greenshot.Base/Threading/InlineUiDispatcher.cs`
       - [ ] `src/Greenshot.Base/Threading/IStaWorker.cs`
       - [ ] `src/Greenshot.Base/Threading/IUiDispatcher.cs`
-      - [ ] `src/Greenshot.Base/Threading/InlineUiDispatcher.cs`
       - [ ] `src/Greenshot.Base/Threading/OleMessageFilter.cs`
       - [ ] `src/Greenshot.Base/Threading/ProcessExtensions.cs`
       - [ ] `src/Greenshot.Base/Threading/StaWorker.cs`
@@ -1433,13 +1454,13 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
         - [ ] `src/Greenshot.Base/Wpf/Styles/TextStyles.xaml`
       - [ ] `src/Greenshot.Base/Wpf/TemplatePreview.cs`
       - [ ] `src/Greenshot.Base/Wpf/TextExtension.cs`
-      - [ ] `src/Greenshot.Base/Wpf/ThemeManager.cs`
-      - [ ] `src/Greenshot.Base/Wpf/ThemePalette.cs`
-      - [ ] `src/Greenshot.Base/Wpf/ThemeScope.cs`
       - [ ] `src/Greenshot.Base/Wpf/ThemedControls.cs`
       - [ ] `src/Greenshot.Base/Wpf/ThemedMenu.cs`
       - [ ] `src/Greenshot.Base/Wpf/ThemedMessageBox.cs`
       - [ ] `src/Greenshot.Base/Wpf/ThemedTitleBar.cs`
+      - [ ] `src/Greenshot.Base/Wpf/ThemeManager.cs`
+      - [ ] `src/Greenshot.Base/Wpf/ThemePalette.cs`
+      - [ ] `src/Greenshot.Base/Wpf/ThemeScope.cs`
       - [ ] `src/Greenshot.Base/Wpf/ThumbnailWindow.cs`
       - [ ] `src/Greenshot.Base/Wpf/ValueSlider.cs`
       - 📁 `src/Greenshot.Base/Wpf/ViewModels/`
@@ -1470,7 +1491,6 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Base/Wpf/WindowFrameTheme.cs`
       - [ ] `src/Greenshot.Base/Wpf/WindowsAccent.cs`
       - [ ] `src/Greenshot.Base/Wpf/WindowsTextScale.cs`
-    - [ ] `src/Greenshot.Base/log4net-embedded.xml`
   - 📁 `src/Greenshot.BrowserExtension/`
     - [x] `src/Greenshot.BrowserExtension/background.js`
     - 📁 `src/Greenshot.BrowserExtension/icons/`
@@ -1507,6 +1527,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Editor/Controls/EditorTheme.cs`
       - 📁 `src/Greenshot.Editor/Controls/Emoji/`
         - [ ] `src/Greenshot.Editor/Controls/Emoji/ChunkHelper.cs`
+        - [ ] `src/Greenshot.Editor/Controls/Emoji/emoji-test.txt`
         - [ ] `src/Greenshot.Editor/Controls/Emoji/EmojiControl.cs`
         - [ ] `src/Greenshot.Editor/Controls/Emoji/EmojiData.cs`
         - [ ] `src/Greenshot.Editor/Controls/Emoji/EmojiPicker.xaml`
@@ -1515,7 +1536,6 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
         - [ ] `src/Greenshot.Editor/Controls/Emoji/EmojiPickerButton.xaml.cs`
         - [ ] `src/Greenshot.Editor/Controls/Emoji/EmojiPickerViewModel.cs`
         - [ ] `src/Greenshot.Editor/Controls/Emoji/Emojis.cs`
-        - [ ] `src/Greenshot.Editor/Controls/Emoji/emoji-test.txt`
       - [ ] `src/Greenshot.Editor/Controls/FontFamilyComboBox.cs`
       - [ ] `src/Greenshot.Editor/Controls/MenuStripEx.cs`
       - [ ] `src/Greenshot.Editor/Controls/NonJumpingPanel.cs`
@@ -1586,8 +1606,8 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Editor/Drawing/RectangleContainer.cs`
       - [ ] `src/Greenshot.Editor/Drawing/SpeechbubbleContainer.cs`
       - [ ] `src/Greenshot.Editor/Drawing/StepLabelContainer.cs`
-      - [ ] `src/Greenshot.Editor/Drawing/Surface.SelectionBox.cs`
       - [ ] `src/Greenshot.Editor/Drawing/Surface.cs`
+      - [ ] `src/Greenshot.Editor/Drawing/Surface.SelectionBox.cs`
       - [ ] `src/Greenshot.Editor/Drawing/SurfaceAccessibleObject.cs`
       - [ ] `src/Greenshot.Editor/Drawing/SvgContainer.cs`
       - [ ] `src/Greenshot.Editor/Drawing/TextContainer.cs`
@@ -1609,9 +1629,9 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Editor/FileFormatHandlers/WicHdrImageEncoder.cs`
     - 📁 `src/Greenshot.Editor/Forms/`
       - [ ] `src/Greenshot.Editor/Forms/EditorForm.cs`
+      - [ ] `src/Greenshot.Editor/Forms/ImageEditorForm.cs`
       - [ ] `src/Greenshot.Editor/Forms/ImageEditorForm.Designer.cs`
       - [ ] `src/Greenshot.Editor/Forms/ImageEditorForm.Panels.cs`
-      - [ ] `src/Greenshot.Editor/Forms/ImageEditorForm.cs`
       - [ ] `src/Greenshot.Editor/Forms/ImageEditorForm.resx`
     - [ ] `src/Greenshot.Editor/Greenshot.Editor.csproj`
     - 📁 `src/Greenshot.Editor/Helpers/`
@@ -1624,6 +1644,40 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Editor/Helpers/ScaleHelper.cs`
       - [ ] `src/Greenshot.Editor/Helpers/ShapeAngleRoundBehavior.cs`
       - [ ] `src/Greenshot.Editor/Helpers/ToolStripItemEndisabler.cs`
+    - 📁 `src/Greenshot.Editor/icons/`
+      - [ ] `src/Greenshot.Editor/icons/application-dock-090.png`
+      - [ ] `src/Greenshot.Editor/icons/application-dock-180.png`
+      - [ ] `src/Greenshot.Editor/icons/application-dock-270.png`
+      - [ ] `src/Greenshot.Editor/icons/application-dock.png`
+      - [ ] `src/Greenshot.Editor/icons/arrow-resize-090.png`
+      - [ ] `src/Greenshot.Editor/icons/arrow-resize.png`
+      - [ ] `src/Greenshot.Editor/icons/balloon.png`
+      - [ ] `src/Greenshot.Editor/icons/fill-down.png`
+      - [ ] `src/Greenshot.Editor/icons/fill-left.png`
+      - [ ] `src/Greenshot.Editor/icons/fill-right.png`
+      - [ ] `src/Greenshot.Editor/icons/fill-up.png`
+      - [ ] `src/Greenshot.Editor/icons/notification-counter-01.png`
+      - [ ] `src/Greenshot.Editor/icons/notification-counter-02.png`
+      - [ ] `src/Greenshot.Editor/icons/notification-counter-03.png`
+      - [ ] `src/Greenshot.Editor/icons/notification-counter-04.png`
+      - [ ] `src/Greenshot.Editor/icons/notification-counter-05.png`
+      - [ ] `src/Greenshot.Editor/icons/notification-counter-06.png`
+      - [ ] `src/Greenshot.Editor/icons/notification-counter-07.png`
+      - [ ] `src/Greenshot.Editor/icons/notification-counter-08.png`
+      - [ ] `src/Greenshot.Editor/icons/notification-counter-09.png`
+      - [ ] `src/Greenshot.Editor/icons/notification-counter-10.png`
+      - [ ] `src/Greenshot.Editor/icons/notification-counter-11.png`
+      - [ ] `src/Greenshot.Editor/icons/notification-counter-12.png`
+      - [ ] `src/Greenshot.Editor/icons/notification-counter-13.png`
+      - [ ] `src/Greenshot.Editor/icons/notification-counter-14.png`
+      - [ ] `src/Greenshot.Editor/icons/notification-counter-15.png`
+      - [ ] `src/Greenshot.Editor/icons/notification-counter-16.png`
+      - [ ] `src/Greenshot.Editor/icons/notification-counter-17.png`
+      - [ ] `src/Greenshot.Editor/icons/notification-counter-18.png`
+      - [ ] `src/Greenshot.Editor/icons/notification-counter-19.png`
+      - [ ] `src/Greenshot.Editor/icons/notification-counter-20-plus.png`
+      - [ ] `src/Greenshot.Editor/icons/notification-counter-20.png`
+      - [ ] `src/Greenshot.Editor/icons/resize.png`
     - 📁 `src/Greenshot.Editor/Memento/`
       - [ ] `src/Greenshot.Editor/Memento/AddElementMemento.cs`
       - [ ] `src/Greenshot.Editor/Memento/AddElementsMemento.cs`
@@ -1675,9 +1729,6 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
         - [ ] `src/Greenshot.Editor/Panels/Views/TornEdgesSectionView.xaml`
         - [ ] `src/Greenshot.Editor/Panels/Views/TornEdgesSectionView.xaml.cs`
     - 📁 `src/Greenshot.Editor/Resources/`
-      - [ ] `src/Greenshot.Editor/Resources/AutoCrop.Image.png`
-      - [ ] `src/Greenshot.Editor/Resources/CropHorizontal.Image.png`
-      - [ ] `src/Greenshot.Editor/Resources/CropVertical.Image.png`
       - [ ] `src/Greenshot.Editor/Resources/addEllipseToolStripMenuItem.Image.png`
       - [ ] `src/Greenshot.Editor/Resources/addRectangleToolStripMenuItem.Image.png`
       - [ ] `src/Greenshot.Editor/Resources/addTextBoxToolStripMenuItem.Image.png`
@@ -1685,8 +1736,9 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Editor/Resources/arrowHeadBothMenuItem.Image.png`
       - [ ] `src/Greenshot.Editor/Resources/arrowHeadEndMenuItem.Image.png`
       - [ ] `src/Greenshot.Editor/Resources/arrowHeadNoneMenuItem.Image.png`
-      - [ ] `src/Greenshot.Editor/Resources/arrowHeadStartMenuItem.Image.png`
       - [ ] `src/Greenshot.Editor/Resources/arrowHeadsDropDownButton.Image.png`
+      - [ ] `src/Greenshot.Editor/Resources/arrowHeadStartMenuItem.Image.png`
+      - [ ] `src/Greenshot.Editor/Resources/AutoCrop.Image.png`
       - [ ] `src/Greenshot.Editor/Resources/blurToolStripMenuItem.Image.png`
       - [ ] `src/Greenshot.Editor/Resources/btnAlignBottom.Image.png`
       - [ ] `src/Greenshot.Editor/Resources/btnAlignCenter.Image.png`
@@ -1721,6 +1773,8 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Editor/Resources/btnUndo.Image.png`
       - [ ] `src/Greenshot.Editor/Resources/closeToolStripMenuItem.Image.png`
       - [ ] `src/Greenshot.Editor/Resources/copyToolStripMenuItem.Image.png`
+      - [ ] `src/Greenshot.Editor/Resources/CropHorizontal.Image.png`
+      - [ ] `src/Greenshot.Editor/Resources/CropVertical.Image.png`
       - [ ] `src/Greenshot.Editor/Resources/cutToolStripMenuItem.Image.png`
       - [ ] `src/Greenshot.Editor/Resources/drawArrowToolStripMenuItem.Image.png`
       - [ ] `src/Greenshot.Editor/Resources/drawFreehandToolStripMenuItem.Image.png`
@@ -1763,40 +1817,6 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Editor/Views/TextObfuscationWindow.xaml.cs`
       - [ ] `src/Greenshot.Editor/Views/TornEdgeSettingsWindow.xaml`
       - [ ] `src/Greenshot.Editor/Views/TornEdgeSettingsWindow.xaml.cs`
-    - 📁 `src/Greenshot.Editor/icons/`
-      - [ ] `src/Greenshot.Editor/icons/application-dock-090.png`
-      - [ ] `src/Greenshot.Editor/icons/application-dock-180.png`
-      - [ ] `src/Greenshot.Editor/icons/application-dock-270.png`
-      - [ ] `src/Greenshot.Editor/icons/application-dock.png`
-      - [ ] `src/Greenshot.Editor/icons/arrow-resize-090.png`
-      - [ ] `src/Greenshot.Editor/icons/arrow-resize.png`
-      - [ ] `src/Greenshot.Editor/icons/balloon.png`
-      - [ ] `src/Greenshot.Editor/icons/fill-down.png`
-      - [ ] `src/Greenshot.Editor/icons/fill-left.png`
-      - [ ] `src/Greenshot.Editor/icons/fill-right.png`
-      - [ ] `src/Greenshot.Editor/icons/fill-up.png`
-      - [ ] `src/Greenshot.Editor/icons/notification-counter-01.png`
-      - [ ] `src/Greenshot.Editor/icons/notification-counter-02.png`
-      - [ ] `src/Greenshot.Editor/icons/notification-counter-03.png`
-      - [ ] `src/Greenshot.Editor/icons/notification-counter-04.png`
-      - [ ] `src/Greenshot.Editor/icons/notification-counter-05.png`
-      - [ ] `src/Greenshot.Editor/icons/notification-counter-06.png`
-      - [ ] `src/Greenshot.Editor/icons/notification-counter-07.png`
-      - [ ] `src/Greenshot.Editor/icons/notification-counter-08.png`
-      - [ ] `src/Greenshot.Editor/icons/notification-counter-09.png`
-      - [ ] `src/Greenshot.Editor/icons/notification-counter-10.png`
-      - [ ] `src/Greenshot.Editor/icons/notification-counter-11.png`
-      - [ ] `src/Greenshot.Editor/icons/notification-counter-12.png`
-      - [ ] `src/Greenshot.Editor/icons/notification-counter-13.png`
-      - [ ] `src/Greenshot.Editor/icons/notification-counter-14.png`
-      - [ ] `src/Greenshot.Editor/icons/notification-counter-15.png`
-      - [ ] `src/Greenshot.Editor/icons/notification-counter-16.png`
-      - [ ] `src/Greenshot.Editor/icons/notification-counter-17.png`
-      - [ ] `src/Greenshot.Editor/icons/notification-counter-18.png`
-      - [ ] `src/Greenshot.Editor/icons/notification-counter-19.png`
-      - [ ] `src/Greenshot.Editor/icons/notification-counter-20-plus.png`
-      - [ ] `src/Greenshot.Editor/icons/notification-counter-20.png`
-      - [ ] `src/Greenshot.Editor/icons/resize.png`
   - 📁 `src/Greenshot.ImageSharpDrawing/`
     - [ ] `src/Greenshot.ImageSharpDrawing/Coverage.cs`
     - [ ] `src/Greenshot.ImageSharpDrawing/CutDrawing.cs`
@@ -2213,13 +2233,13 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Plugin.Dropbox/Views/DropboxConfigurationView.xaml.cs`
   - 📁 `src/Greenshot.Plugin.ExternalCommand/`
     - 📁 `src/Greenshot.Plugin.ExternalCommand/Destinations/`
-      - [ ] `src/Greenshot.Plugin.ExternalCommand/Destinations/ExternalCommandDestination.cs`
-    - [ ] `src/Greenshot.Plugin.ExternalCommand/ExternalCommandConfigurationImpl.cs`
-    - [ ] `src/Greenshot.Plugin.ExternalCommand/ExternalCommandPlugin.cs`
+      - [x] `src/Greenshot.Plugin.ExternalCommand/Destinations/ExternalCommandDestination.cs`
+    - [x] `src/Greenshot.Plugin.ExternalCommand/ExternalCommandConfigurationImpl.cs`
+    - [x] `src/Greenshot.Plugin.ExternalCommand/ExternalCommandPlugin.cs`
     - [ ] `src/Greenshot.Plugin.ExternalCommand/Greenshot.Plugin.ExternalCommand.csproj`
+    - [ ] `src/Greenshot.Plugin.ExternalCommand/IconCache.cs`
     - [ ] `src/Greenshot.Plugin.ExternalCommand/IExternalCommandConfiguration.cs`
     - [ ] `src/Greenshot.Plugin.ExternalCommand/IExternalCommandLanguage.cs`
-    - [ ] `src/Greenshot.Plugin.ExternalCommand/IconCache.cs`
     - 📁 `src/Greenshot.Plugin.ExternalCommand/Languages/`
       - [ ] `src/Greenshot.Plugin.ExternalCommand/Languages/greenshot.externalcommand.ar-SY.ini`
       - [ ] `src/Greenshot.Plugin.ExternalCommand/Languages/greenshot.externalcommand.ca-CA.ini`
@@ -2267,9 +2287,9 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [x] `src/Greenshot.Plugin.ExternalCommand/Recipes/ExternalCommandStep.cs`
     - 📁 `src/Greenshot.Plugin.ExternalCommand/Running/`
       - [x] `src/Greenshot.Plugin.ExternalCommand/Running/CommandDefinition.cs`
-      - [ ] `src/Greenshot.Plugin.ExternalCommand/Running/CommandDefinitions.cs`
+      - [x] `src/Greenshot.Plugin.ExternalCommand/Running/CommandDefinitions.cs`
       - [x] `src/Greenshot.Plugin.ExternalCommand/Running/CommandRunner.cs`
-      - [ ] `src/Greenshot.Plugin.ExternalCommand/Running/InstalledApps.cs`
+      - [x] `src/Greenshot.Plugin.ExternalCommand/Running/InstalledApps.cs`
     - 📁 `src/Greenshot.Plugin.ExternalCommand/ViewModels/`
       - [ ] `src/Greenshot.Plugin.ExternalCommand/ViewModels/AppPickerViewModel.cs`
       - [ ] `src/Greenshot.Plugin.ExternalCommand/ViewModels/CommandEditorViewModel.cs`
@@ -2533,9 +2553,9 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Plugin.RapidOcr/Languages/greenshot.rapidocr.zh-TW.ini`
     - 📁 `src/Greenshot.Plugin.RapidOcr/Licenses/`
       - [ ] `src/Greenshot.Plugin.RapidOcr/Licenses/NOTICE.txt`
+      - [ ] `src/Greenshot.Plugin.RapidOcr/Licenses/onnxruntime-LICENSE.txt`
       - [ ] `src/Greenshot.Plugin.RapidOcr/Licenses/RapidOCR-LICENSE.txt`
       - [ ] `src/Greenshot.Plugin.RapidOcr/Licenses/RapidOCR-MODEL_LICENSES.md`
-      - [ ] `src/Greenshot.Plugin.RapidOcr/Licenses/onnxruntime-LICENSE.txt`
     - 📁 `src/Greenshot.Plugin.RapidOcr/Properties/`
       - [ ] `src/Greenshot.Plugin.RapidOcr/Properties/AssemblyInfo.cs`
     - [ ] `src/Greenshot.Plugin.RapidOcr/RapidOcrEngine.cs`
@@ -2607,11 +2627,11 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
     - 📁 `src/Greenshot.Plugin.RecipeEditor/ViewModels/`
       - [ ] `src/Greenshot.Plugin.RecipeEditor/ViewModels/ErrorTransitionItemViewModel.cs`
       - [ ] `src/Greenshot.Plugin.RecipeEditor/ViewModels/NewRecipeChoice.cs`
+      - [ ] `src/Greenshot.Plugin.RecipeEditor/ViewModels/RecipeEditorViewModel.cs`
       - [ ] `src/Greenshot.Plugin.RecipeEditor/ViewModels/RecipeEditorViewModel.Extensions.cs`
       - [ ] `src/Greenshot.Plugin.RecipeEditor/ViewModels/RecipeEditorViewModel.Insert.cs`
       - [ ] `src/Greenshot.Plugin.RecipeEditor/ViewModels/RecipeEditorViewModel.Options.cs`
       - [ ] `src/Greenshot.Plugin.RecipeEditor/ViewModels/RecipeEditorViewModel.Translations.cs`
-      - [ ] `src/Greenshot.Plugin.RecipeEditor/ViewModels/RecipeEditorViewModel.cs`
       - [ ] `src/Greenshot.Plugin.RecipeEditor/ViewModels/RecipeManagerViewModel.cs`
       - [ ] `src/Greenshot.Plugin.RecipeEditor/ViewModels/StepConnectionViewModel.cs`
       - [ ] `src/Greenshot.Plugin.RecipeEditor/ViewModels/StepNodeViewModel.cs`
@@ -2648,8 +2668,8 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
     - [ ] `src/Greenshot.Plugin.Stamps/StampsPanel.cs`
     - [ ] `src/Greenshot.Plugin.Stamps/StampsPlugin.cs`
     - 📁 `src/Greenshot.Plugin.Stamps/ViewModels/`
-      - [ ] `src/Greenshot.Plugin.Stamps/ViewModels/StampViewModel.cs`
       - [ ] `src/Greenshot.Plugin.Stamps/ViewModels/StampsViewModel.cs`
+      - [ ] `src/Greenshot.Plugin.Stamps/ViewModels/StampViewModel.cs`
       - [ ] `src/Greenshot.Plugin.Stamps/ViewModels/TagViewModel.cs`
     - 📁 `src/Greenshot.Plugin.Stamps/Views/`
       - [ ] `src/Greenshot.Plugin.Stamps/Views/StampsView.xaml`
@@ -2729,7 +2749,10 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Plugin.Zxing/Views/ZxingEditorWindow.xaml.cs`
     - [ ] `src/Greenshot.Plugin.Zxing/ZxingInsertProvider.cs`
     - [ ] `src/Greenshot.Plugin.Zxing/ZxingPlugin.cs`
+  - [ ] `src/Greenshot.sln`
+  - [ ] `src/Greenshot.sln.DotSettings`
   - 📁 `src/Greenshot.Tests/`
+    - [ ] `src/Greenshot.Tests/app.manifest`
     - 📁 `src/Greenshot.Tests/Capturing/`
       - [ ] `src/Greenshot.Tests/Capturing/CaptureDeviceAudioTests.cs`
       - [ ] `src/Greenshot.Tests/Capturing/CaptureDeviceFormatTests.cs`
@@ -2773,8 +2796,8 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Tests/Core/ExceptionHelperTests.cs`
       - [ ] `src/Greenshot.Tests/Core/ExportImageMetadataTests.cs`
       - [ ] `src/Greenshot.Tests/Core/FileFormatRegistryTests.cs`
-      - [ ] `src/Greenshot.Tests/Core/FileOpenersTests.cs`
       - [ ] `src/Greenshot.Tests/Core/FilenameHelperTests.cs`
+      - [ ] `src/Greenshot.Tests/Core/FileOpenersTests.cs`
       - [ ] `src/Greenshot.Tests/Core/FloatPixelsCopyTests.cs`
       - [ ] `src/Greenshot.Tests/Core/HdrCaptureTests.cs`
       - [ ] `src/Greenshot.Tests/Core/HdrContentTests.cs`
@@ -2876,8 +2899,8 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Tests/Forms/SelfServiceTests.cs`
       - [ ] `src/Greenshot.Tests/Forms/SettingsWindowTests.cs`
       - [ ] `src/Greenshot.Tests/Forms/SetupSectionViewModelTests.cs`
-      - [ ] `src/Greenshot.Tests/Forms/ThemePaletteTests.cs`
       - [ ] `src/Greenshot.Tests/Forms/ThemedMenuTests.cs`
+      - [ ] `src/Greenshot.Tests/Forms/ThemePaletteTests.cs`
       - [ ] `src/Greenshot.Tests/Forms/UserInteractionWindowsTests.cs`
       - [ ] `src/Greenshot.Tests/Forms/ZoomerPlacementTests.cs`
     - 📁 `src/Greenshot.Tests/GreenBoard/`
@@ -2940,8 +2963,8 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Tests/RapidOcr/RemoteZipTests.cs`
     - 📁 `src/Greenshot.Tests/Recipes/`
       - [ ] `src/Greenshot.Tests/Recipes/CaptureFlowImagesTests.cs`
-      - [ ] `src/Greenshot.Tests/Recipes/CommandRunnerTests.cs`
       - [ ] `src/Greenshot.Tests/Recipes/CommandlineTriggerAndStdoutTests.cs`
+      - [ ] `src/Greenshot.Tests/Recipes/CommandRunnerTests.cs`
       - [ ] `src/Greenshot.Tests/Recipes/DagExecutionEngineTests.cs`
       - [ ] `src/Greenshot.Tests/Recipes/DelayStepTests.cs`
       - [ ] `src/Greenshot.Tests/Recipes/DestinationDispatcherGreenshotFormatTests.cs`
@@ -3019,30 +3042,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Tests/Threading/UserQuestionsTests.cs`
     - 📁 `src/Greenshot.Tests/Wpf/`
       - [ ] `src/Greenshot.Tests/Wpf/SliderValueBoxTests.cs`
-    - [ ] `src/Greenshot.Tests/app.manifest`
-  - [ ] `src/Greenshot.sln`
-  - [ ] `src/Greenshot.sln.DotSettings`
   - [ ] `src/NuGet.config`
-  - [ ] `src/global.json`
-  - 📁 `src/greenshot-proxy/`
-    - [x] `src/greenshot-proxy/common.h`
-    - [x] `src/greenshot-proxy/crt_helpers.c`
-    - [x] `src/greenshot-proxy/extension_relay.c`
-    - [x] `src/greenshot-proxy/extension_relay.h`
-    - [x] `src/greenshot-proxy/framing.c`
-    - [x] `src/greenshot-proxy/framing.h`
-    - [ ] `src/greenshot-proxy/greenshot-cli.rc`
-    - [ ] `src/greenshot-proxy/greenshot-cli.vcxproj`
-    - [ ] `src/greenshot-proxy/greenshot-proxy.rc`
-    - [ ] `src/greenshot-proxy/greenshot-proxy.vcxproj`
-    - [x] `src/greenshot-proxy/main_cli.c`
-    - [x] `src/greenshot-proxy/main_proxy.c`
-    - [x] `src/greenshot-proxy/pipe_utils.c`
-    - [x] `src/greenshot-proxy/pipe_utils.h`
-    - [x] `src/greenshot-proxy/protocol.c`
-    - [x] `src/greenshot-proxy/protocol.h`
-    - [x] `src/greenshot-proxy/rt.c`
-    - [x] `src/greenshot-proxy/rt.h`
   - [ ] `src/version.json`
 - 📁 `tools/`
   - 📁 `tools/build-runner/`
@@ -3110,6 +3110,13 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
 | `src/Greenshot/Views/BugReportWindow.xaml` | `0fe831736efdc2c088793d241289042e44b86274` | 370 | 23458 | "" (baris terakhir kosong) |
 | `src/Greenshot/Views/ErrorDetailsWindow.xaml.cs` | `ed465287942f4b0ea9095c5bc9e1ada969d0ba21` | 65 | 2390 | "" (baris terakhir kosong) |
 
+| `src/Greenshot.Plugin.ExternalCommand/Destinations/ExternalCommandDestination.cs` | `72f22bc2795aa097d8712e056ee16485defce8a8` | 206 | 9453 | "" (baris terakhir kosong) |
+| `src/Greenshot.Plugin.ExternalCommand/ExternalCommandPlugin.cs` | `d1f410b10fc341462ae7756bdab24b260f4b1e8b` | 175 | 7503 | "" (baris terakhir kosong) |
+| `src/Greenshot.Plugin.ExternalCommand/ExternalCommandConfigurationImpl.cs` | `bb546d4dc0dc5141d06a9f577ff325561f319f58` | 49 | 2113 | "" (baris terakhir kosong) |
+| `src/Greenshot.Plugin.ExternalCommand/Running/CommandDefinitions.cs` | `d7167561dd14f7b99dffa7e3a56049c60cd8b312` | 346 | 16267 | "" (baris terakhir kosong) |
+| `src/Greenshot.Plugin.ExternalCommand/Running/InstalledApps.cs` | `239e388b74d0f30bae0aa5e1f47a4e3085f43d2e` | 284 | 12769 | "" (baris terakhir kosong) |
+| `src/Greenshot.Base/Core/WindowsAppLauncher.cs` | `6e486ea5d426a197a12b611e0c6ba3c149fd59f3` | 171 | 7361 | "" (baris terakhir kosong) |
+
 ## Temuan berdampak pada pengguna harian
 
 ### Potensi kehilangan screenshot karena overwrite tanpa konfirmasi
@@ -3143,6 +3150,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
 - Image search adalah fitur beta yang memerlukan pemilihan destination dan konfirmasi awal dengan preview; Yandex menyimpan gambar yang dikirim pada alamat publik, sebagaimana dijelaskan di prompt fitur.
 - Bila Companion browser extension dipasang, izin `tabs` dan `<all_urls>` dipakai; `track_tab_urls` aktif secara default dan mengirim URL/judul tab aktif ke Greenshot lokal setiap ada perubahan tab. Ini tidak dikirim langsung ke server eksternal pada kode ekstensi yang diperiksa. Pengaturan itu bisa dimatikan pada opsi ekstensi. Dalam konfigurasi log rilis, level default `INFO`, sehingga log `DEBUG` dari tracker tidak dicatat.
 - Plugin `External Command` hanya tersedia pada tipe instalasi `Full` atau `Custom`, bukan tipe `Default`. Include untuk `Custom Uploader` masih dikomentari pada daftar plugin installer, jadi uploader beta tersebut tidak ikut dikirim oleh installer ini.
+- Pada tipe `Full`/`Custom`, definisi perintah eksternal dari folder `Commands` diperiksa melalui persetujuan startup; eksekusi command memakai `ProcessStartInfo` dengan `UseShellExecute=false` (tanpa shell). Fitur ini baru berdampak setelah pengguna memasang plugin dan memilih/menjalankan destination atau recipe terkait.
 
 | `src/Greenshot.Base/Core/Export/DestinationExporter.cs` | `b7088feba02160066e881e575200ebc85a2234de` | 113 | 5808 | "" (baris terakhir kosong) |
 | `src/Greenshot.Base/Core/Export/ExportResultHandler.cs` | `896acdac80a8858b694b32e37a2a94c1ad8d1b6d` | 112 | 4575 | "" (baris terakhir kosong) |
