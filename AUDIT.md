@@ -2,8 +2,8 @@
 
 - Repository: https://github.com/1taufiqab1/greenshot
 - Branch: main
-- Commit yang diaudit: c27cd22c24d98b3c3af926b147eafc8c36539ab2
-- Root tree SHA: f50b143fc2190538d0c79994aaf48792ca458b8e
+- Commit yang diaudit: 94dfd37e4f50b40cd7b345c1d95c3f60fb48c658
+- Root tree SHA: 9e82c6d2e76b6f9490b41e3fca674e4c61083032
 - Tree entries: 3033 (321 direktori, 2712 file)
 - Total ukuran blob terdaftar: 28582298 byte
 
@@ -14,7 +14,7 @@
 - Jika keluaran tampilan terpotong, isi tetap diambil utuh tanpa rentang baris dan dicetak ulang berurutan menurut rentang karakter dari awal sampai akhir; pada setiap pengambilan ulang SHA harus tetap cocok. File baru dicentang setelah seluruh rentang terlihat di konteks, tanpa bagian terlewat.
 - File biner tidak dianggap terbaca penuh hanya dari nama, metadata, atau pointer; file tersebut tetap tidak dicentang sampai konten dapat diperiksa dengan utuh.
 - Tidak ada file yang dianggap aman hanya karena belum ditemukan dalam pemeriksaan.
-- Status pada snapshot ini: 241 dari 2.712 file tercatat selesai dibaca; 2.471 file tetap belum dicentang. `AUDIT.md` sendiri tetap belum dicentang karena blob final setelah pembaruan ini belum dibaca ulang penuh.
+- Status pada snapshot ini: 242 dari 2.712 file tercatat selesai dibaca; 2.470 file tetap belum dicentang. `AUDIT.md` sendiri tetap belum dicentang karena blob final setelah pembaruan ini belum dibaca ulang penuh.
 
 ## File tree lengkap
 
@@ -3181,7 +3181,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
 - **Masalah tambahan:** halaman pengaturan Box yang dibaca hanya menampilkan format upload dan opsi menyalin tautan ke clipboard; tidak ada kontrol UI untuk mematikan `UseSharedLink`. Nilainya dapat diatur melalui konfigurasi INI, tetapi bukan melalui pengaturan normal yang disediakan halaman tersebut.
 - **Kondisi:** upload tetap memerlukan pengguna memilih destination Box atau menjalankan recipe Box, serta mengotorisasi akun Box. Ini bukan upload otomatis saat capture biasa. Kebijakan administrator Box dapat membatasi tingkat akses efektif, tetapi aplikasi tetap meminta akses `open`.
 - **Pencegahan:** jangan gunakan Box destination untuk capture sensitif pada konfigurasi default. Bila Box tetap dipakai, set `UseSharedLink=false` pada bagian `[Box]` di file konfigurasi sebelum mengunggah screenshot sensitif.
-- **Referensi perilaku API:** [Box File resource — shared link access](https://developer.box.com/reference/resources/file--full/).
+- **Referensi perilaku API:** [Box — Securing Shared Links](https://support.box.com/hc/en-us/articles/360043696954-Securing-Shared-Links).
 
 - Integrasi Jira: setelah pengguna sign-in, plugin memasang pemantau perubahan judul semua jendela. Pemantau mencocokkan pola kunci tiket terhadap daftar proyek Jira milik akun yang tersambung; hanya kunci tiket yang cocok yang dipakai untuk GET detail tiket ke server Jira tersebut. Kode yang dibaca tidak meneruskan seluruh judul jendela atau screenshot ke server lain. Halaman pengaturan Jira tidak menyediakan sakelar khusus untuk pemantau ini; sign-out memanggil Logout dan menghentikannya. Ini perilaku privasi yang patut diketahui, tetapi bukan bukti pengiriman konten layar secara tersembunyi.
 - Perlindungan token yang baru disimpan pada kode bersama menggunakan Windows DPAPI dengan DataProtectionScope.CurrentUser; refresh token Box/Dropbox dan key uploader disimpan dengan mekanisme ini. Fungsi legacy masih menerima format enkripsi lama, tetapi bukan algoritme yang digunakan untuk nilai baru.
@@ -3425,9 +3425,9 @@ Catatan hasil pemeriksaan:
 - Pengaturan Box yang terlihat di UI tidak menampilkan properti UseSharedLink. Temuan privasi terkait default shared link dicatat pada bagian temuan berdampak pada pengguna harian.
 
 
-## Pembacaan penuh tambahan keenam pada snapshot c27cd22c24d98b3c3af926b147eafc8c36539ab2
+## Pembacaan penuh tambahan keenam pada snapshot 94dfd37e4f50b40cd7b345c1d95c3f60fb48c658
 
-Delapan belas file berikut diambil masing-masing melalui satu fetch_file tanpa rentang baris. SHA hasil fetch cocok dengan SHA blob pada Git tree f50b143fc2190538d0c79994aaf48792ca458b8e, dan isi masing-masing file dikeluarkan lengkap ke konteks tanpa bagian terlewat.
+Sembilan belas file berikut diambil masing-masing melalui satu fetch_file tanpa rentang baris. SHA hasil fetch cocok dengan SHA blob pada Git tree 9e82c6d2e76b6f9490b41e3fca674e4c61083032, dan isi masing-masing file dikeluarkan lengkap ke konteks tanpa bagian terlewat.
 
 | File | Blob SHA | Baris | Karakter | Kutipan baris terakhir |
 |---|---|---:|---:|---|
