@@ -14,7 +14,7 @@
 - Jika keluaran tampilan terpotong, isi tetap diambil utuh tanpa rentang baris dan dicetak ulang berurutan menurut rentang karakter dari awal sampai akhir; pada setiap pengambilan ulang SHA harus tetap cocok. File baru dicentang setelah seluruh rentang terlihat di konteks, tanpa bagian terlewat.
 - File biner tidak dianggap terbaca penuh hanya dari nama, metadata, atau pointer; file tersebut tetap tidak dicentang sampai konten dapat diperiksa dengan utuh.
 - Tidak ada file yang dianggap aman hanya karena belum ditemukan dalam pemeriksaan.
-- Status pada snapshot ini: 207 dari 2.712 file tercatat selesai dibaca; 2.505 file tetap belum dicentang. `AUDIT.md` sendiri tetap belum dicentang karena blob final setelah pembaruan ini belum dibaca ulang penuh.
+- Status pada snapshot ini: 208 dari 2.712 file tercatat selesai dibaca; 2.504 file tetap belum dicentang. `AUDIT.md` sendiri tetap belum dicentang karena blob final setelah pembaruan ini belum dibaca ulang penuh.
 
 ## File tree lengkap
 
@@ -640,7 +640,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
         - [ ] `src/Greenshot/Recipes/Views/DelayCountdownWindow.xaml`
         - [ ] `src/Greenshot/Recipes/Views/DelayCountdownWindow.xaml.cs`
         - [ ] `src/Greenshot/Recipes/Views/DynamicDestinationWindow.xaml`
-        - [ ] `src/Greenshot/Recipes/Views/DynamicDestinationWindow.xaml.cs`
+        - [x] `src/Greenshot/Recipes/Views/DynamicDestinationWindow.xaml.cs`
         - [ ] `src/Greenshot/Recipes/Views/EditableCapture.cs`
         - [ ] `src/Greenshot/Recipes/Views/RecipeApprovalWindow.xaml`
         - [x] `src/Greenshot/Recipes/Views/RecipeApprovalWindow.xaml.cs`
@@ -3362,6 +3362,15 @@ Catatan hasil pemeriksaan:
 - Mesin DAG melewati destination yang dinonaktifkan/diblokir dan memberi konteks/payload terpisah pada cabang paralel yang independen.
 - Uraian persetujuan dibentuk dari definisi recipe, termasuk langkah upload/perintah/file-system serta risiko trigger clipboard, schedule, command line, file-open, browser, dan AI.
 - Extension recipe yang berubah tidak dipercaya hanya karena nama/path sama: loader memvalidasi isi dan mencocokkan hash SHA-256 serta gate izin; file yang berubah dilepas sampai disetujui lagi.
+## Pembacaan penuh tambahan ketiga pada snapshot ff9a7264aa17a4246b7ccec92ba67f6650b87548
+
+File ini diambil utuh menggunakan satu `fetch_file` tanpa rentang baris. Blob SHA hasil fetch cocok dengan entri Git tree. Seluruh isi dikeluarkan dalam potongan karakter berurutan dari awal sampai karakter terakhir.
+
+| File | Blob SHA | Baris | Karakter | Kutipan baris terakhir |
+|---|---|---:|---:|---|
+| `src/Greenshot/Recipes/Views/DynamicDestinationWindow.xaml.cs` | `a37146c3f03222a1e78d52d80f7370b2b3f42bb8` | 703 | 29302 | "" (baris terakhir kosong) |
+
+Catatan: jendela tujuan ekspor menampilkan destination yang tersedia dan menutup tanpa pilihan bila waktu habis. Dalam kondisi itu `SelectedDestination` tetap `null`; tidak ada destination fallback yang dijalankan.
 ## File yang belum dapat dicentang
 
 - `AUDIT.md`: versi sebelum pembaruan pertama pada sesi ini (SHA `8e78d6e46c3ab48276e0914750a2801754f195e0`) telah dibaca penuh: 3.311 baris dan 236.340 karakter. Versi yang lebih baru ditulis oleh audit ini tetapi tidak dibaca ulang penuh sampai karakter terakhir; karena itu checklist `AUDIT.md` tetap `[ ]`.
