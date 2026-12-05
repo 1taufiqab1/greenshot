@@ -14,7 +14,7 @@
 - Jika keluaran tampilan terpotong, isi tetap diambil utuh tanpa rentang baris dan dicetak ulang berurutan menurut rentang karakter dari awal sampai akhir; pada setiap pengambilan ulang SHA harus tetap cocok. File baru dicentang setelah seluruh rentang terlihat di konteks, tanpa bagian terlewat.
 - File biner tidak dianggap terbaca penuh hanya dari nama, metadata, atau pointer; file tersebut tetap tidak dicentang sampai konten dapat diperiksa dengan utuh.
 - Tidak ada file yang dianggap aman hanya karena belum ditemukan dalam pemeriksaan.
-- Status pada snapshot ini: 155 dari 2.712 file tercatat selesai dibaca; 2.557 file tetap belum dicentang. `AUDIT.md` sendiri juga belum dicentang karena keluaran lengkapnya belum berhasil dimasukkan seluruhnya ke konteks.
+- Status pada snapshot ini: 164 dari 2.712 file tercatat selesai dibaca; 2.548 file tetap belum dicentang. `AUDIT.md` sendiri juga belum dicentang karena keluaran lengkapnya belum berhasil dimasukkan seluruhnya ke konteks.
 
 ## File tree lengkap
 
@@ -216,9 +216,9 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
     - 📁 `src/Greenshot/Controls/`
       - [ ] `src/Greenshot/Controls/ListviewWithDestinationComparer.cs`
     - 📁 `src/Greenshot/Destinations/`
-      - [ ] `src/Greenshot/Destinations/ClipboardDestination.cs`
+      - [x] `src/Greenshot/Destinations/ClipboardDestination.cs`
       - [ ] `src/Greenshot/Destinations/DestinationWindowDestination.cs`
-      - [ ] `src/Greenshot/Destinations/EmailDestination.cs`
+      - [x] `src/Greenshot/Destinations/EmailDestination.cs`
       - [x] `src/Greenshot/Destinations/FileDestination.cs`
       - [x] `src/Greenshot/Destinations/FileWithDialogDestination.cs`
       - 📁 `src/Greenshot/Destinations/ImageSearch/`
@@ -242,7 +242,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot/Helpers/GreenshotEdition.cs`
       - [ ] `src/Greenshot/Helpers/GreenshotModuleAttribute.cs`
       - [ ] `src/Greenshot/Helpers/IniListener.cs`
-      - [ ] `src/Greenshot/Helpers/MailHelper.cs`
+      - [x] `src/Greenshot/Helpers/MailHelper.cs`
       - [ ] `src/Greenshot/Helpers/NotifyIconTextHelper.cs`
       - [ ] `src/Greenshot/Helpers/PrintHelper.cs`
       - [ ] `src/Greenshot/Helpers/PrintOptions.cs`
@@ -1105,11 +1105,11 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Base/Help/HelpFileLoader.cs`
     - 📁 `src/Greenshot.Base/Http/`
       - [x] `src/Greenshot.Base/Http/CertificateValidator.cs`
-      - [ ] `src/Greenshot.Base/Http/HttpContents.cs`
+      - [x] `src/Greenshot.Base/Http/HttpContents.cs`
       - [ ] `src/Greenshot.Base/Http/HttpResult.cs`
       - [x] `src/Greenshot.Base/Http/HttpService.cs`
-      - [ ] `src/Greenshot.Base/Http/ImageDownloader.cs`
-      - [ ] `src/Greenshot.Base/Http/ServerCredentials.cs`
+      - [x] `src/Greenshot.Base/Http/ImageDownloader.cs`
+      - [x] `src/Greenshot.Base/Http/ServerCredentials.cs`
       - [x] `src/Greenshot.Base/Http/ServerSignIn.cs`
       - [ ] `src/Greenshot.Base/Http/ServerSignInOptions.cs`
       - [ ] `src/Greenshot.Base/Http/SignInDeniedException.cs`
@@ -1354,11 +1354,11 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Base/Recipes/RecipeValidator.cs`
       - 📁 `src/Greenshot.Base/Recipes/Sources/`
         - [ ] `src/Greenshot.Base/Recipes/Sources/ActiveWindowCaptureSource.cs`
-        - [ ] `src/Greenshot.Base/Recipes/Sources/ClipboardCaptureSource.cs`
+        - [x] `src/Greenshot.Base/Recipes/Sources/ClipboardCaptureSource.cs`
         - [ ] `src/Greenshot.Base/Recipes/Sources/CompositeCaptureSource.cs`
-        - [ ] `src/Greenshot.Base/Recipes/Sources/CurrentEditorCaptureSource.cs`
+        - [x] `src/Greenshot.Base/Recipes/Sources/CurrentEditorCaptureSource.cs`
         - [ ] `src/Greenshot.Base/Recipes/Sources/CursorCaptureSource.cs`
-        - [ ] `src/Greenshot.Base/Recipes/Sources/FileCaptureSource.cs`
+        - [x] `src/Greenshot.Base/Recipes/Sources/FileCaptureSource.cs`
         - [ ] `src/Greenshot.Base/Recipes/Sources/LastRegionCaptureSource.cs`
         - [ ] `src/Greenshot.Base/Recipes/Sources/LiveScreenCaptureSource.cs`
         - [ ] `src/Greenshot.Base/Recipes/Sources/ScreenCaptureSource.cs`
@@ -3133,6 +3133,16 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
 | `src/Greenshot/Recipes/Catalog/RecipeCatalogService.cs` | `1f4ac85475ad17c7b481e710b05d5b1578dae7c5` | 44 | 1848 | "" (baris terakhir kosong) |
 | `src/Greenshot/Recipes/Catalog/RecipeCatalogInstaller.cs` | `a350d5705f90311830f214a00377af2d118d7601` | 631 | 30259 | "" (baris terakhir kosong) |
 
+| `src/Greenshot/Destinations/ClipboardDestination.cs` | `46d511c4a2e5d2e7f0ea4852a22cec139e9f9666` | 58 | 2451 | "" (baris terakhir kosong) |
+| `src/Greenshot/Destinations/EmailDestination.cs` | `316dff21eeb8d1a7d5131110093eb47119b6516e` | 75 | 3490 | "" (baris terakhir kosong) |
+| `src/Greenshot/Helpers/MailHelper.cs` | `a80f1d1b922793610aef208a9e73905e23c727de` | 582 | 21674 | `}` |
+| `src/Greenshot.Base/Http/HttpContents.cs` | `cc9cf235e0b8d546e27e2c209b60ede935f92f83` | 150 | 6543 | "" (baris terakhir kosong) |
+| `src/Greenshot.Base/Http/ImageDownloader.cs` | `5a7058c17a4677d9dce49405dd60dcc302237b48` | 174 | 8422 | "" (baris terakhir kosong) |
+| `src/Greenshot.Base/Http/ServerCredentials.cs` | `9eea9bb62ce9aa46ec41d3f4225e12b336f99168` | 69 | 2541 | "" (baris terakhir kosong) |
+| `src/Greenshot.Base/Recipes/Sources/ClipboardCaptureSource.cs` | `cc4a1f8d9acf25395252074ca70810ee5f3b49fd` | 56 | 2136 | "" (baris terakhir kosong) |
+| `src/Greenshot.Base/Recipes/Sources/FileCaptureSource.cs` | `bd682a4277e0a7aa5b4d2c18f216a26d059dc947` | 252 | 10827 | "" (baris terakhir kosong) |
+| `src/Greenshot.Base/Recipes/Sources/CurrentEditorCaptureSource.cs` | `8077bd85a58858ea869af0baab57851083964481` | 83 | 3193 | "" (baris terakhir kosong) |
+
 ## Temuan berdampak pada pengguna harian
 
 ### Potensi kehilangan screenshot karena overwrite tanpa konfirmasi
@@ -3165,6 +3175,9 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
 - Dialog crash report muncul secara lokal; tombol pencarian issue dan pelaporan GitHub memerlukan klik pengguna. Dari jalur dialog ini tidak terlihat pengiriman stack trace otomatis.
 - Image search adalah fitur beta dan hanya berjalan pada export interaktif ketika pengguna memilih destination tersebut; penggunaan non-interaktif ditolak. Pertama kali, preview dan konfirmasi per engine ditampilkan; pengguna dapat mengingat persetujuan sehingga prompt tidak berulang, tetapi upload tetap memerlukan pemilihan destination. Bing memakai form lokal yang otomatis dikirim browser saat halaman dibuka; file HTML lokal dihapus dalam satu menit atau saat Greenshot keluar. Yandex menerima upload HTTPS langsung dan mengembalikan URL gambar publik.
 - Bila Companion browser extension dipasang, izin `tabs` dan `<all_urls>` dipakai; `track_tab_urls` aktif secara default dan mengirim URL/judul tab aktif ke Greenshot lokal setiap ada perubahan tab. Ini tidak dikirim langsung ke server eksternal pada kode ekstensi yang diperiksa. Pengaturan itu bisa dimatikan pada opsi ekstensi. Dalam konfigurasi log rilis, level default `INFO`, sehingga log `DEBUG` dari tracker tidak dicatat.
+- Email destination memakai MAPI dengan flag `MAPI_DIALOG`: saat dipilih ia membuka jendela compose email dan melampirkan file sementara; pengiriman email tetap ditangani dari aplikasi email, bukan dikirim otomatis oleh Greenshot.
+- Clipboard destination sengaja mengganti isi clipboard Windows ketika dipilih.
+- Saat pengguna menjalankan capture dari clipboard yang hanya berisi HTML dengan tag `img` (tanpa format gambar/file langsung), `ClipboardService.GetImageAsync` mengunduh URL gambar yang tertulis di HTML. Server gambar tersebut menerima GET dari komputer pengguna (termasuk IP dan User-Agent Greenshot); URL tidak dibatasi ke domain tepercaya pada `ImageDownloader`. Ini hanya terjadi pada pemakaian capture clipboard, bukan upload screenshot saat idle. Hati-hati menyalin HTML dari sumber yang tidak dipercaya.
 - Integrasi Imgur yang tersisa hanya untuk mengelola unggahan anonim dari versi lama. Build ini tidak melakukan upload screenshot baru ke Imgur; metadata/thumbnail unggahan lama diambil saat bagian Self-Service dibuka, penghapusan memerlukan konfirmasi, dan ekspor daftar tautan dilakukan dengan dialog penyimpanan.
 - Katalog recipe memakai index bertanda tangan ECDSA P-256/SHA-256 dengan public key tertanam; setiap file recipe juga harus cocok dengan SHA-256 index. Instal/update tetap melewati validasi dan jendela approval pengguna; pemeriksaan katalog tidak memasang update otomatis.
 - Plugin `External Command` hanya tersedia pada tipe instalasi `Full` atau `Custom`, bukan tipe `Default`. Include untuk `Custom Uploader` masih dikomentari pada daftar plugin installer, jadi uploader beta tersebut tidak ikut dikirim oleh installer ini.
