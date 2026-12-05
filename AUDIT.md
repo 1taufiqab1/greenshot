@@ -3089,6 +3089,12 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
 - **Kondisi:** risiko ini muncul bila dua capture menghasilkan nama dan folder yang sama (misalnya dari jendela bertitel sama pada detik yang sama), atau bila pola nama/path kustom berulang. Destination default keseluruhan adalah `Picker`, jadi ini bukan bukti bahwa setiap capture otomatis ditimpa; risikonya berlaku saat pengguna/recipe memilih penyimpanan tanpa dialog.
 - **Pencegahan:** ubah `OutputFileIfExists` menjadi `AddNumber` (paling aman untuk menghindari tabrakan nama) atau `Ask`; alternatifnya tambahkan `${counter.global}` ke pola nama file.
 
+### Privasi: Image Search Yandex membuat gambar dapat diakses lewat tautan publik
+
+- **Dampak:** screenshot yang dikirim lewat Yandex Image Search disimpan di alamat publik; siapa pun yang memperoleh tautannya dapat melihat gambar tersebut. Jangan gunakan untuk screenshot berisi dokumen, akun, informasi pribadi, atau data kerja rahasia.
+- **Kondisi:** hanya terjadi jika pengguna memilih destination beta `ImageSearch`, memilih Yandex, lalu menyetujui dialog pengiriman. Bukan proses otomatis saat capture biasa. Bing juga menerima gambar hanya setelah dialog konfirmasi.
+- **Pencegahan:** jangan pilih Yandex untuk gambar sensitif; destination `ImageSearch` dapat dinonaktifkan/diblokir melalui pengaturan destination atau kebijakan.
+
 ### Hal yang diperiksa dan tidak dinilai sebagai temuan
 
 - Tidak ditemukan jalur pada file yang sudah dibaca yang mengirim screenshot diam-diam saat capture biasa.
