@@ -2,10 +2,10 @@
 
 - Repository: https://github.com/1taufiqab1/greenshot
 - Branch: main
-- Commit yang diaudit: 80e6980432d5fe2effe76c6052745278786b143d
-- Root tree SHA: 6c484d32e3d437fe27903311c37d44b04add13ac
+- Commit yang diaudit: ad9e641368fe6577d3453669fce6d773ca2c9b42
+- Root tree SHA: 1e1be78d8ff205c4e9fc583fe09bd350f6fe48ea
 - Tree entries: 3033 (321 direktori, 2712 file)
-- Total ukuran blob terdaftar: 28559269 byte
+- Total ukuran blob terdaftar: 28570428 byte
 
 ## Metode dan status pembacaan
 
@@ -14,7 +14,7 @@
 - Jika keluaran tampilan terpotong, isi tetap diambil utuh tanpa rentang baris dan dicetak ulang berurutan menurut rentang karakter dari awal sampai akhir; pada setiap pengambilan ulang SHA harus tetap cocok. File baru dicentang setelah seluruh rentang terlihat di konteks, tanpa bagian terlewat.
 - File biner tidak dianggap terbaca penuh hanya dari nama, metadata, atau pointer; file tersebut tetap tidak dicentang sampai konten dapat diperiksa dengan utuh.
 - Tidak ada file yang dianggap aman hanya karena belum ditemukan dalam pemeriksaan.
-- Status pada snapshot ini: 164 dari 2.712 file tercatat selesai dibaca; 2.548 file tetap belum dicentang. `AUDIT.md` sendiri juga belum dicentang karena keluaran lengkapnya belum berhasil dimasukkan seluruhnya ke konteks.
+- Status pada snapshot ini: 175 dari 2.712 file tercatat selesai dibaca; 2.537 file tetap belum dicentang. `AUDIT.md` sendiri tetap belum dicentang karena blob final setelah pembaruan ini belum dibaca ulang penuh.
 
 ## File tree lengkap
 
@@ -210,14 +210,14 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
         - [ ] `src/Greenshot/Capturing/Views/InfoPanelView.xaml.cs`
       - [ ] `src/Greenshot/Capturing/ZoomerPlacement.cs`
     - 📁 `src/Greenshot/Configuration/`
-      - [ ] `src/Greenshot/Configuration/EditionDefaults.cs`
+      - [x] `src/Greenshot/Configuration/EditionDefaults.cs`
       - [ ] `src/Greenshot/Configuration/IWin10Configuration.cs`
       - [ ] `src/Greenshot/Configuration/Win10ConfigurationImpl.cs`
     - 📁 `src/Greenshot/Controls/`
       - [ ] `src/Greenshot/Controls/ListviewWithDestinationComparer.cs`
     - 📁 `src/Greenshot/Destinations/`
       - [x] `src/Greenshot/Destinations/ClipboardDestination.cs`
-      - [ ] `src/Greenshot/Destinations/DestinationWindowDestination.cs`
+      - [x] `src/Greenshot/Destinations/DestinationWindowDestination.cs`
       - [x] `src/Greenshot/Destinations/EmailDestination.cs`
       - [x] `src/Greenshot/Destinations/FileDestination.cs`
       - [x] `src/Greenshot/Destinations/FileWithDialogDestination.cs`
@@ -225,10 +225,10 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
         - [x] `src/Greenshot/Destinations/ImageSearch/FormPostPage.cs`
         - [x] `src/Greenshot/Destinations/ImageSearch/ImageSearchDestination.cs`
         - [x] `src/Greenshot/Destinations/ImageSearch/ImageSearchEngine.cs`
-      - [ ] `src/Greenshot/Destinations/PickerDestination.cs`
+      - [x] `src/Greenshot/Destinations/PickerDestination.cs`
       - [ ] `src/Greenshot/Destinations/PrinterDestination.cs`
-      - [ ] `src/Greenshot/Destinations/Win10OcrDestination.cs`
-      - [ ] `src/Greenshot/Destinations/Win10ShareDestination.cs`
+      - [x] `src/Greenshot/Destinations/Win10OcrDestination.cs`
+      - [x] `src/Greenshot/Destinations/Win10ShareDestination.cs`
     - [ ] `src/Greenshot/Greenshot.Credentials.template`
     - [ ] `src/Greenshot/Greenshot.csproj`
     - [ ] `src/Greenshot/greenshot.manifest`
@@ -763,7 +763,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot/Views/InstanceRunningWindow.xaml.cs`
       - [ ] `src/Greenshot/Views/PrintOptionsWindow.xaml`
       - [ ] `src/Greenshot/Views/PrintOptionsWindow.xaml.cs`
-      - [ ] `src/Greenshot/Views/ShareHostWindow.cs`
+      - [x] `src/Greenshot/Views/ShareHostWindow.cs`
       - [ ] `src/Greenshot/Views/WelcomeWindow.xaml`
       - [ ] `src/Greenshot/Views/WelcomeWindow.xaml.cs`
   - 📁 `src/Greenshot-Installer/`
@@ -1005,7 +1005,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Base/Core/IImage.cs`
       - [ ] `src/Greenshot.Base/Core/ImageFileContent.cs`
       - [ ] `src/Greenshot.Base/Core/ImageHelper.cs`
-      - [ ] `src/Greenshot.Base/Core/ImageIO.cs`
+      - [x] `src/Greenshot.Base/Core/ImageIO.cs`
       - [ ] `src/Greenshot.Base/Core/ImageSharpHelper.cs`
       - [ ] `src/Greenshot.Base/Core/IniConfigHelper.cs`
       - [ ] `src/Greenshot.Base/Core/IniValueConverters.cs`
@@ -2505,8 +2505,8 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Plugin.Pdf/Views/PdfConfigurationControl.xaml.cs`
   - 📁 `src/Greenshot.Plugin.RapidOcr/`
     - 📁 `src/Greenshot.Plugin.RapidOcr/Files/`
-      - [ ] `src/Greenshot.Plugin.RapidOcr/Files/RapidOcrFiles.cs`
-      - [ ] `src/Greenshot.Plugin.RapidOcr/Files/RemoteZip.cs`
+      - [x] `src/Greenshot.Plugin.RapidOcr/Files/RapidOcrFiles.cs`
+      - [x] `src/Greenshot.Plugin.RapidOcr/Files/RemoteZip.cs`
     - [ ] `src/Greenshot.Plugin.RapidOcr/Greenshot.Plugin.RapidOcr.csproj`
     - [ ] `src/Greenshot.Plugin.RapidOcr/IRapidOcrConfiguration.cs`
     - [ ] `src/Greenshot.Plugin.RapidOcr/IRapidOcrLanguage.cs`
@@ -2558,8 +2558,8 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Plugin.RapidOcr/Licenses/RapidOCR-MODEL_LICENSES.md`
     - 📁 `src/Greenshot.Plugin.RapidOcr/Properties/`
       - [ ] `src/Greenshot.Plugin.RapidOcr/Properties/AssemblyInfo.cs`
-    - [ ] `src/Greenshot.Plugin.RapidOcr/RapidOcrEngine.cs`
-    - [ ] `src/Greenshot.Plugin.RapidOcr/RapidOcrPlugin.cs`
+    - [x] `src/Greenshot.Plugin.RapidOcr/RapidOcrEngine.cs`
+    - [x] `src/Greenshot.Plugin.RapidOcr/RapidOcrPlugin.cs`
     - 📁 `src/Greenshot.Plugin.RapidOcr/Recognition/`
       - [ ] `src/Greenshot.Plugin.RapidOcr/Recognition/BgrImage.cs`
       - [ ] `src/Greenshot.Plugin.RapidOcr/Recognition/NativeBuffer.cs`
@@ -3281,7 +3281,30 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
 | `docs/vNext/plugins-and-destinations.md` | `fccc505caf367104afae581dd77d6295d94d1e5c` | 89 | 6799 | "" (baris terakhir kosong) |
 | `docs/vNext/image-search.md` | `d74fa983c92f3e19c101bb00723a597cd1893979` | 29 | 1920 | "" (baris terakhir kosong) |
 
+## Pembacaan penuh tambahan pada snapshot ad9e641368fe6577d3453669fce6d773ca2c9b42
+
+Sebelas file berikut diambil utuh dengan satu `fetch_file` per file, SHA blob cocok dengan Git tree, dan seluruh isi berhasil dikeluarkan ke konteks. Tidak satu pun dari file tambahan ini menghasilkan temuan baru yang memenuhi ambang dampak nyata untuk pemakaian harian.
+
+| File | Blob SHA | Baris | Karakter | Kutipan baris terakhir |
+|---|---|---:|---:|---|
+| `src/Greenshot/Configuration/EditionDefaults.cs` | `12dea2fdb5fcaa99a1adfc3357998f762822a64e` | 62 | 2478 | "" (baris terakhir kosong) |
+| `src/Greenshot/Destinations/DestinationWindowDestination.cs` | `e1d330a6ab650f10301cb133e0c3a93d9ee518bb` | 117 | 5593 | "" (baris terakhir kosong) |
+| `src/Greenshot/Destinations/PickerDestination.cs` | `c3487f089a9ebcd055dab7510a15a3c891cec0ba` | 70 | 3054 | "" (baris terakhir kosong) |
+| `src/Greenshot/Destinations/Win10OcrDestination.cs` | `0d057f13472109fab48ce69ebc539b8198afb396` | 68 | 2953 | "" (baris terakhir kosong) |
+| `src/Greenshot/Destinations/Win10ShareDestination.cs` | `a6a55e60de0b79f3fe936f679f2380a1fbeae421` | 117 | 4602 | "" (baris terakhir kosong) |
+| `src/Greenshot/Views/ShareHostWindow.cs` | `1481a5216d43e9919efacfc9d15c94372e7a6903` | 323 | 12776 | "" (baris terakhir kosong) |
+| `src/Greenshot.Base/Core/ImageIO.cs` | `a485d5c725fbfb72caa43089ffc407e5c51d0f40` | 784 | 33549 | `}` |
+| `src/Greenshot.Plugin.RapidOcr/Files/RemoteZip.cs` | `04d213444927c1421b75031aae52a71b8e5aebe0` | 162 | 8233 | "" (baris terakhir kosong) |
+| `src/Greenshot.Plugin.RapidOcr/Files/RapidOcrFiles.cs` | `9f638e7e3dcd9ab1fa8c07a96b7895b09e506df6` | 290 | 12047 | "" (baris terakhir kosong) |
+| `src/Greenshot.Plugin.RapidOcr/RapidOcrEngine.cs` | `0c74b9708ab9a7644d9c86c2d60a1f01ee67efe8` | 295 | 11777 | "" (baris terakhir kosong) |
+| `src/Greenshot.Plugin.RapidOcr/RapidOcrPlugin.cs` | `08e120df31991c0c1d6451b3f628349102e86605` | 85 | 3161 | "" (baris terakhir kosong) |
+
+Catatan tambahan:
+- `ImageIO.cs` mengatur file sementara Greenshot di `%TEMP%\Greenshot\Files`; file terdaftar dibersihkan oleh housekeeping setelah 10 jam atau saat keluar, sementara file yang masih digunakan dibiarkan sampai bisa dihapus. Ini bukan jalur upload eksternal.
+- RapidOCR tidak mengunduh model atau ONNX Runtime sebelum pengguna menyetujui dialog unduhan. Setiap file diperiksa ukuran dan SHA-256 yang ditanam dalam kode sebelum dipindahkan ke nama final dan dipakai. Pemrosesan OCR pada engine ini berjalan lokal.
+- Windows Share membuat PNG sementara lalu menyerahkannya ke dialog Share Windows; pemilihan aplikasi penerima dilakukan lewat dialog sistem, bukan upload tersembunyi oleh Greenshot.
+
 ## File yang belum dapat dicentang
 
-- `AUDIT.md`: pengambilan utuh tersedia, tetapi keluaran yang masuk ke konteks terpotong dan belum berhasil dicetak ulang secara berurutan sampai karakter terakhir. File ini sengaja tetap `[ ]`.
+- `AUDIT.md`: blob sebelum pembaruan (SHA `dd95952cec63ec52b525b03288bfec95ced13b96`) telah dibaca penuh: 3.288 baris dan 233.529 karakter, dari awal sampai karakter terakhir. Namun perubahan yang baru disimpan menghasilkan blob baru; versi final tersebut belum dibaca ulang penuh, jadi checklist `AUDIT.md` sengaja tetap `[ ]`.
 - Seluruh file lain yang masih `[ ]` pada tree belum boleh dianggap telah dibaca atau aman.
