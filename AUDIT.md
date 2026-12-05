@@ -14,7 +14,7 @@
 - Jika keluaran tampilan terpotong, isi tetap diambil utuh tanpa rentang baris dan dicetak ulang berurutan menurut rentang karakter dari awal sampai akhir; pada setiap pengambilan ulang SHA harus tetap cocok. File baru dicentang setelah seluruh rentang terlihat di konteks, tanpa bagian terlewat.
 - File biner tidak dianggap terbaca penuh hanya dari nama, metadata, atau pointer; file tersebut tetap tidak dicentang sampai konten dapat diperiksa dengan utuh.
 - Tidak ada file yang dianggap aman hanya karena belum ditemukan dalam pemeriksaan.
-- Status pada snapshot ini: 142 dari 2.712 file tercatat selesai dibaca; 2.570 file tetap belum dicentang. `AUDIT.md` sendiri juga belum dicentang karena keluaran lengkapnya belum berhasil dimasukkan seluruhnya ke konteks.
+- Status pada snapshot ini: 143 dari 2.712 file tercatat selesai dibaca; 2.569 file tetap belum dicentang. `AUDIT.md` sendiri juga belum dicentang karena keluaran lengkapnya belum berhasil dimasukkan seluruhnya ke konteks.
 
 ## File tree lengkap
 
@@ -222,7 +222,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [x] `src/Greenshot/Destinations/FileDestination.cs`
       - [x] `src/Greenshot/Destinations/FileWithDialogDestination.cs`
       - 📁 `src/Greenshot/Destinations/ImageSearch/`
-        - [ ] `src/Greenshot/Destinations/ImageSearch/FormPostPage.cs`
+        - [x] `src/Greenshot/Destinations/ImageSearch/FormPostPage.cs`
         - [x] `src/Greenshot/Destinations/ImageSearch/ImageSearchDestination.cs`
         - [x] `src/Greenshot/Destinations/ImageSearch/ImageSearchEngine.cs`
       - [ ] `src/Greenshot/Destinations/PickerDestination.cs`
@@ -3117,6 +3117,8 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
 | `src/Greenshot.Plugin.ExternalCommand/Running/InstalledApps.cs` | `239e388b74d0f30bae0aa5e1f47a4e3085f43d2e` | 284 | 12769 | "" (baris terakhir kosong) |
 | `src/Greenshot.Base/Core/WindowsAppLauncher.cs` | `6e486ea5d426a197a12b611e0c6ba3c149fd59f3` | 171 | 7361 | "" (baris terakhir kosong) |
 
+| `src/Greenshot/Destinations/ImageSearch/FormPostPage.cs` | `41b1563aa5121cf7b71ee0c4b18510039366633b` | 92 | 4332 | "" (baris terakhir kosong) |
+
 ## Temuan berdampak pada pengguna harian
 
 ### Potensi kehilangan screenshot karena overwrite tanpa konfirmasi
@@ -3147,7 +3149,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
 - Integrasi AI/MCP memerlukan `greenshot-mcp.exe` yang diunduh terpisah; installer normal tidak menyertakannya. Server MCP memakai transport `stdio` dan named pipe lokal, bukan listener jaringan. AI Tools harus diaktifkan dan tiap executable klien harus disetujui; setelah itu, recipe AI yang diaktifkan dapat mengirim hasil screenshot/jendela ke klien, termasuk isi jendela yang tertutup aplikasi lain. Ini bukan perilaku capture biasa, tetapi jangan setujui klien AI yang tidak dipercaya.
 - Pemeriksaan update periodik adalah GET feed versi; tidak ditemukan mekanisme unduh/pasang update secara diam-diam pada `UpdateService`. Interval default 14 hari dan nilai 0 menonaktifkan pemeriksaan.
 - Dialog crash report muncul secara lokal; tombol pencarian issue dan pelaporan GitHub memerlukan klik pengguna. Dari jalur dialog ini tidak terlihat pengiriman stack trace otomatis.
-- Image search adalah fitur beta yang memerlukan pemilihan destination dan konfirmasi awal dengan preview; Yandex menyimpan gambar yang dikirim pada alamat publik, sebagaimana dijelaskan di prompt fitur.
+- Image search adalah fitur beta dan hanya berjalan pada export interaktif ketika pengguna memilih destination tersebut; penggunaan non-interaktif ditolak. Pertama kali, preview dan konfirmasi per engine ditampilkan; pengguna dapat mengingat persetujuan sehingga prompt tidak berulang, tetapi upload tetap memerlukan pemilihan destination. Bing memakai form lokal yang otomatis dikirim browser saat halaman dibuka; file HTML lokal dihapus dalam satu menit atau saat Greenshot keluar. Yandex menerima upload HTTPS langsung dan mengembalikan URL gambar publik.
 - Bila Companion browser extension dipasang, izin `tabs` dan `<all_urls>` dipakai; `track_tab_urls` aktif secara default dan mengirim URL/judul tab aktif ke Greenshot lokal setiap ada perubahan tab. Ini tidak dikirim langsung ke server eksternal pada kode ekstensi yang diperiksa. Pengaturan itu bisa dimatikan pada opsi ekstensi. Dalam konfigurasi log rilis, level default `INFO`, sehingga log `DEBUG` dari tracker tidak dicatat.
 - Plugin `External Command` hanya tersedia pada tipe instalasi `Full` atau `Custom`, bukan tipe `Default`. Include untuk `Custom Uploader` masih dikomentari pada daftar plugin installer, jadi uploader beta tersebut tidak ikut dikirim oleh installer ini.
 - Pada tipe `Full`/`Custom`, definisi perintah eksternal dari folder `Commands` diperiksa melalui persetujuan startup; eksekusi command memakai `ProcessStartInfo` dengan `UseShellExecute=false` (tanpa shell). Fitur ini baru berdampak setelah pengguna memasang plugin dan memilih/menjalankan destination atau recipe terkait.
