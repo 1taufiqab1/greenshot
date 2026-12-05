@@ -14,7 +14,7 @@
 - Jika keluaran tampilan terpotong, isi tetap diambil utuh tanpa rentang baris dan dicetak ulang berurutan menurut rentang karakter dari awal sampai akhir; pada setiap pengambilan ulang SHA harus tetap cocok. File baru dicentang setelah seluruh rentang terlihat di konteks, tanpa bagian terlewat.
 - File biner tidak dianggap terbaca penuh hanya dari nama, metadata, atau pointer; file tersebut tetap tidak dicentang sampai konten dapat diperiksa dengan utuh.
 - Tidak ada file yang dianggap aman hanya karena belum ditemukan dalam pemeriksaan.
-- Status pada snapshot ini: 223 dari 2.712 file tercatat selesai dibaca; 2.489 file tetap belum dicentang. `AUDIT.md` sendiri tetap belum dicentang karena blob final setelah pembaruan ini belum dibaca ulang penuh.
+- Status pada snapshot ini: 241 dari 2.712 file tercatat selesai dibaca; 2.471 file tetap belum dicentang. `AUDIT.md` sendiri tetap belum dicentang karena blob final setelah pembaruan ini belum dibaca ulang penuh.
 
 ## File tree lengkap
 
@@ -1842,18 +1842,18 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
     - [x] `src/Greenshot.Mcp/RecipeTool.cs`
     - [x] `src/Greenshot.Mcp/RecipeToolSync.cs`
   - 📁 `src/Greenshot.Plugin.Atlassian/`
-    - [ ] `src/Greenshot.Plugin.Atlassian/AtlassianPlugin.cs`
-    - [ ] `src/Greenshot.Plugin.Atlassian/AtlassianSignIn.cs`
+    - [x] `src/Greenshot.Plugin.Atlassian/AtlassianPlugin.cs`
+    - [x] `src/Greenshot.Plugin.Atlassian/AtlassianSignIn.cs`
     - 📁 `src/Greenshot.Plugin.Atlassian/Confluence/`
       - 📁 `src/Greenshot.Plugin.Atlassian/Confluence/Api/`
-        - [ ] `src/Greenshot.Plugin.Atlassian/Confluence/Api/Confluence.cs`
-        - [ ] `src/Greenshot.Plugin.Atlassian/Confluence/Api/ConfluenceClient.cs`
+        - [x] `src/Greenshot.Plugin.Atlassian/Confluence/Api/Confluence.cs`
+        - [x] `src/Greenshot.Plugin.Atlassian/Confluence/Api/ConfluenceClient.cs`
         - [ ] `src/Greenshot.Plugin.Atlassian/Confluence/Api/ConfluenceEntities.cs`
         - 📁 `src/Greenshot.Plugin.Atlassian/Confluence/Api/Entities/`
           - [ ] `src/Greenshot.Plugin.Atlassian/Confluence/Api/Entities/Page.cs`
           - [ ] `src/Greenshot.Plugin.Atlassian/Confluence/Api/Entities/Space.cs`
       - 📁 `src/Greenshot.Plugin.Atlassian/Confluence/Destinations/`
-        - [ ] `src/Greenshot.Plugin.Atlassian/Confluence/Destinations/ConfluenceDestination.cs`
+        - [x] `src/Greenshot.Plugin.Atlassian/Confluence/Destinations/ConfluenceDestination.cs`
       - [ ] `src/Greenshot.Plugin.Atlassian/Confluence/IConfluenceConfiguration.cs`
       - [ ] `src/Greenshot.Plugin.Atlassian/Confluence/IConfluenceLanguage.cs`
       - [ ] `src/Greenshot.Plugin.Atlassian/Confluence/MIGRATION_NOTES.md`
@@ -1876,23 +1876,23 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Plugin.Atlassian/Images/Jira.png`
     - 📁 `src/Greenshot.Plugin.Atlassian/Jira/`
       - 📁 `src/Greenshot.Plugin.Atlassian/Jira/Api/`
-        - [ ] `src/Greenshot.Plugin.Atlassian/Jira/Api/JiraClient.cs`
-        - [ ] `src/Greenshot.Plugin.Atlassian/Jira/Api/JiraConnector.cs`
+        - [x] `src/Greenshot.Plugin.Atlassian/Jira/Api/JiraClient.cs`
+        - [x] `src/Greenshot.Plugin.Atlassian/Jira/Api/JiraConnector.cs`
         - [ ] `src/Greenshot.Plugin.Atlassian/Jira/Api/JiraDetails.cs`
         - [ ] `src/Greenshot.Plugin.Atlassian/Jira/Api/JiraEntities.cs`
       - 📁 `src/Greenshot.Plugin.Atlassian/Jira/Destinations/`
-        - [ ] `src/Greenshot.Plugin.Atlassian/Jira/Destinations/JiraDestination.cs`
-      - [ ] `src/Greenshot.Plugin.Atlassian/Jira/IJiraConfiguration.cs`
+        - [x] `src/Greenshot.Plugin.Atlassian/Jira/Destinations/JiraDestination.cs`
+      - [x] `src/Greenshot.Plugin.Atlassian/Jira/IJiraConfiguration.cs`
       - [ ] `src/Greenshot.Plugin.Atlassian/Jira/IJiraLanguage.cs`
       - 📁 `src/Greenshot.Plugin.Atlassian/Jira/Monitoring/`
         - [ ] `src/Greenshot.Plugin.Atlassian/Jira/Monitoring/JiraEventArgs.cs`
         - [ ] `src/Greenshot.Plugin.Atlassian/Jira/Monitoring/JiraEventTypes.cs`
-        - [ ] `src/Greenshot.Plugin.Atlassian/Jira/Monitoring/JiraMonitor.cs`
+        - [x] `src/Greenshot.Plugin.Atlassian/Jira/Monitoring/JiraMonitor.cs`
       - 📁 `src/Greenshot.Plugin.Atlassian/Jira/Recipes/`
-        - [ ] `src/Greenshot.Plugin.Atlassian/Jira/Recipes/JiraStep.cs`
+        - [x] `src/Greenshot.Plugin.Atlassian/Jira/Recipes/JiraStep.cs`
       - 📁 `src/Greenshot.Plugin.Atlassian/Jira/Views/`
-        - [ ] `src/Greenshot.Plugin.Atlassian/Jira/Views/JiraConfigurationView.xaml`
-        - [ ] `src/Greenshot.Plugin.Atlassian/Jira/Views/JiraConfigurationView.xaml.cs`
+        - [x] `src/Greenshot.Plugin.Atlassian/Jira/Views/JiraConfigurationView.xaml`
+        - [x] `src/Greenshot.Plugin.Atlassian/Jira/Views/JiraConfigurationView.xaml.cs`
         - [ ] `src/Greenshot.Plugin.Atlassian/Jira/Views/JiraUploadWindow.xaml`
         - [ ] `src/Greenshot.Plugin.Atlassian/Jira/Views/JiraUploadWindow.xaml.cs`
     - 📁 `src/Greenshot.Plugin.Atlassian/Languages/`
@@ -1939,9 +1939,9 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
     - 📁 `src/Greenshot.Plugin.Atlassian/Properties/`
       - [ ] `src/Greenshot.Plugin.Atlassian/Properties/AssemblyInfo.cs`
     - 📁 `src/Greenshot.Plugin.Atlassian/Views/`
-      - [ ] `src/Greenshot.Plugin.Atlassian/Views/AtlassianConfigurationView.xaml`
-      - [ ] `src/Greenshot.Plugin.Atlassian/Views/AtlassianConfigurationView.xaml.cs`
-      - [ ] `src/Greenshot.Plugin.Atlassian/Views/AtlassianSettingsViewModel.cs`
+      - [x] `src/Greenshot.Plugin.Atlassian/Views/AtlassianConfigurationView.xaml`
+      - [x] `src/Greenshot.Plugin.Atlassian/Views/AtlassianConfigurationView.xaml.cs`
+      - [x] `src/Greenshot.Plugin.Atlassian/Views/AtlassianSettingsViewModel.cs`
   - 📁 `src/Greenshot.Plugin.Box/`
     - 📁 `src/Greenshot.Plugin.Box/Api/`
       - [ ] `src/Greenshot.Plugin.Box/Api/BoxEntities.cs`
@@ -2174,11 +2174,11 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [x] `src/Greenshot.Plugin.Dropbox/Api/DropboxUtils.cs`
     - 📁 `src/Greenshot.Plugin.Dropbox/Destinations/`
       - [x] `src/Greenshot.Plugin.Dropbox/Destinations/DropboxDestination.cs`
-    - [ ] `src/Greenshot.Plugin.Dropbox/DropboxConfigurationImpl.cs`
+    - [x] `src/Greenshot.Plugin.Dropbox/DropboxConfigurationImpl.cs`
     - [x] `src/Greenshot.Plugin.Dropbox/DropboxPlugin.cs`
     - [ ] `src/Greenshot.Plugin.Dropbox/Greenshot.Plugin.Dropbox.Credentials.template`
     - [ ] `src/Greenshot.Plugin.Dropbox/Greenshot.Plugin.Dropbox.csproj`
-    - [ ] `src/Greenshot.Plugin.Dropbox/IDropboxConfiguration.cs`
+    - [x] `src/Greenshot.Plugin.Dropbox/IDropboxConfiguration.cs`
     - [ ] `src/Greenshot.Plugin.Dropbox/IDropboxLanguage.cs`
     - 📁 `src/Greenshot.Plugin.Dropbox/Images/`
       - [ ] `src/Greenshot.Plugin.Dropbox/Images/Dropbox.gif`
@@ -2227,7 +2227,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
     - 📁 `src/Greenshot.Plugin.Dropbox/Properties/`
       - [ ] `src/Greenshot.Plugin.Dropbox/Properties/AssemblyInfo.cs`
     - 📁 `src/Greenshot.Plugin.Dropbox/Recipes/`
-      - [ ] `src/Greenshot.Plugin.Dropbox/Recipes/DropboxStep.cs`
+      - [x] `src/Greenshot.Plugin.Dropbox/Recipes/DropboxStep.cs`
     - 📁 `src/Greenshot.Plugin.Dropbox/Views/`
       - [ ] `src/Greenshot.Plugin.Dropbox/Views/DropboxConfigurationView.xaml`
       - [ ] `src/Greenshot.Plugin.Dropbox/Views/DropboxConfigurationView.xaml.cs`
@@ -3183,6 +3183,8 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
 - **Pencegahan:** jangan gunakan Box destination untuk capture sensitif pada konfigurasi default. Bila Box tetap dipakai, set `UseSharedLink=false` pada bagian `[Box]` di file konfigurasi sebelum mengunggah screenshot sensitif.
 - **Referensi perilaku API:** [Box File resource — shared link access](https://developer.box.com/reference/resources/file--full/).
 
+- Integrasi Jira: setelah pengguna sign-in, plugin memasang pemantau perubahan judul semua jendela. Pemantau mencocokkan pola kunci tiket terhadap daftar proyek Jira milik akun yang tersambung; hanya kunci tiket yang cocok yang dipakai untuk GET detail tiket ke server Jira tersebut. Kode yang dibaca tidak meneruskan seluruh judul jendela atau screenshot ke server lain. Halaman pengaturan Jira tidak menyediakan sakelar khusus untuk pemantau ini; sign-out memanggil Logout dan menghentikannya. Ini perilaku privasi yang patut diketahui, tetapi bukan bukti pengiriman konten layar secara tersembunyi.
+- Perlindungan token yang baru disimpan pada kode bersama menggunakan Windows DPAPI dengan DataProtectionScope.CurrentUser; refresh token Box/Dropbox dan key uploader disimpan dengan mekanisme ini. Fungsi legacy masih menerima format enkripsi lama, tetapi bukan algoritme yang digunakan untuk nilai baru.
 ### Hal yang diperiksa dan tidak dinilai sebagai temuan
 
 - Tidak ditemukan jalur pada file yang sudah dibaca yang mengirim screenshot diam-diam saat capture biasa.
@@ -3421,6 +3423,37 @@ Catatan hasil pemeriksaan:
 - Dropbox dan Box menyediakan destination serta recipe step. Upload capture dilakukan melalui alur export/recipe, bukan sebagai operasi tersembunyi saat Greenshot idle. Kedua integrasi menggunakan OAuth untuk mengotorisasi akun layanan.
 - Recipe step Box mewajibkan otorisasi akses jaringan. Box destination juga merupakan pilihan ekspor tersendiri.
 - Pengaturan Box yang terlihat di UI tidak menampilkan properti UseSharedLink. Temuan privasi terkait default shared link dicatat pada bagian temuan berdampak pada pengguna harian.
+
+
+## Pembacaan penuh tambahan keenam pada snapshot c27cd22c24d98b3c3af926b147eafc8c36539ab2
+
+Delapan belas file berikut diambil masing-masing melalui satu fetch_file tanpa rentang baris. SHA hasil fetch cocok dengan SHA blob pada Git tree f50b143fc2190538d0c79994aaf48792ca458b8e, dan isi masing-masing file dikeluarkan lengkap ke konteks tanpa bagian terlewat.
+
+| File | Blob SHA | Baris | Karakter | Kutipan baris terakhir |
+|---|---|---:|---:|---|
+| `src/Greenshot.Plugin.Atlassian/AtlassianPlugin.cs` | `d946c52bae777be4789ff67ae5167183b41f6a47` | 134 | 5737 | "" (baris terakhir kosong) |
+| `src/Greenshot.Plugin.Atlassian/Confluence/Destinations/ConfluenceDestination.cs` | `677fd8e20062c4a859fc27d0605db0c209fa56e1` | 334 | 12423 | "" (baris terakhir kosong) |
+| `src/Greenshot.Plugin.Atlassian/Confluence/Api/ConfluenceClient.cs` | `5c59096070b179f3c8cd9a198bf9d3b2acdce4d6` | 256 | 12058 | "" (baris terakhir kosong) |
+| `src/Greenshot.Plugin.Atlassian/Jira/Destinations/JiraDestination.cs` | `f27afbe097acc16b4bdd0acce70d2d7c009b180c` | 257 | 10730 | "" (baris terakhir kosong) |
+| `src/Greenshot.Plugin.Atlassian/Jira/Api/JiraConnector.cs` | `b118b23a7fdb9c4d59da947117c7cbecc5fb344a` | 426 | 15133 | "" (baris terakhir kosong) |
+| `src/Greenshot.Plugin.Atlassian/Jira/Api/JiraClient.cs` | `ffa81d068de85b22dd013a0f0c9458936a6e849e` | 242 | 11713 | "" (baris terakhir kosong) |
+| `src/Greenshot.Plugin.Atlassian/Jira/Recipes/JiraStep.cs` | `3f0a49c293f1b51afac0f6284aa88994f3b3d4dc` | 151 | 7942 | "" (baris terakhir kosong) |
+| `src/Greenshot.Plugin.Atlassian/Jira/Monitoring/JiraMonitor.cs` | `8d6e0be32e1d994f6bd755424f651d3f9c6ea0f1` | 254 | 9401 | `}` |
+| `src/Greenshot.Plugin.Atlassian/AtlassianSignIn.cs` | `37b809f3b279370e954250029fc8dc1812787892` | 43 | 1818 | "" (baris terakhir kosong) |
+| `src/Greenshot.Plugin.Atlassian/Confluence/Api/Confluence.cs` | `d9e05f73fffe36b1867efe10c9cabf62b022575b` | 220 | 8737 | "" (baris terakhir kosong) |
+| `src/Greenshot.Plugin.Dropbox/Recipes/DropboxStep.cs` | `34bfae9c6d83d4e402461a7b7c18296905e7add1` | 121 | 5501 | "" (baris terakhir kosong) |
+| `src/Greenshot.Plugin.Dropbox/DropboxConfigurationImpl.cs` | `c141a02cd873cf44f6e044a6e682808605dc749a` | 47 | 2014 | "" (baris terakhir kosong) |
+| `src/Greenshot.Plugin.Dropbox/IDropboxConfiguration.cs` | `f5377020bab8692ff6c557a58c18582bf58b8665` | 61 | 2415 | "" (baris terakhir kosong) |
+| `src/Greenshot.Plugin.Atlassian/Jira/IJiraConfiguration.cs` | `dae5c9ee13f64477123cfd6e395b90cea7e07230` | 57 | 2040 | "" (baris terakhir kosong) |
+| `src/Greenshot.Plugin.Atlassian/Jira/Views/JiraConfigurationView.xaml` | `77e8a53e4969bc840f9c2b05d1e3c69efd290c3f` | 42 | 2031 | "" (baris terakhir kosong) |
+| `src/Greenshot.Plugin.Atlassian/Jira/Views/JiraConfigurationView.xaml.cs` | `62aa68d98ff4bf37a0b608dc0e5225749ae2a1b2` | 69 | 2542 | "" (baris terakhir kosong) |
+| `src/Greenshot.Plugin.Atlassian/Views/AtlassianConfigurationView.xaml` | `e4d880bcbffd5ddf38edefbf46801ae46e84c68f` | 14 | 977 | "" (baris terakhir kosong) |
+| `src/Greenshot.Plugin.Atlassian/Views/AtlassianConfigurationView.xaml.cs` | `fa7f2b1b78bc596729cbb30b4f9938cf31e18e0b` | 40 | 1552 | "" (baris terakhir kosong) |
+| `src/Greenshot.Plugin.Atlassian/Views/AtlassianSettingsViewModel.cs` | `e2080130fb13034681393214fcbd0a438ccde51e` | 42 | 1483 | "" (baris terakhir kosong) |
+
+Catatan hasil pemeriksaan:
+- Atlassian/Jira/Confluence dan Dropbox melakukan upload hanya melalui destination atau recipe yang dipilih. Recipe step yang dibaca mengimplementasikan otorisasi jaringan. Jira destination menampilkan dialog pemilihan issue bila belum ditentukan; Confluence menampilkan dialog pemilihan halaman dan nama file.
+- Pemantau Jira dipasang setelah login; ringkasan perilaku dan cakupan datanya dicatat di bagian Hal yang diperiksa. Tidak ditemukan jalur yang mengirim capture secara otomatis dari monitor tersebut.
 
 ## File yang belum dapat dicentang
 
