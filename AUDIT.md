@@ -2,10 +2,10 @@
 
 - Repository: https://github.com/1taufiqab1/greenshot
 - Branch: main
-- Commit yang diaudit: ad9e641368fe6577d3453669fce6d773ca2c9b42
-- Root tree SHA: 1e1be78d8ff205c4e9fc583fe09bd350f6fe48ea
+- Commit yang diaudit: ff9a7264aa17a4246b7ccec92ba67f6650b87548
+- Root tree SHA: 78b93fe1e0843fc140ee7bd31aac9138b5c8aed3
 - Tree entries: 3033 (321 direktori, 2712 file)
-- Total ukuran blob terdaftar: 28570428 byte
+- Total ukuran blob terdaftar: 28573239 byte
 
 ## Metode dan status pembacaan
 
@@ -14,7 +14,7 @@
 - Jika keluaran tampilan terpotong, isi tetap diambil utuh tanpa rentang baris dan dicetak ulang berurutan menurut rentang karakter dari awal sampai akhir; pada setiap pengambilan ulang SHA harus tetap cocok. File baru dicentang setelah seluruh rentang terlihat di konteks, tanpa bagian terlewat.
 - File biner tidak dianggap terbaca penuh hanya dari nama, metadata, atau pointer; file tersebut tetap tidak dicentang sampai konten dapat diperiksa dengan utuh.
 - Tidak ada file yang dianggap aman hanya karena belum ditemukan dalam pemeriksaan.
-- Status pada snapshot ini: 175 dari 2.712 file tercatat selesai dibaca; 2.537 file tetap belum dicentang. `AUDIT.md` sendiri tetap belum dicentang karena blob final setelah pembaruan ini belum dibaca ulang penuh.
+- Status pada snapshot ini: 201 dari 2.712 file tercatat selesai dibaca; 2.511 file tetap belum dicentang. `AUDIT.md` sendiri tetap belum dicentang karena blob final setelah pembaruan ini belum dibaca ulang penuh.
 
 ## File tree lengkap
 
@@ -166,7 +166,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [x] `src/Greenshot/Ai/AiToolCaller.cs`
       - [x] `src/Greenshot/Ai/AiToolCapture.cs`
       - [x] `src/Greenshot/Ai/AiToolIpcHandler.cs`
-      - [ ] `src/Greenshot/Ai/AiToolRecipes.cs`
+      - [x] `src/Greenshot/Ai/AiToolRecipes.cs`
       - [x] `src/Greenshot/Ai/AiToolsIpcExtension.cs`
       - [x] `src/Greenshot/Ai/AiWindowRefs.cs`
       - [x] `src/Greenshot/Ai/McpServerStatus.cs`
@@ -545,14 +545,14 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - 📁 `src/Greenshot/Native/Internal/`
         - [ ] `src/Greenshot/Native/Internal/MemoryRandomAccessStream.cs`
         - [ ] `src/Greenshot/Native/Internal/ShareInfo.cs`
-      - [ ] `src/Greenshot/Native/OcrEngineSelector.cs`
+      - [x] `src/Greenshot/Native/OcrEngineSelector.cs`
       - [ ] `src/Greenshot/Native/ToastNotificationService.cs`
-      - [ ] `src/Greenshot/Native/Win10OcrProvider.cs`
+      - [x] `src/Greenshot/Native/Win10OcrProvider.cs`
     - 📁 `src/Greenshot/Notifications/`
       - [ ] `src/Greenshot/Notifications/NotificationButtons.cs`
-      - [ ] `src/Greenshot/Notifications/NotificationCaptures.cs`
+      - [x] `src/Greenshot/Notifications/NotificationCaptures.cs`
       - [ ] `src/Greenshot/Notifications/NotificationIcons.cs`
-      - [ ] `src/Greenshot/Notifications/NotificationRecipes.cs`
+      - [x] `src/Greenshot/Notifications/NotificationRecipes.cs`
     - 📁 `src/Greenshot/Plugins/`
       - [x] `src/Greenshot/Plugins/PluginHelper.cs`
       - [x] `src/Greenshot/Plugins/PluginSignatureGate.cs`
@@ -572,10 +572,10 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
         - [x] `src/Greenshot/Recipes/Approval/RecipeApprovalMode.cs`
         - [x] `src/Greenshot/Recipes/Approval/RecipeApprovalPolicy.cs`
         - [ ] `src/Greenshot/Recipes/Approval/RecipeApprovalRequest.cs`
-        - [ ] `src/Greenshot/Recipes/Approval/RecipeEditApproval.cs`
+        - [x] `src/Greenshot/Recipes/Approval/RecipeEditApproval.cs`
         - [ ] `src/Greenshot/Recipes/Approval/RecipeTrustRecord.cs`
         - [x] `src/Greenshot/Recipes/Approval/RecipeTrustStore.cs`
-      - [ ] `src/Greenshot/Recipes/BuiltInExtensions.cs`
+      - [x] `src/Greenshot/Recipes/BuiltInExtensions.cs`
       - 📁 `src/Greenshot/Recipes/Catalog/`
         - [x] `src/Greenshot/Recipes/Catalog/RecipeCatalogClient.cs`
         - [ ] `src/Greenshot/Recipes/Catalog/RecipeCatalogIndex.cs`
@@ -599,33 +599,33 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
         - [ ] `src/Greenshot/Recipes/Steps/CaptureCountdown.cs`
         - [ ] `src/Greenshot/Recipes/Steps/ConditionalStep.cs`
         - [ ] `src/Greenshot/Recipes/Steps/DelayStep.cs`
-        - [ ] `src/Greenshot/Recipes/Steps/DestinationExportStep.cs`
+        - [x] `src/Greenshot/Recipes/Steps/DestinationExportStep.cs`
         - [ ] `src/Greenshot/Recipes/Steps/DrawableStep.cs`
-        - [ ] `src/Greenshot/Recipes/Steps/DynamicDestinationStep.cs`
+        - [x] `src/Greenshot/Recipes/Steps/DynamicDestinationStep.cs`
         - [ ] `src/Greenshot/Recipes/Steps/EffectCaptureStep.cs`
         - [ ] `src/Greenshot/Recipes/Steps/ImmediateFeedbackStep.cs`
         - [ ] `src/Greenshot/Recipes/Steps/InteractiveSelectionStep.cs`
         - [ ] `src/Greenshot/Recipes/Steps/NotificationStep.cs`
-        - [ ] `src/Greenshot/Recipes/Steps/OcrStep.cs`
+        - [x] `src/Greenshot/Recipes/Steps/OcrStep.cs`
         - [ ] `src/Greenshot/Recipes/Steps/OpenWindowStep.cs`
         - [ ] `src/Greenshot/Recipes/Steps/RecordVideoRecipeStep.cs`
         - [ ] `src/Greenshot/Recipes/Steps/SetMetadataStep.cs`
         - [ ] `src/Greenshot/Recipes/Steps/SetVariableStep.cs`
         - [ ] `src/Greenshot/Recipes/Steps/ShowInExplorerStep.cs`
         - [ ] `src/Greenshot/Recipes/Steps/SlotStep.cs`
-        - [ ] `src/Greenshot/Recipes/Steps/SourceAcquisitionStep.cs`
+        - [x] `src/Greenshot/Recipes/Steps/SourceAcquisitionStep.cs`
         - [ ] `src/Greenshot/Recipes/Steps/StderrStep.cs`
         - [ ] `src/Greenshot/Recipes/Steps/StdoutStep.cs`
         - [ ] `src/Greenshot/Recipes/Steps/TextEffectStep.cs`
-        - [ ] `src/Greenshot/Recipes/Steps/UserPromptStep.cs`
-      - [ ] `src/Greenshot/Recipes/TrayClickRecipes.cs`
+        - [x] `src/Greenshot/Recipes/Steps/UserPromptStep.cs`
+      - [x] `src/Greenshot/Recipes/TrayClickRecipes.cs`
       - 📁 `src/Greenshot/Recipes/Triggers/`
-        - [ ] `src/Greenshot/Recipes/Triggers/ClipboardTrigger.cs`
+        - [x] `src/Greenshot/Recipes/Triggers/ClipboardTrigger.cs`
         - [ ] `src/Greenshot/Recipes/Triggers/ContextMenuTrigger.cs`
         - [ ] `src/Greenshot/Recipes/Triggers/EditorTrigger.cs`
         - [ ] `src/Greenshot/Recipes/Triggers/HotkeyTrigger.cs`
         - [ ] `src/Greenshot/Recipes/Triggers/ManualTrigger.cs`
-        - [ ] `src/Greenshot/Recipes/Triggers/TriggerManager.cs`
+        - [x] `src/Greenshot/Recipes/Triggers/TriggerManager.cs`
       - 📁 `src/Greenshot/Recipes/ViewModels/`
         - [ ] `src/Greenshot/Recipes/ViewModels/ApprovalSwitchViewModel.cs`
         - [ ] `src/Greenshot/Recipes/ViewModels/DelayCountdownViewModel.cs`
@@ -643,7 +643,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
         - [ ] `src/Greenshot/Recipes/Views/DynamicDestinationWindow.xaml.cs`
         - [ ] `src/Greenshot/Recipes/Views/EditableCapture.cs`
         - [ ] `src/Greenshot/Recipes/Views/RecipeApprovalWindow.xaml`
-        - [ ] `src/Greenshot/Recipes/Views/RecipeApprovalWindow.xaml.cs`
+        - [x] `src/Greenshot/Recipes/Views/RecipeApprovalWindow.xaml.cs`
         - [ ] `src/Greenshot/Recipes/Views/RecipeExtensionScopeWindow.xaml`
         - [ ] `src/Greenshot/Recipes/Views/RecipeExtensionScopeWindow.xaml.cs`
         - [ ] `src/Greenshot/Recipes/Views/RecipeOptionsView.xaml`
@@ -705,20 +705,20 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
         - [ ] `src/Greenshot/Settings/ViewModels/RecipeOptionGroupViewModel.cs`
         - [ ] `src/Greenshot/Settings/ViewModels/RecipeOptionViewModel.cs`
         - [ ] `src/Greenshot/Settings/ViewModels/RecipeScopeViewModel.cs`
-        - [ ] `src/Greenshot/Settings/ViewModels/SettingsViewModel.AiTools.cs`
-        - [ ] `src/Greenshot/Settings/ViewModels/SettingsViewModel.cs`
-        - [ ] `src/Greenshot/Settings/ViewModels/SettingsViewModel.ExportMetadata.cs`
+        - [x] `src/Greenshot/Settings/ViewModels/SettingsViewModel.AiTools.cs`
+        - [x] `src/Greenshot/Settings/ViewModels/SettingsViewModel.cs`
+        - [x] `src/Greenshot/Settings/ViewModels/SettingsViewModel.ExportMetadata.cs`
         - [ ] `src/Greenshot/Settings/ViewModels/SettingsViewModel.FixedCapture.cs`
         - [ ] `src/Greenshot/Settings/ViewModels/SettingsViewModel.Hotkeys.cs`
         - [ ] `src/Greenshot/Settings/ViewModels/SettingsViewModel.Memory.cs`
         - [ ] `src/Greenshot/Settings/ViewModels/SettingsViewModel.Notifications.cs`
         - [ ] `src/Greenshot/Settings/ViewModels/SettingsViewModel.Ocr.cs`
-        - [ ] `src/Greenshot/Settings/ViewModels/SettingsViewModel.Plugins.cs`
+        - [x] `src/Greenshot/Settings/ViewModels/SettingsViewModel.Plugins.cs`
         - [ ] `src/Greenshot/Settings/ViewModels/SettingsViewModel.RecipeOptions.cs`
         - [ ] `src/Greenshot/Settings/ViewModels/SettingsViewModel.Restrictions.cs`
         - [ ] `src/Greenshot/Settings/ViewModels/SettingsViewModel.Theme.cs`
         - [ ] `src/Greenshot/Settings/ViewModels/SettingsViewModel.TrayIcon.cs`
-        - [ ] `src/Greenshot/Settings/ViewModels/SettingsViewModel.Updates.cs`
+        - [x] `src/Greenshot/Settings/ViewModels/SettingsViewModel.Updates.cs`
         - [ ] `src/Greenshot/Settings/ViewModels/ThemeChoice.cs`
       - 📁 `src/Greenshot/Settings/Views/`
         - [ ] `src/Greenshot/Settings/Views/AdministratorSettingsWindow.xaml`
@@ -726,7 +726,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
         - [ ] `src/Greenshot/Settings/Views/QuickSettingsWindow.xaml`
         - [ ] `src/Greenshot/Settings/Views/QuickSettingsWindow.xaml.cs`
         - [ ] `src/Greenshot/Settings/Views/SettingsWindow.xaml`
-        - [ ] `src/Greenshot/Settings/Views/SettingsWindow.xaml.cs`
+        - [x] `src/Greenshot/Settings/Views/SettingsWindow.xaml.cs`
     - 📁 `src/Greenshot/Shell/`
       - [x] `src/Greenshot/Shell/GreenshotApplication.cs`
       - [x] `src/Greenshot/Shell/GreenshotShell.cs`
@@ -910,7 +910,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
     - [x] `src/greenshot-proxy/rt.h`
   - 📁 `src/Greenshot.Base/`
     - 📁 `src/Greenshot.Base/Capturing/`
-      - [ ] `src/Greenshot.Base/Capturing/ApplicationText.cs`
+      - [x] `src/Greenshot.Base/Capturing/ApplicationText.cs`
       - [ ] `src/Greenshot.Base/Capturing/CaptureDeviceAudio.cs`
       - [ ] `src/Greenshot.Base/Capturing/CaptureDeviceFormat.cs`
       - [ ] `src/Greenshot.Base/Capturing/CaptureDeviceInfo.cs`
@@ -1504,9 +1504,9 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [x] `src/Greenshot.BrowserExtension/options/options.html`
       - [x] `src/Greenshot.BrowserExtension/options/options.js`
     - 📁 `src/Greenshot.BrowserExtension/popup/`
-      - [ ] `src/Greenshot.BrowserExtension/popup/popup.css`
-      - [ ] `src/Greenshot.BrowserExtension/popup/popup.html`
-      - [ ] `src/Greenshot.BrowserExtension/popup/popup.js`
+      - [x] `src/Greenshot.BrowserExtension/popup/popup.css`
+      - [x] `src/Greenshot.BrowserExtension/popup/popup.html`
+      - [x] `src/Greenshot.BrowserExtension/popup/popup.js`
   - 📁 `src/Greenshot.BuildTasks/`
     - [ ] `src/Greenshot.BuildTasks/EmojiDataTask.cs`
     - [ ] `src/Greenshot.BuildTasks/Greenshot.BuildTasks.csproj`
@@ -3165,9 +3165,16 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
 - **Kondisi:** hanya Windows 11 dan hanya ketika komponen itu terpilih. Pada tipe instalasi Custom, pengguna dapat menghapus centang komponen **Disable Win11 default PrtScr snipping tool**.
 - **Pencegahan:** gunakan tipe Custom dan jangan pilih komponen tersebut bila masih mengandalkan shortcut Print Screen Snipping Tool.
 
+### Isi clipboard tergantikan setelah menyimpan ke File
+
+- **Dampak:** setelah screenshot berhasil disimpan ke destination File, teks atau gambar yang sebelumnya ada di clipboard Windows dapat tergantikan oleh path file yang baru disimpan. Ini menghilangkan isi clipboard sebelumnya (yang biasanya hanya tersimpan sementara), bukan menghapus file sumber.
+- **Penyebab:** `FileDestination.ExportAsync` menulis `fullPath` ke clipboard setelah save berhasil ketika `OutputFileCopyPathToClipboard` bernilai true. `ICoreConfiguration` menetapkan default opsi itu ke `true`.
+- **Kondisi:** hanya ketika memakai destination File; destination default keseluruhan adalah Picker, sehingga efek ini bukan berarti setiap capture otomatis mengubah clipboard. Ia terjadi setelah pengguna memilih/menjalankan penyimpanan file.
+- **Pencegahan:** set `OutputFileCopyPathToClipboard=false` bila tidak ingin Greenshot mengganti clipboard setelah penyimpanan.
 ### Hal yang diperiksa dan tidak dinilai sebagai temuan
 
 - Tidak ditemukan jalur pada file yang sudah dibaca yang mengirim screenshot diam-diam saat capture biasa.
+- `ReadApplicationText` aktif secara default: untuk capture layar, Greenshot dapat membaca teks UI Automation yang terlihat agar seleksi/OCR lebih akurat. Kode yang dibaca membatasi hasil ke teks yang tampak di piksel, tidak membaca password fields atau bagian yang tertutup, dan tidak mencatat teks/tautan itu ke log. Pada jalur yang diperiksa, pembacaan ini lokal; metadata `Text` tetap tidak diekspor secara default. Ini bukan bukti upload diam-diam.
 - Default metadata ekspor hanya `CaptureTime`. Field privat `Source` (judul jendela dan URL tab), `Text` (hasil OCR), dan `Barcodes` tidak ikut ditulis kecuali pengguna memilih field tersebut. Jika dipilih, file lokal dapat menyimpan data privat itu; ekspor ke tujuan non-file meminta persetujuan, sementara flow tanpa UI menghapus field privat.
 - AI tools/MCP mati secara default dan meminta persetujuan program klien. Custom uploader hanya aktif untuk beta tester, file uploader luar harus diimpor/disetujui, server harus HTTPS (kecuali localhost), dan request memakai service tanpa redirect.
 - Integrasi AI/MCP memerlukan `greenshot-mcp.exe` yang diunduh terpisah; installer normal tidak menyertakannya. Server MCP memakai transport `stdio` dan named pipe lokal, bukan listener jaringan. AI Tools harus diaktifkan dan tiap executable klien harus disetujui; setelah itu, recipe AI yang diaktifkan dapat mengirim hasil screenshot/jendela ke klien, termasuk isi jendela yang tertutup aplikasi lain. Ini bukan perilaku capture biasa, tetapi jangan setujui klien AI yang tidak dipercaya.
@@ -3304,7 +3311,39 @@ Catatan tambahan:
 - RapidOCR tidak mengunduh model atau ONNX Runtime sebelum pengguna menyetujui dialog unduhan. Setiap file diperiksa ukuran dan SHA-256 yang ditanam dalam kode sebelum dipindahkan ke nama final dan dipakai. Pemrosesan OCR pada engine ini berjalan lokal.
 - Windows Share membuat PNG sementara lalu menyerahkannya ke dialog Share Windows; pemilihan aplikasi penerima dilakukan lewat dialog sistem, bukan upload tersembunyi oleh Greenshot.
 
+## Pembacaan penuh tambahan pada snapshot ff9a7264aa17a4246b7ccec92ba67f6650b87548
+
+Dua puluh enam file tambahan di bawah diambil menggunakan satu `fetch_file` tanpa rentang baris per file. Untuk masing-masing, blob SHA hasil fetch cocok dengan entri Git tree pada snapshot ini; seluruh isi dikeluarkan ke konteks secara utuh. Untuk output yang melampaui batas tampilan, isi yang sama diambil ulang lalu dikeluarkan dalam chunk karakter berurutan tanpa celah dari awal sampai akhir. Tiga file lain yang dibaca ulang (`src/Greenshot.Base/Core/CoreConfigurationImpl.cs`, `src/Greenshot/Recipes/Pipeline/DestinationDispatcher.cs`, dan `src/Greenshot/Destinations/FileDestination.cs`) sudah tercatat pada checklist sebelumnya dan tidak diduplikasi pada tabel ini.
+
+| File | Blob SHA | Baris | Karakter | Kutipan baris terakhir |
+|---|---|---:|---:|---|
+| `src/Greenshot/Settings/ViewModels/SettingsViewModel.cs` | `1f6203443e9a0be166cc2f6e1f02f90fe872bd34` | 583 | 22711 | "" (baris terakhir kosong) |
+| `src/Greenshot/Settings/Views/SettingsWindow.xaml.cs` | `6ce000f6815f23721195b600928461fcbf28c445` | 671 | 27292 | "" (baris terakhir kosong) |
+| `src/Greenshot/Settings/ViewModels/SettingsViewModel.Plugins.cs` | `94b2986afa7285829904416577de1d315cac0877` | 246 | 11596 | "" (baris terakhir kosong) |
+| `src/Greenshot/Settings/ViewModels/SettingsViewModel.AiTools.cs` | `f5e600e2d55be0c8b6d9671c046a6ffba1fd6d65` | 221 | 9333 | "" (baris terakhir kosong) |
+| `src/Greenshot/Settings/ViewModels/SettingsViewModel.Updates.cs` | `4ef7a31d2776ea200faaf4c5d83cbfa09529736a` | 173 | 5998 | "" (baris terakhir kosong) |
+| `src/Greenshot/Settings/ViewModels/SettingsViewModel.ExportMetadata.cs` | `5a8a412b0a96f8be82462e9a2a68834d4bf78365` | 111 | 4363 | "" (baris terakhir kosong) |
+| `src/Greenshot/Notifications/NotificationCaptures.cs` | `9aa1b578c894cc0b894d36e6b87e707f0755a87e` | 315 | 13539 | "" (baris terakhir kosong) |
+| `src/Greenshot/Recipes/Steps/DestinationExportStep.cs` | `e49d019973735055bb08ab1b5e72c93134a3b880` | 519 | 32270 | "" (baris terakhir kosong) |
+| `src/Greenshot/Recipes/Triggers/TriggerManager.cs` | `31e91778102ccc50c7131c551f40af76263aef68` | 391 | 17593 | "" (baris terakhir kosong) |
+| `src/Greenshot/Recipes/BuiltInExtensions.cs` | `d9e55723f76eab385d1dfe89b06ca951edf5ac0e` | 213 | 9841 | "" (baris terakhir kosong) |
+| `src/Greenshot/Recipes/TrayClickRecipes.cs` | `5662b17189ed87b520b8f26975c030b23069d48f` | 149 | 6303 | "" (baris terakhir kosong) |
+| `src/Greenshot/Notifications/NotificationRecipes.cs` | `ee3a12266683f468a58ca3e9b62276561914abf2` | 56 | 2364 | "" (baris terakhir kosong) |
+| `src/Greenshot/Ai/AiToolRecipes.cs` | `4b6326d52b488ed47f323374990122468e19ffcc` | 143 | 6856 | "" (baris terakhir kosong) |
+| `src/Greenshot.BrowserExtension/popup/popup.css` | `245c87c0afb4fef08b54139de19151e71cb46753` | 166 | 2445 | "" (baris terakhir kosong) |
+| `src/Greenshot.BrowserExtension/popup/popup.html` | `f638bcd86115e90a5f92a8540d8a6aba45da1f8f` | 40 | 1187 | "" (baris terakhir kosong) |
+| `src/Greenshot.BrowserExtension/popup/popup.js` | `112fdf6ec9521bde3d79c84d05705cc5efa01584` | 92 | 3397 | "" (baris terakhir kosong) |
+| `src/Greenshot/Recipes/Steps/SourceAcquisitionStep.cs` | `7ec0a0c040a37688d4c68948f38bdcf7547635e8` | 634 | 34130 | "" (baris terakhir kosong) |
+| `src/Greenshot.Base/Capturing/ApplicationText.cs` | `f0b7290e4faca2107e31cacb39c117924889e6e9` | 292 | 14024 | "" (baris terakhir kosong) |
+| `src/Greenshot/Native/OcrEngineSelector.cs` | `318c504bdc3f2e194bfc25ad5dc9dd46307e0519` | 241 | 10021 | "" (baris terakhir kosong) |
+| `src/Greenshot/Native/Win10OcrProvider.cs` | `8fc60c86abac8dc2f8fd070d7c8c201663625159` | 424 | 19673 | "" (baris terakhir kosong) |
+| `src/Greenshot/Recipes/Steps/OcrStep.cs` | `3b1b6dcd031994af443adb62aa210dbbeb14a85f` | 132 | 5801 | "" (baris terakhir kosong) |
+| `src/Greenshot/Recipes/Triggers/ClipboardTrigger.cs` | `ac1f59613ecab2d770e43a019899554264e4a5ac` | 208 | 8845 | "" (baris terakhir kosong) |
+| `src/Greenshot/Recipes/Views/RecipeApprovalWindow.xaml.cs` | `7275ca6d958ee3d60c69c461be906cec7e9f2b8a` | 1241 | 57293 | "" (baris terakhir kosong) |
+| `src/Greenshot/Recipes/Approval/RecipeEditApproval.cs` | `4738d6390e05f2ac4ce7a05affe3848a184c223d` | 181 | 8084 | "" (baris terakhir kosong) |
+| `src/Greenshot/Recipes/Steps/DynamicDestinationStep.cs` | `b9a146656575006e89657ca77b174ca441a64a72` | 150 | 7046 | "" (baris terakhir kosong) |
+| `src/Greenshot/Recipes/Steps/UserPromptStep.cs` | `e96bf4a49eb11dc2a7fd6f6eb6f3792aefbc4317` | 150 | 6956 | "" (baris terakhir kosong) |
 ## File yang belum dapat dicentang
 
-- `AUDIT.md`: blob sebelum pembaruan (SHA `dd95952cec63ec52b525b03288bfec95ced13b96`) telah dibaca penuh: 3.288 baris dan 233.529 karakter, dari awal sampai karakter terakhir. Namun perubahan yang baru disimpan menghasilkan blob baru; versi final tersebut belum dibaca ulang penuh, jadi checklist `AUDIT.md` sengaja tetap `[ ]`.
+- `AUDIT.md`: versi sebelum pembaruan ini (SHA `8e78d6e46c3ab48276e0914750a2801754f195e0`) telah dibaca penuh: 3.311 baris dan 236.340 karakter, dari awal sampai karakter terakhir. Perubahan ini menghasilkan blob baru; versi final belum dibaca ulang penuh, jadi checklist `AUDIT.md` sengaja tetap `[ ]`.
 - Seluruh file lain yang masih `[ ]` pada tree belum boleh dianggap telah dibaca atau aman.
