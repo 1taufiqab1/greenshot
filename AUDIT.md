@@ -338,8 +338,8 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Base/Core/ClipboardHelper.cs`
       - [ ] `src/Greenshot.Base/Core/ClipboardService.cs`
       - [ ] `src/Greenshot.Base/Core/ConfigurationRestrictions.cs`
-      - [ ] `src/Greenshot.Base/Core/CoreConfigurationImpl.cs`
-      - [ ] `src/Greenshot.Base/Core/CredentialStore.cs`
+      - [x] `src/Greenshot.Base/Core/CoreConfigurationImpl.cs`
+      - [x] `src/Greenshot.Base/Core/CredentialStore.cs`
       - [ ] `src/Greenshot.Base/Core/DestinationBase.cs`
       - [ ] `src/Greenshot.Base/Core/DestinationExportException.cs`
       - [ ] `src/Greenshot.Base/Core/DestinationHelper.cs`
@@ -392,7 +392,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Base/Core/HotkeySequence.cs`
       - [ ] `src/Greenshot.Base/Core/IconSizing.cs`
       - [ ] `src/Greenshot.Base/Core/IconSource.cs`
-      - [ ] `src/Greenshot.Base/Core/ICoreConfiguration.cs`
+      - [x] `src/Greenshot.Base/Core/ICoreConfiguration.cs`
       - [ ] `src/Greenshot.Base/Core/IImage.cs`
       - [ ] `src/Greenshot.Base/Core/ImageFileContent.cs`
       - [ ] `src/Greenshot.Base/Core/ImageHelper.cs`
@@ -404,19 +404,19 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Base/Core/InterfaceUtils.cs`
       - [ ] `src/Greenshot.Base/Core/JitPrewarm.cs`
       - [ ] `src/Greenshot.Base/Core/KeyChord.cs`
-      - [ ] `src/Greenshot.Base/Core/LogHelper.cs`
-      - [ ] `src/Greenshot.Base/Core/LogSanitizer.cs`
+      - [x] `src/Greenshot.Base/Core/LogHelper.cs`
+      - [x] `src/Greenshot.Base/Core/LogSanitizer.cs`
       - [ ] `src/Greenshot.Base/Core/MemoryProfile.cs`
       - [ ] `src/Greenshot.Base/Core/MemoryProfiles.cs`
       - [ ] `src/Greenshot.Base/Core/MenuHelper.cs`
       - [ ] `src/Greenshot.Base/Core/ModifierLocation.cs`
       - [ ] `src/Greenshot.Base/Core/NumberedFileNames.cs`
       - 📁 `src/Greenshot.Base/Core/OAuth/`
-        - [ ] `src/Greenshot.Base/Core/OAuth/LocalJsonReceiver.cs`
-        - [ ] `src/Greenshot.Base/Core/OAuth/LocalServerCodeReceiver.cs`
+        - [x] `src/Greenshot.Base/Core/OAuth/LocalJsonReceiver.cs`
+        - [x] `src/Greenshot.Base/Core/OAuth/LocalServerCodeReceiver.cs`
         - [ ] `src/Greenshot.Base/Core/OAuth/OAuth2AuthorizeMode.cs`
-        - [ ] `src/Greenshot.Base/Core/OAuth/OAuth2Helper.cs`
-        - [ ] `src/Greenshot.Base/Core/OAuth/OAuth2Settings.cs`
+        - [x] `src/Greenshot.Base/Core/OAuth/OAuth2Helper.cs`
+        - [x] `src/Greenshot.Base/Core/OAuth/OAuth2Settings.cs`
         - [ ] `src/Greenshot.Base/Core/OAuth/OAuthSignatureTypes.cs`
       - [ ] `src/Greenshot.Base/Core/ObjectExtensions.cs`
       - [ ] `src/Greenshot.Base/Core/PluginUtils.cs`
@@ -495,13 +495,13 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
     - 📁 `src/Greenshot.Base/Help/`
       - [ ] `src/Greenshot.Base/Help/HelpFileLoader.cs`
     - 📁 `src/Greenshot.Base/Http/`
-      - [ ] `src/Greenshot.Base/Http/CertificateValidator.cs`
+      - [x] `src/Greenshot.Base/Http/CertificateValidator.cs`
       - [ ] `src/Greenshot.Base/Http/HttpContents.cs`
       - [ ] `src/Greenshot.Base/Http/HttpResult.cs`
-      - [ ] `src/Greenshot.Base/Http/HttpService.cs`
+      - [x] `src/Greenshot.Base/Http/HttpService.cs`
       - [ ] `src/Greenshot.Base/Http/ImageDownloader.cs`
       - [ ] `src/Greenshot.Base/Http/ServerCredentials.cs`
-      - [ ] `src/Greenshot.Base/Http/ServerSignIn.cs`
+      - [x] `src/Greenshot.Base/Http/ServerSignIn.cs`
       - [ ] `src/Greenshot.Base/Http/ServerSignInOptions.cs`
       - [ ] `src/Greenshot.Base/Http/SignInDeniedException.cs`
       - [ ] `src/Greenshot.Base/Http/SiteIcon.cs`
@@ -1675,11 +1675,11 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
     - 📁 `src/Greenshot.Plugin.ExternalCommand/Properties/`
       - [ ] `src/Greenshot.Plugin.ExternalCommand/Properties/AssemblyInfo.cs`
     - 📁 `src/Greenshot.Plugin.ExternalCommand/Recipes/`
-      - [ ] `src/Greenshot.Plugin.ExternalCommand/Recipes/ExternalCommandStep.cs`
+      - [x] `src/Greenshot.Plugin.ExternalCommand/Recipes/ExternalCommandStep.cs`
     - 📁 `src/Greenshot.Plugin.ExternalCommand/Running/`
-      - [ ] `src/Greenshot.Plugin.ExternalCommand/Running/CommandDefinition.cs`
+      - [x] `src/Greenshot.Plugin.ExternalCommand/Running/CommandDefinition.cs`
       - [ ] `src/Greenshot.Plugin.ExternalCommand/Running/CommandDefinitions.cs`
-      - [ ] `src/Greenshot.Plugin.ExternalCommand/Running/CommandRunner.cs`
+      - [x] `src/Greenshot.Plugin.ExternalCommand/Running/CommandRunner.cs`
       - [ ] `src/Greenshot.Plugin.ExternalCommand/Running/InstalledApps.cs`
     - 📁 `src/Greenshot.Plugin.ExternalCommand/ViewModels/`
       - [ ] `src/Greenshot.Plugin.ExternalCommand/ViewModels/AppPickerViewModel.cs`
@@ -2523,7 +2523,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot/Helpers/RestartManagerHelper.cs`
       - [ ] `src/Greenshot/Helpers/SoundHelper.cs`
       - [ ] `src/Greenshot/Helpers/StartupHelper.cs`
-      - [ ] `src/Greenshot/Helpers/UpdateService.cs`
+      - [x] `src/Greenshot/Helpers/UpdateService.cs`
     - 📁 `src/Greenshot/icons/`
       - 📁 `src/Greenshot/icons/applicationIcon/`
         - [ ] `src/Greenshot/icons/applicationIcon/90.png`
@@ -2828,7 +2828,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot/Notifications/NotificationRecipes.cs`
     - 📁 `src/Greenshot/Plugins/`
       - [ ] `src/Greenshot/Plugins/PluginHelper.cs`
-      - [ ] `src/Greenshot/Plugins/PluginSignatureGate.cs`
+      - [x] `src/Greenshot/Plugins/PluginSignatureGate.cs`
       - 📁 `src/Greenshot/Plugins/ViewModels/`
         - [ ] `src/Greenshot/Plugins/ViewModels/PluginViewModel.cs`
       - 📁 `src/Greenshot/Plugins/Views/`
@@ -2842,12 +2842,12 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
     - 📁 `src/Greenshot/Recipes/`
       - 📁 `src/Greenshot/Recipes/Approval/`
         - [ ] `src/Greenshot/Recipes/Approval/ApprovalResult.cs`
-        - [ ] `src/Greenshot/Recipes/Approval/RecipeApprovalMode.cs`
-        - [ ] `src/Greenshot/Recipes/Approval/RecipeApprovalPolicy.cs`
+        - [x] `src/Greenshot/Recipes/Approval/RecipeApprovalMode.cs`
+        - [x] `src/Greenshot/Recipes/Approval/RecipeApprovalPolicy.cs`
         - [ ] `src/Greenshot/Recipes/Approval/RecipeApprovalRequest.cs`
         - [ ] `src/Greenshot/Recipes/Approval/RecipeEditApproval.cs`
         - [ ] `src/Greenshot/Recipes/Approval/RecipeTrustRecord.cs`
-        - [ ] `src/Greenshot/Recipes/Approval/RecipeTrustStore.cs`
+        - [x] `src/Greenshot/Recipes/Approval/RecipeTrustStore.cs`
       - [ ] `src/Greenshot/Recipes/BuiltInExtensions.cs`
       - 📁 `src/Greenshot/Recipes/Catalog/`
         - [ ] `src/Greenshot/Recipes/Catalog/RecipeCatalogClient.cs`
@@ -2939,7 +2939,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
     - 📁 `src/Greenshot/SelfService/`
       - 📁 `src/Greenshot/SelfService/Imgur/`
         - [ ] `src/Greenshot/SelfService/Imgur/IImgurConfiguration.cs`
-        - [ ] `src/Greenshot/SelfService/Imgur/ImgurApi.cs`
+        - [x] `src/Greenshot/SelfService/Imgur/ImgurApi.cs`
       - [ ] `src/Greenshot/SelfService/LogSearch.cs`
       - [ ] `src/Greenshot/SelfService/LogViewerAppender.cs`
       - [ ] `src/Greenshot/SelfService/OutputPathCheck.cs`
@@ -3001,8 +3001,8 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
         - [ ] `src/Greenshot/Settings/Views/SettingsWindow.xaml`
         - [ ] `src/Greenshot/Settings/Views/SettingsWindow.xaml.cs`
     - 📁 `src/Greenshot/Shell/`
-      - [ ] `src/Greenshot/Shell/GreenshotApplication.cs`
-      - [ ] `src/Greenshot/Shell/GreenshotShell.cs`
+      - [x] `src/Greenshot/Shell/GreenshotApplication.cs`
+      - [x] `src/Greenshot/Shell/GreenshotShell.cs`
       - [ ] `src/Greenshot/Shell/NotificationServiceFactory.cs`
       - [ ] `src/Greenshot/Shell/TrayActions.cs`
       - [ ] `src/Greenshot/Shell/TrayIcon.cs`
@@ -3055,9 +3055,35 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
 
 | File | Blob SHA | Baris | Karakter | Kutipan baris terakhir |
 |---|---|---:|---:|---|
+| `src/Greenshot.Base/Http/HttpService.cs` | `9feaab3574f199dcb527bc69fecfe44c1ea24a6e` | 295 | 14580 | "" (baris terakhir kosong) |
+| `src/Greenshot.Base/Core/CredentialStore.cs` | `9eafbcdbeeba804a26847815ec0743d1455430c3` | 155 | 6388 | "" (baris terakhir kosong) |
+| `src/Greenshot.Base/Core/LogSanitizer.cs` | `251005e84adc59359122596fbfed92987fa46ece` | 117 | 4676 | "" (baris terakhir kosong) |
+| `src/Greenshot.Base/Core/OAuth/LocalJsonReceiver.cs` | `298c33decd51f9d28a88d098b4d74e9573f522d2` | 165 | 6825 | "" (baris terakhir kosong) |
+| `src/Greenshot.Base/Core/OAuth/LocalServerCodeReceiver.cs` | `874255a3ea824fb606e9ef3597d18be9aefc8502` | 202 | 7631 | "" (baris terakhir kosong) |
+| `src/Greenshot.Base/Core/OAuth/OAuth2Helper.cs` | `7781a7144f9fb5edb47aadc5a141c04fb2682125` | 378 | 16754 | "" (baris terakhir kosong) |
+| `src/Greenshot.Base/Http/CertificateValidator.cs` | `9f3597183035dbca41f2399ff83debc954eebd6d` | 181 | 7440 | "" (baris terakhir kosong) |
+| `src/Greenshot.Base/Core/OAuth/OAuth2Settings.cs` | `f1156cf45e3c1643f630c6aab7f9ac89cf77b325` | 142 | 5087 | `}` |
+| `src/Greenshot/Helpers/UpdateService.cs` | `dfb7cf2749fab8a5f143d80b9048b3c223170c53` | 420 | 17458 | `}` |
+| `src/Greenshot.Base/Core/LogHelper.cs` | `6fa0a57211fdfeb2b2d09a92bd659abf6947d486` | 237 | 8870 | `}` |
+| `src/Greenshot.Base/Core/CoreConfigurationImpl.cs` | `3ae1285bebb3fb893a099725bd24188cd71c03b2` | 630 | 27785 | "" (baris terakhir kosong) |
+| `src/Greenshot.Base/Core/ICoreConfiguration.cs` | `c9cc7a30c3e579215ffdfa83e7e9902ce2b241a1` | 605 | 32990 | "" (baris terakhir kosong) |
+| `src/Greenshot.Base/Http/ServerSignIn.cs` | `f18149a45ead4f7e746d74ba38a0e7945abae676` | 335 | 14114 | "" (baris terakhir kosong) |
+| `src/Greenshot/SelfService/Imgur/ImgurApi.cs` | `de3aa70f12f9cd01cef8ea6be79cc9bb96e7490a` | 143 | 6529 | "" (baris terakhir kosong) |
+| `src/Greenshot/Shell/GreenshotApplication.cs` | `bd528a887e11971065d70a722399f20ca926b2ac` | 319 | 14217 | "" (baris terakhir kosong) |
+| `src/Greenshot/Shell/GreenshotShell.cs` | `b8be09ce12fe3d847c730dea49052aa92e6d9939` | 710 | 29570 | "" (baris terakhir kosong) |
+| `src/Greenshot/Plugins/PluginSignatureGate.cs` | `dea7b52b7e8b384877cf5d60cda7b84cdfac8eed` | 252 | 10252 | "" (baris terakhir kosong) |
+| `src/Greenshot.Plugin.ExternalCommand/Running/CommandRunner.cs` | `f51c3a73d76a36b1ee527ec7952532f8d292d25d` | 403 | 18028 | "" (baris terakhir kosong) |
+| `src/Greenshot.Plugin.ExternalCommand/Running/CommandDefinition.cs` | `a1f9a1cc12171698bbae63ef5a7a1787292ddde0` | 338 | 14486 | "" (baris terakhir kosong) |
+| `src/Greenshot.Plugin.ExternalCommand/Recipes/ExternalCommandStep.cs` | `7c9d466a0c9e66e4d94a5d0bdde31638b8ce215f` | 361 | 21707 | "" (baris terakhir kosong) |
+| `src/Greenshot/Recipes/Approval/RecipeApprovalPolicy.cs` | `dc195a12b3a79d7799cef5e62bc51c368148bba5` | 116 | 4871 | "" (baris terakhir kosong) |
+| `src/Greenshot/Recipes/Approval/RecipeTrustStore.cs` | `87d41cdb623d9bc6694d8028a25a7b2427b6569c` | 295 | 12221 | "" (baris terakhir kosong) |
+| `src/Greenshot/Recipes/Approval/RecipeApprovalMode.cs` | `08f6a5ab6227642eb51ecb7c5332bb6e298831dd` | 35 | 1190 | "" (baris terakhir kosong) |
 
-Belum ada file yang ditandai pada saat tree awal dibuat.
 
 ## Temuan berdampak pada pengguna harian
 
 Belum disimpulkan. Bagian ini hanya akan memuat perilaku yang nyata-nyata merugikan pengguna biasa, bukan sekadar code smell atau risiko teoretis.
+
+## File yang belum dapat dicentang
+
+- `src/Greenshot/Recipes/RecipeManager.cs`: satu kali pengambilan utuh menghasilkan output terpotong di tengah file. File ini sengaja tetap `[ ]`; tidak dihitung sebagai pembacaan lengkap.
