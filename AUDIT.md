@@ -1,0 +1,3063 @@
+# Audit Greenshot
+
+- Repository: https://github.com/1taufiqab1/greenshot
+- Branch: main
+- Commit yang diaudit: d05422645a1a634827be6d3e8a9b36021ad908c3
+- Root tree SHA: d05422645a1a634827be6d3e8a9b36021ad908c3
+- Tree entries: 3032 (321 direktori, 2711 file)
+- Total ukuran blob terdaftar: 28336257 byte
+
+## Metode dan status pembacaan
+
+- Checklist hanya boleh dicentang setelah satu pemanggilan `fetch_file` tanpa rentang baris menghasilkan isi lengkap dan blob SHA-nya cocok dengan SHA pada Git tree.
+- Untuk setiap file yang dibaca penuh, catat jumlah baris, jumlah karakter, dan kutipan baris terakhir di tabel verifikasi.
+- File biner tidak dianggap terbaca penuh hanya dari nama, metadata, atau pointer; file tersebut tetap tidak dicentang sampai konten dapat diperiksa dengan utuh.
+- Tidak ada file yang dianggap aman hanya karena belum ditemukan dalam pemeriksaan.
+
+## File tree lengkap
+
+Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status baca.
+
+- 📁 `.config/`
+  - [ ] `.config/dotnet-tools.json`
+- 📁 `.github/`
+  - 📁 `.github/agents/`
+    - [ ] `.github/agents/release-documentation-specialist.agent.md`
+    - [ ] `.github/agents/translation-manager.agent.md`
+    - [ ] `.github/agents/translation-manager.md`
+  - [ ] `.github/copilot-instructions.md`
+  - [ ] `.github/FUNDING.yml`
+  - [ ] `.github/github-app.yml`
+  - 📁 `.github/ISSUE_TEMPLATE/`
+    - [ ] `.github/ISSUE_TEMPLATE/bug_report.yml`
+    - [ ] `.github/ISSUE_TEMPLATE/config.yml`
+    - [ ] `.github/ISSUE_TEMPLATE/developer-enhancement-report.yml`
+    - [ ] `.github/ISSUE_TEMPLATE/feature_request.yml`
+  - 📁 `.github/skills/`
+    - 📁 `.github/skills/release-documentation/`
+      - [ ] `.github/skills/release-documentation/SKILL.md`
+  - 📁 `.github/workflows/`
+    - [ ] `.github/workflows/choco-publish.yml`
+    - [ ] `.github/workflows/claude.yml`
+    - [ ] `.github/workflows/issue-hash-batch.yml`
+    - [ ] `.github/workflows/issue-hash.yml`
+    - [ ] `.github/workflows/purge-cloudflare-cache.yml`
+    - [ ] `.github/workflows/recipe-catalog.yml`
+    - [ ] `.github/workflows/recipe-pages.yml`
+    - [ ] `.github/workflows/release.yml`
+    - [ ] `.github/workflows/update-gh-pages.yml`
+- [ ] `.gitignore`
+- [ ] `build-and-deploy.ps1`
+- 📁 `chocolatey/`
+  - [ ] `chocolatey/greenshot.nuspec.template`
+  - 📁 `chocolatey/tools/`
+    - [ ] `chocolatey/tools/chocolateyBeforeModify.ps1`
+    - [ ] `chocolatey/tools/chocolateyInstall.ps1.template`
+    - [ ] `chocolatey/tools/chocolateyuninstall.ps1`
+- [ ] `CODE_OF_CONDUCT.md`
+- [ ] `CONTRIBUTING.md`
+- 📁 `docs/`
+  - [ ] `docs/capture-user-guide.md`
+  - 📁 `docs/changelogs/`
+    - [ ] `docs/changelogs/CHANGELOG-1.3.md`
+    - [ ] `docs/changelogs/CHANGELOG-1.4.md`
+    - [ ] `docs/changelogs/README.md`
+  - [ ] `docs/README.md`
+  - [ ] `docs/release-management.md`
+  - 📁 `docs/vNext/`
+    - [ ] `docs/vNext/accessibility.md`
+    - [ ] `docs/vNext/async-threading-roadmap.md`
+    - [ ] `docs/vNext/autostart.md`
+    - [ ] `docs/vNext/capture-device.md`
+    - [ ] `docs/vNext/capture-recipes.md`
+    - [ ] `docs/vNext/capture-tools.md`
+    - [ ] `docs/vNext/capture-user-guide.md`
+    - [ ] `docs/vNext/code-structure.md`
+    - [ ] `docs/vNext/collage.md`
+    - [ ] `docs/vNext/custom-uploader.md`
+    - [ ] `docs/vNext/destination-definitions.md`
+    - [ ] `docs/vNext/editor-panels.md`
+    - 📁 `docs/vNext/examples/`
+      - [ ] `docs/vNext/examples/cli_ocr_extract.gsrecipe.json`
+      - [ ] `docs/vNext/examples/hdr_region_to_file.gsrecipe.json`
+      - [ ] `docs/vNext/examples/hdr_window_to_file.gsrecipe.json`
+      - [ ] `docs/vNext/examples/region_after_delay.gsrecipe.json`
+      - [ ] `docs/vNext/examples/region_blue_border.gsrecipe.json`
+      - [ ] `docs/vNext/examples/window_regex_redact.gsrecipe.json`
+    - [ ] `docs/vNext/expression-engine.md`
+    - [ ] `docs/vNext/external-commands.md`
+    - [ ] `docs/vNext/greenboard.md`
+    - [ ] `docs/vNext/greenshot-proxy-and-integration.md`
+    - [ ] `docs/vNext/hdr.md`
+    - [ ] `docs/vNext/hiding-text.md`
+    - [ ] `docs/vNext/http.md`
+    - [ ] `docs/vNext/image-formats.md`
+    - [ ] `docs/vNext/image-search.md`
+    - 📁 `docs/vNext/images/`
+      - [ ] `docs/vNext/images/blur-noise-comparison.png`
+    - [ ] `docs/vNext/insert-providers.md`
+    - [ ] `docs/vNext/live-capture-for-plugins.md`
+    - [ ] `docs/vNext/mcp-server.md`
+    - [ ] `docs/vNext/notifications.md`
+    - [ ] `docs/vNext/plugin-loading.md`
+    - [ ] `docs/vNext/plugins-and-destinations.md`
+    - [ ] `docs/vNext/policies.md`
+    - [ ] `docs/vNext/policy-templates-readme.txt`
+    - [ ] `docs/vNext/README.md`
+    - [ ] `docs/vNext/recipe-contracts-cli-query-plan.md`
+    - [ ] `docs/vNext/recipe.schema.json`
+    - [ ] `docs/vNext/rubber-band-selection.md`
+    - [ ] `docs/vNext/self-service.md`
+    - [ ] `docs/vNext/stamps.md`
+    - [ ] `docs/vNext/text-recognition.md`
+    - 📁 `docs/vNext/translation/`
+      - [ ] `docs/vNext/translation/README.md`
+      - [ ] `docs/vNext/translation/TRANSLATION_ANALYSIS.md`
+      - [ ] `docs/vNext/translation/TRANSLATION_GLOSSARY.md`
+      - [ ] `docs/vNext/translation/TRANSLATION_GUIDE.md`
+      - [ ] `docs/vNext/translation/TRANSLATION_TOOLS.md`
+      - [ ] `docs/vNext/translation/TRANSLATION_WORKFLOW.md`
+    - [ ] `docs/vNext/ui-how-to.md`
+    - 📁 `docs/vNext/upstream/`
+      - [ ] `docs/vNext/upstream/wpf-notifyicon-prompt.md`
+    - [ ] `docs/vNext/variables.md`
+    - [ ] `docs/vNext/viewer.md`
+    - [ ] `docs/vNext/welcome-window.md`
+- 📁 `installer/`
+  - [ ] `installer/appinfo.ini.template`
+  - 📁 `installer/portable/`
+    - 📁 `installer/portable/App/`
+      - 📁 `installer/portable/App/AppInfo/`
+        - [ ] `installer/portable/App/AppInfo/appicon_16.png`
+        - [ ] `installer/portable/App/AppInfo/appicon_32.png`
+        - [ ] `installer/portable/App/AppInfo/appicon.ico`
+      - 📁 `installer/portable/App/DefaultData/`
+        - 📁 `installer/portable/App/DefaultData/Greenshots/`
+          - [ ] `installer/portable/App/DefaultData/Greenshots/dummy.txt`
+        - 📁 `installer/portable/App/DefaultData/Settings/`
+          - [ ] `installer/portable/App/DefaultData/Settings/dummy.txt`
+    - 📁 `installer/portable/Data/`
+      - 📁 `installer/portable/Data/Greenshot/`
+        - [ ] `installer/portable/Data/Greenshot/dummy.txt`
+      - 📁 `installer/portable/Data/Settings/`
+        - [ ] `installer/portable/Data/Settings/dummy.txt`
+    - 📁 `installer/portable/Other/`
+      - 📁 `installer/portable/Other/Source/`
+        - [ ] `installer/portable/Other/Source/PortableApps.comInstallerCustom.nsh`
+  - [ ] `installer/validate-installation.ps1`
+- [ ] `LICENSE`
+- [ ] `nuget.config`
+- [ ] `prepare-portable.ps1`
+- [ ] `README.md`
+- [ ] `SECURITY.md`
+- 📁 `src/`
+  - [ ] `src/.editorconfig`
+  - [ ] `src/BannedSymbols.txt`
+  - [ ] `src/Directory.Build.props`
+  - [ ] `src/Directory.Build.targets`
+  - [ ] `src/global.json`
+  - 📁 `src/Greenshot/`
+  - 📁 `src/Greenshot-Installer/`
+    - 📁 `src/Greenshot-Installer/additional_files/`
+      - [ ] `src/Greenshot-Installer/additional_files/autostart.inf`
+      - [ ] `src/Greenshot-Installer/additional_files/gpl-3.0.rtf`
+      - [ ] `src/Greenshot-Installer/additional_files/installer.txt`
+      - [ ] `src/Greenshot-Installer/additional_files/license.txt`
+      - [ ] `src/Greenshot-Installer/additional_files/org.greenshot.proxy-firefox.json`
+      - [ ] `src/Greenshot-Installer/additional_files/org.greenshot.proxy.json`
+      - [ ] `src/Greenshot-Installer/additional_files/readme.txt`
+    - [ ] `src/Greenshot-Installer/Greenshot-Installer.csproj`
+    - 📁 `src/Greenshot-Installer/includes/`
+      - [ ] `src/Greenshot-Installer/includes/browser-extension.iss`
+      - [ ] `src/Greenshot-Installer/includes/cleanup.iss`
+      - [ ] `src/Greenshot-Installer/includes/code.iss`
+      - [ ] `src/Greenshot-Installer/includes/core-files.iss`
+      - [ ] `src/Greenshot-Installer/includes/defines.iss`
+      - [ ] `src/Greenshot-Installer/includes/languages.iss`
+      - 📁 `src/Greenshot-Installer/includes/plugins/`
+        - [ ] `src/Greenshot-Installer/includes/plugins/all-plugins.iss`
+        - [ ] `src/Greenshot-Installer/includes/plugins/atlassian.iss`
+        - [ ] `src/Greenshot-Installer/includes/plugins/box.iss`
+        - [ ] `src/Greenshot-Installer/includes/plugins/collage.iss`
+        - [ ] `src/Greenshot-Installer/includes/plugins/customuploader.iss`
+        - [ ] `src/Greenshot-Installer/includes/plugins/dropbox.iss`
+        - [ ] `src/Greenshot-Installer/includes/plugins/externalcommand.iss`
+        - [ ] `src/Greenshot-Installer/includes/plugins/greenboard.iss`
+        - [ ] `src/Greenshot-Installer/includes/plugins/office.iss`
+        - [ ] `src/Greenshot-Installer/includes/plugins/pdf.iss`
+        - [ ] `src/Greenshot-Installer/includes/plugins/rapidocr.iss`
+        - [ ] `src/Greenshot-Installer/includes/plugins/recipeeditor.iss`
+        - [ ] `src/Greenshot-Installer/includes/plugins/stamps.iss`
+        - [ ] `src/Greenshot-Installer/includes/plugins/zxing.iss`
+      - [ ] `src/Greenshot-Installer/includes/setup-header.iss`
+      - [ ] `src/Greenshot-Installer/includes/tasks-icons-reg.iss`
+      - [ ] `src/Greenshot-Installer/includes/types.iss`
+      - [ ] `src/Greenshot-Installer/includes/url-protocol.iss`
+    - [ ] `src/Greenshot-Installer/installer-large.bmp`
+    - [ ] `src/Greenshot-Installer/installer-small.bmp`
+    - 📁 `src/Greenshot-Installer/Languages/`
+      - [ ] `src/Greenshot-Installer/Languages/Afrikaans.isl`
+      - [ ] `src/Greenshot-Installer/Languages/Albanian.isl`
+      - [ ] `src/Greenshot-Installer/Languages/Arabic.isl`
+      - [ ] `src/Greenshot-Installer/Languages/Armenian.isl`
+      - [ ] `src/Greenshot-Installer/Languages/Asturian.isl`
+      - [ ] `src/Greenshot-Installer/Languages/Basque.isl`
+      - [ ] `src/Greenshot-Installer/Languages/Belarusian.isl`
+      - [ ] `src/Greenshot-Installer/Languages/Bengali.islu`
+      - [ ] `src/Greenshot-Installer/Languages/Bosnian.isl`
+      - [ ] `src/Greenshot-Installer/Languages/BrazilianPortuguese.isl`
+      - [ ] `src/Greenshot-Installer/Languages/Bulgarian.isl`
+      - [ ] `src/Greenshot-Installer/Languages/Catalan.isl`
+      - [ ] `src/Greenshot-Installer/Languages/ChineseSimplified.isl`
+      - [ ] `src/Greenshot-Installer/Languages/ChineseTraditional.isl`
+      - [ ] `src/Greenshot-Installer/Languages/Corsican.isl`
+      - [ ] `src/Greenshot-Installer/Languages/Croatian.isl`
+      - [ ] `src/Greenshot-Installer/Languages/Czech.isl`
+      - [ ] `src/Greenshot-Installer/Languages/Danish.isl`
+      - [ ] `src/Greenshot-Installer/Languages/Dutch.isl`
+      - [ ] `src/Greenshot-Installer/Languages/EnglishBritish.isl`
+      - [ ] `src/Greenshot-Installer/Languages/Esperanto.isl`
+      - [ ] `src/Greenshot-Installer/Languages/Estonian.isl`
+      - [ ] `src/Greenshot-Installer/Languages/Farsi.isl`
+      - [ ] `src/Greenshot-Installer/Languages/Finnish.isl`
+      - [ ] `src/Greenshot-Installer/Languages/French.isl`
+      - [ ] `src/Greenshot-Installer/Languages/Galician.isl`
+      - [ ] `src/Greenshot-Installer/Languages/Georgian.isl`
+      - [ ] `src/Greenshot-Installer/Languages/Georgian.islu`
+      - [ ] `src/Greenshot-Installer/Languages/German.isl`
+      - [ ] `src/Greenshot-Installer/Languages/Greek.isl`
+      - [ ] `src/Greenshot-Installer/Languages/Hebrew.isl`
+      - [ ] `src/Greenshot-Installer/Languages/Hindi.islu`
+      - [ ] `src/Greenshot-Installer/Languages/Hungarian.isl`
+      - [ ] `src/Greenshot-Installer/Languages/Icelandic.isl`
+      - [ ] `src/Greenshot-Installer/Languages/Indonesian.isl`
+      - [ ] `src/Greenshot-Installer/Languages/Italian.isl`
+      - [ ] `src/Greenshot-Installer/Languages/Japanese.isl`
+      - [ ] `src/Greenshot-Installer/Languages/Kazakh.islu`
+      - [ ] `src/Greenshot-Installer/Languages/Korean.isl`
+      - [ ] `src/Greenshot-Installer/Languages/Kurdish.isl`
+      - [ ] `src/Greenshot-Installer/Languages/Latvian.isl`
+      - [ ] `src/Greenshot-Installer/Languages/Ligurian.isl`
+      - [ ] `src/Greenshot-Installer/Languages/Lithuanian.isl`
+      - [ ] `src/Greenshot-Installer/Languages/Luxemburgish.isl`
+      - [ ] `src/Greenshot-Installer/Languages/Macedonian.isl`
+      - [ ] `src/Greenshot-Installer/Languages/Malaysian.isl`
+      - [ ] `src/Greenshot-Installer/Languages/Marathi.islu`
+      - [ ] `src/Greenshot-Installer/Languages/Mongolian.isl`
+      - [ ] `src/Greenshot-Installer/Languages/Montenegrian.isl`
+      - [ ] `src/Greenshot-Installer/Languages/Montenegrin.isl`
+      - [ ] `src/Greenshot-Installer/Languages/Nepali.islu`
+      - [ ] `src/Greenshot-Installer/Languages/Norwegian.isl`
+      - [ ] `src/Greenshot-Installer/Languages/NorwegianNynorsk.isl`
+      - [ ] `src/Greenshot-Installer/Languages/Occitan.isl`
+      - [ ] `src/Greenshot-Installer/Languages/Polish.isl`
+      - [ ] `src/Greenshot-Installer/Languages/Portuguese.isl`
+      - [ ] `src/Greenshot-Installer/Languages/Romanian.isl`
+      - [ ] `src/Greenshot-Installer/Languages/Russian.isl`
+      - [ ] `src/Greenshot-Installer/Languages/ScottishGaelic.isl`
+      - [ ] `src/Greenshot-Installer/Languages/SerbianCyrillic.isl`
+      - [ ] `src/Greenshot-Installer/Languages/SerbianLatin.isl`
+      - [ ] `src/Greenshot-Installer/Languages/Sinhala.islu`
+      - [ ] `src/Greenshot-Installer/Languages/Slovak.isl`
+      - [ ] `src/Greenshot-Installer/Languages/Slovenian.isl`
+      - [ ] `src/Greenshot-Installer/Languages/Spanish.isl`
+      - [ ] `src/Greenshot-Installer/Languages/Tatar.isl`
+      - [ ] `src/Greenshot-Installer/Languages/Thai.isl`
+      - [ ] `src/Greenshot-Installer/Languages/Turkish.isl`
+      - [ ] `src/Greenshot-Installer/Languages/Ukrainian.isl`
+      - [ ] `src/Greenshot-Installer/Languages/Urdu.isl`
+      - [ ] `src/Greenshot-Installer/Languages/Uyghur.islu`
+      - [ ] `src/Greenshot-Installer/Languages/Uzbek.isl`
+      - [ ] `src/Greenshot-Installer/Languages/Valencian.isl`
+      - [ ] `src/Greenshot-Installer/Languages/Vietnamese.isl`
+    - 📁 `src/Greenshot-Installer/scripts/`
+      - [ ] `src/Greenshot-Installer/scripts/check-core-files.ps1`
+      - [ ] `src/Greenshot-Installer/scripts/create-portable-zips.ps1`
+      - [ ] `src/Greenshot-Installer/scripts/generate-checksums.ps1`
+      - [ ] `src/Greenshot-Installer/scripts/generate-sboms.ps1`
+      - [ ] `src/Greenshot-Installer/scripts/lcid.iss`
+      - [ ] `src/Greenshot-Installer/scripts/prune-plugin-files.ps1`
+      - [ ] `src/Greenshot-Installer/scripts/sign-files.ps1`
+    - [ ] `src/Greenshot-Installer/setup-light.iss`
+    - [ ] `src/Greenshot-Installer/setup.iss`
+  - 📁 `src/greenshot-proxy/`
+    - [ ] `src/greenshot-proxy/common.h`
+    - [ ] `src/greenshot-proxy/crt_helpers.c`
+    - [ ] `src/greenshot-proxy/extension_relay.c`
+    - [ ] `src/greenshot-proxy/extension_relay.h`
+    - [ ] `src/greenshot-proxy/framing.c`
+    - [ ] `src/greenshot-proxy/framing.h`
+    - [ ] `src/greenshot-proxy/greenshot-cli.rc`
+    - [ ] `src/greenshot-proxy/greenshot-cli.vcxproj`
+    - [ ] `src/greenshot-proxy/greenshot-proxy.rc`
+    - [ ] `src/greenshot-proxy/greenshot-proxy.vcxproj`
+    - [ ] `src/greenshot-proxy/main_cli.c`
+    - [ ] `src/greenshot-proxy/main_proxy.c`
+    - [ ] `src/greenshot-proxy/pipe_utils.c`
+    - [ ] `src/greenshot-proxy/pipe_utils.h`
+    - [ ] `src/greenshot-proxy/protocol.c`
+    - [ ] `src/greenshot-proxy/protocol.h`
+    - [ ] `src/greenshot-proxy/rt.c`
+    - [ ] `src/greenshot-proxy/rt.h`
+  - 📁 `src/Greenshot.Base/`
+    - 📁 `src/Greenshot.Base/Capturing/`
+      - [ ] `src/Greenshot.Base/Capturing/ApplicationText.cs`
+      - [ ] `src/Greenshot.Base/Capturing/CaptureDeviceAudio.cs`
+      - [ ] `src/Greenshot.Base/Capturing/CaptureDeviceFormat.cs`
+      - [ ] `src/Greenshot.Base/Capturing/CaptureDeviceInfo.cs`
+      - [ ] `src/Greenshot.Base/Capturing/CaptureDeviceSound.cs`
+      - [ ] `src/Greenshot.Base/Capturing/CaptureDeviceSource.cs`
+      - [ ] `src/Greenshot.Base/Capturing/GdiCaptureBackend.cs`
+      - [ ] `src/Greenshot.Base/Capturing/GraphicsCaptureBackend.cs`
+      - [ ] `src/Greenshot.Base/Capturing/IHdrScreenCaptureBackend.cs`
+      - [ ] `src/Greenshot.Base/Capturing/ILiveFrameSource.cs`
+      - [ ] `src/Greenshot.Base/Capturing/IScreenCaptureBackend.cs`
+      - [ ] `src/Greenshot.Base/Capturing/LiveCaptureSource.cs`
+      - [ ] `src/Greenshot.Base/Capturing/PictureCheck.cs`
+      - [ ] `src/Greenshot.Base/Capturing/ScreenCapture.cs`
+      - [ ] `src/Greenshot.Base/Capturing/WindowCaptureSession.cs`
+      - [ ] `src/Greenshot.Base/Capturing/WindowCaptureTool.cs`
+    - 📁 `src/Greenshot.Base/Controls/`
+      - [ ] `src/Greenshot.Base/Controls/FileDialogs.cs`
+      - [ ] `src/Greenshot.Base/Controls/GreenshotForm.cs`
+      - [ ] `src/Greenshot.Base/Controls/IconBinder.cs`
+      - [ ] `src/Greenshot.Base/Controls/IIconDecorator.cs`
+      - [ ] `src/Greenshot.Base/Controls/InteractiveUserInteraction.cs`
+      - [ ] `src/Greenshot.Base/Controls/SaveImageFileDialog.cs`
+    - 📁 `src/Greenshot.Base/Core/`
+      - [ ] `src/Greenshot.Base/Core/AbstractProcessor.cs`
+      - [ ] `src/Greenshot.Base/Core/AccessibleHelper.cs`
+      - [ ] `src/Greenshot.Base/Core/AuthenticodeHelper.cs`
+      - [ ] `src/Greenshot.Base/Core/BinaryStructHelper.cs`
+      - [ ] `src/Greenshot.Base/Core/BitmapPixels.cs`
+      - [ ] `src/Greenshot.Base/Core/Cache.cs`
+      - [ ] `src/Greenshot.Base/Core/Capture.cs`
+      - [ ] `src/Greenshot.Base/Core/CaptureDetails.cs`
+      - [ ] `src/Greenshot.Base/Core/ClipboardBitmapConverter.cs`
+      - [ ] `src/Greenshot.Base/Core/ClipboardException.cs`
+      - [ ] `src/Greenshot.Base/Core/ClipboardHelper.cs`
+      - [ ] `src/Greenshot.Base/Core/ClipboardService.cs`
+      - [ ] `src/Greenshot.Base/Core/ConfigurationRestrictions.cs`
+      - [ ] `src/Greenshot.Base/Core/CoreConfigurationImpl.cs`
+      - [ ] `src/Greenshot.Base/Core/CredentialStore.cs`
+      - [ ] `src/Greenshot.Base/Core/DestinationBase.cs`
+      - [ ] `src/Greenshot.Base/Core/DestinationExportException.cs`
+      - [ ] `src/Greenshot.Base/Core/DestinationHelper.cs`
+      - [ ] `src/Greenshot.Base/Core/DestinationIcons.cs`
+      - [ ] `src/Greenshot.Base/Core/DetectedOcrLine.cs`
+      - [ ] `src/Greenshot.Base/Core/DisplayKeyAttribute.cs`
+      - [ ] `src/Greenshot.Base/Core/EdgeWindowTitle.cs`
+      - [ ] `src/Greenshot.Base/Core/EditionInfo.cs`
+      - [ ] `src/Greenshot.Base/Core/EffectConverter.cs`
+      - [ ] `src/Greenshot.Base/Core/EmbeddedResources.cs`
+      - 📁 `src/Greenshot.Base/Core/Enums/`
+        - [ ] `src/Greenshot.Base/Core/Enums/ClipboardFormat.cs`
+        - [ ] `src/Greenshot.Base/Core/Enums/ExportMetadataField.cs`
+        - [ ] `src/Greenshot.Base/Core/Enums/FileExistsAction.cs`
+        - [ ] `src/Greenshot.Base/Core/Enums/FixedCaptureAnchor.cs`
+        - [ ] `src/Greenshot.Base/Core/Enums/FixedCaptureRemember.cs`
+        - [ ] `src/Greenshot.Base/Core/Enums/ImportMode.cs`
+        - [ ] `src/Greenshot.Base/Core/Enums/NotificationLevel.cs`
+        - [ ] `src/Greenshot.Base/Core/Enums/TargetEditor.cs`
+        - [ ] `src/Greenshot.Base/Core/Enums/UiTheme.cs`
+      - [ ] `src/Greenshot.Base/Core/EnvironmentInfo.cs`
+      - [ ] `src/Greenshot.Base/Core/EventDelay.cs`
+      - [ ] `src/Greenshot.Base/Core/ExceptionHelper.cs`
+      - [ ] `src/Greenshot.Base/Core/ExplorerHelper.cs`
+      - 📁 `src/Greenshot.Base/Core/Export/`
+        - [ ] `src/Greenshot.Base/Core/Export/DestinationExporter.cs`
+        - [ ] `src/Greenshot.Base/Core/Export/ExportFiles.cs`
+        - [ ] `src/Greenshot.Base/Core/Export/ExportResultHandler.cs`
+        - [ ] `src/Greenshot.Base/Core/Export/PrivateMetadataRequest.cs`
+        - [ ] `src/Greenshot.Base/Core/Export/SurfaceExportSource.cs`
+      - 📁 `src/Greenshot.Base/Core/FileFormat/`
+        - [ ] `src/Greenshot.Base/Core/FileFormat/CoreFileFormats.cs`
+        - [ ] `src/Greenshot.Base/Core/FileFormat/ExportImageMetadata.cs`
+        - [ ] `src/Greenshot.Base/Core/FileFormat/FileFormatDefinition.cs`
+        - [ ] `src/Greenshot.Base/Core/FileFormat/FileFormatRegistry.cs`
+        - [ ] `src/Greenshot.Base/Core/FileFormat/FileFormatRegistryExtensions.cs`
+        - [ ] `src/Greenshot.Base/Core/FileFormat/IFileFormatRegistry.cs`
+        - [ ] `src/Greenshot.Base/Core/FileFormat/ImageMetadataReader.cs`
+        - [ ] `src/Greenshot.Base/Core/FileFormat/SaveableFileFormatIds.cs`
+        - [ ] `src/Greenshot.Base/Core/FileFormat/WellKnownFileFormats.cs`
+      - 📁 `src/Greenshot.Base/Core/FileFormatHandlers/`
+        - [ ] `src/Greenshot.Base/Core/FileFormatHandlers/FileFormatHandlerExtensions.cs`
+      - [ ] `src/Greenshot.Base/Core/FilenameHelper.cs`
+      - [ ] `src/Greenshot.Base/Core/FileOpeners.cs`
+      - [ ] `src/Greenshot.Base/Core/Fraction.cs`
+      - [ ] `src/Greenshot.Base/Core/GreenshotEnvironment.cs`
+      - [ ] `src/Greenshot.Base/Core/GreenshotResources.cs`
+      - [ ] `src/Greenshot.Base/Core/HeadlessUserInteraction.cs`
+      - [ ] `src/Greenshot.Base/Core/HotkeyManager.cs`
+      - [ ] `src/Greenshot.Base/Core/HotkeySequence.cs`
+      - [ ] `src/Greenshot.Base/Core/IconSizing.cs`
+      - [ ] `src/Greenshot.Base/Core/IconSource.cs`
+      - [ ] `src/Greenshot.Base/Core/ICoreConfiguration.cs`
+      - [ ] `src/Greenshot.Base/Core/IImage.cs`
+      - [ ] `src/Greenshot.Base/Core/ImageFileContent.cs`
+      - [ ] `src/Greenshot.Base/Core/ImageHelper.cs`
+      - [ ] `src/Greenshot.Base/Core/ImageIO.cs`
+      - [ ] `src/Greenshot.Base/Core/ImageSharpHelper.cs`
+      - [ ] `src/Greenshot.Base/Core/IniConfigHelper.cs`
+      - [ ] `src/Greenshot.Base/Core/IniValueConverters.cs`
+      - [ ] `src/Greenshot.Base/Core/InputState.cs`
+      - [ ] `src/Greenshot.Base/Core/InterfaceUtils.cs`
+      - [ ] `src/Greenshot.Base/Core/JitPrewarm.cs`
+      - [ ] `src/Greenshot.Base/Core/KeyChord.cs`
+      - [ ] `src/Greenshot.Base/Core/LogHelper.cs`
+      - [ ] `src/Greenshot.Base/Core/LogSanitizer.cs`
+      - [ ] `src/Greenshot.Base/Core/MemoryProfile.cs`
+      - [ ] `src/Greenshot.Base/Core/MemoryProfiles.cs`
+      - [ ] `src/Greenshot.Base/Core/MenuHelper.cs`
+      - [ ] `src/Greenshot.Base/Core/ModifierLocation.cs`
+      - [ ] `src/Greenshot.Base/Core/NumberedFileNames.cs`
+      - 📁 `src/Greenshot.Base/Core/OAuth/`
+        - [ ] `src/Greenshot.Base/Core/OAuth/LocalJsonReceiver.cs`
+        - [ ] `src/Greenshot.Base/Core/OAuth/LocalServerCodeReceiver.cs`
+        - [ ] `src/Greenshot.Base/Core/OAuth/OAuth2AuthorizeMode.cs`
+        - [ ] `src/Greenshot.Base/Core/OAuth/OAuth2Helper.cs`
+        - [ ] `src/Greenshot.Base/Core/OAuth/OAuth2Settings.cs`
+        - [ ] `src/Greenshot.Base/Core/OAuth/OAuthSignatureTypes.cs`
+      - [ ] `src/Greenshot.Base/Core/ObjectExtensions.cs`
+      - [ ] `src/Greenshot.Base/Core/PluginUtils.cs`
+      - [ ] `src/Greenshot.Base/Core/PngOptimizer.cs`
+      - [ ] `src/Greenshot.Base/Core/PolicyCategories.cs`
+      - [ ] `src/Greenshot.Base/Core/PooledMemory.cs`
+      - [ ] `src/Greenshot.Base/Core/QuantizerHelper.cs`
+      - [ ] `src/Greenshot.Base/Core/RecyclableMemoryStreamFactory.cs`
+      - [ ] `src/Greenshot.Base/Core/RegistryKeyExtensions.cs`
+      - [ ] `src/Greenshot.Base/Core/ScreenPosition.cs`
+      - [ ] `src/Greenshot.Base/Core/ServiceProviderExtensions.cs`
+      - [ ] `src/Greenshot.Base/Core/SettingsDrafts.cs`
+      - [ ] `src/Greenshot.Base/Core/SimpleServiceProvider.cs`
+      - [ ] `src/Greenshot.Base/Core/SizedIconCache.cs`
+      - [ ] `src/Greenshot.Base/Core/StringExtensions.cs`
+      - [ ] `src/Greenshot.Base/Core/UserInteraction.cs`
+      - [ ] `src/Greenshot.Base/Core/WindowCapture.cs`
+      - [ ] `src/Greenshot.Base/Core/WindowFeature.cs`
+      - [ ] `src/Greenshot.Base/Core/WindowHelper.cs`
+      - [ ] `src/Greenshot.Base/Core/WindowsAppHelper.cs`
+      - [ ] `src/Greenshot.Base/Core/WindowsAppLauncher.cs`
+      - [ ] `src/Greenshot.Base/Core/WindowsVersion.cs`
+      - [ ] `src/Greenshot.Base/Core/WndProcDefaults.cs`
+    - 📁 `src/Greenshot.Base/Definitions/`
+      - [ ] `src/Greenshot.Base/Definitions/DefinitionApproval.cs`
+      - [ ] `src/Greenshot.Base/Definitions/DefinitionApprovalAtStartup.cs`
+      - [ ] `src/Greenshot.Base/Definitions/DefinitionDestination.cs`
+      - [ ] `src/Greenshot.Base/Definitions/DefinitionFileException.cs`
+      - [ ] `src/Greenshot.Base/Definitions/DefinitionFolder.cs`
+      - [ ] `src/Greenshot.Base/Definitions/DefinitionIconProvider.cs`
+      - [ ] `src/Greenshot.Base/Definitions/DefinitionImport.cs`
+      - [ ] `src/Greenshot.Base/Definitions/DefinitionListItem.cs`
+      - [ ] `src/Greenshot.Base/Definitions/DefinitionStore.cs`
+      - [ ] `src/Greenshot.Base/Definitions/IDefinitionKind.cs`
+    - 📁 `src/Greenshot.Base/Effects/`
+      - [ ] `src/Greenshot.Base/Effects/AdjustEffect.cs`
+      - [ ] `src/Greenshot.Base/Effects/BlurNoise.cs`
+      - [ ] `src/Greenshot.Base/Effects/BorderEffect.cs`
+      - [ ] `src/Greenshot.Base/Effects/CryptoRandomBuffer.cs`
+      - [ ] `src/Greenshot.Base/Effects/DropShadowEffect.cs`
+      - [ ] `src/Greenshot.Base/Effects/GrayscaleEffect.cs`
+      - [ ] `src/Greenshot.Base/Effects/IEffect.cs`
+      - [ ] `src/Greenshot.Base/Effects/ImageEdits.cs`
+      - [ ] `src/Greenshot.Base/Effects/ImageFilter.cs`
+      - [ ] `src/Greenshot.Base/Effects/InvertEffect.cs`
+      - [ ] `src/Greenshot.Base/Effects/MonochromeEffect.cs`
+      - [ ] `src/Greenshot.Base/Effects/ReduceColorsEffect.cs`
+      - [ ] `src/Greenshot.Base/Effects/RemoveTransparencyEffect.cs`
+      - [ ] `src/Greenshot.Base/Effects/ResizeCanvasEffect.cs`
+      - [ ] `src/Greenshot.Base/Effects/ResizeEffect.cs`
+      - [ ] `src/Greenshot.Base/Effects/RotateEffect.cs`
+      - [ ] `src/Greenshot.Base/Effects/TornEdgeEffect.cs`
+    - 📁 `src/Greenshot.Base/Expressions/`
+      - [ ] `src/Greenshot.Base/Expressions/BuiltInFunctions.cs`
+      - [ ] `src/Greenshot.Base/Expressions/CoreVariables.cs`
+      - [ ] `src/Greenshot.Base/Expressions/CounterStore.cs`
+      - [ ] `src/Greenshot.Base/Expressions/ExpressionHelp.cs`
+      - [ ] `src/Greenshot.Base/Expressions/ExpressionValues.cs`
+      - [ ] `src/Greenshot.Base/Expressions/IVariableResolver.cs`
+      - [ ] `src/Greenshot.Base/Expressions/LegacyTemplateConverter.cs`
+      - [ ] `src/Greenshot.Base/Expressions/OutputTemplates.cs`
+      - [ ] `src/Greenshot.Base/Expressions/Syntax.cs`
+      - [ ] `src/Greenshot.Base/Expressions/TemplatePurpose.cs`
+      - [ ] `src/Greenshot.Base/Expressions/VariableDocumentation.cs`
+      - [ ] `src/Greenshot.Base/Expressions/VariableProvider.cs`
+      - [ ] `src/Greenshot.Base/Expressions/VariableResolver.cs`
+      - [ ] `src/Greenshot.Base/Expressions/VariableScope.cs`
+    - [ ] `src/Greenshot.Base/Greenshot.Base.csproj`
+    - 📁 `src/Greenshot.Base/Hdr/`
+      - [ ] `src/Greenshot.Base/Hdr/HdrContent.cs`
+      - [ ] `src/Greenshot.Base/Hdr/HdrExport.cs`
+      - [ ] `src/Greenshot.Base/Hdr/HdrImage.cs`
+      - [ ] `src/Greenshot.Base/Hdr/HdrParts.cs`
+      - [ ] `src/Greenshot.Base/Hdr/HdrState.cs`
+      - [ ] `src/Greenshot.Base/Hdr/HdrWhiteLevelEasing.cs`
+    - 📁 `src/Greenshot.Base/Help/`
+      - [ ] `src/Greenshot.Base/Help/HelpFileLoader.cs`
+    - 📁 `src/Greenshot.Base/Http/`
+      - [ ] `src/Greenshot.Base/Http/CertificateValidator.cs`
+      - [ ] `src/Greenshot.Base/Http/HttpContents.cs`
+      - [ ] `src/Greenshot.Base/Http/HttpResult.cs`
+      - [ ] `src/Greenshot.Base/Http/HttpService.cs`
+      - [ ] `src/Greenshot.Base/Http/ImageDownloader.cs`
+      - [ ] `src/Greenshot.Base/Http/ServerCredentials.cs`
+      - [ ] `src/Greenshot.Base/Http/ServerSignIn.cs`
+      - [ ] `src/Greenshot.Base/Http/ServerSignInOptions.cs`
+      - [ ] `src/Greenshot.Base/Http/SignInDeniedException.cs`
+      - [ ] `src/Greenshot.Base/Http/SiteIcon.cs`
+    - 📁 `src/Greenshot.Base/ImageSharpDrawing/`
+      - [ ] `src/Greenshot.Base/ImageSharpDrawing/GdiPaths.cs`
+      - [ ] `src/Greenshot.Base/ImageSharpDrawing/ImageSharpStep.cs`
+      - [ ] `src/Greenshot.Base/ImageSharpDrawing/ImageSharpSteps.cs`
+    - 📁 `src/Greenshot.Base/Interfaces/`
+      - 📁 `src/Greenshot.Base/Interfaces/Capture/`
+        - [ ] `src/Greenshot.Base/Interfaces/Capture/CaptureKeyBinding.cs`
+        - [ ] `src/Greenshot.Base/Interfaces/Capture/CaptureKeyHelp.cs`
+        - [ ] `src/Greenshot.Base/Interfaces/Capture/CaptureKeyRegistry.cs`
+        - [ ] `src/Greenshot.Base/Interfaces/Capture/CaptureToolStyle.cs`
+        - [ ] `src/Greenshot.Base/Interfaces/Capture/ICaptureOverlay.cs`
+        - [ ] `src/Greenshot.Base/Interfaces/Capture/ICaptureOverlayProvider.cs`
+        - [ ] `src/Greenshot.Base/Interfaces/Capture/ICaptureTool.cs`
+        - [ ] `src/Greenshot.Base/Interfaces/Capture/ICaptureToolHost.cs`
+        - [ ] `src/Greenshot.Base/Interfaces/Capture/ICaptureToolProvider.cs`
+        - [ ] `src/Greenshot.Base/Interfaces/Capture/ISelectionCaptureTool.cs`
+        - [ ] `src/Greenshot.Base/Interfaces/Capture/KeyMap.cs`
+      - [ ] `src/Greenshot.Base/Interfaces/CaptureMode.cs`
+      - [ ] `src/Greenshot.Base/Interfaces/DestinationDescriptor.cs`
+      - 📁 `src/Greenshot.Base/Interfaces/Drawing/`
+        - 📁 `src/Greenshot.Base/Interfaces/Drawing/Adorners/`
+          - [ ] `src/Greenshot.Base/Interfaces/Drawing/Adorners/IAdorner.cs`
+        - [ ] `src/Greenshot.Base/Interfaces/Drawing/EditStatus.cs`
+        - [ ] `src/Greenshot.Base/Interfaces/Drawing/ICursorContainer.cs`
+        - [ ] `src/Greenshot.Base/Interfaces/Drawing/IDrawableContainer.cs`
+        - [ ] `src/Greenshot.Base/Interfaces/Drawing/IDrawableContainerList.cs`
+        - [ ] `src/Greenshot.Base/Interfaces/Drawing/IEmojiContainer.cs`
+        - [ ] `src/Greenshot.Base/Interfaces/Drawing/IField.cs`
+        - [ ] `src/Greenshot.Base/Interfaces/Drawing/IFieldAggregator.cs`
+        - [ ] `src/Greenshot.Base/Interfaces/Drawing/IFieldholder.cs`
+        - [ ] `src/Greenshot.Base/Interfaces/Drawing/IHaveScaleOptions.cs`
+        - [ ] `src/Greenshot.Base/Interfaces/Drawing/IHdrDrawable.cs`
+        - [ ] `src/Greenshot.Base/Interfaces/Drawing/IIconContainer.cs`
+        - [ ] `src/Greenshot.Base/Interfaces/Drawing/IImageContainer.cs`
+        - [ ] `src/Greenshot.Base/Interfaces/Drawing/IMemento.cs`
+        - [ ] `src/Greenshot.Base/Interfaces/Drawing/ITextContainer.cs`
+        - [ ] `src/Greenshot.Base/Interfaces/Drawing/RenderMode.cs`
+        - [ ] `src/Greenshot.Base/Interfaces/Drawing/ScaleOptions.cs`
+      - [ ] `src/Greenshot.Base/Interfaces/DrawingModes.cs`
+      - 📁 `src/Greenshot.Base/Interfaces/Editor/`
+        - [ ] `src/Greenshot.Base/Interfaces/Editor/IEditorPanel.cs`
+        - [ ] `src/Greenshot.Base/Interfaces/Editor/IEditorPanelContext.cs`
+        - [ ] `src/Greenshot.Base/Interfaces/Editor/IEditorSection.cs`
+      - [ ] `src/Greenshot.Base/Interfaces/ErrorDetailsRequest.cs`
+      - [ ] `src/Greenshot.Base/Interfaces/ExportRequest.cs`
+      - [ ] `src/Greenshot.Base/Interfaces/ExportResult.cs`
+      - 📁 `src/Greenshot.Base/Interfaces/Forms/`
+        - [ ] `src/Greenshot.Base/Interfaces/Forms/IEditorWindow.cs`
+        - [ ] `src/Greenshot.Base/Interfaces/Forms/IImageEditor.cs`
+      - [ ] `src/Greenshot.Base/Interfaces/IBitmapSourceFileFormatHandler.cs`
+      - [ ] `src/Greenshot.Base/Interfaces/ICapture.cs`
+      - [ ] `src/Greenshot.Base/Interfaces/ICaptureDetails.cs`
+      - [ ] `src/Greenshot.Base/Interfaces/IClipboardService.cs`
+      - [ ] `src/Greenshot.Base/Interfaces/IDestination.cs`
+      - [ ] `src/Greenshot.Base/Interfaces/IExportSource.cs`
+      - [ ] `src/Greenshot.Base/Interfaces/IFileFormatHandler.cs`
+      - [ ] `src/Greenshot.Base/Interfaces/IFileOpener.cs`
+      - [ ] `src/Greenshot.Base/Interfaces/IGreenshotShell.cs`
+      - [ ] `src/Greenshot.Base/Interfaces/IHdrImageDecoder.cs`
+      - [ ] `src/Greenshot.Base/Interfaces/IHdrImageEncoder.cs`
+      - [ ] `src/Greenshot.Base/Interfaces/IIconProvider.cs`
+      - [ ] `src/Greenshot.Base/Interfaces/IInsertProvider.cs`
+      - [ ] `src/Greenshot.Base/Interfaces/INotificationService.cs`
+      - [ ] `src/Greenshot.Base/Interfaces/INotificationServiceProvider.cs`
+      - [ ] `src/Greenshot.Base/Interfaces/IProcessor.cs`
+      - [ ] `src/Greenshot.Base/Interfaces/ISizedIconProvider.cs`
+      - [ ] `src/Greenshot.Base/Interfaces/IStampProvider.cs`
+      - [ ] `src/Greenshot.Base/Interfaces/ISurface.cs`
+      - [ ] `src/Greenshot.Base/Interfaces/ITrayIcon.cs`
+      - [ ] `src/Greenshot.Base/Interfaces/IUserInteraction.cs`
+      - 📁 `src/Greenshot.Base/Interfaces/Ocr/`
+        - [ ] `src/Greenshot.Base/Interfaces/Ocr/IOcrEngine.cs`
+        - [ ] `src/Greenshot.Base/Interfaces/Ocr/IOcrProvider.cs`
+        - [ ] `src/Greenshot.Base/Interfaces/Ocr/OcrLanguage.cs`
+        - [ ] `src/Greenshot.Base/Interfaces/Ocr/OcrLines.cs`
+        - [ ] `src/Greenshot.Base/Interfaces/Ocr/OcrParts.cs`
+      - 📁 `src/Greenshot.Base/Interfaces/Plugin/`
+        - [ ] `src/Greenshot.Base/Interfaces/Plugin/AssemblyPluginIdentifierAttribute.cs`
+        - [ ] `src/Greenshot.Base/Interfaces/Plugin/CaptureFormHotspot.cs`
+        - [ ] `src/Greenshot.Base/Interfaces/Plugin/HotKeyHandler.cs`
+        - [ ] `src/Greenshot.Base/Interfaces/Plugin/IBarcodeFeature.cs`
+        - [ ] `src/Greenshot.Base/Interfaces/Plugin/IDetectedFeature.cs`
+        - [ ] `src/Greenshot.Base/Interfaces/Plugin/IFeatureHotspotTransformer.cs`
+        - [ ] `src/Greenshot.Base/Interfaces/Plugin/IGreenshotPlugin.cs`
+        - [ ] `src/Greenshot.Base/Interfaces/Plugin/IOcrLineFeature.cs`
+        - [ ] `src/Greenshot.Base/Interfaces/Plugin/IPluginServices.cs`
+        - [ ] `src/Greenshot.Base/Interfaces/Plugin/OcrBox.cs`
+        - [ ] `src/Greenshot.Base/Interfaces/Plugin/SurfaceOutputSettings.cs`
+      - [ ] `src/Greenshot.Base/Interfaces/PreviewPromptRequest.cs`
+      - [ ] `src/Greenshot.Base/Interfaces/ScreenCaptureMode.cs`
+      - [ ] `src/Greenshot.Base/Interfaces/SurfaceBackgroundColorEventArgs.cs`
+      - [ ] `src/Greenshot.Base/Interfaces/SurfaceBackgroundColorEventHandler.cs`
+      - [ ] `src/Greenshot.Base/Interfaces/SurfaceDrawingModeEventArgs.cs`
+      - [ ] `src/Greenshot.Base/Interfaces/SurfaceDrawingModeEventHandler.cs`
+      - [ ] `src/Greenshot.Base/Interfaces/SurfaceElementEventArgs.cs`
+      - [ ] `src/Greenshot.Base/Interfaces/SurfaceElementEventHandler.cs`
+      - [ ] `src/Greenshot.Base/Interfaces/SurfaceExpandedEventHandler.cs`
+      - [ ] `src/Greenshot.Base/Interfaces/SurfaceForegroundColorEventArgs.cs`
+      - [ ] `src/Greenshot.Base/Interfaces/SurfaceForegroundColorEventHandler.cs`
+      - [ ] `src/Greenshot.Base/Interfaces/SurfaceLineThicknessEventArgs.cs`
+      - [ ] `src/Greenshot.Base/Interfaces/SurfaceLineThicknessEventHandler.cs`
+      - [ ] `src/Greenshot.Base/Interfaces/SurfaceMessageEventArgs.cs`
+      - [ ] `src/Greenshot.Base/Interfaces/SurfaceMessageEventHandler.cs`
+      - [ ] `src/Greenshot.Base/Interfaces/SurfaceMessageTyp.cs`
+      - [ ] `src/Greenshot.Base/Interfaces/SurfaceShadowEventArgs.cs`
+      - [ ] `src/Greenshot.Base/Interfaces/SurfaceShadowEventHandler.cs`
+      - [ ] `src/Greenshot.Base/Interfaces/SurfaceSizeChangeEventHandler.cs`
+      - [ ] `src/Greenshot.Base/Interfaces/TrayBalloonLevel.cs`
+      - 📁 `src/Greenshot.Base/Interfaces/Video/`
+        - [ ] `src/Greenshot.Base/Interfaces/Video/AudioCaptureSource.cs`
+        - [ ] `src/Greenshot.Base/Interfaces/Video/AudioSampleEventArgs.cs`
+        - [ ] `src/Greenshot.Base/Interfaces/Video/IAudioCaptureProvider.cs`
+        - [ ] `src/Greenshot.Base/Interfaces/Video/IVideoCaptureService.cs`
+        - [ ] `src/Greenshot.Base/Interfaces/Video/IVideoRecordingSession.cs`
+        - [ ] `src/Greenshot.Base/Interfaces/Video/RecordingEventArgs.cs`
+        - [ ] `src/Greenshot.Base/Interfaces/Video/RecordingState.cs`
+        - [ ] `src/Greenshot.Base/Interfaces/Video/VideoCaptureOptions.cs`
+        - [ ] `src/Greenshot.Base/Interfaces/Video/VideoCaptureTarget.cs`
+        - [ ] `src/Greenshot.Base/Interfaces/Video/VideoColorMode.cs`
+        - [ ] `src/Greenshot.Base/Interfaces/Video/VideoEncodingPreset.cs`
+        - [ ] `src/Greenshot.Base/Interfaces/Video/VideoFormat.cs`
+        - [ ] `src/Greenshot.Base/Interfaces/Video/VideoRecordingResult.cs`
+        - [ ] `src/Greenshot.Base/Interfaces/Video/WindowResizeBehavior.cs`
+    - 📁 `src/Greenshot.Base/Languages/`
+      - [ ] `src/Greenshot.Base/Languages/ICoreLanguage.cs`
+      - [ ] `src/Greenshot.Base/Languages/IEditorLanguage.cs`
+      - [ ] `src/Greenshot.Base/Languages/IRecipeLanguage.cs`
+      - [ ] `src/Greenshot.Base/Languages/ISelfServiceLanguage.cs`
+      - [ ] `src/Greenshot.Base/Languages/ISettingsLanguage.cs`
+      - [ ] `src/Greenshot.Base/Languages/IWelcomeLanguage.cs`
+      - [ ] `src/Greenshot.Base/Languages/LanguageLogListener.cs`
+      - [ ] `src/Greenshot.Base/Languages/Texts.cs`
+    - [ ] `src/Greenshot.Base/log4net-embedded.xml`
+    - 📁 `src/Greenshot.Base/Native/`
+      - [ ] `src/Greenshot.Base/Native/AppUserModelId.cs`
+      - 📁 `src/Greenshot.Base/Native/Audio/`
+        - [ ] `src/Greenshot.Base/Native/Audio/NativeAudioInterop.cs`
+        - [ ] `src/Greenshot.Base/Native/Audio/WasapiAudioCaptureProvider.cs`
+      - 📁 `src/Greenshot.Base/Native/DirectX/`
+        - [ ] `src/Greenshot.Base/Native/DirectX/D3D11_BOX.cs`
+        - [ ] `src/Greenshot.Base/Native/DirectX/D3D11_CPU_ACCESS_FLAG.cs`
+        - [ ] `src/Greenshot.Base/Native/DirectX/D3D11_MAP.cs`
+        - [ ] `src/Greenshot.Base/Native/DirectX/D3D11_MAPPED_SUBRESOURCE.cs`
+        - [ ] `src/Greenshot.Base/Native/DirectX/D3D11_SUBRESOURCE_DATA.cs`
+        - [ ] `src/Greenshot.Base/Native/DirectX/D3D11_TEXTURE2D_DESC.cs`
+        - [ ] `src/Greenshot.Base/Native/DirectX/D3D11_USAGE.cs`
+        - [ ] `src/Greenshot.Base/Native/DirectX/DXGI_SAMPLE_DESC.cs`
+        - [ ] `src/Greenshot.Base/Native/DirectX/ID3D11Device.cs`
+        - [ ] `src/Greenshot.Base/Native/DirectX/ID3D11DeviceContext.cs`
+        - [ ] `src/Greenshot.Base/Native/DirectX/ID3D11Resource.cs`
+        - [ ] `src/Greenshot.Base/Native/DirectX/ID3D11Texture2D.cs`
+        - [ ] `src/Greenshot.Base/Native/DirectX/IDirect3DDxgiInterfaceAccess.cs`
+        - [ ] `src/Greenshot.Base/Native/DirectX/IDXGIDevice.cs`
+        - [ ] `src/Greenshot.Base/Native/DirectX/IDXGISurface.cs`
+        - [ ] `src/Greenshot.Base/Native/DirectX/IGraphicsCaptureItemInterop.cs`
+        - [ ] `src/Greenshot.Base/Native/DirectX/IGraphicsCaptureSession3.cs`
+        - [ ] `src/Greenshot.Base/Native/DirectX/SharedFrameInterop.cs`
+      - [ ] `src/Greenshot.Base/Native/HalfHelper.cs`
+      - [ ] `src/Greenshot.Base/Native/HdrDisplayInfo.cs`
+      - [ ] `src/Greenshot.Base/Native/HdrImageToneMapping.cs`
+      - [ ] `src/Greenshot.Base/Native/HdrToneMapper.cs`
+      - [ ] `src/Greenshot.Base/Native/PowerHelper.cs`
+      - [ ] `src/Greenshot.Base/Native/ProcessHelper.cs`
+      - 📁 `src/Greenshot.Base/Native/Toasts/`
+        - [ ] `src/Greenshot.Base/Native/Toasts/DesktopToasts.cs`
+        - [ ] `src/Greenshot.Base/Native/Toasts/ToastActivator.cs`
+        - [ ] `src/Greenshot.Base/Native/Toasts/ToastContent.cs`
+      - [ ] `src/Greenshot.Base/Native/WindowsGraphicsCaptureInterop.cs`
+    - 📁 `src/Greenshot.Base/Recipes/`
+      - [ ] `src/Greenshot.Base/Recipes/AnnotationProperties.cs`
+      - [ ] `src/Greenshot.Base/Recipes/CaptureRecipe.cs`
+      - [ ] `src/Greenshot.Base/Recipes/CaptureSourceType.cs`
+      - [ ] `src/Greenshot.Base/Recipes/ConditionalBranch.cs`
+      - 📁 `src/Greenshot.Base/Recipes/Contracts/`
+        - [ ] `src/Greenshot.Base/Recipes/Contracts/ContractDataType.cs`
+        - [ ] `src/Greenshot.Base/Recipes/Contracts/Contracts.cs`
+        - [ ] `src/Greenshot.Base/Recipes/Contracts/PayloadEnums.cs`
+        - [ ] `src/Greenshot.Base/Recipes/Contracts/RecipeContract.cs`
+        - [ ] `src/Greenshot.Base/Recipes/Contracts/StepContract.cs`
+        - [ ] `src/Greenshot.Base/Recipes/Contracts/StepContractAttributes.cs`
+      - 📁 `src/Greenshot.Base/Recipes/Expressions/`
+        - [ ] `src/Greenshot.Base/Recipes/Expressions/RecipeExpressionHelp.cs`
+        - [ ] `src/Greenshot.Base/Recipes/Expressions/RecipeExpressions.cs`
+      - [ ] `src/Greenshot.Base/Recipes/FlowDefinition.cs`
+      - [ ] `src/Greenshot.Base/Recipes/HdrOutput.cs`
+      - [ ] `src/Greenshot.Base/Recipes/IBuiltInRecipeProvider.cs`
+      - [ ] `src/Greenshot.Base/Recipes/IRecipeCatalog.cs`
+      - [ ] `src/Greenshot.Base/Recipes/IRecipeConfiguration.cs`
+      - [ ] `src/Greenshot.Base/Recipes/IRecipeDrawableRegistry.cs`
+      - [ ] `src/Greenshot.Base/Recipes/IRecipeEditorService.cs`
+      - [ ] `src/Greenshot.Base/Recipes/IRecipeManager.cs`
+      - [ ] `src/Greenshot.Base/Recipes/IRecipeOptionsConfiguration.cs`
+      - 📁 `src/Greenshot.Base/Recipes/Pipeline/`
+        - [ ] `src/Greenshot.Base/Recipes/Pipeline/CaptureFlowContext.cs`
+        - [ ] `src/Greenshot.Base/Recipes/Pipeline/CaptureFlowHandle.cs`
+        - [ ] `src/Greenshot.Base/Recipes/Pipeline/CaptureFlowImages.cs`
+        - [ ] `src/Greenshot.Base/Recipes/Pipeline/CaptureFlowResult.cs`
+        - [ ] `src/Greenshot.Base/Recipes/Pipeline/CaptureFlowState.cs`
+        - [ ] `src/Greenshot.Base/Recipes/Pipeline/CapturePayload.cs`
+        - [ ] `src/Greenshot.Base/Recipes/Pipeline/ConditionalCaptureStep.cs`
+        - [ ] `src/Greenshot.Base/Recipes/Pipeline/ExportOutcome.cs`
+        - [ ] `src/Greenshot.Base/Recipes/Pipeline/FlowConcurrency.cs`
+        - [ ] `src/Greenshot.Base/Recipes/Pipeline/FlowTriggerContext.cs`
+        - [ ] `src/Greenshot.Base/Recipes/Pipeline/ICaptureFlowRunner.cs`
+        - [ ] `src/Greenshot.Base/Recipes/Pipeline/ICapturePayload.cs`
+        - [ ] `src/Greenshot.Base/Recipes/Pipeline/ICapturePipeline.cs`
+        - [ ] `src/Greenshot.Base/Recipes/Pipeline/ICaptureSource.cs`
+        - [ ] `src/Greenshot.Base/Recipes/Pipeline/ICaptureStep.cs`
+        - [ ] `src/Greenshot.Base/Recipes/Pipeline/IEvaluatesOwnParameters.cs`
+        - [ ] `src/Greenshot.Base/Recipes/Pipeline/IInteractiveCaptureSelector.cs`
+        - [ ] `src/Greenshot.Base/Recipes/Pipeline/IRecipeStepProvider.cs`
+        - [ ] `src/Greenshot.Base/Recipes/Pipeline/IRequiresExternalCommandAuthorization.cs`
+        - [ ] `src/Greenshot.Base/Recipes/Pipeline/IStepCondition.cs`
+        - [ ] `src/Greenshot.Base/Recipes/Pipeline/IStepRegistry.cs`
+        - [ ] `src/Greenshot.Base/Recipes/Pipeline/IUsesDestinations.cs`
+        - [ ] `src/Greenshot.Base/Recipes/Pipeline/SelectionResult.cs`
+        - [ ] `src/Greenshot.Base/Recipes/Pipeline/StepRegistry.cs`
+      - [ ] `src/Greenshot.Base/Recipes/PromptChoice.cs`
+      - [ ] `src/Greenshot.Base/Recipes/RecipeAuthor.cs`
+      - [ ] `src/Greenshot.Base/Recipes/RecipeComposer.cs`
+      - [ ] `src/Greenshot.Base/Recipes/RecipeConfigHelper.cs`
+      - [ ] `src/Greenshot.Base/Recipes/RecipeDetails.cs`
+      - [ ] `src/Greenshot.Base/Recipes/RecipeDrawableRegistry.cs`
+      - [ ] `src/Greenshot.Base/Recipes/RecipeExtension.cs`
+      - [ ] `src/Greenshot.Base/Recipes/RecipeFlowConfig.cs`
+      - [ ] `src/Greenshot.Base/Recipes/RecipeNodeConfig.cs`
+      - [ ] `src/Greenshot.Base/Recipes/RecipeOption.cs`
+      - [ ] `src/Greenshot.Base/Recipes/RecipeOptionsConfigurationImpl.cs`
+      - [ ] `src/Greenshot.Base/Recipes/RecipeOptionStore.cs`
+      - [ ] `src/Greenshot.Base/Recipes/RecipeParameterJsonContext.cs`
+      - [ ] `src/Greenshot.Base/Recipes/RecipeParameterTypes.cs`
+      - [ ] `src/Greenshot.Base/Recipes/RecipeRequirement.cs`
+      - [ ] `src/Greenshot.Base/Recipes/RecipeSerializer.cs`
+      - [ ] `src/Greenshot.Base/Recipes/RecipeSlots.cs`
+      - [ ] `src/Greenshot.Base/Recipes/RecipeStepConfig.cs`
+      - [ ] `src/Greenshot.Base/Recipes/RecipeText.cs`
+      - [ ] `src/Greenshot.Base/Recipes/RecipeTextDiff.cs`
+      - [ ] `src/Greenshot.Base/Recipes/RecipeValidator.cs`
+      - 📁 `src/Greenshot.Base/Recipes/Sources/`
+        - [ ] `src/Greenshot.Base/Recipes/Sources/ActiveWindowCaptureSource.cs`
+        - [ ] `src/Greenshot.Base/Recipes/Sources/ClipboardCaptureSource.cs`
+        - [ ] `src/Greenshot.Base/Recipes/Sources/CompositeCaptureSource.cs`
+        - [ ] `src/Greenshot.Base/Recipes/Sources/CurrentEditorCaptureSource.cs`
+        - [ ] `src/Greenshot.Base/Recipes/Sources/CursorCaptureSource.cs`
+        - [ ] `src/Greenshot.Base/Recipes/Sources/FileCaptureSource.cs`
+        - [ ] `src/Greenshot.Base/Recipes/Sources/LastRegionCaptureSource.cs`
+        - [ ] `src/Greenshot.Base/Recipes/Sources/LiveScreenCaptureSource.cs`
+        - [ ] `src/Greenshot.Base/Recipes/Sources/ScreenCaptureSource.cs`
+      - 📁 `src/Greenshot.Base/Recipes/Triggers/`
+        - [ ] `src/Greenshot.Base/Recipes/Triggers/AiToolTrigger.cs`
+        - [ ] `src/Greenshot.Base/Recipes/Triggers/CommandlineArgument.cs`
+        - [ ] `src/Greenshot.Base/Recipes/Triggers/CommandlineTrigger.cs`
+        - [ ] `src/Greenshot.Base/Recipes/Triggers/ExtensionTrigger.cs`
+        - [ ] `src/Greenshot.Base/Recipes/Triggers/IEditorTrigger.cs`
+        - [ ] `src/Greenshot.Base/Recipes/Triggers/ITrigger.cs`
+        - [ ] `src/Greenshot.Base/Recipes/Triggers/ITriggerManager.cs`
+        - [ ] `src/Greenshot.Base/Recipes/Triggers/OpenFileTrigger.cs`
+        - [ ] `src/Greenshot.Base/Recipes/Triggers/TriggerBase.cs`
+        - [ ] `src/Greenshot.Base/Recipes/Triggers/TriggerConfig.cs`
+        - [ ] `src/Greenshot.Base/Recipes/Triggers/TriggerEventArgs.cs`
+        - [ ] `src/Greenshot.Base/Recipes/Triggers/TriggerRecipePreparer.cs`
+      - [ ] `src/Greenshot.Base/Recipes/WellKnownStepTypes.cs`
+    - 📁 `src/Greenshot.Base/Resources/`
+      - 📁 `src/Greenshot.Base/Resources/GreenshotResources/`
+        - [ ] `src/Greenshot.Base/Resources/GreenshotResources/Checkerboard.Image.png`
+        - [ ] `src/Greenshot.Base/Resources/GreenshotResources/Clipboard.Image.png`
+        - [ ] `src/Greenshot.Base/Resources/GreenshotResources/Close.Image.png`
+        - [ ] `src/Greenshot.Base/Resources/GreenshotResources/Email.Image.png`
+        - [ ] `src/Greenshot.Base/Resources/GreenshotResources/Greenshot.Icon.ico`
+        - [ ] `src/Greenshot.Base/Resources/GreenshotResources/Printer.Image.png`
+        - [ ] `src/Greenshot.Base/Resources/GreenshotResources/Save.Image.png`
+    - 📁 `src/Greenshot.Base/Serialization/`
+      - [ ] `src/Greenshot.Base/Serialization/GreenshotJson.cs`
+      - [ ] `src/Greenshot.Base/Serialization/LenientConverters.cs`
+      - [ ] `src/Greenshot.Base/Serialization/ObjectValueConverter.cs`
+    - 📁 `src/Greenshot.Base/Threading/`
+      - [ ] `src/Greenshot.Base/Threading/AsyncCommand.cs`
+      - [ ] `src/Greenshot.Base/Threading/AsyncExtensions.cs`
+      - [ ] `src/Greenshot.Base/Threading/FlowDiagnostics.cs`
+      - [ ] `src/Greenshot.Base/Threading/HousekeepingService.cs`
+      - [ ] `src/Greenshot.Base/Threading/IHousekeeping.cs`
+      - [ ] `src/Greenshot.Base/Threading/InlineUiDispatcher.cs`
+      - [ ] `src/Greenshot.Base/Threading/IStaWorker.cs`
+      - [ ] `src/Greenshot.Base/Threading/IUiDispatcher.cs`
+      - [ ] `src/Greenshot.Base/Threading/OleMessageFilter.cs`
+      - [ ] `src/Greenshot.Base/Threading/ProcessExtensions.cs`
+      - [ ] `src/Greenshot.Base/Threading/StaWorker.cs`
+      - [ ] `src/Greenshot.Base/Threading/StaWorkerFactory.cs`
+      - [ ] `src/Greenshot.Base/Threading/SynchronizationContextUiDispatcher.cs`
+      - [ ] `src/Greenshot.Base/Threading/Tcs.cs`
+      - [ ] `src/Greenshot.Base/Threading/ThreadAssert.cs`
+      - [ ] `src/Greenshot.Base/Threading/ThreadPoolSwitch.cs`
+      - [ ] `src/Greenshot.Base/Threading/UiDispatcher.cs`
+      - [ ] `src/Greenshot.Base/Threading/UiDispatcherExtensions.cs`
+      - [ ] `src/Greenshot.Base/Threading/UiStallWatchdog.cs`
+      - [ ] `src/Greenshot.Base/Threading/UserQuestions.cs`
+      - [ ] `src/Greenshot.Base/Threading/WinFormsContextGuard.cs`
+      - [ ] `src/Greenshot.Base/Threading/WpfUiDispatcher.cs`
+    - 📁 `src/Greenshot.Base/Trust/`
+      - [ ] `src/Greenshot.Base/Trust/ContentHash.cs`
+      - [ ] `src/Greenshot.Base/Trust/FileApprovals.cs`
+      - [ ] `src/Greenshot.Base/Trust/ProtectedRecordFile.cs`
+    - 📁 `src/Greenshot.Base/Video/`
+      - [ ] `src/Greenshot.Base/Video/CaptureDeviceRecordingSession.cs`
+      - [ ] `src/Greenshot.Base/Video/WindowsGraphicsCaptureVideoService.cs`
+      - [ ] `src/Greenshot.Base/Video/WindowsGraphicsCaptureVideoSession.cs`
+    - [ ] `src/Greenshot.Base/WellKnownDestinations.cs`
+    - 📁 `src/Greenshot.Base/Wpf/`
+      - [ ] `src/Greenshot.Base/Wpf/ComboBoxHelper.cs`
+      - [ ] `src/Greenshot.Base/Wpf/DestinationPicker.cs`
+      - [ ] `src/Greenshot.Base/Wpf/EnumDisplayer.cs`
+      - [ ] `src/Greenshot.Base/Wpf/FontSizeExtension.cs`
+      - [ ] `src/Greenshot.Base/Wpf/HardwareRendering.cs`
+      - [ ] `src/Greenshot.Base/Wpf/IniValueConverter.cs`
+      - [ ] `src/Greenshot.Base/Wpf/KeyHelpView.cs`
+      - [ ] `src/Greenshot.Base/Wpf/KeyMapEditor.cs`
+      - [ ] `src/Greenshot.Base/Wpf/LiveCaptureImage.cs`
+      - [ ] `src/Greenshot.Base/Wpf/LiveRegion.cs`
+      - [ ] `src/Greenshot.Base/Wpf/NotifyingWindowAutomationPeer.cs`
+      - [ ] `src/Greenshot.Base/Wpf/RelayCommand.cs`
+      - [ ] `src/Greenshot.Base/Wpf/SeeThroughWindow.cs`
+      - [ ] `src/Greenshot.Base/Wpf/SliderValueBox.cs`
+      - 📁 `src/Greenshot.Base/Wpf/Styles/`
+        - [ ] `src/Greenshot.Base/Wpf/Styles/ButtonStyles.xaml`
+        - [ ] `src/Greenshot.Base/Wpf/Styles/CardStyles.xaml`
+        - [ ] `src/Greenshot.Base/Wpf/Styles/CheckBoxStyles.xaml`
+        - [ ] `src/Greenshot.Base/Wpf/Styles/ComboBoxStyles.xaml`
+        - [ ] `src/Greenshot.Base/Wpf/Styles/ExpanderStyles.xaml`
+        - [ ] `src/Greenshot.Base/Wpf/Styles/FocusStyles.xaml`
+        - [ ] `src/Greenshot.Base/Wpf/Styles/GreenshotStyles.xaml`
+        - [ ] `src/Greenshot.Base/Wpf/Styles/GroupBoxStyles.xaml`
+        - [ ] `src/Greenshot.Base/Wpf/Styles/ListViewStyles.xaml`
+        - [ ] `src/Greenshot.Base/Wpf/Styles/MenuStyles.xaml`
+        - [ ] `src/Greenshot.Base/Wpf/Styles/PillStyles.xaml`
+        - [ ] `src/Greenshot.Base/Wpf/Styles/ScrollBarStyles.xaml`
+        - [ ] `src/Greenshot.Base/Wpf/Styles/SliderStyles.xaml`
+        - [ ] `src/Greenshot.Base/Wpf/Styles/TabStyles.xaml`
+        - [ ] `src/Greenshot.Base/Wpf/Styles/TextStyles.xaml`
+      - [ ] `src/Greenshot.Base/Wpf/TemplatePreview.cs`
+      - [ ] `src/Greenshot.Base/Wpf/TextExtension.cs`
+      - [ ] `src/Greenshot.Base/Wpf/ThemedControls.cs`
+      - [ ] `src/Greenshot.Base/Wpf/ThemedMenu.cs`
+      - [ ] `src/Greenshot.Base/Wpf/ThemedMessageBox.cs`
+      - [ ] `src/Greenshot.Base/Wpf/ThemedTitleBar.cs`
+      - [ ] `src/Greenshot.Base/Wpf/ThemeManager.cs`
+      - [ ] `src/Greenshot.Base/Wpf/ThemePalette.cs`
+      - [ ] `src/Greenshot.Base/Wpf/ThemeScope.cs`
+      - [ ] `src/Greenshot.Base/Wpf/ThumbnailWindow.cs`
+      - [ ] `src/Greenshot.Base/Wpf/ValueSlider.cs`
+      - 📁 `src/Greenshot.Base/Wpf/ViewModels/`
+        - [ ] `src/Greenshot.Base/Wpf/ViewModels/ChordStepViewModel.cs`
+        - [ ] `src/Greenshot.Base/Wpf/ViewModels/HotkeyEditorViewModel.cs`
+        - [ ] `src/Greenshot.Base/Wpf/ViewModels/ServerAccountViewModel.cs`
+        - [ ] `src/Greenshot.Base/Wpf/ViewModels/ServerSignInViewModel.cs`
+      - 📁 `src/Greenshot.Base/Wpf/Views/`
+        - [ ] `src/Greenshot.Base/Wpf/Views/DefinitionApprovalWindow.xaml`
+        - [ ] `src/Greenshot.Base/Wpf/Views/DefinitionApprovalWindow.xaml.cs`
+        - [ ] `src/Greenshot.Base/Wpf/Views/DefinitionListView.xaml`
+        - [ ] `src/Greenshot.Base/Wpf/Views/DefinitionListView.xaml.cs`
+        - [ ] `src/Greenshot.Base/Wpf/Views/ExpressionHelpWindow.xaml`
+        - [ ] `src/Greenshot.Base/Wpf/Views/ExpressionHelpWindow.xaml.cs`
+        - [ ] `src/Greenshot.Base/Wpf/Views/HotkeyDisplayView.xaml`
+        - [ ] `src/Greenshot.Base/Wpf/Views/HotkeyDisplayView.xaml.cs`
+        - [ ] `src/Greenshot.Base/Wpf/Views/HotkeyEditorView.CaptureBox.cs`
+        - [ ] `src/Greenshot.Base/Wpf/Views/HotkeyEditorView.xaml`
+        - [ ] `src/Greenshot.Base/Wpf/Views/HotkeyEditorView.xaml.cs`
+        - [ ] `src/Greenshot.Base/Wpf/Views/KeyCapBadgeView.xaml`
+        - [ ] `src/Greenshot.Base/Wpf/Views/KeyCapBadgeView.xaml.cs`
+        - [ ] `src/Greenshot.Base/Wpf/Views/ProgressWindow.cs`
+        - [ ] `src/Greenshot.Base/Wpf/Views/QualityWindow.cs`
+        - [ ] `src/Greenshot.Base/Wpf/Views/ServerAccountView.xaml`
+        - [ ] `src/Greenshot.Base/Wpf/Views/ServerAccountView.xaml.cs`
+        - [ ] `src/Greenshot.Base/Wpf/Views/ServerSignInWindow.xaml`
+        - [ ] `src/Greenshot.Base/Wpf/Views/ServerSignInWindow.xaml.cs`
+      - [ ] `src/Greenshot.Base/Wpf/WindowFrameTheme.cs`
+      - [ ] `src/Greenshot.Base/Wpf/WindowsAccent.cs`
+      - [ ] `src/Greenshot.Base/Wpf/WindowsTextScale.cs`
+  - 📁 `src/Greenshot.BrowserExtension/`
+    - [ ] `src/Greenshot.BrowserExtension/background.js`
+    - 📁 `src/Greenshot.BrowserExtension/icons/`
+      - [ ] `src/Greenshot.BrowserExtension/icons/g.svg`
+      - [ ] `src/Greenshot.BrowserExtension/icons/icon-128.png`
+      - [ ] `src/Greenshot.BrowserExtension/icons/icon-16.png`
+      - [ ] `src/Greenshot.BrowserExtension/icons/icon-32.png`
+      - [ ] `src/Greenshot.BrowserExtension/icons/icon-48.png`
+    - [ ] `src/Greenshot.BrowserExtension/manifest.json`
+    - 📁 `src/Greenshot.BrowserExtension/options/`
+      - [ ] `src/Greenshot.BrowserExtension/options/options.html`
+      - [ ] `src/Greenshot.BrowserExtension/options/options.js`
+    - 📁 `src/Greenshot.BrowserExtension/popup/`
+      - [ ] `src/Greenshot.BrowserExtension/popup/popup.css`
+      - [ ] `src/Greenshot.BrowserExtension/popup/popup.html`
+      - [ ] `src/Greenshot.BrowserExtension/popup/popup.js`
+  - 📁 `src/Greenshot.BuildTasks/`
+    - [ ] `src/Greenshot.BuildTasks/EmojiDataTask.cs`
+    - [ ] `src/Greenshot.BuildTasks/Greenshot.BuildTasks.csproj`
+  - 📁 `src/Greenshot.Editor/`
+    - 📁 `src/Greenshot.Editor/Configuration/`
+      - [ ] `src/Greenshot.Editor/Configuration/EditorConfigurationHelper.cs`
+      - [ ] `src/Greenshot.Editor/Configuration/EditorConfigurationImpl.cs`
+      - [ ] `src/Greenshot.Editor/Configuration/GreenshotEditorObjectValueConverter.cs`
+      - [ ] `src/Greenshot.Editor/Configuration/IEditorConfiguration.cs`
+    - 📁 `src/Greenshot.Editor/Controls/`
+      - [ ] `src/Greenshot.Editor/Controls/BindableToolStripButton.cs`
+      - [ ] `src/Greenshot.Editor/Controls/BindableToolStripComboBox.cs`
+      - [ ] `src/Greenshot.Editor/Controls/BindableToolStripDropDownButton.cs`
+      - [ ] `src/Greenshot.Editor/Controls/CaptureWindowMenuBuilder.cs`
+      - [ ] `src/Greenshot.Editor/Controls/ColorDescription.cs`
+      - [ ] `src/Greenshot.Editor/Controls/CustomToolStripProfessionalRenderer.cs`
+      - [ ] `src/Greenshot.Editor/Controls/DestinationMenuBuilder.cs`
+      - [ ] `src/Greenshot.Editor/Controls/EditorTheme.cs`
+      - 📁 `src/Greenshot.Editor/Controls/Emoji/`
+        - [ ] `src/Greenshot.Editor/Controls/Emoji/ChunkHelper.cs`
+        - [ ] `src/Greenshot.Editor/Controls/Emoji/emoji-test.txt`
+        - [ ] `src/Greenshot.Editor/Controls/Emoji/EmojiControl.cs`
+        - [ ] `src/Greenshot.Editor/Controls/Emoji/EmojiData.cs`
+        - [ ] `src/Greenshot.Editor/Controls/Emoji/EmojiPicker.xaml`
+        - [ ] `src/Greenshot.Editor/Controls/Emoji/EmojiPicker.xaml.cs`
+        - [ ] `src/Greenshot.Editor/Controls/Emoji/EmojiPickerButton.xaml`
+        - [ ] `src/Greenshot.Editor/Controls/Emoji/EmojiPickerButton.xaml.cs`
+        - [ ] `src/Greenshot.Editor/Controls/Emoji/EmojiPickerViewModel.cs`
+        - [ ] `src/Greenshot.Editor/Controls/Emoji/Emojis.cs`
+      - [ ] `src/Greenshot.Editor/Controls/FontFamilyComboBox.cs`
+      - [ ] `src/Greenshot.Editor/Controls/MenuStripEx.cs`
+      - [ ] `src/Greenshot.Editor/Controls/NonJumpingPanel.cs`
+      - [ ] `src/Greenshot.Editor/Controls/Pipette.cs`
+      - [ ] `src/Greenshot.Editor/Controls/ToolStripColorButton.cs`
+      - [ ] `src/Greenshot.Editor/Controls/ToolStripEx.cs`
+      - [ ] `src/Greenshot.Editor/Controls/ToolStripNumericUpDown.cs`
+    - 📁 `src/Greenshot.Editor/Destinations/`
+      - [ ] `src/Greenshot.Editor/Destinations/EditorDestination.cs`
+    - 📁 `src/Greenshot.Editor/Drawing/`
+      - 📁 `src/Greenshot.Editor/Drawing/Adorners/`
+        - [ ] `src/Greenshot.Editor/Drawing/Adorners/AbstractAdorner.cs`
+        - [ ] `src/Greenshot.Editor/Drawing/Adorners/MoveAdorner.cs`
+        - [ ] `src/Greenshot.Editor/Drawing/Adorners/ResizeAdorner.cs`
+        - [ ] `src/Greenshot.Editor/Drawing/Adorners/TargetAdorner.cs`
+      - [ ] `src/Greenshot.Editor/Drawing/ArrowContainer.cs`
+      - [ ] `src/Greenshot.Editor/Drawing/CropContainer.cs`
+      - [ ] `src/Greenshot.Editor/Drawing/CursorContainer.cs`
+      - [ ] `src/Greenshot.Editor/Drawing/CutMarkContainer.cs`
+      - [ ] `src/Greenshot.Editor/Drawing/CutMarkStyle.cs`
+      - [ ] `src/Greenshot.Editor/Drawing/CutShadow.cs`
+      - [ ] `src/Greenshot.Editor/Drawing/DrawableContainer.cs`
+      - [ ] `src/Greenshot.Editor/Drawing/DrawableContainerClipboard.cs`
+      - [ ] `src/Greenshot.Editor/Drawing/DrawableContainerList.cs`
+      - [ ] `src/Greenshot.Editor/Drawing/ElementDrawing.cs`
+      - [ ] `src/Greenshot.Editor/Drawing/ElementStyleClipboard.cs`
+      - [ ] `src/Greenshot.Editor/Drawing/EllipseContainer.cs`
+      - 📁 `src/Greenshot.Editor/Drawing/Emoji/`
+        - [ ] `src/Greenshot.Editor/Drawing/Emoji/EmojiContainer.cs`
+        - [ ] `src/Greenshot.Editor/Drawing/Emoji/EmojiRenderer.cs`
+        - [ ] `src/Greenshot.Editor/Drawing/Emoji/Twemoji.Mozilla.woff`
+      - 📁 `src/Greenshot.Editor/Drawing/Fields/`
+        - [ ] `src/Greenshot.Editor/Drawing/Fields/AbstractFieldHolder.cs`
+        - [ ] `src/Greenshot.Editor/Drawing/Fields/AbstractFieldHolderWithChildren.cs`
+        - 📁 `src/Greenshot.Editor/Drawing/Fields/Binding/`
+          - [ ] `src/Greenshot.Editor/Drawing/Fields/Binding/AbstractBindingConverter.cs`
+          - [ ] `src/Greenshot.Editor/Drawing/Fields/Binding/BidirectionalBinding.cs`
+          - [ ] `src/Greenshot.Editor/Drawing/Fields/Binding/DecimalDoublePercentageConverter.cs`
+          - [ ] `src/Greenshot.Editor/Drawing/Fields/Binding/DecimalFloatConverter.cs`
+          - [ ] `src/Greenshot.Editor/Drawing/Fields/Binding/DecimalIntConverter.cs`
+          - [ ] `src/Greenshot.Editor/Drawing/Fields/Binding/IBindingConverter.cs`
+          - [ ] `src/Greenshot.Editor/Drawing/Fields/Binding/IBindingValidator.cs`
+          - [ ] `src/Greenshot.Editor/Drawing/Fields/Binding/NotNullValidator.cs`
+        - [ ] `src/Greenshot.Editor/Drawing/Fields/Field.cs`
+        - [ ] `src/Greenshot.Editor/Drawing/Fields/FieldAggregator.cs`
+        - [ ] `src/Greenshot.Editor/Drawing/Fields/FieldType.cs`
+      - [ ] `src/Greenshot.Editor/Drawing/FilterContainer.cs`
+      - 📁 `src/Greenshot.Editor/Drawing/Filters/`
+        - [ ] `src/Greenshot.Editor/Drawing/Filters/AbstractFilter.cs`
+        - [ ] `src/Greenshot.Editor/Drawing/Filters/BlurFilter.cs`
+        - [ ] `src/Greenshot.Editor/Drawing/Filters/BrightnessFilter.cs`
+        - [ ] `src/Greenshot.Editor/Drawing/Filters/ElementImageFilters.cs`
+        - [ ] `src/Greenshot.Editor/Drawing/Filters/GrayscaleFilter.cs`
+        - [ ] `src/Greenshot.Editor/Drawing/Filters/HighlightFilter.cs`
+        - [ ] `src/Greenshot.Editor/Drawing/Filters/IFilter.cs`
+        - [ ] `src/Greenshot.Editor/Drawing/Filters/MagnifierFilter.cs`
+        - [ ] `src/Greenshot.Editor/Drawing/Filters/PixelizationFilter.cs`
+      - [ ] `src/Greenshot.Editor/Drawing/FreehandContainer.cs`
+      - [ ] `src/Greenshot.Editor/Drawing/HighlightContainer.cs`
+      - [ ] `src/Greenshot.Editor/Drawing/IconContainer.cs`
+      - [ ] `src/Greenshot.Editor/Drawing/ImageContainer.cs`
+      - [ ] `src/Greenshot.Editor/Drawing/ImageContainerPlacement.cs`
+      - [ ] `src/Greenshot.Editor/Drawing/LineContainer.cs`
+      - [ ] `src/Greenshot.Editor/Drawing/MetafileContainer.cs`
+      - [ ] `src/Greenshot.Editor/Drawing/ObfuscateContainer.cs`
+      - [ ] `src/Greenshot.Editor/Drawing/ObfuscationStrength.cs`
+      - [ ] `src/Greenshot.Editor/Drawing/Positions.cs`
+      - [ ] `src/Greenshot.Editor/Drawing/RectangleContainer.cs`
+      - [ ] `src/Greenshot.Editor/Drawing/SpeechbubbleContainer.cs`
+      - [ ] `src/Greenshot.Editor/Drawing/StepLabelContainer.cs`
+      - [ ] `src/Greenshot.Editor/Drawing/Surface.cs`
+      - [ ] `src/Greenshot.Editor/Drawing/Surface.SelectionBox.cs`
+      - [ ] `src/Greenshot.Editor/Drawing/SurfaceAccessibleObject.cs`
+      - [ ] `src/Greenshot.Editor/Drawing/SvgContainer.cs`
+      - [ ] `src/Greenshot.Editor/Drawing/TextContainer.cs`
+      - [ ] `src/Greenshot.Editor/Drawing/TextRecognitionState.cs`
+      - [ ] `src/Greenshot.Editor/Drawing/TornEdgeContainer.cs`
+      - [ ] `src/Greenshot.Editor/Drawing/VectorGraphicsContainer.cs`
+    - [ ] `src/Greenshot.Editor/EditorInitialize.cs`
+    - [ ] `src/Greenshot.Editor/EditorPrewarm.cs`
+    - 📁 `src/Greenshot.Editor/FileFormatHandlers/`
+      - [ ] `src/Greenshot.Editor/FileFormatHandlers/AbstractFileFormatHandler.cs`
+      - [ ] `src/Greenshot.Editor/FileFormatHandlers/DibFileFormatHandler.cs`
+      - [ ] `src/Greenshot.Editor/FileFormatHandlers/GreenshotFileFormatHandler.cs`
+      - [ ] `src/Greenshot.Editor/FileFormatHandlers/IconFileFormatHandler.cs`
+      - [ ] `src/Greenshot.Editor/FileFormatHandlers/ImageSharpFileFormatHandler.cs`
+      - [ ] `src/Greenshot.Editor/FileFormatHandlers/MetaFileFormatHandler.cs`
+      - [ ] `src/Greenshot.Editor/FileFormatHandlers/SvgFileFormatHandler.cs`
+      - [ ] `src/Greenshot.Editor/FileFormatHandlers/WicFileFormatHandler.cs`
+      - [ ] `src/Greenshot.Editor/FileFormatHandlers/WicHdrImageDecoder.cs`
+      - [ ] `src/Greenshot.Editor/FileFormatHandlers/WicHdrImageEncoder.cs`
+    - 📁 `src/Greenshot.Editor/Forms/`
+      - [ ] `src/Greenshot.Editor/Forms/EditorForm.cs`
+      - [ ] `src/Greenshot.Editor/Forms/ImageEditorForm.cs`
+      - [ ] `src/Greenshot.Editor/Forms/ImageEditorForm.Designer.cs`
+      - [ ] `src/Greenshot.Editor/Forms/ImageEditorForm.Panels.cs`
+      - [ ] `src/Greenshot.Editor/Forms/ImageEditorForm.resx`
+    - [ ] `src/Greenshot.Editor/Greenshot.Editor.csproj`
+    - 📁 `src/Greenshot.Editor/Helpers/`
+      - [ ] `src/Greenshot.Editor/Helpers/BinaryFormatterHelper.cs`
+      - [ ] `src/Greenshot.Editor/Helpers/Colors.cs`
+      - [ ] `src/Greenshot.Editor/Helpers/CutOutHelper.cs`
+      - [ ] `src/Greenshot.Editor/Helpers/GeometryHelper.cs`
+      - [ ] `src/Greenshot.Editor/Helpers/IDoubleProcessor.cs`
+      - [ ] `src/Greenshot.Editor/Helpers/LineAngleRoundBehavior.cs`
+      - [ ] `src/Greenshot.Editor/Helpers/ScaleHelper.cs`
+      - [ ] `src/Greenshot.Editor/Helpers/ShapeAngleRoundBehavior.cs`
+      - [ ] `src/Greenshot.Editor/Helpers/ToolStripItemEndisabler.cs`
+    - 📁 `src/Greenshot.Editor/icons/`
+      - [ ] `src/Greenshot.Editor/icons/application-dock-090.png`
+      - [ ] `src/Greenshot.Editor/icons/application-dock-180.png`
+      - [ ] `src/Greenshot.Editor/icons/application-dock-270.png`
+      - [ ] `src/Greenshot.Editor/icons/application-dock.png`
+      - [ ] `src/Greenshot.Editor/icons/arrow-resize-090.png`
+      - [ ] `src/Greenshot.Editor/icons/arrow-resize.png`
+      - [ ] `src/Greenshot.Editor/icons/balloon.png`
+      - [ ] `src/Greenshot.Editor/icons/fill-down.png`
+      - [ ] `src/Greenshot.Editor/icons/fill-left.png`
+      - [ ] `src/Greenshot.Editor/icons/fill-right.png`
+      - [ ] `src/Greenshot.Editor/icons/fill-up.png`
+      - [ ] `src/Greenshot.Editor/icons/notification-counter-01.png`
+      - [ ] `src/Greenshot.Editor/icons/notification-counter-02.png`
+      - [ ] `src/Greenshot.Editor/icons/notification-counter-03.png`
+      - [ ] `src/Greenshot.Editor/icons/notification-counter-04.png`
+      - [ ] `src/Greenshot.Editor/icons/notification-counter-05.png`
+      - [ ] `src/Greenshot.Editor/icons/notification-counter-06.png`
+      - [ ] `src/Greenshot.Editor/icons/notification-counter-07.png`
+      - [ ] `src/Greenshot.Editor/icons/notification-counter-08.png`
+      - [ ] `src/Greenshot.Editor/icons/notification-counter-09.png`
+      - [ ] `src/Greenshot.Editor/icons/notification-counter-10.png`
+      - [ ] `src/Greenshot.Editor/icons/notification-counter-11.png`
+      - [ ] `src/Greenshot.Editor/icons/notification-counter-12.png`
+      - [ ] `src/Greenshot.Editor/icons/notification-counter-13.png`
+      - [ ] `src/Greenshot.Editor/icons/notification-counter-14.png`
+      - [ ] `src/Greenshot.Editor/icons/notification-counter-15.png`
+      - [ ] `src/Greenshot.Editor/icons/notification-counter-16.png`
+      - [ ] `src/Greenshot.Editor/icons/notification-counter-17.png`
+      - [ ] `src/Greenshot.Editor/icons/notification-counter-18.png`
+      - [ ] `src/Greenshot.Editor/icons/notification-counter-19.png`
+      - [ ] `src/Greenshot.Editor/icons/notification-counter-20-plus.png`
+      - [ ] `src/Greenshot.Editor/icons/notification-counter-20.png`
+      - [ ] `src/Greenshot.Editor/icons/resize.png`
+    - 📁 `src/Greenshot.Editor/Memento/`
+      - [ ] `src/Greenshot.Editor/Memento/AddElementMemento.cs`
+      - [ ] `src/Greenshot.Editor/Memento/AddElementsMemento.cs`
+      - [ ] `src/Greenshot.Editor/Memento/ChangeFieldHolderMemento.cs`
+      - [ ] `src/Greenshot.Editor/Memento/ChangeFieldsMemento.cs`
+      - [ ] `src/Greenshot.Editor/Memento/DeleteElementMemento.cs`
+      - [ ] `src/Greenshot.Editor/Memento/DeleteElementsMemento.cs`
+      - [ ] `src/Greenshot.Editor/Memento/DrawableContainerBoundsChangeMemento.cs`
+      - [ ] `src/Greenshot.Editor/Memento/EmojiChangeMemento.cs`
+      - [ ] `src/Greenshot.Editor/Memento/SurfaceBackgroundChangeMemento.cs`
+      - [ ] `src/Greenshot.Editor/Memento/SurfaceCutOutMemento.cs`
+      - [ ] `src/Greenshot.Editor/Memento/TextChangeMemento.cs`
+      - [ ] `src/Greenshot.Editor/Memento/TornEdgeSettingsMemento.cs`
+    - 📁 `src/Greenshot.Editor/Panels/`
+      - [ ] `src/Greenshot.Editor/Panels/EditorPanelContext.cs`
+      - [ ] `src/Greenshot.Editor/Panels/EditorPanelDock.cs`
+      - [ ] `src/Greenshot.Editor/Panels/EditorPanelHost.cs`
+      - 📁 `src/Greenshot.Editor/Panels/Effects/`
+        - [ ] `src/Greenshot.Editor/Panels/Effects/EffectKind.cs`
+        - [ ] `src/Greenshot.Editor/Panels/Effects/EffectPreset.cs`
+        - [ ] `src/Greenshot.Editor/Panels/Effects/EffectsPanel.cs`
+        - [ ] `src/Greenshot.Editor/Panels/Effects/EffectsPanelView.xaml`
+        - [ ] `src/Greenshot.Editor/Panels/Effects/EffectsPanelView.xaml.cs`
+        - [ ] `src/Greenshot.Editor/Panels/Effects/EffectsPanelViewModel.cs`
+        - [ ] `src/Greenshot.Editor/Panels/Effects/ZoomPanImage.cs`
+      - 📁 `src/Greenshot.Editor/Panels/Sections/`
+        - [ ] `src/Greenshot.Editor/Panels/Sections/EmojiSection.cs`
+        - [ ] `src/Greenshot.Editor/Panels/Sections/SizeAndPositionSection.cs`
+        - [ ] `src/Greenshot.Editor/Panels/Sections/StyleAndSizeSection.cs`
+        - [ ] `src/Greenshot.Editor/Panels/Sections/TornEdgesSection.cs`
+      - [ ] `src/Greenshot.Editor/Panels/SelectionPanel.cs`
+      - 📁 `src/Greenshot.Editor/Panels/ViewModels/`
+        - [ ] `src/Greenshot.Editor/Panels/ViewModels/EmojiSectionViewModel.cs`
+        - [ ] `src/Greenshot.Editor/Panels/ViewModels/SelectionPanelViewModel.cs`
+        - [ ] `src/Greenshot.Editor/Panels/ViewModels/SizeAndPositionViewModel.cs`
+        - [ ] `src/Greenshot.Editor/Panels/ViewModels/StyleAndSizeViewModel.cs`
+        - [ ] `src/Greenshot.Editor/Panels/ViewModels/TornEdgesSectionViewModel.cs`
+      - 📁 `src/Greenshot.Editor/Panels/Views/`
+        - [ ] `src/Greenshot.Editor/Panels/Views/PanelDockView.xaml`
+        - [ ] `src/Greenshot.Editor/Panels/Views/PanelDockView.xaml.cs`
+        - [ ] `src/Greenshot.Editor/Panels/Views/SectionPresenter.cs`
+        - [ ] `src/Greenshot.Editor/Panels/Views/SectionsPanel.cs`
+        - [ ] `src/Greenshot.Editor/Panels/Views/SelectionPanelView.xaml`
+        - [ ] `src/Greenshot.Editor/Panels/Views/SelectionPanelView.xaml.cs`
+        - [ ] `src/Greenshot.Editor/Panels/Views/SizeAndPositionView.xaml`
+        - [ ] `src/Greenshot.Editor/Panels/Views/SizeAndPositionView.xaml.cs`
+        - [ ] `src/Greenshot.Editor/Panels/Views/StyleAndSizeView.xaml`
+        - [ ] `src/Greenshot.Editor/Panels/Views/StyleAndSizeView.xaml.cs`
+        - [ ] `src/Greenshot.Editor/Panels/Views/TornEdgesSectionView.xaml`
+        - [ ] `src/Greenshot.Editor/Panels/Views/TornEdgesSectionView.xaml.cs`
+    - 📁 `src/Greenshot.Editor/Resources/`
+      - [ ] `src/Greenshot.Editor/Resources/addEllipseToolStripMenuItem.Image.png`
+      - [ ] `src/Greenshot.Editor/Resources/addRectangleToolStripMenuItem.Image.png`
+      - [ ] `src/Greenshot.Editor/Resources/addTextBoxToolStripMenuItem.Image.png`
+      - [ ] `src/Greenshot.Editor/Resources/areaHighlightMenuItem.Image.png`
+      - [ ] `src/Greenshot.Editor/Resources/arrowHeadBothMenuItem.Image.png`
+      - [ ] `src/Greenshot.Editor/Resources/arrowHeadEndMenuItem.Image.png`
+      - [ ] `src/Greenshot.Editor/Resources/arrowHeadNoneMenuItem.Image.png`
+      - [ ] `src/Greenshot.Editor/Resources/arrowHeadsDropDownButton.Image.png`
+      - [ ] `src/Greenshot.Editor/Resources/arrowHeadStartMenuItem.Image.png`
+      - [ ] `src/Greenshot.Editor/Resources/AutoCrop.Image.png`
+      - [ ] `src/Greenshot.Editor/Resources/blurToolStripMenuItem.Image.png`
+      - [ ] `src/Greenshot.Editor/Resources/btnAlignBottom.Image.png`
+      - [ ] `src/Greenshot.Editor/Resources/btnAlignCenter.Image.png`
+      - [ ] `src/Greenshot.Editor/Resources/btnAlignLeft.Image.png`
+      - [ ] `src/Greenshot.Editor/Resources/btnAlignMiddle.Image.png`
+      - [ ] `src/Greenshot.Editor/Resources/btnAlignRight.Image.png`
+      - [ ] `src/Greenshot.Editor/Resources/btnAlignTop.Image.png`
+      - [ ] `src/Greenshot.Editor/Resources/btnArrow.Image.png`
+      - [ ] `src/Greenshot.Editor/Resources/btnCancel.Image.png`
+      - [ ] `src/Greenshot.Editor/Resources/btnClipboard.Image.png`
+      - [ ] `src/Greenshot.Editor/Resources/btnConfirm.Image.png`
+      - [ ] `src/Greenshot.Editor/Resources/btnCopy.Image.png`
+      - [ ] `src/Greenshot.Editor/Resources/btnCrop.Image.png`
+      - [ ] `src/Greenshot.Editor/Resources/btnCursor.Image.png`
+      - [ ] `src/Greenshot.Editor/Resources/btnCut.Image.png`
+      - [ ] `src/Greenshot.Editor/Resources/btnDelete.Image.png`
+      - [ ] `src/Greenshot.Editor/Resources/btnEllipse.Image.png`
+      - [ ] `src/Greenshot.Editor/Resources/btnFillColor.Image.png`
+      - [ ] `src/Greenshot.Editor/Resources/btnFreehand.Image.png`
+      - [ ] `src/Greenshot.Editor/Resources/btnHelp.Image.png`
+      - [ ] `src/Greenshot.Editor/Resources/btnHighlight.Image.png`
+      - [ ] `src/Greenshot.Editor/Resources/btnLine.Image.png`
+      - [ ] `src/Greenshot.Editor/Resources/btnLineColor.Image.png`
+      - [ ] `src/Greenshot.Editor/Resources/btnObfuscate.Image.png`
+      - [ ] `src/Greenshot.Editor/Resources/btnPaste.Image.png`
+      - [ ] `src/Greenshot.Editor/Resources/btnPrint.Image.png`
+      - [ ] `src/Greenshot.Editor/Resources/btnRect.Image.png`
+      - [ ] `src/Greenshot.Editor/Resources/btnRedo.Image.png`
+      - [ ] `src/Greenshot.Editor/Resources/btnSave.Image.png`
+      - [ ] `src/Greenshot.Editor/Resources/btnSettings.Image.png`
+      - [ ] `src/Greenshot.Editor/Resources/btnText.Image.png`
+      - [ ] `src/Greenshot.Editor/Resources/btnUndo.Image.png`
+      - [ ] `src/Greenshot.Editor/Resources/closeToolStripMenuItem.Image.png`
+      - [ ] `src/Greenshot.Editor/Resources/copyToolStripMenuItem.Image.png`
+      - [ ] `src/Greenshot.Editor/Resources/CropHorizontal.Image.png`
+      - [ ] `src/Greenshot.Editor/Resources/CropVertical.Image.png`
+      - [ ] `src/Greenshot.Editor/Resources/cutToolStripMenuItem.Image.png`
+      - [ ] `src/Greenshot.Editor/Resources/drawArrowToolStripMenuItem.Image.png`
+      - [ ] `src/Greenshot.Editor/Resources/drawFreehandToolStripMenuItem.Image.png`
+      - [ ] `src/Greenshot.Editor/Resources/drawLineToolStripMenuItem.Image.png`
+      - [ ] `src/Greenshot.Editor/Resources/fontBoldButton.Image.png`
+      - [ ] `src/Greenshot.Editor/Resources/fontItalicButton.Image.png`
+      - [ ] `src/Greenshot.Editor/Resources/grayscaleHighlightMenuItem.Image.png`
+      - [ ] `src/Greenshot.Editor/Resources/helpToolStripMenuItem1.Image.png`
+      - [ ] `src/Greenshot.Editor/Resources/highlightModeButton.Image.png`
+      - [ ] `src/Greenshot.Editor/Resources/magnifyMenuItem.Image.png`
+      - [ ] `src/Greenshot.Editor/Resources/obfuscateModeButton.Image.png`
+      - [ ] `src/Greenshot.Editor/Resources/pasteToolStripMenuItem.Image.png`
+      - [ ] `src/Greenshot.Editor/Resources/pixelizeToolStripMenuItem.Image.png`
+      - [ ] `src/Greenshot.Editor/Resources/preferencesToolStripMenuItem.Image.png`
+      - [ ] `src/Greenshot.Editor/Resources/redoToolStripMenuItem.Image.png`
+      - [ ] `src/Greenshot.Editor/Resources/removeObjectToolStripMenuItem.Image.png`
+      - [ ] `src/Greenshot.Editor/Resources/rotateCcwToolstripButton.Image.png`
+      - [ ] `src/Greenshot.Editor/Resources/rotateCwToolstripButton.Image.png`
+      - [ ] `src/Greenshot.Editor/Resources/shadowButton.Image.png`
+      - [ ] `src/Greenshot.Editor/Resources/textHighlightMenuItem.Image.png`
+      - [ ] `src/Greenshot.Editor/Resources/toolStripSplitButton1.Image.png`
+      - [ ] `src/Greenshot.Editor/Resources/undoToolStripMenuItem.Image.png`
+      - [ ] `src/Greenshot.Editor/Resources/zoomActualSizeMenuItem.Image.png`
+      - [ ] `src/Greenshot.Editor/Resources/zoomBestFitMenuItem.Image.png`
+      - [ ] `src/Greenshot.Editor/Resources/zoomInMenuItem.Image.png`
+      - [ ] `src/Greenshot.Editor/Resources/zoomOutMenuItem.Image.png`
+      - [ ] `src/Greenshot.Editor/Resources/zoomStatusDropDownBtn.Image.png`
+    - 📁 `src/Greenshot.Editor/Tabs/`
+      - [ ] `src/Greenshot.Editor/Tabs/EditorTab.cs`
+      - [ ] `src/Greenshot.Editor/Tabs/EditorTabDrag.cs`
+      - [ ] `src/Greenshot.Editor/Tabs/EditorTabDragImage.cs`
+      - [ ] `src/Greenshot.Editor/Tabs/EditorTabStrip.cs`
+      - [ ] `src/Greenshot.Editor/Tabs/EditorTabStripAccessibleObject.cs`
+    - 📁 `src/Greenshot.Editor/Views/`
+      - [ ] `src/Greenshot.Editor/Views/ColorPickerWindow.xaml`
+      - [ ] `src/Greenshot.Editor/Views/ColorPickerWindow.xaml.cs`
+      - [ ] `src/Greenshot.Editor/Views/MovableShowColorWindow.xaml`
+      - [ ] `src/Greenshot.Editor/Views/MovableShowColorWindow.xaml.cs`
+      - [ ] `src/Greenshot.Editor/Views/TextObfuscationWindow.xaml`
+      - [ ] `src/Greenshot.Editor/Views/TextObfuscationWindow.xaml.cs`
+      - [ ] `src/Greenshot.Editor/Views/TornEdgeSettingsWindow.xaml`
+      - [ ] `src/Greenshot.Editor/Views/TornEdgeSettingsWindow.xaml.cs`
+  - 📁 `src/Greenshot.ImageSharpDrawing/`
+    - [ ] `src/Greenshot.ImageSharpDrawing/Coverage.cs`
+    - [ ] `src/Greenshot.ImageSharpDrawing/CutDrawing.cs`
+    - [ ] `src/Greenshot.ImageSharpDrawing/FloatPixels.cs`
+    - [ ] `src/Greenshot.ImageSharpDrawing/Greenshot.ImageSharpDrawing.csproj`
+    - [ ] `src/Greenshot.ImageSharpDrawing/ImageValues.cs`
+    - [ ] `src/Greenshot.ImageSharpDrawing/LinearColorEffects.cs`
+    - [ ] `src/Greenshot.ImageSharpDrawing/Lines.cs`
+    - [ ] `src/Greenshot.ImageSharpDrawing/MouseCursors.cs`
+    - [ ] `src/Greenshot.ImageSharpDrawing/Painting.cs`
+    - [ ] `src/Greenshot.ImageSharpDrawing/Pictures.cs`
+    - [ ] `src/Greenshot.ImageSharpDrawing/RoomDrawing.cs`
+    - [ ] `src/Greenshot.ImageSharpDrawing/Shapes.cs`
+    - [ ] `src/Greenshot.ImageSharpDrawing/SpeechBubbles.cs`
+    - [ ] `src/Greenshot.ImageSharpDrawing/Texts.cs`
+  - 📁 `src/Greenshot.Mcp/`
+    - [ ] `src/Greenshot.Mcp/Greenshot.Mcp.csproj`
+    - [ ] `src/Greenshot.Mcp/GreenshotConnection.cs`
+    - [ ] `src/Greenshot.Mcp/GreenshotTools.cs`
+    - [ ] `src/Greenshot.Mcp/GreenshotWatch.cs`
+    - [ ] `src/Greenshot.Mcp/Program.cs`
+    - [ ] `src/Greenshot.Mcp/RecipeAuthoringTools.cs`
+    - [ ] `src/Greenshot.Mcp/RecipeTool.cs`
+    - [ ] `src/Greenshot.Mcp/RecipeToolSync.cs`
+  - 📁 `src/Greenshot.Plugin.Atlassian/`
+    - [ ] `src/Greenshot.Plugin.Atlassian/AtlassianPlugin.cs`
+    - [ ] `src/Greenshot.Plugin.Atlassian/AtlassianSignIn.cs`
+    - 📁 `src/Greenshot.Plugin.Atlassian/Confluence/`
+      - 📁 `src/Greenshot.Plugin.Atlassian/Confluence/Api/`
+        - [ ] `src/Greenshot.Plugin.Atlassian/Confluence/Api/Confluence.cs`
+        - [ ] `src/Greenshot.Plugin.Atlassian/Confluence/Api/ConfluenceClient.cs`
+        - [ ] `src/Greenshot.Plugin.Atlassian/Confluence/Api/ConfluenceEntities.cs`
+        - 📁 `src/Greenshot.Plugin.Atlassian/Confluence/Api/Entities/`
+          - [ ] `src/Greenshot.Plugin.Atlassian/Confluence/Api/Entities/Page.cs`
+          - [ ] `src/Greenshot.Plugin.Atlassian/Confluence/Api/Entities/Space.cs`
+      - 📁 `src/Greenshot.Plugin.Atlassian/Confluence/Destinations/`
+        - [ ] `src/Greenshot.Plugin.Atlassian/Confluence/Destinations/ConfluenceDestination.cs`
+      - [ ] `src/Greenshot.Plugin.Atlassian/Confluence/IConfluenceConfiguration.cs`
+      - [ ] `src/Greenshot.Plugin.Atlassian/Confluence/IConfluenceLanguage.cs`
+      - [ ] `src/Greenshot.Plugin.Atlassian/Confluence/MIGRATION_NOTES.md`
+      - 📁 `src/Greenshot.Plugin.Atlassian/Confluence/Recipes/`
+        - [ ] `src/Greenshot.Plugin.Atlassian/Confluence/Recipes/ConfluenceStep.cs`
+      - 📁 `src/Greenshot.Plugin.Atlassian/Confluence/Views/`
+        - [ ] `src/Greenshot.Plugin.Atlassian/Confluence/Views/ConfluenceAttachmentExistsWindow.xaml`
+        - [ ] `src/Greenshot.Plugin.Atlassian/Confluence/Views/ConfluenceAttachmentExistsWindow.xaml.cs`
+        - [ ] `src/Greenshot.Plugin.Atlassian/Confluence/Views/ConfluenceConfigurationView.xaml`
+        - [ ] `src/Greenshot.Plugin.Atlassian/Confluence/Views/ConfluenceConfigurationView.xaml.cs`
+        - [ ] `src/Greenshot.Plugin.Atlassian/Confluence/Views/ConfluenceSearchPage.xaml`
+        - [ ] `src/Greenshot.Plugin.Atlassian/Confluence/Views/ConfluenceSearchPage.xaml.cs`
+        - [ ] `src/Greenshot.Plugin.Atlassian/Confluence/Views/ConfluenceTreePickerPage.xaml`
+        - [ ] `src/Greenshot.Plugin.Atlassian/Confluence/Views/ConfluenceTreePickerPage.xaml.cs`
+        - [ ] `src/Greenshot.Plugin.Atlassian/Confluence/Views/ConfluenceUploadWindow.xaml`
+        - [ ] `src/Greenshot.Plugin.Atlassian/Confluence/Views/ConfluenceUploadWindow.xaml.cs`
+    - [ ] `src/Greenshot.Plugin.Atlassian/Greenshot.Plugin.Atlassian.csproj`
+    - 📁 `src/Greenshot.Plugin.Atlassian/Images/`
+      - [ ] `src/Greenshot.Plugin.Atlassian/Images/Confluence.ico`
+      - [ ] `src/Greenshot.Plugin.Atlassian/Images/Jira.png`
+    - 📁 `src/Greenshot.Plugin.Atlassian/Jira/`
+      - 📁 `src/Greenshot.Plugin.Atlassian/Jira/Api/`
+        - [ ] `src/Greenshot.Plugin.Atlassian/Jira/Api/JiraClient.cs`
+        - [ ] `src/Greenshot.Plugin.Atlassian/Jira/Api/JiraConnector.cs`
+        - [ ] `src/Greenshot.Plugin.Atlassian/Jira/Api/JiraDetails.cs`
+        - [ ] `src/Greenshot.Plugin.Atlassian/Jira/Api/JiraEntities.cs`
+      - 📁 `src/Greenshot.Plugin.Atlassian/Jira/Destinations/`
+        - [ ] `src/Greenshot.Plugin.Atlassian/Jira/Destinations/JiraDestination.cs`
+      - [ ] `src/Greenshot.Plugin.Atlassian/Jira/IJiraConfiguration.cs`
+      - [ ] `src/Greenshot.Plugin.Atlassian/Jira/IJiraLanguage.cs`
+      - 📁 `src/Greenshot.Plugin.Atlassian/Jira/Monitoring/`
+        - [ ] `src/Greenshot.Plugin.Atlassian/Jira/Monitoring/JiraEventArgs.cs`
+        - [ ] `src/Greenshot.Plugin.Atlassian/Jira/Monitoring/JiraEventTypes.cs`
+        - [ ] `src/Greenshot.Plugin.Atlassian/Jira/Monitoring/JiraMonitor.cs`
+      - 📁 `src/Greenshot.Plugin.Atlassian/Jira/Recipes/`
+        - [ ] `src/Greenshot.Plugin.Atlassian/Jira/Recipes/JiraStep.cs`
+      - 📁 `src/Greenshot.Plugin.Atlassian/Jira/Views/`
+        - [ ] `src/Greenshot.Plugin.Atlassian/Jira/Views/JiraConfigurationView.xaml`
+        - [ ] `src/Greenshot.Plugin.Atlassian/Jira/Views/JiraConfigurationView.xaml.cs`
+        - [ ] `src/Greenshot.Plugin.Atlassian/Jira/Views/JiraUploadWindow.xaml`
+        - [ ] `src/Greenshot.Plugin.Atlassian/Jira/Views/JiraUploadWindow.xaml.cs`
+    - 📁 `src/Greenshot.Plugin.Atlassian/Languages/`
+      - [ ] `src/Greenshot.Plugin.Atlassian/Languages/greenshot.atlassian.ar-SY.ini`
+      - [ ] `src/Greenshot.Plugin.Atlassian/Languages/greenshot.atlassian.ca-CA.ini`
+      - [ ] `src/Greenshot.Plugin.Atlassian/Languages/greenshot.atlassian.cs-CZ.ini`
+      - [ ] `src/Greenshot.Plugin.Atlassian/Languages/greenshot.atlassian.da-DK.ini`
+      - [ ] `src/Greenshot.Plugin.Atlassian/Languages/greenshot.atlassian.de-DE.ini`
+      - [ ] `src/Greenshot.Plugin.Atlassian/Languages/greenshot.atlassian.de-x-franconia.ini`
+      - [ ] `src/Greenshot.Plugin.Atlassian/Languages/greenshot.atlassian.el-GR.ini`
+      - [ ] `src/Greenshot.Plugin.Atlassian/Languages/greenshot.atlassian.en-US.ini`
+      - [ ] `src/Greenshot.Plugin.Atlassian/Languages/greenshot.atlassian.es-ES.ini`
+      - [ ] `src/Greenshot.Plugin.Atlassian/Languages/greenshot.atlassian.et-EE.ini`
+      - [ ] `src/Greenshot.Plugin.Atlassian/Languages/greenshot.atlassian.fa-IR.ini`
+      - [ ] `src/Greenshot.Plugin.Atlassian/Languages/greenshot.atlassian.fi-FI.ini`
+      - [ ] `src/Greenshot.Plugin.Atlassian/Languages/greenshot.atlassian.fr-FR.ini`
+      - [ ] `src/Greenshot.Plugin.Atlassian/Languages/greenshot.atlassian.fr-QC.ini`
+      - [ ] `src/Greenshot.Plugin.Atlassian/Languages/greenshot.atlassian.he-IL.ini`
+      - [ ] `src/Greenshot.Plugin.Atlassian/Languages/greenshot.atlassian.hu-HU.ini`
+      - [ ] `src/Greenshot.Plugin.Atlassian/Languages/greenshot.atlassian.id-ID.ini`
+      - [ ] `src/Greenshot.Plugin.Atlassian/Languages/greenshot.atlassian.it-IT.ini`
+      - [ ] `src/Greenshot.Plugin.Atlassian/Languages/greenshot.atlassian.ja-JP.ini`
+      - [ ] `src/Greenshot.Plugin.Atlassian/Languages/greenshot.atlassian.kab-DZ.ini`
+      - [ ] `src/Greenshot.Plugin.Atlassian/Languages/greenshot.atlassian.ko-KR.ini`
+      - [ ] `src/Greenshot.Plugin.Atlassian/Languages/greenshot.atlassian.lt-LT.ini`
+      - [ ] `src/Greenshot.Plugin.Atlassian/Languages/greenshot.atlassian.lv-LV.ini`
+      - [ ] `src/Greenshot.Plugin.Atlassian/Languages/greenshot.atlassian.nl-NL.ini`
+      - [ ] `src/Greenshot.Plugin.Atlassian/Languages/greenshot.atlassian.nn-NO.ini`
+      - [ ] `src/Greenshot.Plugin.Atlassian/Languages/greenshot.atlassian.pl-PL.ini`
+      - [ ] `src/Greenshot.Plugin.Atlassian/Languages/greenshot.atlassian.pt-BR.ini`
+      - [ ] `src/Greenshot.Plugin.Atlassian/Languages/greenshot.atlassian.pt-PT.ini`
+      - [ ] `src/Greenshot.Plugin.Atlassian/Languages/greenshot.atlassian.ro-RO.ini`
+      - [ ] `src/Greenshot.Plugin.Atlassian/Languages/greenshot.atlassian.ru-RU.ini`
+      - [ ] `src/Greenshot.Plugin.Atlassian/Languages/greenshot.atlassian.sk-SK.ini`
+      - [ ] `src/Greenshot.Plugin.Atlassian/Languages/greenshot.atlassian.sl-SI.ini`
+      - [ ] `src/Greenshot.Plugin.Atlassian/Languages/greenshot.atlassian.sr-RS.ini`
+      - [ ] `src/Greenshot.Plugin.Atlassian/Languages/greenshot.atlassian.sv-SE.ini`
+      - [ ] `src/Greenshot.Plugin.Atlassian/Languages/greenshot.atlassian.tr-TR.ini`
+      - [ ] `src/Greenshot.Plugin.Atlassian/Languages/greenshot.atlassian.uk-UA.ini`
+      - [ ] `src/Greenshot.Plugin.Atlassian/Languages/greenshot.atlassian.va-VA.ini`
+      - [ ] `src/Greenshot.Plugin.Atlassian/Languages/greenshot.atlassian.vi-VN.ini`
+      - [ ] `src/Greenshot.Plugin.Atlassian/Languages/greenshot.atlassian.zh-CN.ini`
+      - [ ] `src/Greenshot.Plugin.Atlassian/Languages/greenshot.atlassian.zh-TW.ini`
+    - 📁 `src/Greenshot.Plugin.Atlassian/Properties/`
+      - [ ] `src/Greenshot.Plugin.Atlassian/Properties/AssemblyInfo.cs`
+    - 📁 `src/Greenshot.Plugin.Atlassian/Views/`
+      - [ ] `src/Greenshot.Plugin.Atlassian/Views/AtlassianConfigurationView.xaml`
+      - [ ] `src/Greenshot.Plugin.Atlassian/Views/AtlassianConfigurationView.xaml.cs`
+      - [ ] `src/Greenshot.Plugin.Atlassian/Views/AtlassianSettingsViewModel.cs`
+  - 📁 `src/Greenshot.Plugin.Box/`
+    - 📁 `src/Greenshot.Plugin.Box/Api/`
+      - [ ] `src/Greenshot.Plugin.Box/Api/BoxEntities.cs`
+      - [ ] `src/Greenshot.Plugin.Box/Api/BoxUtils.cs`
+    - [ ] `src/Greenshot.Plugin.Box/BoxConfigurationImpl.cs`
+    - [ ] `src/Greenshot.Plugin.Box/BoxPlugin.cs`
+    - 📁 `src/Greenshot.Plugin.Box/Destinations/`
+      - [ ] `src/Greenshot.Plugin.Box/Destinations/BoxDestination.cs`
+    - [ ] `src/Greenshot.Plugin.Box/Greenshot.Plugin.Box.Credentials.template`
+    - [ ] `src/Greenshot.Plugin.Box/Greenshot.Plugin.Box.csproj`
+    - [ ] `src/Greenshot.Plugin.Box/IBoxConfiguration.cs`
+    - [ ] `src/Greenshot.Plugin.Box/IBoxLanguage.cs`
+    - 📁 `src/Greenshot.Plugin.Box/Images/`
+      - [ ] `src/Greenshot.Plugin.Box/Images/Box.png`
+    - 📁 `src/Greenshot.Plugin.Box/Languages/`
+      - [ ] `src/Greenshot.Plugin.Box/Languages/greenshot.box.ar-SY.ini`
+      - [ ] `src/Greenshot.Plugin.Box/Languages/greenshot.box.ca-CA.ini`
+      - [ ] `src/Greenshot.Plugin.Box/Languages/greenshot.box.cs-CZ.ini`
+      - [ ] `src/Greenshot.Plugin.Box/Languages/greenshot.box.da-DK.ini`
+      - [ ] `src/Greenshot.Plugin.Box/Languages/greenshot.box.de-DE.ini`
+      - [ ] `src/Greenshot.Plugin.Box/Languages/greenshot.box.de-x-franconia.ini`
+      - [ ] `src/Greenshot.Plugin.Box/Languages/greenshot.box.el-GR.ini`
+      - [ ] `src/Greenshot.Plugin.Box/Languages/greenshot.box.en-US.ini`
+      - [ ] `src/Greenshot.Plugin.Box/Languages/greenshot.box.es-ES.ini`
+      - [ ] `src/Greenshot.Plugin.Box/Languages/greenshot.box.et-EE.ini`
+      - [ ] `src/Greenshot.Plugin.Box/Languages/greenshot.box.fa-IR.ini`
+      - [ ] `src/Greenshot.Plugin.Box/Languages/greenshot.box.fi-FI.ini`
+      - [ ] `src/Greenshot.Plugin.Box/Languages/greenshot.box.fr-FR.ini`
+      - [ ] `src/Greenshot.Plugin.Box/Languages/greenshot.box.fr-QC.ini`
+      - [ ] `src/Greenshot.Plugin.Box/Languages/greenshot.box.he-IL.ini`
+      - [ ] `src/Greenshot.Plugin.Box/Languages/greenshot.box.hu-HU.ini`
+      - [ ] `src/Greenshot.Plugin.Box/Languages/greenshot.box.id-ID.ini`
+      - [ ] `src/Greenshot.Plugin.Box/Languages/greenshot.box.it-IT.ini`
+      - [ ] `src/Greenshot.Plugin.Box/Languages/greenshot.box.ja-JP.ini`
+      - [ ] `src/Greenshot.Plugin.Box/Languages/greenshot.box.kab-DZ.ini`
+      - [ ] `src/Greenshot.Plugin.Box/Languages/greenshot.box.ko-KR.ini`
+      - [ ] `src/Greenshot.Plugin.Box/Languages/greenshot.box.lt-LT.ini`
+      - [ ] `src/Greenshot.Plugin.Box/Languages/greenshot.box.lv-LV.ini`
+      - [ ] `src/Greenshot.Plugin.Box/Languages/greenshot.box.nl-NL.ini`
+      - [ ] `src/Greenshot.Plugin.Box/Languages/greenshot.box.nn-NO.ini`
+      - [ ] `src/Greenshot.Plugin.Box/Languages/greenshot.box.pl-PL.ini`
+      - [ ] `src/Greenshot.Plugin.Box/Languages/greenshot.box.pt-BR.ini`
+      - [ ] `src/Greenshot.Plugin.Box/Languages/greenshot.box.pt-PT.ini`
+      - [ ] `src/Greenshot.Plugin.Box/Languages/greenshot.box.ro-RO.ini`
+      - [ ] `src/Greenshot.Plugin.Box/Languages/greenshot.box.ru-RU.ini`
+      - [ ] `src/Greenshot.Plugin.Box/Languages/greenshot.box.sk-SK.ini`
+      - [ ] `src/Greenshot.Plugin.Box/Languages/greenshot.box.sl-SI.ini`
+      - [ ] `src/Greenshot.Plugin.Box/Languages/greenshot.box.sr-RS.ini`
+      - [ ] `src/Greenshot.Plugin.Box/Languages/greenshot.box.sv-SE.ini`
+      - [ ] `src/Greenshot.Plugin.Box/Languages/greenshot.box.tr-TR.ini`
+      - [ ] `src/Greenshot.Plugin.Box/Languages/greenshot.box.uk-UA.ini`
+      - [ ] `src/Greenshot.Plugin.Box/Languages/greenshot.box.va-VA.ini`
+      - [ ] `src/Greenshot.Plugin.Box/Languages/greenshot.box.vi-VN.ini`
+      - [ ] `src/Greenshot.Plugin.Box/Languages/greenshot.box.zh-CN.ini`
+      - [ ] `src/Greenshot.Plugin.Box/Languages/greenshot.box.zh-TW.ini`
+    - 📁 `src/Greenshot.Plugin.Box/Properties/`
+      - [ ] `src/Greenshot.Plugin.Box/Properties/AssemblyInfo.cs`
+    - 📁 `src/Greenshot.Plugin.Box/Recipes/`
+      - [ ] `src/Greenshot.Plugin.Box/Recipes/BoxStep.cs`
+    - 📁 `src/Greenshot.Plugin.Box/Views/`
+      - [ ] `src/Greenshot.Plugin.Box/Views/BoxConfigurationView.xaml`
+      - [ ] `src/Greenshot.Plugin.Box/Views/BoxConfigurationView.xaml.cs`
+  - 📁 `src/Greenshot.Plugin.Collage/`
+    - [ ] `src/Greenshot.Plugin.Collage/CollageExport.cs`
+    - [ ] `src/Greenshot.Plugin.Collage/CollagePlugin.cs`
+    - 📁 `src/Greenshot.Plugin.Collage/Destinations/`
+      - [ ] `src/Greenshot.Plugin.Collage/Destinations/CollageDestination.cs`
+      - [ ] `src/Greenshot.Plugin.Collage/Destinations/CollageIconProvider.cs`
+    - 📁 `src/Greenshot.Plugin.Collage/Files/`
+      - [ ] `src/Greenshot.Plugin.Collage/Files/CollageFile.cs`
+      - [ ] `src/Greenshot.Plugin.Collage/Files/CollageFileOpener.cs`
+    - [ ] `src/Greenshot.Plugin.Collage/Greenshot.Plugin.Collage.csproj`
+    - [ ] `src/Greenshot.Plugin.Collage/ICollageConfiguration.cs`
+    - [ ] `src/Greenshot.Plugin.Collage/ICollageLanguage.cs`
+    - 📁 `src/Greenshot.Plugin.Collage/Languages/`
+      - [ ] `src/Greenshot.Plugin.Collage/Languages/greenshot.collage.ar-SY.ini`
+      - [ ] `src/Greenshot.Plugin.Collage/Languages/greenshot.collage.ca-CA.ini`
+      - [ ] `src/Greenshot.Plugin.Collage/Languages/greenshot.collage.cs-CZ.ini`
+      - [ ] `src/Greenshot.Plugin.Collage/Languages/greenshot.collage.da-DK.ini`
+      - [ ] `src/Greenshot.Plugin.Collage/Languages/greenshot.collage.de-DE.ini`
+      - [ ] `src/Greenshot.Plugin.Collage/Languages/greenshot.collage.de-x-franconia.ini`
+      - [ ] `src/Greenshot.Plugin.Collage/Languages/greenshot.collage.el-GR.ini`
+      - [ ] `src/Greenshot.Plugin.Collage/Languages/greenshot.collage.en-US.ini`
+      - [ ] `src/Greenshot.Plugin.Collage/Languages/greenshot.collage.es-ES.ini`
+      - [ ] `src/Greenshot.Plugin.Collage/Languages/greenshot.collage.et-EE.ini`
+      - [ ] `src/Greenshot.Plugin.Collage/Languages/greenshot.collage.fa-IR.ini`
+      - [ ] `src/Greenshot.Plugin.Collage/Languages/greenshot.collage.fi-FI.ini`
+      - [ ] `src/Greenshot.Plugin.Collage/Languages/greenshot.collage.fr-FR.ini`
+      - [ ] `src/Greenshot.Plugin.Collage/Languages/greenshot.collage.fr-QC.ini`
+      - [ ] `src/Greenshot.Plugin.Collage/Languages/greenshot.collage.he-IL.ini`
+      - [ ] `src/Greenshot.Plugin.Collage/Languages/greenshot.collage.hu-HU.ini`
+      - [ ] `src/Greenshot.Plugin.Collage/Languages/greenshot.collage.id-ID.ini`
+      - [ ] `src/Greenshot.Plugin.Collage/Languages/greenshot.collage.it-IT.ini`
+      - [ ] `src/Greenshot.Plugin.Collage/Languages/greenshot.collage.ja-JP.ini`
+      - [ ] `src/Greenshot.Plugin.Collage/Languages/greenshot.collage.kab-DZ.ini`
+      - [ ] `src/Greenshot.Plugin.Collage/Languages/greenshot.collage.ko-KR.ini`
+      - [ ] `src/Greenshot.Plugin.Collage/Languages/greenshot.collage.lt-LT.ini`
+      - [ ] `src/Greenshot.Plugin.Collage/Languages/greenshot.collage.lv-LV.ini`
+      - [ ] `src/Greenshot.Plugin.Collage/Languages/greenshot.collage.nl-NL.ini`
+      - [ ] `src/Greenshot.Plugin.Collage/Languages/greenshot.collage.nn-NO.ini`
+      - [ ] `src/Greenshot.Plugin.Collage/Languages/greenshot.collage.pl-PL.ini`
+      - [ ] `src/Greenshot.Plugin.Collage/Languages/greenshot.collage.pt-BR.ini`
+      - [ ] `src/Greenshot.Plugin.Collage/Languages/greenshot.collage.pt-PT.ini`
+      - [ ] `src/Greenshot.Plugin.Collage/Languages/greenshot.collage.ro-RO.ini`
+      - [ ] `src/Greenshot.Plugin.Collage/Languages/greenshot.collage.ru-RU.ini`
+      - [ ] `src/Greenshot.Plugin.Collage/Languages/greenshot.collage.sk-SK.ini`
+      - [ ] `src/Greenshot.Plugin.Collage/Languages/greenshot.collage.sl-SI.ini`
+      - [ ] `src/Greenshot.Plugin.Collage/Languages/greenshot.collage.sr-RS.ini`
+      - [ ] `src/Greenshot.Plugin.Collage/Languages/greenshot.collage.sv-SE.ini`
+      - [ ] `src/Greenshot.Plugin.Collage/Languages/greenshot.collage.tr-TR.ini`
+      - [ ] `src/Greenshot.Plugin.Collage/Languages/greenshot.collage.uk-UA.ini`
+      - [ ] `src/Greenshot.Plugin.Collage/Languages/greenshot.collage.va-VA.ini`
+      - [ ] `src/Greenshot.Plugin.Collage/Languages/greenshot.collage.vi-VN.ini`
+      - [ ] `src/Greenshot.Plugin.Collage/Languages/greenshot.collage.zh-CN.ini`
+      - [ ] `src/Greenshot.Plugin.Collage/Languages/greenshot.collage.zh-TW.ini`
+    - 📁 `src/Greenshot.Plugin.Collage/Layouts/`
+      - [ ] `src/Greenshot.Plugin.Collage/Layouts/CollageCell.cs`
+      - [ ] `src/Greenshot.Plugin.Collage/Layouts/CollageFrame.cs`
+      - [ ] `src/Greenshot.Plugin.Collage/Layouts/CollageFreeformView.cs`
+      - [ ] `src/Greenshot.Plugin.Collage/Layouts/CollageGeometry.cs`
+      - [ ] `src/Greenshot.Plugin.Collage/Layouts/CollageLayout.cs`
+      - [ ] `src/Greenshot.Plugin.Collage/Layouts/CollageLayouts.cs`
+      - [ ] `src/Greenshot.Plugin.Collage/Layouts/CollageOptimizer.cs`
+      - [ ] `src/Greenshot.Plugin.Collage/Layouts/CollageShapeArrangement.cs`
+      - [ ] `src/Greenshot.Plugin.Collage/Layouts/CollageSizing.cs`
+      - [ ] `src/Greenshot.Plugin.Collage/Layouts/CollageSmartLayout.cs`
+      - [ ] `src/Greenshot.Plugin.Collage/Layouts/CollageSnapping.cs`
+    - 📁 `src/Greenshot.Plugin.Collage/Properties/`
+      - [ ] `src/Greenshot.Plugin.Collage/Properties/AssemblyInfo.cs`
+    - 📁 `src/Greenshot.Plugin.Collage/Recipes/`
+      - [ ] `src/Greenshot.Plugin.Collage/Recipes/CollageRecipes.cs`
+      - [ ] `src/Greenshot.Plugin.Collage/Recipes/CollageStep.cs`
+    - 📁 `src/Greenshot.Plugin.Collage/Rendering/`
+      - [ ] `src/Greenshot.Plugin.Collage/Rendering/CollageBorders.cs`
+      - [ ] `src/Greenshot.Plugin.Collage/Rendering/CollageEffects.cs`
+      - [ ] `src/Greenshot.Plugin.Collage/Rendering/CollageImages.cs`
+      - [ ] `src/Greenshot.Plugin.Collage/Rendering/CollageRenderer.cs`
+      - [ ] `src/Greenshot.Plugin.Collage/Rendering/CollageShapes.cs`
+      - [ ] `src/Greenshot.Plugin.Collage/Rendering/CollageText.cs`
+    - 📁 `src/Greenshot.Plugin.Collage/ViewModels/`
+      - [ ] `src/Greenshot.Plugin.Collage/ViewModels/CollageCellViewModel.cs`
+      - [ ] `src/Greenshot.Plugin.Collage/ViewModels/CollageDividerViewModel.cs`
+      - [ ] `src/Greenshot.Plugin.Collage/ViewModels/CollageImageViewModel.cs`
+      - [ ] `src/Greenshot.Plugin.Collage/ViewModels/CollageLayoutViewModel.cs`
+      - [ ] `src/Greenshot.Plugin.Collage/ViewModels/CollageMemento.cs`
+      - [ ] `src/Greenshot.Plugin.Collage/ViewModels/CollagePlacement.cs`
+      - [ ] `src/Greenshot.Plugin.Collage/ViewModels/CollageSnapGuide.cs`
+      - [ ] `src/Greenshot.Plugin.Collage/ViewModels/CollageViewModel.cs`
+      - [ ] `src/Greenshot.Plugin.Collage/ViewModels/ObservableObject.cs`
+    - 📁 `src/Greenshot.Plugin.Collage/Views/`
+      - [ ] `src/Greenshot.Plugin.Collage/Views/CollageIcons.cs`
+      - [ ] `src/Greenshot.Plugin.Collage/Views/CollageSettingsView.xaml`
+      - [ ] `src/Greenshot.Plugin.Collage/Views/CollageSettingsView.xaml.cs`
+      - [ ] `src/Greenshot.Plugin.Collage/Views/CollageWindow.xaml`
+      - [ ] `src/Greenshot.Plugin.Collage/Views/CollageWindow.xaml.cs`
+  - 📁 `src/Greenshot.Plugin.CustomUploader/`
+    - [ ] `src/Greenshot.Plugin.CustomUploader/CustomUploaderConfigurationImpl.cs`
+    - [ ] `src/Greenshot.Plugin.CustomUploader/CustomUploaderPlugin.cs`
+    - 📁 `src/Greenshot.Plugin.CustomUploader/Destinations/`
+      - [ ] `src/Greenshot.Plugin.CustomUploader/Destinations/CustomUploaderDestination.cs`
+      - [ ] `src/Greenshot.Plugin.CustomUploader/Destinations/CustomUploaderIconProvider.cs`
+    - [ ] `src/Greenshot.Plugin.CustomUploader/Greenshot.Plugin.CustomUploader.csproj`
+    - [ ] `src/Greenshot.Plugin.CustomUploader/ICustomUploaderConfiguration.cs`
+    - [ ] `src/Greenshot.Plugin.CustomUploader/ICustomUploaderLanguage.cs`
+    - 📁 `src/Greenshot.Plugin.CustomUploader/Images/`
+      - [ ] `src/Greenshot.Plugin.CustomUploader/Images/Upload.png`
+    - 📁 `src/Greenshot.Plugin.CustomUploader/Languages/`
+      - [ ] `src/Greenshot.Plugin.CustomUploader/Languages/greenshot.customuploader.ar-SY.ini`
+      - [ ] `src/Greenshot.Plugin.CustomUploader/Languages/greenshot.customuploader.ca-CA.ini`
+      - [ ] `src/Greenshot.Plugin.CustomUploader/Languages/greenshot.customuploader.cs-CZ.ini`
+      - [ ] `src/Greenshot.Plugin.CustomUploader/Languages/greenshot.customuploader.da-DK.ini`
+      - [ ] `src/Greenshot.Plugin.CustomUploader/Languages/greenshot.customuploader.de-DE.ini`
+      - [ ] `src/Greenshot.Plugin.CustomUploader/Languages/greenshot.customuploader.de-x-franconia.ini`
+      - [ ] `src/Greenshot.Plugin.CustomUploader/Languages/greenshot.customuploader.el-GR.ini`
+      - [ ] `src/Greenshot.Plugin.CustomUploader/Languages/greenshot.customuploader.en-US.ini`
+      - [ ] `src/Greenshot.Plugin.CustomUploader/Languages/greenshot.customuploader.es-ES.ini`
+      - [ ] `src/Greenshot.Plugin.CustomUploader/Languages/greenshot.customuploader.et-EE.ini`
+      - [ ] `src/Greenshot.Plugin.CustomUploader/Languages/greenshot.customuploader.fa-IR.ini`
+      - [ ] `src/Greenshot.Plugin.CustomUploader/Languages/greenshot.customuploader.fi-FI.ini`
+      - [ ] `src/Greenshot.Plugin.CustomUploader/Languages/greenshot.customuploader.fr-FR.ini`
+      - [ ] `src/Greenshot.Plugin.CustomUploader/Languages/greenshot.customuploader.fr-QC.ini`
+      - [ ] `src/Greenshot.Plugin.CustomUploader/Languages/greenshot.customuploader.he-IL.ini`
+      - [ ] `src/Greenshot.Plugin.CustomUploader/Languages/greenshot.customuploader.hu-HU.ini`
+      - [ ] `src/Greenshot.Plugin.CustomUploader/Languages/greenshot.customuploader.id-ID.ini`
+      - [ ] `src/Greenshot.Plugin.CustomUploader/Languages/greenshot.customuploader.it-IT.ini`
+      - [ ] `src/Greenshot.Plugin.CustomUploader/Languages/greenshot.customuploader.ja-JP.ini`
+      - [ ] `src/Greenshot.Plugin.CustomUploader/Languages/greenshot.customuploader.kab-DZ.ini`
+      - [ ] `src/Greenshot.Plugin.CustomUploader/Languages/greenshot.customuploader.ko-KR.ini`
+      - [ ] `src/Greenshot.Plugin.CustomUploader/Languages/greenshot.customuploader.lt-LT.ini`
+      - [ ] `src/Greenshot.Plugin.CustomUploader/Languages/greenshot.customuploader.lv-LV.ini`
+      - [ ] `src/Greenshot.Plugin.CustomUploader/Languages/greenshot.customuploader.nl-NL.ini`
+      - [ ] `src/Greenshot.Plugin.CustomUploader/Languages/greenshot.customuploader.nn-NO.ini`
+      - [ ] `src/Greenshot.Plugin.CustomUploader/Languages/greenshot.customuploader.pl-PL.ini`
+      - [ ] `src/Greenshot.Plugin.CustomUploader/Languages/greenshot.customuploader.pt-BR.ini`
+      - [ ] `src/Greenshot.Plugin.CustomUploader/Languages/greenshot.customuploader.pt-PT.ini`
+      - [ ] `src/Greenshot.Plugin.CustomUploader/Languages/greenshot.customuploader.ro-RO.ini`
+      - [ ] `src/Greenshot.Plugin.CustomUploader/Languages/greenshot.customuploader.ru-RU.ini`
+      - [ ] `src/Greenshot.Plugin.CustomUploader/Languages/greenshot.customuploader.sk-SK.ini`
+      - [ ] `src/Greenshot.Plugin.CustomUploader/Languages/greenshot.customuploader.sl-SI.ini`
+      - [ ] `src/Greenshot.Plugin.CustomUploader/Languages/greenshot.customuploader.sr-RS.ini`
+      - [ ] `src/Greenshot.Plugin.CustomUploader/Languages/greenshot.customuploader.sv-SE.ini`
+      - [ ] `src/Greenshot.Plugin.CustomUploader/Languages/greenshot.customuploader.tr-TR.ini`
+      - [ ] `src/Greenshot.Plugin.CustomUploader/Languages/greenshot.customuploader.uk-UA.ini`
+      - [ ] `src/Greenshot.Plugin.CustomUploader/Languages/greenshot.customuploader.va-VA.ini`
+      - [ ] `src/Greenshot.Plugin.CustomUploader/Languages/greenshot.customuploader.vi-VN.ini`
+      - [ ] `src/Greenshot.Plugin.CustomUploader/Languages/greenshot.customuploader.zh-CN.ini`
+      - [ ] `src/Greenshot.Plugin.CustomUploader/Languages/greenshot.customuploader.zh-TW.ini`
+    - 📁 `src/Greenshot.Plugin.CustomUploader/Properties/`
+      - [ ] `src/Greenshot.Plugin.CustomUploader/Properties/AssemblyInfo.cs`
+    - 📁 `src/Greenshot.Plugin.CustomUploader/Recipes/`
+      - [ ] `src/Greenshot.Plugin.CustomUploader/Recipes/CustomUploaderStep.cs`
+    - [ ] `src/Greenshot.Plugin.CustomUploader/ServiceIcon.cs`
+    - 📁 `src/Greenshot.Plugin.CustomUploader/Sxcu/`
+      - [ ] `src/Greenshot.Plugin.CustomUploader/Sxcu/PlaceholderSyntax.cs`
+      - [ ] `src/Greenshot.Plugin.CustomUploader/Sxcu/UploaderDefinition.cs`
+      - [ ] `src/Greenshot.Plugin.CustomUploader/Sxcu/UploaderFile.cs`
+      - [ ] `src/Greenshot.Plugin.CustomUploader/Sxcu/UploaderFileException.cs`
+      - [ ] `src/Greenshot.Plugin.CustomUploader/Sxcu/UploaderRequest.cs`
+      - [ ] `src/Greenshot.Plugin.CustomUploader/Sxcu/UploaderResponse.cs`
+    - [ ] `src/Greenshot.Plugin.CustomUploader/UploaderStore.cs`
+    - 📁 `src/Greenshot.Plugin.CustomUploader/ViewModels/`
+      - [ ] `src/Greenshot.Plugin.CustomUploader/ViewModels/CustomUploaderSettingsViewModel.cs`
+    - 📁 `src/Greenshot.Plugin.CustomUploader/Views/`
+      - [ ] `src/Greenshot.Plugin.CustomUploader/Views/CustomUploaderSettingsView.xaml`
+      - [ ] `src/Greenshot.Plugin.CustomUploader/Views/CustomUploaderSettingsView.xaml.cs`
+      - [ ] `src/Greenshot.Plugin.CustomUploader/Views/UploaderValuesWindow.xaml`
+      - [ ] `src/Greenshot.Plugin.CustomUploader/Views/UploaderValuesWindow.xaml.cs`
+  - 📁 `src/Greenshot.Plugin.Dropbox/`
+    - 📁 `src/Greenshot.Plugin.Dropbox/Api/`
+      - [ ] `src/Greenshot.Plugin.Dropbox/Api/DropboxUtils.cs`
+    - 📁 `src/Greenshot.Plugin.Dropbox/Destinations/`
+      - [ ] `src/Greenshot.Plugin.Dropbox/Destinations/DropboxDestination.cs`
+    - [ ] `src/Greenshot.Plugin.Dropbox/DropboxConfigurationImpl.cs`
+    - [ ] `src/Greenshot.Plugin.Dropbox/DropboxPlugin.cs`
+    - [ ] `src/Greenshot.Plugin.Dropbox/Greenshot.Plugin.Dropbox.Credentials.template`
+    - [ ] `src/Greenshot.Plugin.Dropbox/Greenshot.Plugin.Dropbox.csproj`
+    - [ ] `src/Greenshot.Plugin.Dropbox/IDropboxConfiguration.cs`
+    - [ ] `src/Greenshot.Plugin.Dropbox/IDropboxLanguage.cs`
+    - 📁 `src/Greenshot.Plugin.Dropbox/Images/`
+      - [ ] `src/Greenshot.Plugin.Dropbox/Images/Dropbox.gif`
+      - [ ] `src/Greenshot.Plugin.Dropbox/Images/Dropbox.png`
+    - 📁 `src/Greenshot.Plugin.Dropbox/Languages/`
+      - [ ] `src/Greenshot.Plugin.Dropbox/Languages/greenshot.dropbox.ar-SY.ini`
+      - [ ] `src/Greenshot.Plugin.Dropbox/Languages/greenshot.dropbox.ca-CA.ini`
+      - [ ] `src/Greenshot.Plugin.Dropbox/Languages/greenshot.dropbox.cs-CZ.ini`
+      - [ ] `src/Greenshot.Plugin.Dropbox/Languages/greenshot.dropbox.da-DK.ini`
+      - [ ] `src/Greenshot.Plugin.Dropbox/Languages/greenshot.dropbox.de-DE.ini`
+      - [ ] `src/Greenshot.Plugin.Dropbox/Languages/greenshot.dropbox.de-x-franconia.ini`
+      - [ ] `src/Greenshot.Plugin.Dropbox/Languages/greenshot.dropbox.el-GR.ini`
+      - [ ] `src/Greenshot.Plugin.Dropbox/Languages/greenshot.dropbox.en-US.ini`
+      - [ ] `src/Greenshot.Plugin.Dropbox/Languages/greenshot.dropbox.es-ES.ini`
+      - [ ] `src/Greenshot.Plugin.Dropbox/Languages/greenshot.dropbox.et-EE.ini`
+      - [ ] `src/Greenshot.Plugin.Dropbox/Languages/greenshot.dropbox.fa-IR.ini`
+      - [ ] `src/Greenshot.Plugin.Dropbox/Languages/greenshot.dropbox.fi-FI.ini`
+      - [ ] `src/Greenshot.Plugin.Dropbox/Languages/greenshot.dropbox.fr-FR.ini`
+      - [ ] `src/Greenshot.Plugin.Dropbox/Languages/greenshot.dropbox.fr-QC.ini`
+      - [ ] `src/Greenshot.Plugin.Dropbox/Languages/greenshot.dropbox.he-IL.ini`
+      - [ ] `src/Greenshot.Plugin.Dropbox/Languages/greenshot.dropbox.hu-HU.ini`
+      - [ ] `src/Greenshot.Plugin.Dropbox/Languages/greenshot.dropbox.id-ID.ini`
+      - [ ] `src/Greenshot.Plugin.Dropbox/Languages/greenshot.dropbox.it-IT.ini`
+      - [ ] `src/Greenshot.Plugin.Dropbox/Languages/greenshot.dropbox.ja-JP.ini`
+      - [ ] `src/Greenshot.Plugin.Dropbox/Languages/greenshot.dropbox.kab-DZ.ini`
+      - [ ] `src/Greenshot.Plugin.Dropbox/Languages/greenshot.dropbox.ko-KR.ini`
+      - [ ] `src/Greenshot.Plugin.Dropbox/Languages/greenshot.dropbox.lt-LT.ini`
+      - [ ] `src/Greenshot.Plugin.Dropbox/Languages/greenshot.dropbox.lv-LV.ini`
+      - [ ] `src/Greenshot.Plugin.Dropbox/Languages/greenshot.dropbox.nl-NL.ini`
+      - [ ] `src/Greenshot.Plugin.Dropbox/Languages/greenshot.dropbox.nn-NO.ini`
+      - [ ] `src/Greenshot.Plugin.Dropbox/Languages/greenshot.dropbox.pl-PL.ini`
+      - [ ] `src/Greenshot.Plugin.Dropbox/Languages/greenshot.dropbox.pt-BR.ini`
+      - [ ] `src/Greenshot.Plugin.Dropbox/Languages/greenshot.dropbox.pt-PT.ini`
+      - [ ] `src/Greenshot.Plugin.Dropbox/Languages/greenshot.dropbox.ro-RO.ini`
+      - [ ] `src/Greenshot.Plugin.Dropbox/Languages/greenshot.dropbox.ru-RU.ini`
+      - [ ] `src/Greenshot.Plugin.Dropbox/Languages/greenshot.dropbox.sk-SK.ini`
+      - [ ] `src/Greenshot.Plugin.Dropbox/Languages/greenshot.dropbox.sl-SI.ini`
+      - [ ] `src/Greenshot.Plugin.Dropbox/Languages/greenshot.dropbox.sr-RS.ini`
+      - [ ] `src/Greenshot.Plugin.Dropbox/Languages/greenshot.dropbox.sv-SE.ini`
+      - [ ] `src/Greenshot.Plugin.Dropbox/Languages/greenshot.dropbox.tr-TR.ini`
+      - [ ] `src/Greenshot.Plugin.Dropbox/Languages/greenshot.dropbox.uk-UA.ini`
+      - [ ] `src/Greenshot.Plugin.Dropbox/Languages/greenshot.dropbox.va-VA.ini`
+      - [ ] `src/Greenshot.Plugin.Dropbox/Languages/greenshot.dropbox.vi-VN.ini`
+      - [ ] `src/Greenshot.Plugin.Dropbox/Languages/greenshot.dropbox.zh-CN.ini`
+      - [ ] `src/Greenshot.Plugin.Dropbox/Languages/greenshot.dropbox.zh-TW.ini`
+    - 📁 `src/Greenshot.Plugin.Dropbox/Properties/`
+      - [ ] `src/Greenshot.Plugin.Dropbox/Properties/AssemblyInfo.cs`
+    - 📁 `src/Greenshot.Plugin.Dropbox/Recipes/`
+      - [ ] `src/Greenshot.Plugin.Dropbox/Recipes/DropboxStep.cs`
+    - 📁 `src/Greenshot.Plugin.Dropbox/Views/`
+      - [ ] `src/Greenshot.Plugin.Dropbox/Views/DropboxConfigurationView.xaml`
+      - [ ] `src/Greenshot.Plugin.Dropbox/Views/DropboxConfigurationView.xaml.cs`
+  - 📁 `src/Greenshot.Plugin.ExternalCommand/`
+    - 📁 `src/Greenshot.Plugin.ExternalCommand/Destinations/`
+      - [ ] `src/Greenshot.Plugin.ExternalCommand/Destinations/ExternalCommandDestination.cs`
+    - [ ] `src/Greenshot.Plugin.ExternalCommand/ExternalCommandConfigurationImpl.cs`
+    - [ ] `src/Greenshot.Plugin.ExternalCommand/ExternalCommandPlugin.cs`
+    - [ ] `src/Greenshot.Plugin.ExternalCommand/Greenshot.Plugin.ExternalCommand.csproj`
+    - [ ] `src/Greenshot.Plugin.ExternalCommand/IconCache.cs`
+    - [ ] `src/Greenshot.Plugin.ExternalCommand/IExternalCommandConfiguration.cs`
+    - [ ] `src/Greenshot.Plugin.ExternalCommand/IExternalCommandLanguage.cs`
+    - 📁 `src/Greenshot.Plugin.ExternalCommand/Languages/`
+      - [ ] `src/Greenshot.Plugin.ExternalCommand/Languages/greenshot.externalcommand.ar-SY.ini`
+      - [ ] `src/Greenshot.Plugin.ExternalCommand/Languages/greenshot.externalcommand.ca-CA.ini`
+      - [ ] `src/Greenshot.Plugin.ExternalCommand/Languages/greenshot.externalcommand.cs-CZ.ini`
+      - [ ] `src/Greenshot.Plugin.ExternalCommand/Languages/greenshot.externalcommand.da-DK.ini`
+      - [ ] `src/Greenshot.Plugin.ExternalCommand/Languages/greenshot.externalcommand.de-DE.ini`
+      - [ ] `src/Greenshot.Plugin.ExternalCommand/Languages/greenshot.externalcommand.de-x-franconia.ini`
+      - [ ] `src/Greenshot.Plugin.ExternalCommand/Languages/greenshot.externalcommand.el-GR.ini`
+      - [ ] `src/Greenshot.Plugin.ExternalCommand/Languages/greenshot.externalcommand.en-US.ini`
+      - [ ] `src/Greenshot.Plugin.ExternalCommand/Languages/greenshot.externalcommand.es-ES.ini`
+      - [ ] `src/Greenshot.Plugin.ExternalCommand/Languages/greenshot.externalcommand.et-EE.ini`
+      - [ ] `src/Greenshot.Plugin.ExternalCommand/Languages/greenshot.externalcommand.fa-IR.ini`
+      - [ ] `src/Greenshot.Plugin.ExternalCommand/Languages/greenshot.externalcommand.fi-FI.ini`
+      - [ ] `src/Greenshot.Plugin.ExternalCommand/Languages/greenshot.externalcommand.fr-FR.ini`
+      - [ ] `src/Greenshot.Plugin.ExternalCommand/Languages/greenshot.externalcommand.fr-QC.ini`
+      - [ ] `src/Greenshot.Plugin.ExternalCommand/Languages/greenshot.externalcommand.he-IL.ini`
+      - [ ] `src/Greenshot.Plugin.ExternalCommand/Languages/greenshot.externalcommand.hu-HU.ini`
+      - [ ] `src/Greenshot.Plugin.ExternalCommand/Languages/greenshot.externalcommand.id-ID.ini`
+      - [ ] `src/Greenshot.Plugin.ExternalCommand/Languages/greenshot.externalcommand.it-IT.ini`
+      - [ ] `src/Greenshot.Plugin.ExternalCommand/Languages/greenshot.externalcommand.ja-JP.ini`
+      - [ ] `src/Greenshot.Plugin.ExternalCommand/Languages/greenshot.externalcommand.kab-DZ.ini`
+      - [ ] `src/Greenshot.Plugin.ExternalCommand/Languages/greenshot.externalcommand.ko-KR.ini`
+      - [ ] `src/Greenshot.Plugin.ExternalCommand/Languages/greenshot.externalcommand.lt-LT.ini`
+      - [ ] `src/Greenshot.Plugin.ExternalCommand/Languages/greenshot.externalcommand.lv-LV.ini`
+      - [ ] `src/Greenshot.Plugin.ExternalCommand/Languages/greenshot.externalcommand.nl-NL.ini`
+      - [ ] `src/Greenshot.Plugin.ExternalCommand/Languages/greenshot.externalcommand.nn-NO.ini`
+      - [ ] `src/Greenshot.Plugin.ExternalCommand/Languages/greenshot.externalcommand.pl-PL.ini`
+      - [ ] `src/Greenshot.Plugin.ExternalCommand/Languages/greenshot.externalcommand.pt-BR.ini`
+      - [ ] `src/Greenshot.Plugin.ExternalCommand/Languages/greenshot.externalcommand.pt-PT.ini`
+      - [ ] `src/Greenshot.Plugin.ExternalCommand/Languages/greenshot.externalcommand.ro-RO.ini`
+      - [ ] `src/Greenshot.Plugin.ExternalCommand/Languages/greenshot.externalcommand.ru-RU.ini`
+      - [ ] `src/Greenshot.Plugin.ExternalCommand/Languages/greenshot.externalcommand.sk-SK.ini`
+      - [ ] `src/Greenshot.Plugin.ExternalCommand/Languages/greenshot.externalcommand.sl-SI.ini`
+      - [ ] `src/Greenshot.Plugin.ExternalCommand/Languages/greenshot.externalcommand.sr-RS.ini`
+      - [ ] `src/Greenshot.Plugin.ExternalCommand/Languages/greenshot.externalcommand.sv-SE.ini`
+      - [ ] `src/Greenshot.Plugin.ExternalCommand/Languages/greenshot.externalcommand.tr-TR.ini`
+      - [ ] `src/Greenshot.Plugin.ExternalCommand/Languages/greenshot.externalcommand.uk-UA.ini`
+      - [ ] `src/Greenshot.Plugin.ExternalCommand/Languages/greenshot.externalcommand.va-VA.ini`
+      - [ ] `src/Greenshot.Plugin.ExternalCommand/Languages/greenshot.externalcommand.vi-VN.ini`
+      - [ ] `src/Greenshot.Plugin.ExternalCommand/Languages/greenshot.externalcommand.zh-CN.ini`
+      - [ ] `src/Greenshot.Plugin.ExternalCommand/Languages/greenshot.externalcommand.zh-TW.ini`
+    - 📁 `src/Greenshot.Plugin.ExternalCommand/Properties/`
+      - [ ] `src/Greenshot.Plugin.ExternalCommand/Properties/AssemblyInfo.cs`
+    - 📁 `src/Greenshot.Plugin.ExternalCommand/Recipes/`
+      - [ ] `src/Greenshot.Plugin.ExternalCommand/Recipes/ExternalCommandStep.cs`
+    - 📁 `src/Greenshot.Plugin.ExternalCommand/Running/`
+      - [ ] `src/Greenshot.Plugin.ExternalCommand/Running/CommandDefinition.cs`
+      - [ ] `src/Greenshot.Plugin.ExternalCommand/Running/CommandDefinitions.cs`
+      - [ ] `src/Greenshot.Plugin.ExternalCommand/Running/CommandRunner.cs`
+      - [ ] `src/Greenshot.Plugin.ExternalCommand/Running/InstalledApps.cs`
+    - 📁 `src/Greenshot.Plugin.ExternalCommand/ViewModels/`
+      - [ ] `src/Greenshot.Plugin.ExternalCommand/ViewModels/AppPickerViewModel.cs`
+      - [ ] `src/Greenshot.Plugin.ExternalCommand/ViewModels/CommandEditorViewModel.cs`
+      - [ ] `src/Greenshot.Plugin.ExternalCommand/ViewModels/CommandSettingsViewModel.cs`
+    - 📁 `src/Greenshot.Plugin.ExternalCommand/Views/`
+      - [ ] `src/Greenshot.Plugin.ExternalCommand/Views/AppPickerWindow.xaml`
+      - [ ] `src/Greenshot.Plugin.ExternalCommand/Views/AppPickerWindow.xaml.cs`
+      - [ ] `src/Greenshot.Plugin.ExternalCommand/Views/CommandEditorWindow.xaml`
+      - [ ] `src/Greenshot.Plugin.ExternalCommand/Views/CommandEditorWindow.xaml.cs`
+      - [ ] `src/Greenshot.Plugin.ExternalCommand/Views/CommandSettingsView.xaml`
+      - [ ] `src/Greenshot.Plugin.ExternalCommand/Views/CommandSettingsView.xaml.cs`
+  - 📁 `src/Greenshot.Plugin.GreenBoard/`
+    - [ ] `src/Greenshot.Plugin.GreenBoard/GreenBoardIconProvider.cs`
+    - [ ] `src/Greenshot.Plugin.GreenBoard/GreenBoardKeys.cs`
+    - [ ] `src/Greenshot.Plugin.GreenBoard/GreenBoardPlugin.cs`
+    - [ ] `src/Greenshot.Plugin.GreenBoard/Greenshot.Plugin.GreenBoard.csproj`
+    - [ ] `src/Greenshot.Plugin.GreenBoard/IGreenBoardConfiguration.cs`
+    - [ ] `src/Greenshot.Plugin.GreenBoard/IGreenBoardLanguage.cs`
+    - 📁 `src/Greenshot.Plugin.GreenBoard/Languages/`
+      - [ ] `src/Greenshot.Plugin.GreenBoard/Languages/greenshot.greenboard.ar-SY.ini`
+      - [ ] `src/Greenshot.Plugin.GreenBoard/Languages/greenshot.greenboard.ca-CA.ini`
+      - [ ] `src/Greenshot.Plugin.GreenBoard/Languages/greenshot.greenboard.cs-CZ.ini`
+      - [ ] `src/Greenshot.Plugin.GreenBoard/Languages/greenshot.greenboard.da-DK.ini`
+      - [ ] `src/Greenshot.Plugin.GreenBoard/Languages/greenshot.greenboard.de-DE.ini`
+      - [ ] `src/Greenshot.Plugin.GreenBoard/Languages/greenshot.greenboard.de-x-franconia.ini`
+      - [ ] `src/Greenshot.Plugin.GreenBoard/Languages/greenshot.greenboard.el-GR.ini`
+      - [ ] `src/Greenshot.Plugin.GreenBoard/Languages/greenshot.greenboard.en-US.ini`
+      - [ ] `src/Greenshot.Plugin.GreenBoard/Languages/greenshot.greenboard.es-ES.ini`
+      - [ ] `src/Greenshot.Plugin.GreenBoard/Languages/greenshot.greenboard.et-EE.ini`
+      - [ ] `src/Greenshot.Plugin.GreenBoard/Languages/greenshot.greenboard.fa-IR.ini`
+      - [ ] `src/Greenshot.Plugin.GreenBoard/Languages/greenshot.greenboard.fi-FI.ini`
+      - [ ] `src/Greenshot.Plugin.GreenBoard/Languages/greenshot.greenboard.fr-FR.ini`
+      - [ ] `src/Greenshot.Plugin.GreenBoard/Languages/greenshot.greenboard.fr-QC.ini`
+      - [ ] `src/Greenshot.Plugin.GreenBoard/Languages/greenshot.greenboard.he-IL.ini`
+      - [ ] `src/Greenshot.Plugin.GreenBoard/Languages/greenshot.greenboard.hu-HU.ini`
+      - [ ] `src/Greenshot.Plugin.GreenBoard/Languages/greenshot.greenboard.id-ID.ini`
+      - [ ] `src/Greenshot.Plugin.GreenBoard/Languages/greenshot.greenboard.it-IT.ini`
+      - [ ] `src/Greenshot.Plugin.GreenBoard/Languages/greenshot.greenboard.ja-JP.ini`
+      - [ ] `src/Greenshot.Plugin.GreenBoard/Languages/greenshot.greenboard.kab-DZ.ini`
+      - [ ] `src/Greenshot.Plugin.GreenBoard/Languages/greenshot.greenboard.ko-KR.ini`
+      - [ ] `src/Greenshot.Plugin.GreenBoard/Languages/greenshot.greenboard.lt-LT.ini`
+      - [ ] `src/Greenshot.Plugin.GreenBoard/Languages/greenshot.greenboard.lv-LV.ini`
+      - [ ] `src/Greenshot.Plugin.GreenBoard/Languages/greenshot.greenboard.nl-NL.ini`
+      - [ ] `src/Greenshot.Plugin.GreenBoard/Languages/greenshot.greenboard.nn-NO.ini`
+      - [ ] `src/Greenshot.Plugin.GreenBoard/Languages/greenshot.greenboard.pl-PL.ini`
+      - [ ] `src/Greenshot.Plugin.GreenBoard/Languages/greenshot.greenboard.pt-BR.ini`
+      - [ ] `src/Greenshot.Plugin.GreenBoard/Languages/greenshot.greenboard.pt-PT.ini`
+      - [ ] `src/Greenshot.Plugin.GreenBoard/Languages/greenshot.greenboard.ro-RO.ini`
+      - [ ] `src/Greenshot.Plugin.GreenBoard/Languages/greenshot.greenboard.ru-RU.ini`
+      - [ ] `src/Greenshot.Plugin.GreenBoard/Languages/greenshot.greenboard.sk-SK.ini`
+      - [ ] `src/Greenshot.Plugin.GreenBoard/Languages/greenshot.greenboard.sl-SI.ini`
+      - [ ] `src/Greenshot.Plugin.GreenBoard/Languages/greenshot.greenboard.sr-RS.ini`
+      - [ ] `src/Greenshot.Plugin.GreenBoard/Languages/greenshot.greenboard.sv-SE.ini`
+      - [ ] `src/Greenshot.Plugin.GreenBoard/Languages/greenshot.greenboard.tr-TR.ini`
+      - [ ] `src/Greenshot.Plugin.GreenBoard/Languages/greenshot.greenboard.uk-UA.ini`
+      - [ ] `src/Greenshot.Plugin.GreenBoard/Languages/greenshot.greenboard.va-VA.ini`
+      - [ ] `src/Greenshot.Plugin.GreenBoard/Languages/greenshot.greenboard.vi-VN.ini`
+      - [ ] `src/Greenshot.Plugin.GreenBoard/Languages/greenshot.greenboard.zh-CN.ini`
+      - [ ] `src/Greenshot.Plugin.GreenBoard/Languages/greenshot.greenboard.zh-TW.ini`
+    - 📁 `src/Greenshot.Plugin.GreenBoard/Properties/`
+      - [ ] `src/Greenshot.Plugin.GreenBoard/Properties/AssemblyInfo.cs`
+    - 📁 `src/Greenshot.Plugin.GreenBoard/Recipes/`
+      - [ ] `src/Greenshot.Plugin.GreenBoard/Recipes/GreenBoardRecipes.cs`
+      - [ ] `src/Greenshot.Plugin.GreenBoard/Recipes/GreenBoardStep.cs`
+    - 📁 `src/Greenshot.Plugin.GreenBoard/Views/`
+      - [ ] `src/Greenshot.Plugin.GreenBoard/Views/ClockWidget.cs`
+      - [ ] `src/Greenshot.Plugin.GreenBoard/Views/ElementSnapper.cs`
+      - [ ] `src/Greenshot.Plugin.GreenBoard/Views/GreenBoardSettingsView.cs`
+      - [ ] `src/Greenshot.Plugin.GreenBoard/Views/GreenBoardWindow.cs`
+      - [ ] `src/Greenshot.Plugin.GreenBoard/Views/LiveMagnifier.cs`
+      - [ ] `src/Greenshot.Plugin.GreenBoard/Views/SystemCursor.cs`
+  - 📁 `src/Greenshot.Plugin.Office/`
+    - 📁 `src/Greenshot.Plugin.Office/Destinations/`
+      - [ ] `src/Greenshot.Plugin.Office/Destinations/ExcelDestination.cs`
+      - [ ] `src/Greenshot.Plugin.Office/Destinations/OfficeDestinationBase.cs`
+      - [ ] `src/Greenshot.Plugin.Office/Destinations/OneNoteDestination.cs`
+      - [ ] `src/Greenshot.Plugin.Office/Destinations/OutlookDestination.cs`
+      - [ ] `src/Greenshot.Plugin.Office/Destinations/PowerpointDestination.cs`
+      - [ ] `src/Greenshot.Plugin.Office/Destinations/WordDestination.cs`
+    - [ ] `src/Greenshot.Plugin.Office/Greenshot.Plugin.Office.csproj`
+    - [ ] `src/Greenshot.Plugin.Office/IOfficeConfiguration.cs`
+    - [ ] `src/Greenshot.Plugin.Office/IOfficeLanguage.cs`
+    - 📁 `src/Greenshot.Plugin.Office/Languages/`
+      - [ ] `src/Greenshot.Plugin.Office/Languages/greenshot.office.ar-SY.ini`
+      - [ ] `src/Greenshot.Plugin.Office/Languages/greenshot.office.ca-CA.ini`
+      - [ ] `src/Greenshot.Plugin.Office/Languages/greenshot.office.cs-CZ.ini`
+      - [ ] `src/Greenshot.Plugin.Office/Languages/greenshot.office.da-DK.ini`
+      - [ ] `src/Greenshot.Plugin.Office/Languages/greenshot.office.de-DE.ini`
+      - [ ] `src/Greenshot.Plugin.Office/Languages/greenshot.office.de-x-franconia.ini`
+      - [ ] `src/Greenshot.Plugin.Office/Languages/greenshot.office.el-GR.ini`
+      - [ ] `src/Greenshot.Plugin.Office/Languages/greenshot.office.en-US.ini`
+      - [ ] `src/Greenshot.Plugin.Office/Languages/greenshot.office.es-ES.ini`
+      - [ ] `src/Greenshot.Plugin.Office/Languages/greenshot.office.et-EE.ini`
+      - [ ] `src/Greenshot.Plugin.Office/Languages/greenshot.office.fa-IR.ini`
+      - [ ] `src/Greenshot.Plugin.Office/Languages/greenshot.office.fi-FI.ini`
+      - [ ] `src/Greenshot.Plugin.Office/Languages/greenshot.office.fr-FR.ini`
+      - [ ] `src/Greenshot.Plugin.Office/Languages/greenshot.office.fr-QC.ini`
+      - [ ] `src/Greenshot.Plugin.Office/Languages/greenshot.office.he-IL.ini`
+      - [ ] `src/Greenshot.Plugin.Office/Languages/greenshot.office.hu-HU.ini`
+      - [ ] `src/Greenshot.Plugin.Office/Languages/greenshot.office.id-ID.ini`
+      - [ ] `src/Greenshot.Plugin.Office/Languages/greenshot.office.it-IT.ini`
+      - [ ] `src/Greenshot.Plugin.Office/Languages/greenshot.office.ja-JP.ini`
+      - [ ] `src/Greenshot.Plugin.Office/Languages/greenshot.office.kab-DZ.ini`
+      - [ ] `src/Greenshot.Plugin.Office/Languages/greenshot.office.ko-KR.ini`
+      - [ ] `src/Greenshot.Plugin.Office/Languages/greenshot.office.lt-LT.ini`
+      - [ ] `src/Greenshot.Plugin.Office/Languages/greenshot.office.lv-LV.ini`
+      - [ ] `src/Greenshot.Plugin.Office/Languages/greenshot.office.nl-NL.ini`
+      - [ ] `src/Greenshot.Plugin.Office/Languages/greenshot.office.nn-NO.ini`
+      - [ ] `src/Greenshot.Plugin.Office/Languages/greenshot.office.pl-PL.ini`
+      - [ ] `src/Greenshot.Plugin.Office/Languages/greenshot.office.pt-BR.ini`
+      - [ ] `src/Greenshot.Plugin.Office/Languages/greenshot.office.pt-PT.ini`
+      - [ ] `src/Greenshot.Plugin.Office/Languages/greenshot.office.ro-RO.ini`
+      - [ ] `src/Greenshot.Plugin.Office/Languages/greenshot.office.ru-RU.ini`
+      - [ ] `src/Greenshot.Plugin.Office/Languages/greenshot.office.sk-SK.ini`
+      - [ ] `src/Greenshot.Plugin.Office/Languages/greenshot.office.sl-SI.ini`
+      - [ ] `src/Greenshot.Plugin.Office/Languages/greenshot.office.sr-RS.ini`
+      - [ ] `src/Greenshot.Plugin.Office/Languages/greenshot.office.sv-SE.ini`
+      - [ ] `src/Greenshot.Plugin.Office/Languages/greenshot.office.tr-TR.ini`
+      - [ ] `src/Greenshot.Plugin.Office/Languages/greenshot.office.uk-UA.ini`
+      - [ ] `src/Greenshot.Plugin.Office/Languages/greenshot.office.va-VA.ini`
+      - [ ] `src/Greenshot.Plugin.Office/Languages/greenshot.office.vi-VN.ini`
+      - [ ] `src/Greenshot.Plugin.Office/Languages/greenshot.office.zh-CN.ini`
+      - [ ] `src/Greenshot.Plugin.Office/Languages/greenshot.office.zh-TW.ini`
+    - 📁 `src/Greenshot.Plugin.Office/OfficeExport/`
+      - 📁 `src/Greenshot.Plugin.Office/OfficeExport/Entities/`
+        - [ ] `src/Greenshot.Plugin.Office/OfficeExport/Entities/OneNoteNotebook.cs`
+        - [ ] `src/Greenshot.Plugin.Office/OfficeExport/Entities/OneNotePage.cs`
+        - [ ] `src/Greenshot.Plugin.Office/OfficeExport/Entities/OneNoteSection.cs`
+      - [ ] `src/Greenshot.Plugin.Office/OfficeExport/ExcelExporter.cs`
+      - [ ] `src/Greenshot.Plugin.Office/OfficeExport/OneNoteExporter.cs`
+      - [ ] `src/Greenshot.Plugin.Office/OfficeExport/OutlookEmailExporter.cs`
+      - [ ] `src/Greenshot.Plugin.Office/OfficeExport/PowerpointExporter.cs`
+      - [ ] `src/Greenshot.Plugin.Office/OfficeExport/WordExporter.cs`
+    - 📁 `src/Greenshot.Plugin.Office/OfficeInterop/`
+      - [ ] `src/Greenshot.Plugin.Office/OfficeInterop/EmailFormat.cs`
+      - [ ] `src/Greenshot.Plugin.Office/OfficeInterop/Excel.cs`
+      - [ ] `src/Greenshot.Plugin.Office/OfficeInterop/OfficeApplication.cs`
+      - [ ] `src/Greenshot.Plugin.Office/OfficeInterop/OneNote.cs`
+      - [ ] `src/Greenshot.Plugin.Office/OfficeInterop/Outlook.cs`
+      - [ ] `src/Greenshot.Plugin.Office/OfficeInterop/PowerPoint.cs`
+      - [ ] `src/Greenshot.Plugin.Office/OfficeInterop/Word.cs`
+    - [ ] `src/Greenshot.Plugin.Office/OfficePlugin.cs`
+    - 📁 `src/Greenshot.Plugin.Office/Properties/`
+      - [ ] `src/Greenshot.Plugin.Office/Properties/AssemblyInfo.cs`
+    - 📁 `src/Greenshot.Plugin.Office/Recipes/`
+      - [ ] `src/Greenshot.Plugin.Office/Recipes/OfficeStep.cs`
+    - 📁 `src/Greenshot.Plugin.Office/Views/`
+      - [ ] `src/Greenshot.Plugin.Office/Views/OfficeConfigurationView.xaml`
+      - [ ] `src/Greenshot.Plugin.Office/Views/OfficeConfigurationView.xaml.cs`
+  - 📁 `src/Greenshot.Plugin.Pdf/`
+    - 📁 `src/Greenshot.Plugin.Pdf/Configuration/`
+      - [ ] `src/Greenshot.Plugin.Pdf/Configuration/IPdfConfiguration.cs`
+      - [ ] `src/Greenshot.Plugin.Pdf/Configuration/PdfMeasurementUnits.cs`
+      - [ ] `src/Greenshot.Plugin.Pdf/Configuration/PdfPageSizes.cs`
+      - [ ] `src/Greenshot.Plugin.Pdf/Configuration/PdfScalingModes.cs`
+    - 📁 `src/Greenshot.Plugin.Pdf/Destinations/`
+      - [ ] `src/Greenshot.Plugin.Pdf/Destinations/PdfDestination.cs`
+    - 📁 `src/Greenshot.Plugin.Pdf/FileFormatHandlers/`
+      - [ ] `src/Greenshot.Plugin.Pdf/FileFormatHandlers/PdfFileFormatHandler.cs`
+    - [ ] `src/Greenshot.Plugin.Pdf/Greenshot.Plugin.Pdf.csproj`
+    - [ ] `src/Greenshot.Plugin.Pdf/IPdfLanguage.cs`
+    - 📁 `src/Greenshot.Plugin.Pdf/Languages/`
+      - [ ] `src/Greenshot.Plugin.Pdf/Languages/greenshot.pdf.ar-SY.ini`
+      - [ ] `src/Greenshot.Plugin.Pdf/Languages/greenshot.pdf.ca-CA.ini`
+      - [ ] `src/Greenshot.Plugin.Pdf/Languages/greenshot.pdf.cs-CZ.ini`
+      - [ ] `src/Greenshot.Plugin.Pdf/Languages/greenshot.pdf.da-DK.ini`
+      - [ ] `src/Greenshot.Plugin.Pdf/Languages/greenshot.pdf.de-DE.ini`
+      - [ ] `src/Greenshot.Plugin.Pdf/Languages/greenshot.pdf.de-x-franconia.ini`
+      - [ ] `src/Greenshot.Plugin.Pdf/Languages/greenshot.pdf.el-GR.ini`
+      - [ ] `src/Greenshot.Plugin.Pdf/Languages/greenshot.pdf.en-US.ini`
+      - [ ] `src/Greenshot.Plugin.Pdf/Languages/greenshot.pdf.es-ES.ini`
+      - [ ] `src/Greenshot.Plugin.Pdf/Languages/greenshot.pdf.et-EE.ini`
+      - [ ] `src/Greenshot.Plugin.Pdf/Languages/greenshot.pdf.fa-IR.ini`
+      - [ ] `src/Greenshot.Plugin.Pdf/Languages/greenshot.pdf.fi-FI.ini`
+      - [ ] `src/Greenshot.Plugin.Pdf/Languages/greenshot.pdf.fr-FR.ini`
+      - [ ] `src/Greenshot.Plugin.Pdf/Languages/greenshot.pdf.fr-QC.ini`
+      - [ ] `src/Greenshot.Plugin.Pdf/Languages/greenshot.pdf.he-IL.ini`
+      - [ ] `src/Greenshot.Plugin.Pdf/Languages/greenshot.pdf.hu-HU.ini`
+      - [ ] `src/Greenshot.Plugin.Pdf/Languages/greenshot.pdf.id-ID.ini`
+      - [ ] `src/Greenshot.Plugin.Pdf/Languages/greenshot.pdf.it-IT.ini`
+      - [ ] `src/Greenshot.Plugin.Pdf/Languages/greenshot.pdf.ja-JP.ini`
+      - [ ] `src/Greenshot.Plugin.Pdf/Languages/greenshot.pdf.kab-DZ.ini`
+      - [ ] `src/Greenshot.Plugin.Pdf/Languages/greenshot.pdf.ko-KR.ini`
+      - [ ] `src/Greenshot.Plugin.Pdf/Languages/greenshot.pdf.lt-LT.ini`
+      - [ ] `src/Greenshot.Plugin.Pdf/Languages/greenshot.pdf.lv-LV.ini`
+      - [ ] `src/Greenshot.Plugin.Pdf/Languages/greenshot.pdf.nl-NL.ini`
+      - [ ] `src/Greenshot.Plugin.Pdf/Languages/greenshot.pdf.nn-NO.ini`
+      - [ ] `src/Greenshot.Plugin.Pdf/Languages/greenshot.pdf.pl-PL.ini`
+      - [ ] `src/Greenshot.Plugin.Pdf/Languages/greenshot.pdf.pt-BR.ini`
+      - [ ] `src/Greenshot.Plugin.Pdf/Languages/greenshot.pdf.pt-PT.ini`
+      - [ ] `src/Greenshot.Plugin.Pdf/Languages/greenshot.pdf.ro-RO.ini`
+      - [ ] `src/Greenshot.Plugin.Pdf/Languages/greenshot.pdf.ru-RU.ini`
+      - [ ] `src/Greenshot.Plugin.Pdf/Languages/greenshot.pdf.sk-SK.ini`
+      - [ ] `src/Greenshot.Plugin.Pdf/Languages/greenshot.pdf.sl-SI.ini`
+      - [ ] `src/Greenshot.Plugin.Pdf/Languages/greenshot.pdf.sr-RS.ini`
+      - [ ] `src/Greenshot.Plugin.Pdf/Languages/greenshot.pdf.sv-SE.ini`
+      - [ ] `src/Greenshot.Plugin.Pdf/Languages/greenshot.pdf.tr-TR.ini`
+      - [ ] `src/Greenshot.Plugin.Pdf/Languages/greenshot.pdf.uk-UA.ini`
+      - [ ] `src/Greenshot.Plugin.Pdf/Languages/greenshot.pdf.va-VA.ini`
+      - [ ] `src/Greenshot.Plugin.Pdf/Languages/greenshot.pdf.vi-VN.ini`
+      - [ ] `src/Greenshot.Plugin.Pdf/Languages/greenshot.pdf.zh-CN.ini`
+      - [ ] `src/Greenshot.Plugin.Pdf/Languages/greenshot.pdf.zh-TW.ini`
+    - [ ] `src/Greenshot.Plugin.Pdf/PdfDocumentWriter.cs`
+    - [ ] `src/Greenshot.Plugin.Pdf/PdfPlugin.cs`
+    - 📁 `src/Greenshot.Plugin.Pdf/Properties/`
+      - [ ] `src/Greenshot.Plugin.Pdf/Properties/AssemblyInfo.cs`
+    - 📁 `src/Greenshot.Plugin.Pdf/Recipes/`
+      - [ ] `src/Greenshot.Plugin.Pdf/Recipes/PdfStep.cs`
+    - 📁 `src/Greenshot.Plugin.Pdf/ViewModels/`
+      - [ ] `src/Greenshot.Plugin.Pdf/ViewModels/PdfConfigurationViewModel.cs`
+    - 📁 `src/Greenshot.Plugin.Pdf/Views/`
+      - [ ] `src/Greenshot.Plugin.Pdf/Views/PdfConfigurationControl.xaml`
+      - [ ] `src/Greenshot.Plugin.Pdf/Views/PdfConfigurationControl.xaml.cs`
+  - 📁 `src/Greenshot.Plugin.RapidOcr/`
+    - 📁 `src/Greenshot.Plugin.RapidOcr/Files/`
+      - [ ] `src/Greenshot.Plugin.RapidOcr/Files/RapidOcrFiles.cs`
+      - [ ] `src/Greenshot.Plugin.RapidOcr/Files/RemoteZip.cs`
+    - [ ] `src/Greenshot.Plugin.RapidOcr/Greenshot.Plugin.RapidOcr.csproj`
+    - [ ] `src/Greenshot.Plugin.RapidOcr/IRapidOcrConfiguration.cs`
+    - [ ] `src/Greenshot.Plugin.RapidOcr/IRapidOcrLanguage.cs`
+    - 📁 `src/Greenshot.Plugin.RapidOcr/Languages/`
+      - [ ] `src/Greenshot.Plugin.RapidOcr/Languages/greenshot.rapidocr.ar-SY.ini`
+      - [ ] `src/Greenshot.Plugin.RapidOcr/Languages/greenshot.rapidocr.ca-CA.ini`
+      - [ ] `src/Greenshot.Plugin.RapidOcr/Languages/greenshot.rapidocr.cs-CZ.ini`
+      - [ ] `src/Greenshot.Plugin.RapidOcr/Languages/greenshot.rapidocr.da-DK.ini`
+      - [ ] `src/Greenshot.Plugin.RapidOcr/Languages/greenshot.rapidocr.de-DE.ini`
+      - [ ] `src/Greenshot.Plugin.RapidOcr/Languages/greenshot.rapidocr.de-x-franconia.ini`
+      - [ ] `src/Greenshot.Plugin.RapidOcr/Languages/greenshot.rapidocr.el-GR.ini`
+      - [ ] `src/Greenshot.Plugin.RapidOcr/Languages/greenshot.rapidocr.en-US.ini`
+      - [ ] `src/Greenshot.Plugin.RapidOcr/Languages/greenshot.rapidocr.es-ES.ini`
+      - [ ] `src/Greenshot.Plugin.RapidOcr/Languages/greenshot.rapidocr.et-EE.ini`
+      - [ ] `src/Greenshot.Plugin.RapidOcr/Languages/greenshot.rapidocr.fa-IR.ini`
+      - [ ] `src/Greenshot.Plugin.RapidOcr/Languages/greenshot.rapidocr.fi-FI.ini`
+      - [ ] `src/Greenshot.Plugin.RapidOcr/Languages/greenshot.rapidocr.fr-FR.ini`
+      - [ ] `src/Greenshot.Plugin.RapidOcr/Languages/greenshot.rapidocr.fr-QC.ini`
+      - [ ] `src/Greenshot.Plugin.RapidOcr/Languages/greenshot.rapidocr.he-IL.ini`
+      - [ ] `src/Greenshot.Plugin.RapidOcr/Languages/greenshot.rapidocr.hu-HU.ini`
+      - [ ] `src/Greenshot.Plugin.RapidOcr/Languages/greenshot.rapidocr.id-ID.ini`
+      - [ ] `src/Greenshot.Plugin.RapidOcr/Languages/greenshot.rapidocr.it-IT.ini`
+      - [ ] `src/Greenshot.Plugin.RapidOcr/Languages/greenshot.rapidocr.ja-JP.ini`
+      - [ ] `src/Greenshot.Plugin.RapidOcr/Languages/greenshot.rapidocr.kab-DZ.ini`
+      - [ ] `src/Greenshot.Plugin.RapidOcr/Languages/greenshot.rapidocr.ko-KR.ini`
+      - [ ] `src/Greenshot.Plugin.RapidOcr/Languages/greenshot.rapidocr.lt-LT.ini`
+      - [ ] `src/Greenshot.Plugin.RapidOcr/Languages/greenshot.rapidocr.lv-LV.ini`
+      - [ ] `src/Greenshot.Plugin.RapidOcr/Languages/greenshot.rapidocr.nl-NL.ini`
+      - [ ] `src/Greenshot.Plugin.RapidOcr/Languages/greenshot.rapidocr.nn-NO.ini`
+      - [ ] `src/Greenshot.Plugin.RapidOcr/Languages/greenshot.rapidocr.pl-PL.ini`
+      - [ ] `src/Greenshot.Plugin.RapidOcr/Languages/greenshot.rapidocr.pt-BR.ini`
+      - [ ] `src/Greenshot.Plugin.RapidOcr/Languages/greenshot.rapidocr.pt-PT.ini`
+      - [ ] `src/Greenshot.Plugin.RapidOcr/Languages/greenshot.rapidocr.ro-RO.ini`
+      - [ ] `src/Greenshot.Plugin.RapidOcr/Languages/greenshot.rapidocr.ru-RU.ini`
+      - [ ] `src/Greenshot.Plugin.RapidOcr/Languages/greenshot.rapidocr.sk-SK.ini`
+      - [ ] `src/Greenshot.Plugin.RapidOcr/Languages/greenshot.rapidocr.sl-SI.ini`
+      - [ ] `src/Greenshot.Plugin.RapidOcr/Languages/greenshot.rapidocr.sr-RS.ini`
+      - [ ] `src/Greenshot.Plugin.RapidOcr/Languages/greenshot.rapidocr.sv-SE.ini`
+      - [ ] `src/Greenshot.Plugin.RapidOcr/Languages/greenshot.rapidocr.tr-TR.ini`
+      - [ ] `src/Greenshot.Plugin.RapidOcr/Languages/greenshot.rapidocr.uk-UA.ini`
+      - [ ] `src/Greenshot.Plugin.RapidOcr/Languages/greenshot.rapidocr.va-VA.ini`
+      - [ ] `src/Greenshot.Plugin.RapidOcr/Languages/greenshot.rapidocr.vi-VN.ini`
+      - [ ] `src/Greenshot.Plugin.RapidOcr/Languages/greenshot.rapidocr.zh-CN.ini`
+      - [ ] `src/Greenshot.Plugin.RapidOcr/Languages/greenshot.rapidocr.zh-TW.ini`
+    - 📁 `src/Greenshot.Plugin.RapidOcr/Licenses/`
+      - [ ] `src/Greenshot.Plugin.RapidOcr/Licenses/NOTICE.txt`
+      - [ ] `src/Greenshot.Plugin.RapidOcr/Licenses/onnxruntime-LICENSE.txt`
+      - [ ] `src/Greenshot.Plugin.RapidOcr/Licenses/RapidOCR-LICENSE.txt`
+      - [ ] `src/Greenshot.Plugin.RapidOcr/Licenses/RapidOCR-MODEL_LICENSES.md`
+    - 📁 `src/Greenshot.Plugin.RapidOcr/Properties/`
+      - [ ] `src/Greenshot.Plugin.RapidOcr/Properties/AssemblyInfo.cs`
+    - [ ] `src/Greenshot.Plugin.RapidOcr/RapidOcrEngine.cs`
+    - [ ] `src/Greenshot.Plugin.RapidOcr/RapidOcrPlugin.cs`
+    - 📁 `src/Greenshot.Plugin.RapidOcr/Recognition/`
+      - [ ] `src/Greenshot.Plugin.RapidOcr/Recognition/BgrImage.cs`
+      - [ ] `src/Greenshot.Plugin.RapidOcr/Recognition/NativeBuffer.cs`
+      - [ ] `src/Greenshot.Plugin.RapidOcr/Recognition/RapidOcrPipeline.cs`
+      - [ ] `src/Greenshot.Plugin.RapidOcr/Recognition/TextBoxFinder.cs`
+      - [ ] `src/Greenshot.Plugin.RapidOcr/Recognition/TextModels.cs`
+    - 📁 `src/Greenshot.Plugin.RapidOcr/ViewModels/`
+      - [ ] `src/Greenshot.Plugin.RapidOcr/ViewModels/RapidOcrDownloadViewModel.cs`
+    - 📁 `src/Greenshot.Plugin.RapidOcr/Views/`
+      - [ ] `src/Greenshot.Plugin.RapidOcr/Views/RapidOcrConfigurationView.xaml`
+      - [ ] `src/Greenshot.Plugin.RapidOcr/Views/RapidOcrConfigurationView.xaml.cs`
+      - [ ] `src/Greenshot.Plugin.RapidOcr/Views/RapidOcrDownloadWindow.xaml`
+      - [ ] `src/Greenshot.Plugin.RapidOcr/Views/RapidOcrDownloadWindow.xaml.cs`
+  - 📁 `src/Greenshot.Plugin.RecipeEditor/`
+    - 📁 `src/Greenshot.Plugin.RecipeEditor/Converters/`
+      - [ ] `src/Greenshot.Plugin.RecipeEditor/Converters/RecipeEditorConverters.cs`
+    - [ ] `src/Greenshot.Plugin.RecipeEditor/Greenshot.Plugin.RecipeEditor.csproj`
+    - 📁 `src/Greenshot.Plugin.RecipeEditor/Helpers/`
+      - [ ] `src/Greenshot.Plugin.RecipeEditor/Helpers/EditorAnnotationImporter.cs`
+    - [ ] `src/Greenshot.Plugin.RecipeEditor/IRecipeEditorLanguage.cs`
+    - 📁 `src/Greenshot.Plugin.RecipeEditor/Languages/`
+      - [ ] `src/Greenshot.Plugin.RecipeEditor/Languages/greenshot.recipeeditor.ar-SY.ini`
+      - [ ] `src/Greenshot.Plugin.RecipeEditor/Languages/greenshot.recipeeditor.ca-CA.ini`
+      - [ ] `src/Greenshot.Plugin.RecipeEditor/Languages/greenshot.recipeeditor.cs-CZ.ini`
+      - [ ] `src/Greenshot.Plugin.RecipeEditor/Languages/greenshot.recipeeditor.da-DK.ini`
+      - [ ] `src/Greenshot.Plugin.RecipeEditor/Languages/greenshot.recipeeditor.de-DE.ini`
+      - [ ] `src/Greenshot.Plugin.RecipeEditor/Languages/greenshot.recipeeditor.de-x-franconia.ini`
+      - [ ] `src/Greenshot.Plugin.RecipeEditor/Languages/greenshot.recipeeditor.el-GR.ini`
+      - [ ] `src/Greenshot.Plugin.RecipeEditor/Languages/greenshot.recipeeditor.en-US.ini`
+      - [ ] `src/Greenshot.Plugin.RecipeEditor/Languages/greenshot.recipeeditor.es-ES.ini`
+      - [ ] `src/Greenshot.Plugin.RecipeEditor/Languages/greenshot.recipeeditor.et-EE.ini`
+      - [ ] `src/Greenshot.Plugin.RecipeEditor/Languages/greenshot.recipeeditor.fa-IR.ini`
+      - [ ] `src/Greenshot.Plugin.RecipeEditor/Languages/greenshot.recipeeditor.fi-FI.ini`
+      - [ ] `src/Greenshot.Plugin.RecipeEditor/Languages/greenshot.recipeeditor.fr-FR.ini`
+      - [ ] `src/Greenshot.Plugin.RecipeEditor/Languages/greenshot.recipeeditor.fr-QC.ini`
+      - [ ] `src/Greenshot.Plugin.RecipeEditor/Languages/greenshot.recipeeditor.he-IL.ini`
+      - [ ] `src/Greenshot.Plugin.RecipeEditor/Languages/greenshot.recipeeditor.hu-HU.ini`
+      - [ ] `src/Greenshot.Plugin.RecipeEditor/Languages/greenshot.recipeeditor.id-ID.ini`
+      - [ ] `src/Greenshot.Plugin.RecipeEditor/Languages/greenshot.recipeeditor.it-IT.ini`
+      - [ ] `src/Greenshot.Plugin.RecipeEditor/Languages/greenshot.recipeeditor.ja-JP.ini`
+      - [ ] `src/Greenshot.Plugin.RecipeEditor/Languages/greenshot.recipeeditor.kab-DZ.ini`
+      - [ ] `src/Greenshot.Plugin.RecipeEditor/Languages/greenshot.recipeeditor.ko-KR.ini`
+      - [ ] `src/Greenshot.Plugin.RecipeEditor/Languages/greenshot.recipeeditor.lt-LT.ini`
+      - [ ] `src/Greenshot.Plugin.RecipeEditor/Languages/greenshot.recipeeditor.lv-LV.ini`
+      - [ ] `src/Greenshot.Plugin.RecipeEditor/Languages/greenshot.recipeeditor.nl-NL.ini`
+      - [ ] `src/Greenshot.Plugin.RecipeEditor/Languages/greenshot.recipeeditor.nn-NO.ini`
+      - [ ] `src/Greenshot.Plugin.RecipeEditor/Languages/greenshot.recipeeditor.pl-PL.ini`
+      - [ ] `src/Greenshot.Plugin.RecipeEditor/Languages/greenshot.recipeeditor.pt-BR.ini`
+      - [ ] `src/Greenshot.Plugin.RecipeEditor/Languages/greenshot.recipeeditor.pt-PT.ini`
+      - [ ] `src/Greenshot.Plugin.RecipeEditor/Languages/greenshot.recipeeditor.ro-RO.ini`
+      - [ ] `src/Greenshot.Plugin.RecipeEditor/Languages/greenshot.recipeeditor.ru-RU.ini`
+      - [ ] `src/Greenshot.Plugin.RecipeEditor/Languages/greenshot.recipeeditor.sk-SK.ini`
+      - [ ] `src/Greenshot.Plugin.RecipeEditor/Languages/greenshot.recipeeditor.sl-SI.ini`
+      - [ ] `src/Greenshot.Plugin.RecipeEditor/Languages/greenshot.recipeeditor.sr-RS.ini`
+      - [ ] `src/Greenshot.Plugin.RecipeEditor/Languages/greenshot.recipeeditor.sv-SE.ini`
+      - [ ] `src/Greenshot.Plugin.RecipeEditor/Languages/greenshot.recipeeditor.tr-TR.ini`
+      - [ ] `src/Greenshot.Plugin.RecipeEditor/Languages/greenshot.recipeeditor.uk-UA.ini`
+      - [ ] `src/Greenshot.Plugin.RecipeEditor/Languages/greenshot.recipeeditor.va-VA.ini`
+      - [ ] `src/Greenshot.Plugin.RecipeEditor/Languages/greenshot.recipeeditor.vi-VN.ini`
+      - [ ] `src/Greenshot.Plugin.RecipeEditor/Languages/greenshot.recipeeditor.zh-CN.ini`
+      - [ ] `src/Greenshot.Plugin.RecipeEditor/Languages/greenshot.recipeeditor.zh-TW.ini`
+    - 📁 `src/Greenshot.Plugin.RecipeEditor/Layout/`
+      - [ ] `src/Greenshot.Plugin.RecipeEditor/Layout/DagAutoLayout.cs`
+    - [ ] `src/Greenshot.Plugin.RecipeEditor/RecipeEditorPlugin.cs`
+    - 📁 `src/Greenshot.Plugin.RecipeEditor/ViewModels/`
+      - [ ] `src/Greenshot.Plugin.RecipeEditor/ViewModels/ErrorTransitionItemViewModel.cs`
+      - [ ] `src/Greenshot.Plugin.RecipeEditor/ViewModels/NewRecipeChoice.cs`
+      - [ ] `src/Greenshot.Plugin.RecipeEditor/ViewModels/RecipeEditorViewModel.cs`
+      - [ ] `src/Greenshot.Plugin.RecipeEditor/ViewModels/RecipeEditorViewModel.Extensions.cs`
+      - [ ] `src/Greenshot.Plugin.RecipeEditor/ViewModels/RecipeEditorViewModel.Insert.cs`
+      - [ ] `src/Greenshot.Plugin.RecipeEditor/ViewModels/RecipeEditorViewModel.Options.cs`
+      - [ ] `src/Greenshot.Plugin.RecipeEditor/ViewModels/RecipeEditorViewModel.Translations.cs`
+      - [ ] `src/Greenshot.Plugin.RecipeEditor/ViewModels/RecipeManagerViewModel.cs`
+      - [ ] `src/Greenshot.Plugin.RecipeEditor/ViewModels/StepConnectionViewModel.cs`
+      - [ ] `src/Greenshot.Plugin.RecipeEditor/ViewModels/StepNodeViewModel.cs`
+      - [ ] `src/Greenshot.Plugin.RecipeEditor/ViewModels/TestRun.cs`
+      - [ ] `src/Greenshot.Plugin.RecipeEditor/ViewModels/TriggerItemViewModel.cs`
+      - [ ] `src/Greenshot.Plugin.RecipeEditor/ViewModels/ViewModelBase.cs`
+    - 📁 `src/Greenshot.Plugin.RecipeEditor/Views/`
+      - [ ] `src/Greenshot.Plugin.RecipeEditor/Views/ImportAnnotationsWindow.xaml`
+      - [ ] `src/Greenshot.Plugin.RecipeEditor/Views/ImportAnnotationsWindow.xaml.cs`
+      - [ ] `src/Greenshot.Plugin.RecipeEditor/Views/NewRecipeWindow.xaml`
+      - [ ] `src/Greenshot.Plugin.RecipeEditor/Views/NewRecipeWindow.xaml.cs`
+      - [ ] `src/Greenshot.Plugin.RecipeEditor/Views/RecipeEditorConfigurationView.xaml`
+      - [ ] `src/Greenshot.Plugin.RecipeEditor/Views/RecipeEditorConfigurationView.xaml.cs`
+      - [ ] `src/Greenshot.Plugin.RecipeEditor/Views/RecipeEditorWindow.xaml`
+      - [ ] `src/Greenshot.Plugin.RecipeEditor/Views/RecipeEditorWindow.xaml.cs`
+      - [ ] `src/Greenshot.Plugin.RecipeEditor/Views/RecipeManagerWindow.xaml`
+      - [ ] `src/Greenshot.Plugin.RecipeEditor/Views/RecipeManagerWindow.xaml.cs`
+      - [ ] `src/Greenshot.Plugin.RecipeEditor/Views/SelectEditorWindow.xaml`
+      - [ ] `src/Greenshot.Plugin.RecipeEditor/Views/SelectEditorWindow.xaml.cs`
+  - 📁 `src/Greenshot.Plugin.Stamps/`
+    - [ ] `src/Greenshot.Plugin.Stamps/Greenshot.Plugin.Stamps.csproj`
+    - [ ] `src/Greenshot.Plugin.Stamps/IStampsConfiguration.cs`
+    - [ ] `src/Greenshot.Plugin.Stamps/IStampsLanguage.cs`
+    - 📁 `src/Greenshot.Plugin.Stamps/Languages/`
+      - [ ] `src/Greenshot.Plugin.Stamps/Languages/greenshot.stamps.en-US.ini`
+    - 📁 `src/Greenshot.Plugin.Stamps/Library/`
+      - [ ] `src/Greenshot.Plugin.Stamps/Library/DroppedImages.cs`
+      - [ ] `src/Greenshot.Plugin.Stamps/Library/Stamp.cs`
+      - [ ] `src/Greenshot.Plugin.Stamps/Library/StampImages.cs`
+      - [ ] `src/Greenshot.Plugin.Stamps/Library/StampLibrary.cs`
+      - [ ] `src/Greenshot.Plugin.Stamps/Library/StampProvider.cs`
+    - 📁 `src/Greenshot.Plugin.Stamps/Properties/`
+      - [ ] `src/Greenshot.Plugin.Stamps/Properties/AssemblyInfo.cs`
+    - [ ] `src/Greenshot.Plugin.Stamps/StampsPanel.cs`
+    - [ ] `src/Greenshot.Plugin.Stamps/StampsPlugin.cs`
+    - 📁 `src/Greenshot.Plugin.Stamps/ViewModels/`
+      - [ ] `src/Greenshot.Plugin.Stamps/ViewModels/StampsViewModel.cs`
+      - [ ] `src/Greenshot.Plugin.Stamps/ViewModels/StampViewModel.cs`
+      - [ ] `src/Greenshot.Plugin.Stamps/ViewModels/TagViewModel.cs`
+    - 📁 `src/Greenshot.Plugin.Stamps/Views/`
+      - [ ] `src/Greenshot.Plugin.Stamps/Views/StampsView.xaml`
+      - [ ] `src/Greenshot.Plugin.Stamps/Views/StampsView.xaml.cs`
+      - [ ] `src/Greenshot.Plugin.Stamps/Views/StampsWindow.cs`
+  - 📁 `src/Greenshot.Plugin.Zxing/`
+    - [ ] `src/Greenshot.Plugin.Zxing/BarcodePanel.cs`
+    - [ ] `src/Greenshot.Plugin.Zxing/BarcodeSection.cs`
+    - 📁 `src/Greenshot.Plugin.Zxing/Destinations/`
+      - [ ] `src/Greenshot.Plugin.Zxing/Destinations/ZxingQrDestination.cs`
+    - 📁 `src/Greenshot.Plugin.Zxing/Drawing/`
+      - [ ] `src/Greenshot.Plugin.Zxing/Drawing/BarcodeChangeMemento.cs`
+      - [ ] `src/Greenshot.Plugin.Zxing/Drawing/BarcodeContainer.cs`
+      - [ ] `src/Greenshot.Plugin.Zxing/Drawing/ZxingModel.cs`
+    - [ ] `src/Greenshot.Plugin.Zxing/Greenshot.Plugin.Zxing.csproj`
+    - [ ] `src/Greenshot.Plugin.Zxing/IZxingConfiguration.cs`
+    - [ ] `src/Greenshot.Plugin.Zxing/IZxingLanguage.cs`
+    - 📁 `src/Greenshot.Plugin.Zxing/Languages/`
+      - [ ] `src/Greenshot.Plugin.Zxing/Languages/greenshot.zxing.ar-SY.ini`
+      - [ ] `src/Greenshot.Plugin.Zxing/Languages/greenshot.zxing.ca-CA.ini`
+      - [ ] `src/Greenshot.Plugin.Zxing/Languages/greenshot.zxing.cs-CZ.ini`
+      - [ ] `src/Greenshot.Plugin.Zxing/Languages/greenshot.zxing.da-DK.ini`
+      - [ ] `src/Greenshot.Plugin.Zxing/Languages/greenshot.zxing.de-DE.ini`
+      - [ ] `src/Greenshot.Plugin.Zxing/Languages/greenshot.zxing.de-x-franconia.ini`
+      - [ ] `src/Greenshot.Plugin.Zxing/Languages/greenshot.zxing.el-GR.ini`
+      - [ ] `src/Greenshot.Plugin.Zxing/Languages/greenshot.zxing.en-US.ini`
+      - [ ] `src/Greenshot.Plugin.Zxing/Languages/greenshot.zxing.es-ES.ini`
+      - [ ] `src/Greenshot.Plugin.Zxing/Languages/greenshot.zxing.et-EE.ini`
+      - [ ] `src/Greenshot.Plugin.Zxing/Languages/greenshot.zxing.fa-IR.ini`
+      - [ ] `src/Greenshot.Plugin.Zxing/Languages/greenshot.zxing.fi-FI.ini`
+      - [ ] `src/Greenshot.Plugin.Zxing/Languages/greenshot.zxing.fr-FR.ini`
+      - [ ] `src/Greenshot.Plugin.Zxing/Languages/greenshot.zxing.fr-QC.ini`
+      - [ ] `src/Greenshot.Plugin.Zxing/Languages/greenshot.zxing.he-IL.ini`
+      - [ ] `src/Greenshot.Plugin.Zxing/Languages/greenshot.zxing.hu-HU.ini`
+      - [ ] `src/Greenshot.Plugin.Zxing/Languages/greenshot.zxing.id-ID.ini`
+      - [ ] `src/Greenshot.Plugin.Zxing/Languages/greenshot.zxing.it-IT.ini`
+      - [ ] `src/Greenshot.Plugin.Zxing/Languages/greenshot.zxing.ja-JP.ini`
+      - [ ] `src/Greenshot.Plugin.Zxing/Languages/greenshot.zxing.kab-DZ.ini`
+      - [ ] `src/Greenshot.Plugin.Zxing/Languages/greenshot.zxing.ko-KR.ini`
+      - [ ] `src/Greenshot.Plugin.Zxing/Languages/greenshot.zxing.lt-LT.ini`
+      - [ ] `src/Greenshot.Plugin.Zxing/Languages/greenshot.zxing.lv-LV.ini`
+      - [ ] `src/Greenshot.Plugin.Zxing/Languages/greenshot.zxing.nl-NL.ini`
+      - [ ] `src/Greenshot.Plugin.Zxing/Languages/greenshot.zxing.nn-NO.ini`
+      - [ ] `src/Greenshot.Plugin.Zxing/Languages/greenshot.zxing.pl-PL.ini`
+      - [ ] `src/Greenshot.Plugin.Zxing/Languages/greenshot.zxing.pt-BR.ini`
+      - [ ] `src/Greenshot.Plugin.Zxing/Languages/greenshot.zxing.pt-PT.ini`
+      - [ ] `src/Greenshot.Plugin.Zxing/Languages/greenshot.zxing.ro-RO.ini`
+      - [ ] `src/Greenshot.Plugin.Zxing/Languages/greenshot.zxing.ru-RU.ini`
+      - [ ] `src/Greenshot.Plugin.Zxing/Languages/greenshot.zxing.sk-SK.ini`
+      - [ ] `src/Greenshot.Plugin.Zxing/Languages/greenshot.zxing.sl-SI.ini`
+      - [ ] `src/Greenshot.Plugin.Zxing/Languages/greenshot.zxing.sr-RS.ini`
+      - [ ] `src/Greenshot.Plugin.Zxing/Languages/greenshot.zxing.sv-SE.ini`
+      - [ ] `src/Greenshot.Plugin.Zxing/Languages/greenshot.zxing.tr-TR.ini`
+      - [ ] `src/Greenshot.Plugin.Zxing/Languages/greenshot.zxing.uk-UA.ini`
+      - [ ] `src/Greenshot.Plugin.Zxing/Languages/greenshot.zxing.va-VA.ini`
+      - [ ] `src/Greenshot.Plugin.Zxing/Languages/greenshot.zxing.vi-VN.ini`
+      - [ ] `src/Greenshot.Plugin.Zxing/Languages/greenshot.zxing.zh-CN.ini`
+      - [ ] `src/Greenshot.Plugin.Zxing/Languages/greenshot.zxing.zh-TW.ini`
+    - 📁 `src/Greenshot.Plugin.Zxing/Processing/`
+      - [ ] `src/Greenshot.Plugin.Zxing/Processing/BarcodeLayout.cs`
+      - [ ] `src/Greenshot.Plugin.Zxing/Processing/DetectedBarcode.cs`
+      - [ ] `src/Greenshot.Plugin.Zxing/Processing/ZxingBarcodeGenerator.cs`
+      - [ ] `src/Greenshot.Plugin.Zxing/Processing/ZxingCaptureProcessor.cs`
+      - [ ] `src/Greenshot.Plugin.Zxing/Processing/ZxingHotspotTransformer.cs`
+    - 📁 `src/Greenshot.Plugin.Zxing/Recipes/`
+      - [ ] `src/Greenshot.Plugin.Zxing/Recipes/ZxingStep.cs`
+    - 📁 `src/Greenshot.Plugin.Zxing/ViewModels/`
+      - [ ] `src/Greenshot.Plugin.Zxing/ViewModels/BarcodeEditorViewModel.cs`
+      - [ ] `src/Greenshot.Plugin.Zxing/ViewModels/BarcodePanelViewModel.cs`
+      - [ ] `src/Greenshot.Plugin.Zxing/ViewModels/BarcodeSectionViewModel.cs`
+    - 📁 `src/Greenshot.Plugin.Zxing/Views/`
+      - [ ] `src/Greenshot.Plugin.Zxing/Views/BarcodeEditorView.xaml`
+      - [ ] `src/Greenshot.Plugin.Zxing/Views/BarcodeEditorView.xaml.cs`
+      - [ ] `src/Greenshot.Plugin.Zxing/Views/ZxingConfigurationView.xaml`
+      - [ ] `src/Greenshot.Plugin.Zxing/Views/ZxingConfigurationView.xaml.cs`
+      - [ ] `src/Greenshot.Plugin.Zxing/Views/ZxingEditorWindow.xaml`
+      - [ ] `src/Greenshot.Plugin.Zxing/Views/ZxingEditorWindow.xaml.cs`
+    - [ ] `src/Greenshot.Plugin.Zxing/ZxingInsertProvider.cs`
+    - [ ] `src/Greenshot.Plugin.Zxing/ZxingPlugin.cs`
+  - [ ] `src/Greenshot.sln`
+  - [ ] `src/Greenshot.sln.DotSettings`
+  - 📁 `src/Greenshot.Tests/`
+    - [ ] `src/Greenshot.Tests/app.manifest`
+    - 📁 `src/Greenshot.Tests/Capturing/`
+      - [ ] `src/Greenshot.Tests/Capturing/CaptureDeviceAudioTests.cs`
+      - [ ] `src/Greenshot.Tests/Capturing/CaptureDeviceFormatTests.cs`
+      - [ ] `src/Greenshot.Tests/Capturing/CapturePrewarmTests.cs`
+      - [ ] `src/Greenshot.Tests/Capturing/LiveCaptureDesktopTests.cs`
+    - 📁 `src/Greenshot.Tests/Collage/`
+      - [ ] `src/Greenshot.Tests/Collage/CollageBordersTests.cs`
+      - [ ] `src/Greenshot.Tests/Collage/CollageCopyTests.cs`
+      - [ ] `src/Greenshot.Tests/Collage/CollageEffectsTests.cs`
+      - [ ] `src/Greenshot.Tests/Collage/CollageFileTests.cs`
+      - [ ] `src/Greenshot.Tests/Collage/CollageGeometryTests.cs`
+      - [ ] `src/Greenshot.Tests/Collage/CollageLookTests.cs`
+      - [ ] `src/Greenshot.Tests/Collage/CollageOptimizerTests.cs`
+      - [ ] `src/Greenshot.Tests/Collage/CollageShapesTests.cs`
+      - [ ] `src/Greenshot.Tests/Collage/CollageSizingTests.cs`
+      - [ ] `src/Greenshot.Tests/Collage/CollageSmartLayoutTests.cs`
+      - [ ] `src/Greenshot.Tests/Collage/CollageSnappingTests.cs`
+      - [ ] `src/Greenshot.Tests/Collage/CollageUndoTests.cs`
+    - 📁 `src/Greenshot.Tests/Controls/`
+      - [ ] `src/Greenshot.Tests/Controls/FileDialogsTests.cs`
+    - 📁 `src/Greenshot.Tests/Core/`
+      - [ ] `src/Greenshot.Tests/Core/AccessibilityXamlTests.cs`
+      - [ ] `src/Greenshot.Tests/Core/BitmapPixelsTests.cs`
+      - [ ] `src/Greenshot.Tests/Core/BitmapSourceLoadingTests.cs`
+      - [ ] `src/Greenshot.Tests/Core/BoxBlurTests.cs`
+      - [ ] `src/Greenshot.Tests/Core/BugReportWindowTests.cs`
+      - [ ] `src/Greenshot.Tests/Core/CaptureFeaturesCropTests.cs`
+      - [ ] `src/Greenshot.Tests/Core/ClipboardExceptionTests.cs`
+      - [ ] `src/Greenshot.Tests/Core/ClipboardTests.cs`
+      - [ ] `src/Greenshot.Tests/Core/ConfigurationRestrictionsTests.cs`
+      - [ ] `src/Greenshot.Tests/Core/CoreConfigurationCaptureWaitTests.cs`
+      - [ ] `src/Greenshot.Tests/Core/CoreConfigurationIfFileExistsTests.cs`
+      - [ ] `src/Greenshot.Tests/Core/CoreConfigurationPathNormalizationTests.cs`
+      - [ ] `src/Greenshot.Tests/Core/CoreConfigurationTitleFixTests.cs`
+      - [ ] `src/Greenshot.Tests/Core/CoreConfigurationTrayClickTests.cs`
+      - [ ] `src/Greenshot.Tests/Core/CursorCaptureTests.cs`
+      - [ ] `src/Greenshot.Tests/Core/DesktopToastsRegistrationTests.cs`
+      - [ ] `src/Greenshot.Tests/Core/DestinationIconsImageSourceTests.cs`
+      - [ ] `src/Greenshot.Tests/Core/EditionDefaultsTests.cs`
+      - [ ] `src/Greenshot.Tests/Core/EmbeddedResourcesTests.cs`
+      - [ ] `src/Greenshot.Tests/Core/ExceptionHelperTests.cs`
+      - [ ] `src/Greenshot.Tests/Core/ExportImageMetadataTests.cs`
+      - [ ] `src/Greenshot.Tests/Core/FileFormatRegistryTests.cs`
+      - [ ] `src/Greenshot.Tests/Core/FilenameHelperTests.cs`
+      - [ ] `src/Greenshot.Tests/Core/FileOpenersTests.cs`
+      - [ ] `src/Greenshot.Tests/Core/FloatPixelsCopyTests.cs`
+      - [ ] `src/Greenshot.Tests/Core/HdrCaptureTests.cs`
+      - [ ] `src/Greenshot.Tests/Core/HdrContentTests.cs`
+      - [ ] `src/Greenshot.Tests/Core/HdrFileOpenTests.cs`
+      - [ ] `src/Greenshot.Tests/Core/HdrToneMapperTests.cs`
+      - [ ] `src/Greenshot.Tests/Core/HdrWhiteLevelEasingTests.cs`
+      - [ ] `src/Greenshot.Tests/Core/IconBinderTests.cs`
+      - [ ] `src/Greenshot.Tests/Core/IconSizingTests.cs`
+      - [ ] `src/Greenshot.Tests/Core/ImageEditsTests.cs`
+      - [ ] `src/Greenshot.Tests/Core/ImageFileContentTests.cs`
+      - [ ] `src/Greenshot.Tests/Core/ImageIOSaveToStreamTests.cs`
+      - [ ] `src/Greenshot.Tests/Core/ImageIOTmpFilesTests.cs`
+      - [ ] `src/Greenshot.Tests/Core/ImageSharpExifWithoutCodePagesTests.cs`
+      - [ ] `src/Greenshot.Tests/Core/InstalledTestApp.cs`
+      - [ ] `src/Greenshot.Tests/Core/LanguagePackTests.cs`
+      - [ ] `src/Greenshot.Tests/Core/LogSanitizerTests.cs`
+      - [ ] `src/Greenshot.Tests/Core/MemoryProfilesTests.cs`
+      - [ ] `src/Greenshot.Tests/Core/NotificationLevelTests.cs`
+      - [ ] `src/Greenshot.Tests/Core/NotificationServiceProvidersTests.cs`
+      - [ ] `src/Greenshot.Tests/Core/NotifyIconTextHelperTests.cs`
+      - [ ] `src/Greenshot.Tests/Core/NumberedFileNamesTests.cs`
+      - [ ] `src/Greenshot.Tests/Core/PluginUtilsTests.cs`
+      - [ ] `src/Greenshot.Tests/Core/PngOptimizerTests.cs`
+      - [ ] `src/Greenshot.Tests/Core/PolicyTemplatesTests.cs`
+      - [ ] `src/Greenshot.Tests/Core/PooledMemoryTests.cs`
+      - [ ] `src/Greenshot.Tests/Core/ResizeImageTests.cs`
+      - [ ] `src/Greenshot.Tests/Core/ScreenCaptureTests.cs`
+      - [ ] `src/Greenshot.Tests/Core/ScreenPositionTests.cs`
+      - [ ] `src/Greenshot.Tests/Core/SettingsDraftsTests.cs`
+      - [ ] `src/Greenshot.Tests/Core/SolutionConfigurationTests.cs`
+      - [ ] `src/Greenshot.Tests/Core/TestFormHost.cs`
+      - [ ] `src/Greenshot.Tests/Core/ToastContentTests.cs`
+      - [ ] `src/Greenshot.Tests/Core/WindowsAppHelperTests.cs`
+      - [ ] `src/Greenshot.Tests/Core/WindowsGraphicsCaptureTests.cs`
+      - [ ] `src/Greenshot.Tests/Core/WindowsGraphicsCaptureVideoTests.cs`
+    - 📁 `src/Greenshot.Tests/CustomUploader/`
+      - [ ] `src/Greenshot.Tests/CustomUploader/CustomUploaderSettingsViewModelTests.cs`
+      - [ ] `src/Greenshot.Tests/CustomUploader/PlaceholderSyntaxTests.cs`
+      - [ ] `src/Greenshot.Tests/CustomUploader/ServiceIconTests.cs`
+      - [ ] `src/Greenshot.Tests/CustomUploader/UploaderFileTests.cs`
+      - [ ] `src/Greenshot.Tests/CustomUploader/UploaderRequestTests.cs`
+      - [ ] `src/Greenshot.Tests/CustomUploader/UploaderStoreTests.cs`
+    - 📁 `src/Greenshot.Tests/Definitions/`
+      - [ ] `src/Greenshot.Tests/Definitions/DefinitionTests.cs`
+      - [ ] `src/Greenshot.Tests/Definitions/FileApprovalsTests.cs`
+    - 📁 `src/Greenshot.Tests/Destinations/`
+      - [ ] `src/Greenshot.Tests/Destinations/ImageSearchTests.cs`
+    - 📁 `src/Greenshot.Tests/Editor/`
+      - [ ] `src/Greenshot.Tests/Editor/AdornerTests.cs`
+      - [ ] `src/Greenshot.Tests/Editor/BarcodeHdrTests.cs`
+      - [ ] `src/Greenshot.Tests/Editor/BarcodePanelTests.cs`
+      - [ ] `src/Greenshot.Tests/Editor/BidirectionalBindingTests.cs`
+      - [ ] `src/Greenshot.Tests/Editor/BlurNoiseTests.cs`
+      - [ ] `src/Greenshot.Tests/Editor/CutOutTests.cs`
+      - [ ] `src/Greenshot.Tests/Editor/DibFileFormatHandlerSecurityTests.cs`
+      - [ ] `src/Greenshot.Tests/Editor/DrawableContainerClipboardTests.cs`
+      - [ ] `src/Greenshot.Tests/Editor/EditorOpenBugFixTests.cs`
+      - [ ] `src/Greenshot.Tests/Editor/EditorPaintTests.cs`
+      - [ ] `src/Greenshot.Tests/Editor/EditorPanelTests.cs`
+      - [ ] `src/Greenshot.Tests/Editor/EditorStartupTimingTests.cs`
+      - [ ] `src/Greenshot.Tests/Editor/EditorTabStripAccessibilityTests.cs`
+      - [ ] `src/Greenshot.Tests/Editor/EditorThemeTests.cs`
+      - [ ] `src/Greenshot.Tests/Editor/EffectsPanelTests.cs`
+      - [ ] `src/Greenshot.Tests/Editor/ElementStyleClipboardTests.cs`
+      - [ ] `src/Greenshot.Tests/Editor/FileFormatHandlerOrderTests.cs`
+      - [ ] `src/Greenshot.Tests/Editor/FilterContainerTests.cs`
+      - [ ] `src/Greenshot.Tests/Editor/ImageContainerPlacementTests.cs`
+      - [ ] `src/Greenshot.Tests/Editor/ObfuscationStrengthTests.cs`
+      - [ ] `src/Greenshot.Tests/Editor/RubberBandEditorSmokeTests.cs`
+      - [ ] `src/Greenshot.Tests/Editor/RubberBandSelectionTests.cs`
+      - [ ] `src/Greenshot.Tests/Editor/ScreenPositionPlacementTests.cs`
+      - [ ] `src/Greenshot.Tests/Editor/SurfaceHdrTests.cs`
+      - [ ] `src/Greenshot.Tests/Editor/SurfaceInputStateTests.cs`
+      - [ ] `src/Greenshot.Tests/Editor/SurfaceInsertElementsTests.cs`
+      - [ ] `src/Greenshot.Tests/Editor/SurfaceKeyboardTests.cs`
+      - [ ] `src/Greenshot.Tests/Editor/SvgFileFormatHandlerSecurityTests.cs`
+      - [ ] `src/Greenshot.Tests/Editor/TiffLoadingTests.cs`
+      - [ ] `src/Greenshot.Tests/Editor/WicFileFormatHandlerTests.cs`
+    - 📁 `src/Greenshot.Tests/Expressions/`
+      - [ ] `src/Greenshot.Tests/Expressions/ConfigVariablesTests.cs`
+      - [ ] `src/Greenshot.Tests/Expressions/FolderTemplateTests.cs`
+      - [ ] `src/Greenshot.Tests/Expressions/LegacyTemplateConverterTests.cs`
+      - [ ] `src/Greenshot.Tests/Expressions/VariableDocumentationTests.cs`
+      - [ ] `src/Greenshot.Tests/Expressions/VariableResolverTests.cs`
+    - 📁 `src/Greenshot.Tests/ExternalCommand/`
+      - [ ] `src/Greenshot.Tests/ExternalCommand/CommandDefinitionTests.cs`
+      - [ ] `src/Greenshot.Tests/ExternalCommand/CommandEditorTests.cs`
+    - 📁 `src/Greenshot.Tests/Forms/`
+      - [ ] `src/Greenshot.Tests/Forms/CaptureKeyRegistryTests.cs`
+      - [ ] `src/Greenshot.Tests/Forms/ChecksumValidationTests.cs`
+      - [ ] `src/Greenshot.Tests/Forms/FixedSizeCaptureToolTests.cs`
+      - [ ] `src/Greenshot.Tests/Forms/HotkeyConfigAndValidationTests.cs`
+      - [ ] `src/Greenshot.Tests/Forms/HotspotNumberingTests.cs`
+      - [ ] `src/Greenshot.Tests/Forms/ImageHelperAndWpfFormsTests.cs`
+      - [ ] `src/Greenshot.Tests/Forms/PanelPlacementTests.cs`
+      - [ ] `src/Greenshot.Tests/Forms/PluginWindowsTests.cs`
+      - [ ] `src/Greenshot.Tests/Forms/RegionCaptureToolTests.cs`
+      - [ ] `src/Greenshot.Tests/Forms/SelectionPreviewOverlayTests.cs`
+      - [ ] `src/Greenshot.Tests/Forms/SelfServiceTests.cs`
+      - [ ] `src/Greenshot.Tests/Forms/SettingsWindowTests.cs`
+      - [ ] `src/Greenshot.Tests/Forms/SetupSectionViewModelTests.cs`
+      - [ ] `src/Greenshot.Tests/Forms/ThemedMenuTests.cs`
+      - [ ] `src/Greenshot.Tests/Forms/ThemePaletteTests.cs`
+      - [ ] `src/Greenshot.Tests/Forms/UserInteractionWindowsTests.cs`
+      - [ ] `src/Greenshot.Tests/Forms/ZoomerPlacementTests.cs`
+    - 📁 `src/Greenshot.Tests/GreenBoard/`
+      - [ ] `src/Greenshot.Tests/GreenBoard/ArrowGeometryTests.cs`
+      - [ ] `src/Greenshot.Tests/GreenBoard/ClockParsingTests.cs`
+      - [ ] `src/Greenshot.Tests/GreenBoard/ExportBitmapTests.cs`
+      - [ ] `src/Greenshot.Tests/GreenBoard/KeyMapTests.cs`
+    - [ ] `src/Greenshot.Tests/Greenshot.Tests.csproj`
+    - 📁 `src/Greenshot.Tests/Helpers/`
+      - [ ] `src/Greenshot.Tests/Helpers/GreenshotCommandLineTests.cs`
+      - [ ] `src/Greenshot.Tests/Helpers/RestartManagerHelperTests.cs`
+      - [ ] `src/Greenshot.Tests/Helpers/StartupHelperTests.cs`
+    - 📁 `src/Greenshot.Tests/Http/`
+      - [ ] `src/Greenshot.Tests/Http/CertificateValidatorTests.cs`
+      - [ ] `src/Greenshot.Tests/Http/FakeHttpHandler.cs`
+      - [ ] `src/Greenshot.Tests/Http/HttpContentsTests.cs`
+      - [ ] `src/Greenshot.Tests/Http/HttpServiceTests.cs`
+      - [ ] `src/Greenshot.Tests/Http/ImageDownloaderTests.cs`
+      - [ ] `src/Greenshot.Tests/Http/ServerSignInTests.cs`
+      - [ ] `src/Greenshot.Tests/Http/SiteIconTests.cs`
+    - 📁 `src/Greenshot.Tests/ImageSharpDrawing/`
+      - [ ] `src/Greenshot.Tests/ImageSharpDrawing/CutAndCursorDrawingTests.cs`
+      - [ ] `src/Greenshot.Tests/ImageSharpDrawing/CutDrawingTests.cs`
+      - [ ] `src/Greenshot.Tests/ImageSharpDrawing/ElementDrawingTests.cs`
+      - [ ] `src/Greenshot.Tests/ImageSharpDrawing/TurnedDrawingTests.cs`
+    - [ ] `src/Greenshot.Tests/InteractiveDesktopFactAttribute.cs`
+    - 📁 `src/Greenshot.Tests/Ipc/`
+      - [ ] `src/Greenshot.Tests/Ipc/AiRecipeIpcHandlerTests.cs`
+      - [ ] `src/Greenshot.Tests/Ipc/AiToolAccessTests.cs`
+      - [ ] `src/Greenshot.Tests/Ipc/CliProtocolTests.cs`
+      - [ ] `src/Greenshot.Tests/Ipc/CommandlineArgumentBinderTests.cs`
+      - [ ] `src/Greenshot.Tests/Ipc/ExtensionOriginPolicyTests.cs`
+      - [ ] `src/Greenshot.Tests/Ipc/GreenshotProxyIntegrationTests.cs`
+      - [ ] `src/Greenshot.Tests/Ipc/ImportCaptureTests.cs`
+      - [ ] `src/Greenshot.Tests/Ipc/IpcRequestContextTests.cs`
+      - [ ] `src/Greenshot.Tests/Ipc/IpcSecurityDispatcherTests.cs`
+      - [ ] `src/Greenshot.Tests/Ipc/NamedPipeIpcTests.cs`
+      - [ ] `src/Greenshot.Tests/Ipc/PipedChildProcess.cs`
+    - [ ] `src/Greenshot.Tests/JsonNodeTestExtensions.cs`
+    - 📁 `src/Greenshot.Tests/Native/`
+      - [ ] `src/Greenshot.Tests/Native/ProcessHelperTests.cs`
+      - [ ] `src/Greenshot.Tests/Native/Win10OcrProviderTests.cs`
+    - 📁 `src/Greenshot.Tests/Ocr/`
+      - [ ] `src/Greenshot.Tests/Ocr/ApplicationTextTests.cs`
+      - [ ] `src/Greenshot.Tests/Ocr/OcrBoxTests.cs`
+      - [ ] `src/Greenshot.Tests/Ocr/OcrEngineSelectorTests.cs`
+      - [ ] `src/Greenshot.Tests/Ocr/OcrPartsTests.cs`
+    - 📁 `src/Greenshot.Tests/Plugins/`
+      - [ ] `src/Greenshot.Tests/Plugins/ConfluenceClientTests.cs`
+      - [ ] `src/Greenshot.Tests/Plugins/JiraClientTests.cs`
+      - [ ] `src/Greenshot.Tests/Plugins/PdfDocumentWriterTests.cs`
+      - [ ] `src/Greenshot.Tests/Plugins/PluginSignatureGateTests.cs`
+      - [ ] `src/Greenshot.Tests/Plugins/TestPluginServices.cs`
+      - [ ] `src/Greenshot.Tests/Plugins/ZxingCaptureReaderTests.cs`
+      - [ ] `src/Greenshot.Tests/Plugins/ZxingInsertProviderTests.cs`
+    - 📁 `src/Greenshot.Tests/RapidOcr/`
+      - [ ] `src/Greenshot.Tests/RapidOcr/RapidOcrDownloadViewModelTests.cs`
+      - [ ] `src/Greenshot.Tests/RapidOcr/RapidOcrFilesTests.cs`
+      - [ ] `src/Greenshot.Tests/RapidOcr/RapidOcrPipelineTests.cs`
+      - [ ] `src/Greenshot.Tests/RapidOcr/RemoteZipTests.cs`
+    - 📁 `src/Greenshot.Tests/Recipes/`
+      - [ ] `src/Greenshot.Tests/Recipes/CaptureFlowImagesTests.cs`
+      - [ ] `src/Greenshot.Tests/Recipes/CommandlineTriggerAndStdoutTests.cs`
+      - [ ] `src/Greenshot.Tests/Recipes/CommandRunnerTests.cs`
+      - [ ] `src/Greenshot.Tests/Recipes/DagExecutionEngineTests.cs`
+      - [ ] `src/Greenshot.Tests/Recipes/DelayStepTests.cs`
+      - [ ] `src/Greenshot.Tests/Recipes/DestinationDispatcherGreenshotFormatTests.cs`
+      - [ ] `src/Greenshot.Tests/Recipes/DrawableItemViewModelTests.cs`
+      - [ ] `src/Greenshot.Tests/Recipes/EditorAnnotationImporterTests.cs`
+      - [ ] `src/Greenshot.Tests/Recipes/ExampleRecipeTests.cs`
+      - [ ] `src/Greenshot.Tests/Recipes/ExportLogTests.cs`
+      - [ ] `src/Greenshot.Tests/Recipes/ExpressionEvaluationOnceTests.cs`
+      - [ ] `src/Greenshot.Tests/Recipes/ExternalCommandResultTests.cs`
+      - [ ] `src/Greenshot.Tests/Recipes/FileDestinationAskForFilenameTests.cs`
+      - [ ] `src/Greenshot.Tests/Recipes/LiveSelectionTests.cs`
+      - [ ] `src/Greenshot.Tests/Recipes/MockTestStep.cs`
+      - [ ] `src/Greenshot.Tests/Recipes/PayloadAndSurfaceCloningTests.cs`
+      - [ ] `src/Greenshot.Tests/Recipes/PreSuppliedPayloadTests.cs`
+      - [ ] `src/Greenshot.Tests/Recipes/RecipeApprovalTests.cs`
+      - [ ] `src/Greenshot.Tests/Recipes/RecipeCatalogTests.cs`
+      - [ ] `src/Greenshot.Tests/Recipes/RecipeConfigurationAndEditorTests.cs`
+      - [ ] `src/Greenshot.Tests/Recipes/RecipeContractAndStderrTests.cs`
+      - [ ] `src/Greenshot.Tests/Recipes/RecipeDrawableRegistryTests.cs`
+      - [ ] `src/Greenshot.Tests/Recipes/RecipeExpressionHelpTests.cs`
+      - [ ] `src/Greenshot.Tests/Recipes/RecipeExpressionsTests.cs`
+      - [ ] `src/Greenshot.Tests/Recipes/RecipeExtensionTests.cs`
+      - [ ] `src/Greenshot.Tests/Recipes/RecipeManagerAndActivationTests.cs`
+      - [ ] `src/Greenshot.Tests/Recipes/RecipeModelTests.cs`
+      - [ ] `src/Greenshot.Tests/Recipes/RecipeOptionTests.cs`
+      - [ ] `src/Greenshot.Tests/Recipes/RecipeOptionTypeTests.cs`
+      - [ ] `src/Greenshot.Tests/Recipes/RecipeSchemaTests.cs`
+      - [ ] `src/Greenshot.Tests/Recipes/RecipeTranslationTests.cs`
+      - [ ] `src/Greenshot.Tests/Recipes/RecipeTriggerSettingTests.cs`
+      - [ ] `src/Greenshot.Tests/Recipes/RecipeValidationErrorItemTests.cs`
+      - [ ] `src/Greenshot.Tests/Recipes/RecipeValidatorTests.cs`
+      - [ ] `src/Greenshot.Tests/Recipes/SetMetadataStepTests.cs`
+      - [ ] `src/Greenshot.Tests/Recipes/SingleNodeRunner.cs`
+      - [ ] `src/Greenshot.Tests/Recipes/StepContractTests.cs`
+      - [ ] `src/Greenshot.Tests/Recipes/TrayClickRecipesTests.cs`
+      - [ ] `src/Greenshot.Tests/Recipes/TriggerIntegrationTests.cs`
+      - [ ] `src/Greenshot.Tests/Recipes/TriggerRecipePreparerTests.cs`
+      - [ ] `src/Greenshot.Tests/Recipes/UsedDestinationsTests.cs`
+      - [ ] `src/Greenshot.Tests/Recipes/UserPromptEditorAndTranslationTests.cs`
+    - 📁 `src/Greenshot.Tests/SelfService/`
+      - [ ] `src/Greenshot.Tests/SelfService/LogSearchTests.cs`
+      - [ ] `src/Greenshot.Tests/SelfService/OutputPathCheckTests.cs`
+    - 📁 `src/Greenshot.Tests/Serialization/`
+      - [ ] `src/Greenshot.Tests/Serialization/JsonNetCompatibilityTests.cs`
+    - 📁 `src/Greenshot.Tests/Stamps/`
+      - [ ] `src/Greenshot.Tests/Stamps/StampLibraryTests.cs`
+      - [ ] `src/Greenshot.Tests/Stamps/StampProviderTests.cs`
+    - [ ] `src/Greenshot.Tests/TestCollections.cs`
+    - 📁 `src/Greenshot.Tests/TestData/`
+      - 📁 `src/Greenshot.Tests/TestData/JsonNet/`
+        - [ ] `src/Greenshot.Tests/TestData/JsonNet/extension-ext_border.gsrecipe.json`
+        - [ ] `src/Greenshot.Tests/TestData/JsonNet/extension-ext_caption.gsrecipe.json`
+        - [ ] `src/Greenshot.Tests/TestData/JsonNet/extension-ext_dropshadow.gsrecipe.json`
+        - [ ] `src/Greenshot.Tests/TestData/JsonNet/ipc-frames.txt`
+        - [ ] `src/Greenshot.Tests/TestData/JsonNet/recipes.gsrecipe.json`
+        - [ ] `src/Greenshot.Tests/TestData/JsonNet/trust-store.json`
+        - [ ] `src/Greenshot.Tests/TestData/JsonNet/uploader-store.txt`
+      - 📁 `src/Greenshot.Tests/TestData/Recipes/`
+        - [ ] `src/Greenshot.Tests/TestData/Recipes/extension-border.gsrecipe.json`
+        - [ ] `src/Greenshot.Tests/TestData/Recipes/extension-caption.gsrecipe.json`
+        - [ ] `src/Greenshot.Tests/TestData/Recipes/extension-dropshadow.gsrecipe.json`
+        - [ ] `src/Greenshot.Tests/TestData/Recipes/recipes.gsrecipe.json`
+      - 📁 `src/Greenshot.Tests/TestData/Sxcu/`
+        - [ ] `src/Greenshot.Tests/TestData/Sxcu/discord-webhook.sxcu`
+        - [ ] `src/Greenshot.Tests/TestData/Sxcu/litterbox-1h.sxcu`
+        - [ ] `src/Greenshot.Tests/TestData/Sxcu/sharex-export.sxcu`
+    - [ ] `src/Greenshot.Tests/TestEnvironment.cs`
+    - [ ] `src/Greenshot.Tests/TestModuleInitializer.cs`
+    - 📁 `src/Greenshot.Tests/Threading/`
+      - [ ] `src/Greenshot.Tests/Threading/CaptureFlowRunnerTests.cs`
+      - [ ] `src/Greenshot.Tests/Threading/HousekeepingServiceTests.cs`
+      - [ ] `src/Greenshot.Tests/Threading/StaWorkerTests.cs`
+      - [ ] `src/Greenshot.Tests/Threading/StrictTestUiDispatcher.cs`
+      - [ ] `src/Greenshot.Tests/Threading/UiDispatcherTests.cs`
+      - [ ] `src/Greenshot.Tests/Threading/UserQuestionsTests.cs`
+    - 📁 `src/Greenshot.Tests/Wpf/`
+      - [ ] `src/Greenshot.Tests/Wpf/SliderValueBoxTests.cs`
+    - 📁 `src/Greenshot/Ai/`
+      - [ ] `src/Greenshot/Ai/AiRecipeIpcHandler.cs`
+      - [ ] `src/Greenshot/Ai/AiToolAccess.cs`
+      - [ ] `src/Greenshot/Ai/AiToolCaller.cs`
+      - [ ] `src/Greenshot/Ai/AiToolCapture.cs`
+      - [ ] `src/Greenshot/Ai/AiToolIpcHandler.cs`
+      - [ ] `src/Greenshot/Ai/AiToolRecipes.cs`
+      - [ ] `src/Greenshot/Ai/AiToolsIpcExtension.cs`
+      - [ ] `src/Greenshot/Ai/AiWindowRefs.cs`
+      - [ ] `src/Greenshot/Ai/McpServerStatus.cs`
+      - 📁 `src/Greenshot/Ai/ViewModels/`
+        - [ ] `src/Greenshot/Ai/ViewModels/AiToolClientViewModel.cs`
+        - [ ] `src/Greenshot/Ai/ViewModels/ApprovedRecipeViewModel.cs`
+      - 📁 `src/Greenshot/Ai/Views/`
+        - [ ] `src/Greenshot/Ai/Views/AiToolsSettingsPage.xaml`
+        - [ ] `src/Greenshot/Ai/Views/AiToolsSettingsPage.xaml.cs`
+    - [ ] `src/Greenshot/App.config`
+    - 📁 `src/Greenshot/Capturing/`
+      - [ ] `src/Greenshot/Capturing/CaptureDeviceCaptureSource.cs`
+      - [ ] `src/Greenshot/Capturing/CapturePrewarm.cs`
+      - 📁 `src/Greenshot/Capturing/Controls/`
+        - [ ] `src/Greenshot/Capturing/Controls/DrawingLayer.cs`
+      - [ ] `src/Greenshot/Capturing/HotspotNumbering.cs`
+      - [ ] `src/Greenshot/Capturing/ICaptureWindowPreparer.cs`
+      - [ ] `src/Greenshot/Capturing/ImageFeatures.cs`
+      - [ ] `src/Greenshot/Capturing/InteractiveCaptureSelector.cs`
+      - 📁 `src/Greenshot/Capturing/Overlays/`
+        - [ ] `src/Greenshot/Capturing/Overlays/HelpOverlay.cs`
+        - [ ] `src/Greenshot/Capturing/Overlays/InfoOverlay.cs`
+        - [ ] `src/Greenshot/Capturing/Overlays/SelectionPreviewOverlay.cs`
+      - [ ] `src/Greenshot/Capturing/PanelPlacement.cs`
+      - [ ] `src/Greenshot/Capturing/TitleFix.cs`
+      - 📁 `src/Greenshot/Capturing/Tools/`
+        - [ ] `src/Greenshot/Capturing/Tools/FixedCaptureArea.cs`
+        - [ ] `src/Greenshot/Capturing/Tools/FixedSizeCaptureTool.cs`
+        - [ ] `src/Greenshot/Capturing/Tools/RegionCaptureTool.cs`
+        - [ ] `src/Greenshot/Capturing/Tools/TextCaptureTool.cs`
+      - 📁 `src/Greenshot/Capturing/ViewModels/`
+        - [ ] `src/Greenshot/Capturing/ViewModels/CaptureDevicePreviewViewModel.cs`
+        - [ ] `src/Greenshot/Capturing/ViewModels/InfoPanelViewModel.cs`
+      - 📁 `src/Greenshot/Capturing/Views/`
+        - [ ] `src/Greenshot/Capturing/Views/CaptureDevicePreviewWindow.xaml`
+        - [ ] `src/Greenshot/Capturing/Views/CaptureDevicePreviewWindow.xaml.cs`
+        - [ ] `src/Greenshot/Capturing/Views/CaptureWindow.Hotspots.cs`
+        - [ ] `src/Greenshot/Capturing/Views/CaptureWindow.xaml`
+        - [ ] `src/Greenshot/Capturing/Views/CaptureWindow.xaml.cs`
+        - [ ] `src/Greenshot/Capturing/Views/InfoPanelView.xaml`
+        - [ ] `src/Greenshot/Capturing/Views/InfoPanelView.xaml.cs`
+      - [ ] `src/Greenshot/Capturing/ZoomerPlacement.cs`
+    - 📁 `src/Greenshot/Configuration/`
+      - [ ] `src/Greenshot/Configuration/EditionDefaults.cs`
+      - [ ] `src/Greenshot/Configuration/IWin10Configuration.cs`
+      - [ ] `src/Greenshot/Configuration/Win10ConfigurationImpl.cs`
+    - 📁 `src/Greenshot/Controls/`
+      - [ ] `src/Greenshot/Controls/ListviewWithDestinationComparer.cs`
+    - 📁 `src/Greenshot/Destinations/`
+      - [ ] `src/Greenshot/Destinations/ClipboardDestination.cs`
+      - [ ] `src/Greenshot/Destinations/DestinationWindowDestination.cs`
+      - [ ] `src/Greenshot/Destinations/EmailDestination.cs`
+      - [ ] `src/Greenshot/Destinations/FileDestination.cs`
+      - [ ] `src/Greenshot/Destinations/FileWithDialogDestination.cs`
+      - 📁 `src/Greenshot/Destinations/ImageSearch/`
+        - [ ] `src/Greenshot/Destinations/ImageSearch/FormPostPage.cs`
+        - [ ] `src/Greenshot/Destinations/ImageSearch/ImageSearchDestination.cs`
+        - [ ] `src/Greenshot/Destinations/ImageSearch/ImageSearchEngine.cs`
+      - [ ] `src/Greenshot/Destinations/PickerDestination.cs`
+      - [ ] `src/Greenshot/Destinations/PrinterDestination.cs`
+      - [ ] `src/Greenshot/Destinations/Win10OcrDestination.cs`
+      - [ ] `src/Greenshot/Destinations/Win10ShareDestination.cs`
+    - [ ] `src/Greenshot/Greenshot.Credentials.template`
+    - [ ] `src/Greenshot/Greenshot.csproj`
+    - [ ] `src/Greenshot/greenshot.manifest`
+    - [ ] `src/Greenshot/GreenshotMain.cs`
+    - 📁 `src/Greenshot/Helpers/`
+      - [ ] `src/Greenshot/Helpers/ApplicationStartupHelper.cs`
+      - [ ] `src/Greenshot/Helpers/CaptureHelper.cs`
+      - 📁 `src/Greenshot/Helpers/Entities/`
+        - [ ] `src/Greenshot/Helpers/Entities/UpdateFeed.cs`
+      - [ ] `src/Greenshot/Helpers/GreenshotCommandLine.cs`
+      - [ ] `src/Greenshot/Helpers/GreenshotEdition.cs`
+      - [ ] `src/Greenshot/Helpers/GreenshotModuleAttribute.cs`
+      - [ ] `src/Greenshot/Helpers/IniListener.cs`
+      - [ ] `src/Greenshot/Helpers/MailHelper.cs`
+      - [ ] `src/Greenshot/Helpers/NotifyIconTextHelper.cs`
+      - [ ] `src/Greenshot/Helpers/PrintHelper.cs`
+      - [ ] `src/Greenshot/Helpers/PrintOptions.cs`
+      - [ ] `src/Greenshot/Helpers/ResourceMutex.cs`
+      - [ ] `src/Greenshot/Helpers/RestartManagerHelper.cs`
+      - [ ] `src/Greenshot/Helpers/SoundHelper.cs`
+      - [ ] `src/Greenshot/Helpers/StartupHelper.cs`
+      - [ ] `src/Greenshot/Helpers/UpdateService.cs`
+    - 📁 `src/Greenshot/icons/`
+      - 📁 `src/Greenshot/icons/applicationIcon/`
+        - [ ] `src/Greenshot/icons/applicationIcon/90.png`
+        - [ ] `src/Greenshot/icons/applicationIcon/Greenshot-cli.ico`
+        - [ ] `src/Greenshot/icons/applicationIcon/Greenshot-cli.svg`
+        - [ ] `src/Greenshot/icons/applicationIcon/Greenshot-MCP.ico`
+        - [ ] `src/Greenshot/icons/applicationIcon/Greenshot-MCP.svg`
+        - [ ] `src/Greenshot/icons/applicationIcon/Greenshot-Proxy.ico`
+        - [ ] `src/Greenshot/icons/applicationIcon/Greenshot-Proxy.svg`
+        - [ ] `src/Greenshot/icons/applicationIcon/Greenshot.ico`
+        - [ ] `src/Greenshot/icons/applicationIcon/Greenshot.svg`
+        - [ ] `src/Greenshot/icons/applicationIcon/icon.ico`
+        - 📁 `src/Greenshot/icons/applicationIcon/png/`
+          - 📁 `src/Greenshot/icons/applicationIcon/png/Greenshot/`
+          - 📁 `src/Greenshot/icons/applicationIcon/png/Greenshot-cli/`
+            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-cli/Greenshot-cli-16.png`
+            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-cli/Greenshot-cli-20.png`
+            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-cli/Greenshot-cli-24.png`
+            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-cli/Greenshot-cli-256.png`
+            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-cli/Greenshot-cli-32.png`
+            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-cli/Greenshot-cli-40.png`
+            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-cli/Greenshot-cli-48.png`
+            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-cli/Greenshot-cli-64.png`
+          - 📁 `src/Greenshot/icons/applicationIcon/png/Greenshot-MCP/`
+            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-MCP/Greenshot-MCP-16.png`
+            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-MCP/Greenshot-MCP-20.png`
+            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-MCP/Greenshot-MCP-24.png`
+            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-MCP/Greenshot-MCP-256.png`
+            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-MCP/Greenshot-MCP-32.png`
+            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-MCP/Greenshot-MCP-40.png`
+            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-MCP/Greenshot-MCP-48.png`
+            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-MCP/Greenshot-MCP-64.png`
+          - 📁 `src/Greenshot/icons/applicationIcon/png/Greenshot-Proxy/`
+            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-Proxy/Greenshot-Proxy-16.png`
+            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-Proxy/Greenshot-Proxy-20.png`
+            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-Proxy/Greenshot-Proxy-24.png`
+            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-Proxy/Greenshot-Proxy-256.png`
+            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-Proxy/Greenshot-Proxy-32.png`
+            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-Proxy/Greenshot-Proxy-40.png`
+            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-Proxy/Greenshot-Proxy-48.png`
+            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-Proxy/Greenshot-Proxy-64.png`
+            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot/Greenshot-16.png`
+            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot/Greenshot-20.png`
+            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot/Greenshot-24.png`
+            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot/Greenshot-256.png`
+            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot/Greenshot-32.png`
+            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot/Greenshot-40.png`
+            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot/Greenshot-48.png`
+            - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot/Greenshot-64.png`
+        - [ ] `src/Greenshot/icons/applicationIcon/preview.png`
+      - [ ] `src/Greenshot/icons/arrow_redo.png`
+      - [ ] `src/Greenshot/icons/arrow_rollback.png`
+      - [ ] `src/Greenshot/icons/arrow_undo.png`
+      - [ ] `src/Greenshot/icons/cancel.png`
+      - [ ] `src/Greenshot/icons/cross.png`
+      - [ ] `src/Greenshot/icons/cut.png`
+      - [ ] `src/Greenshot/icons/delete.png`
+      - [ ] `src/Greenshot/icons/filter_blur.png`
+      - [ ] `src/Greenshot/icons/filter_pixelate.png`
+      - [ ] `src/Greenshot/icons/folder_explore.png`
+      - [ ] `src/Greenshot/icons/folder-open-image.png`
+      - [ ] `src/Greenshot/icons/font_color.png`
+      - [ ] `src/Greenshot/icons/freehand.png`
+      - 📁 `src/Greenshot/icons/fugue/`
+        - [ ] `src/Greenshot/icons/fugue/arrow-resize.png`
+        - [ ] `src/Greenshot/icons/fugue/clipboard-paste-image.png`
+        - [ ] `src/Greenshot/icons/fugue/clipboard.png`
+        - [ ] `src/Greenshot/icons/fugue/color-swatch.png`
+        - [ ] `src/Greenshot/icons/fugue/cross.png`
+        - [ ] `src/Greenshot/icons/fugue/cursor.png`
+        - [ ] `src/Greenshot/icons/fugue/disk-black.png`
+        - [ ] `src/Greenshot/icons/fugue/edit-alignment-center.png`
+        - [ ] `src/Greenshot/icons/fugue/edit-alignment-right.png`
+        - [ ] `src/Greenshot/icons/fugue/edit-alignment.png`
+        - [ ] `src/Greenshot/icons/fugue/edit-blur.png`
+        - [ ] `src/Greenshot/icons/fugue/edit-bold.png`
+        - [ ] `src/Greenshot/icons/fugue/edit-italic.png`
+        - [ ] `src/Greenshot/icons/fugue/edit-pixelate.png`
+        - [ ] `src/Greenshot/icons/fugue/edit-underline.png`
+        - [ ] `src/Greenshot/icons/fugue/edit-vertical-alignment-middle.png`
+        - [ ] `src/Greenshot/icons/fugue/edit-vertical-alignment-top.png`
+        - [ ] `src/Greenshot/icons/fugue/edit-vertical-alignment.png`
+        - [ ] `src/Greenshot/icons/fugue/filter_base.pdn`
+        - [ ] `src/Greenshot/icons/fugue/filter_highlight_area.png`
+        - [ ] `src/Greenshot/icons/fugue/filter_highlight_grayscale.png`
+        - [ ] `src/Greenshot/icons/fugue/filter_highlight_text.png`
+        - [ ] `src/Greenshot/icons/fugue/gear.png`
+        - [ ] `src/Greenshot/icons/fugue/highlighter-color.png`
+        - [ ] `src/Greenshot/icons/fugue/highlighter-text.png`
+        - [ ] `src/Greenshot/icons/fugue/image-blur.png`
+        - [ ] `src/Greenshot/icons/fugue/image-pixelate.png`
+        - [ ] `src/Greenshot/icons/fugue/images.png`
+        - [ ] `src/Greenshot/icons/fugue/layer-shape-arrow.png`
+        - [ ] `src/Greenshot/icons/fugue/layer-shape-ellipse.png`
+        - [ ] `src/Greenshot/icons/fugue/layer-shape-line.png`
+        - [ ] `src/Greenshot/icons/fugue/layer-shape-text.png`
+        - [ ] `src/Greenshot/icons/fugue/layer-shape.png`
+        - [ ] `src/Greenshot/icons/fugue/magnifier-zoom-actual.png`
+        - [ ] `src/Greenshot/icons/fugue/magnifier-zoom-fit.png`
+        - [ ] `src/Greenshot/icons/fugue/magnifier-zoom-in.png`
+        - [ ] `src/Greenshot/icons/fugue/magnifier-zoom-out.png`
+        - [ ] `src/Greenshot/icons/fugue/magnifier-zoom.png`
+        - [ ] `src/Greenshot/icons/fugue/magnifier.png`
+        - [ ] `src/Greenshot/icons/fugue/mail-open-image.png`
+        - [ ] `src/Greenshot/icons/fugue/minus-circle.png`
+        - [ ] `src/Greenshot/icons/fugue/money-coin.png`
+        - [ ] `src/Greenshot/icons/fugue/paint-can-color-bg.png`
+        - [ ] `src/Greenshot/icons/fugue/paint-can-color.png`
+        - [ ] `src/Greenshot/icons/fugue/pencil-color-bg.png`
+        - [ ] `src/Greenshot/icons/fugue/pencil-color.png`
+        - [ ] `src/Greenshot/icons/fugue/printer.png`
+        - [ ] `src/Greenshot/icons/fugue/question.png`
+        - [ ] `src/Greenshot/icons/fugue/ruler-crop.png`
+        - [ ] `src/Greenshot/icons/fugue/scissors.png`
+        - [ ] `src/Greenshot/icons/fugue/slash.png`
+        - [ ] `src/Greenshot/icons/fugue/tick.png`
+      - [ ] `src/Greenshot/icons/heart.png`
+      - [ ] `src/Greenshot/icons/help.png`
+      - [ ] `src/Greenshot/icons/highlighter.png`
+      - [ ] `src/Greenshot/icons/layer-rotate-left.png`
+      - [ ] `src/Greenshot/icons/layer-rotate.png`
+      - [ ] `src/Greenshot/icons/page_copy.png`
+      - [ ] `src/Greenshot/icons/palette.png`
+      - [ ] `src/Greenshot/icons/picture_save.png`
+      - [ ] `src/Greenshot/icons/picture_saveas.png`
+      - [ ] `src/Greenshot/icons/picture_to_clipboard.png`
+      - [ ] `src/Greenshot/icons/pipette.png`
+      - [ ] `src/Greenshot/icons/printer.png`
+      - [ ] `src/Greenshot/icons/propertyitemcontainer.gif`
+      - [ ] `src/Greenshot/icons/redo.png`
+      - [ ] `src/Greenshot/icons/ruler-crop.png`
+      - [ ] `src/Greenshot/icons/shadow.png`
+      - [ ] `src/Greenshot/icons/shape_arrow_add.png`
+      - [ ] `src/Greenshot/icons/shape_arrowheads.png`
+      - [ ] `src/Greenshot/icons/shape_copy.png`
+      - [ ] `src/Greenshot/icons/shape_ellipse_add.png`
+      - [ ] `src/Greenshot/icons/shape_ellipse_delete.png`
+      - [ ] `src/Greenshot/icons/shape_line.png`
+      - [ ] `src/Greenshot/icons/shape_paste.png`
+      - [ ] `src/Greenshot/icons/shape_square_add.png`
+      - [ ] `src/Greenshot/icons/shape_square_bordercolor.png`
+      - [ ] `src/Greenshot/icons/shape_square_delete.png`
+      - [ ] `src/Greenshot/icons/shape_square_fillcolor.png`
+      - [ ] `src/Greenshot/icons/text_bold.png`
+      - [ ] `src/Greenshot/icons/text_dropcaps.png`
+      - [ ] `src/Greenshot/icons/text_italic.png`
+      - [ ] `src/Greenshot/icons/text_underline.png`
+      - [ ] `src/Greenshot/icons/textfield_delete.png`
+      - [ ] `src/Greenshot/icons/undo.png`
+      - [ ] `src/Greenshot/icons/wand-hat.png`
+      - [ ] `src/Greenshot/icons/wrench_orange.png`
+      - [ ] `src/Greenshot/icons/wrench.png`
+      - [ ] `src/Greenshot/icons/zoom.png`
+    - 📁 `src/Greenshot/Ipc/`
+      - 📁 `src/Greenshot/Ipc/BrowserExtension/`
+        - [ ] `src/Greenshot/Ipc/BrowserExtension/BrowserContextTracker.cs`
+        - [ ] `src/Greenshot/Ipc/BrowserExtension/BrowserExtensionIpcExtension.cs`
+        - [ ] `src/Greenshot/Ipc/BrowserExtension/BrowserExtensionRecipes.cs`
+        - [ ] `src/Greenshot/Ipc/BrowserExtension/ExtensionOriginPolicy.cs`
+        - [ ] `src/Greenshot/Ipc/BrowserExtension/ImportCaptureDecoder.cs`
+      - 📁 `src/Greenshot/Ipc/Cli/`
+        - [ ] `src/Greenshot/Ipc/Cli/CliCommandParser.cs`
+        - [ ] `src/Greenshot/Ipc/Cli/CliTextRenderer.cs`
+        - [ ] `src/Greenshot/Ipc/Cli/CommandlineArgumentBinder.cs`
+      - [ ] `src/Greenshot/Ipc/IIpcCommandExtension.cs`
+      - [ ] `src/Greenshot/Ipc/IpcClientVerifier.cs`
+      - [ ] `src/Greenshot/Ipc/IpcEnvelope.cs`
+      - [ ] `src/Greenshot/Ipc/IpcParsedCommand.cs`
+      - [ ] `src/Greenshot/Ipc/IpcRequestContext.cs`
+      - [ ] `src/Greenshot/Ipc/IpcSecurityDispatcher.cs`
+      - [ ] `src/Greenshot/Ipc/NamedPipeClient.cs`
+      - [ ] `src/Greenshot/Ipc/NamedPipeEndpoint.cs`
+      - [ ] `src/Greenshot/Ipc/NamedPipeServer.cs`
+      - [ ] `src/Greenshot/Ipc/PipeClientProcess.cs`
+    - 📁 `src/Greenshot/Languages/`
+      - [ ] `src/Greenshot/Languages/greenshot.ar-SY.ini`
+      - [ ] `src/Greenshot/Languages/greenshot.ca-CA.ini`
+      - [ ] `src/Greenshot/Languages/greenshot.cs-CZ.ini`
+      - [ ] `src/Greenshot/Languages/greenshot.da-DK.ini`
+      - [ ] `src/Greenshot/Languages/greenshot.de-DE.ini`
+      - [ ] `src/Greenshot/Languages/greenshot.de-x-franconia.ini`
+      - [ ] `src/Greenshot/Languages/greenshot.el-GR.ini`
+      - [ ] `src/Greenshot/Languages/greenshot.en-US.ini`
+      - [ ] `src/Greenshot/Languages/greenshot.es-ES.ini`
+      - [ ] `src/Greenshot/Languages/greenshot.et-EE.ini`
+      - [ ] `src/Greenshot/Languages/greenshot.fa-IR.ini`
+      - [ ] `src/Greenshot/Languages/greenshot.fi-FI.ini`
+      - [ ] `src/Greenshot/Languages/greenshot.fr-FR.ini`
+      - [ ] `src/Greenshot/Languages/greenshot.fr-QC.ini`
+      - [ ] `src/Greenshot/Languages/greenshot.he-IL.ini`
+      - [ ] `src/Greenshot/Languages/greenshot.hu-HU.ini`
+      - [ ] `src/Greenshot/Languages/greenshot.id-ID.ini`
+      - [ ] `src/Greenshot/Languages/greenshot.it-IT.ini`
+      - [ ] `src/Greenshot/Languages/greenshot.ja-JP.ini`
+      - [ ] `src/Greenshot/Languages/greenshot.kab-DZ.ini`
+      - [ ] `src/Greenshot/Languages/greenshot.ko-KR.ini`
+      - [ ] `src/Greenshot/Languages/greenshot.lt-LT.ini`
+      - [ ] `src/Greenshot/Languages/greenshot.lv-LV.ini`
+      - [ ] `src/Greenshot/Languages/greenshot.nl-NL.ini`
+      - [ ] `src/Greenshot/Languages/greenshot.nn-NO.ini`
+      - [ ] `src/Greenshot/Languages/greenshot.pl-PL.ini`
+      - [ ] `src/Greenshot/Languages/greenshot.pt-BR.ini`
+      - [ ] `src/Greenshot/Languages/greenshot.pt-PT.ini`
+      - [ ] `src/Greenshot/Languages/greenshot.ro-RO.ini`
+      - [ ] `src/Greenshot/Languages/greenshot.ru-RU.ini`
+      - [ ] `src/Greenshot/Languages/greenshot.sk-SK.ini`
+      - [ ] `src/Greenshot/Languages/greenshot.sl-SI.ini`
+      - [ ] `src/Greenshot/Languages/greenshot.sr-RS.ini`
+      - [ ] `src/Greenshot/Languages/greenshot.sv-SE.ini`
+      - [ ] `src/Greenshot/Languages/greenshot.tr-TR.ini`
+      - [ ] `src/Greenshot/Languages/greenshot.uk-UA.ini`
+      - [ ] `src/Greenshot/Languages/greenshot.va-VA.ini`
+      - [ ] `src/Greenshot/Languages/greenshot.vi-VN.ini`
+      - [ ] `src/Greenshot/Languages/greenshot.zh-CN.ini`
+      - [ ] `src/Greenshot/Languages/greenshot.zh-TW.ini`
+      - [ ] `src/Greenshot/Languages/help-ar-SY.html`
+      - [ ] `src/Greenshot/Languages/help-ca-CA.html`
+      - [ ] `src/Greenshot/Languages/help-cs-CZ.html`
+      - [ ] `src/Greenshot/Languages/help-da-DK.html`
+      - [ ] `src/Greenshot/Languages/help-de-DE.html`
+      - [ ] `src/Greenshot/Languages/help-de-x-franconia.html`
+      - [ ] `src/Greenshot/Languages/help-el-GR.html`
+      - [ ] `src/Greenshot/Languages/help-en-US.html`
+      - [ ] `src/Greenshot/Languages/help-es-ES.html`
+      - [ ] `src/Greenshot/Languages/help-et-EE.html`
+      - [ ] `src/Greenshot/Languages/help-fa-IR.html`
+      - [ ] `src/Greenshot/Languages/help-fi-FI.html`
+      - [ ] `src/Greenshot/Languages/help-fr-FR.html`
+      - [ ] `src/Greenshot/Languages/help-fr-QC.html`
+      - [ ] `src/Greenshot/Languages/help-he-IL.html`
+      - [ ] `src/Greenshot/Languages/help-hu-HU.html`
+      - [ ] `src/Greenshot/Languages/help-id-ID.html`
+      - [ ] `src/Greenshot/Languages/help-it-IT.html`
+      - [ ] `src/Greenshot/Languages/help-ja-JP.html`
+      - [ ] `src/Greenshot/Languages/help-kab-DZ.html`
+      - [ ] `src/Greenshot/Languages/help-ko-KR.html`
+      - [ ] `src/Greenshot/Languages/help-lt-LT.html`
+      - [ ] `src/Greenshot/Languages/help-lv-LV.html`
+      - [ ] `src/Greenshot/Languages/help-nl-NL.html`
+      - [ ] `src/Greenshot/Languages/help-nn-NO.html`
+      - [ ] `src/Greenshot/Languages/help-pl-PL.html`
+      - [ ] `src/Greenshot/Languages/help-pt-BR.html`
+      - [ ] `src/Greenshot/Languages/help-pt-PT.html`
+      - [ ] `src/Greenshot/Languages/help-ro-RO.html`
+      - [ ] `src/Greenshot/Languages/help-ru-RU.html`
+      - [ ] `src/Greenshot/Languages/help-sk-SK.html`
+      - [ ] `src/Greenshot/Languages/help-sl-SI.html`
+      - [ ] `src/Greenshot/Languages/help-sr-RS.html`
+      - [ ] `src/Greenshot/Languages/help-sv-SE.html`
+      - [ ] `src/Greenshot/Languages/help-tr-TR.html`
+      - [ ] `src/Greenshot/Languages/help-uk-UA.html`
+      - [ ] `src/Greenshot/Languages/help-va-VA.html`
+      - [ ] `src/Greenshot/Languages/help-vi-VN.html`
+      - [ ] `src/Greenshot/Languages/help-zh-CN.html`
+      - [ ] `src/Greenshot/Languages/help-zh-TW.html`
+      - 📁 `src/Greenshot/Languages/installer/`
+        - [ ] `src/Greenshot/Languages/installer/language-installer-de-DE.xml`
+        - [ ] `src/Greenshot/Languages/installer/language-installer-en-US.xml`
+        - [ ] `src/Greenshot/Languages/installer/language-installer-es-ES.xml`
+        - [ ] `src/Greenshot/Languages/installer/language-installer-fi-FI.xml`
+        - [ ] `src/Greenshot/Languages/installer/language-installer-fr-FR.xml`
+        - [ ] `src/Greenshot/Languages/installer/language-installer-it-IT.xml`
+        - [ ] `src/Greenshot/Languages/installer/language-installer-ja-JP.xml`
+        - [ ] `src/Greenshot/Languages/installer/language-installer-lv-LV.xml`
+        - [ ] `src/Greenshot/Languages/installer/language-installer-nl-NL.xml`
+        - [ ] `src/Greenshot/Languages/installer/language-installer-nn-NO.xml`
+        - [ ] `src/Greenshot/Languages/installer/language-installer-sr-RS.xml`
+        - [ ] `src/Greenshot/Languages/installer/language-installer-sv-SE.xml`
+        - [ ] `src/Greenshot/Languages/installer/language-installer-tr-TR.xml`
+        - [ ] `src/Greenshot/Languages/installer/language-installer-uk-UA.xml`
+        - [ ] `src/Greenshot/Languages/installer/language-installer-zh-CN.xml`
+        - [ ] `src/Greenshot/Languages/installer/language-installer-zh-TW.xml`
+      - 📁 `src/Greenshot/Languages/website/`
+        - [ ] `src/Greenshot/Languages/website/language-website-de-DE.xml`
+        - [ ] `src/Greenshot/Languages/website/language-website-en-US.xml`
+        - [ ] `src/Greenshot/Languages/website/language-website-es-ES.xml`
+        - [ ] `src/Greenshot/Languages/website/language-website-fr-FR.xml`
+        - [ ] `src/Greenshot/Languages/website/language-website-it-IT.xml`
+        - [ ] `src/Greenshot/Languages/website/language-website-lv-LV.xml`
+        - [ ] `src/Greenshot/Languages/website/language-website-nn-NO.xml`
+        - [ ] `src/Greenshot/Languages/website/language-website-pt-BR.xml`
+        - [ ] `src/Greenshot/Languages/website/language-website-sv-SE.xml`
+        - [ ] `src/Greenshot/Languages/website/language-website-uk-UA.xml`
+        - [ ] `src/Greenshot/Languages/website/language-website-zh-TW.xml`
+    - [ ] `src/Greenshot/log4net-debug.xml`
+    - [ ] `src/Greenshot/log4net-portable.xml`
+    - [ ] `src/Greenshot/log4net-release.xml`
+    - [ ] `src/Greenshot/log4net-zip.xml`
+    - 📁 `src/Greenshot/Native/`
+      - [ ] `src/Greenshot/Native/DataTransferManagerHelper.cs`
+      - [ ] `src/Greenshot/Native/IDataTransferManagerInterOp.cs`
+      - 📁 `src/Greenshot/Native/Internal/`
+        - [ ] `src/Greenshot/Native/Internal/MemoryRandomAccessStream.cs`
+        - [ ] `src/Greenshot/Native/Internal/ShareInfo.cs`
+      - [ ] `src/Greenshot/Native/OcrEngineSelector.cs`
+      - [ ] `src/Greenshot/Native/ToastNotificationService.cs`
+      - [ ] `src/Greenshot/Native/Win10OcrProvider.cs`
+    - 📁 `src/Greenshot/Notifications/`
+      - [ ] `src/Greenshot/Notifications/NotificationButtons.cs`
+      - [ ] `src/Greenshot/Notifications/NotificationCaptures.cs`
+      - [ ] `src/Greenshot/Notifications/NotificationIcons.cs`
+      - [ ] `src/Greenshot/Notifications/NotificationRecipes.cs`
+    - 📁 `src/Greenshot/Plugins/`
+      - [ ] `src/Greenshot/Plugins/PluginHelper.cs`
+      - [ ] `src/Greenshot/Plugins/PluginSignatureGate.cs`
+      - 📁 `src/Greenshot/Plugins/ViewModels/`
+        - [ ] `src/Greenshot/Plugins/ViewModels/PluginViewModel.cs`
+      - 📁 `src/Greenshot/Plugins/Views/`
+        - [ ] `src/Greenshot/Plugins/Views/PluginsSettingsPage.xaml`
+        - [ ] `src/Greenshot/Plugins/Views/PluginsSettingsPage.xaml.cs`
+    - 📁 `src/Greenshot/Policies/`
+      - [ ] `src/Greenshot/Policies/PoliciesSectionViewModel.cs`
+      - [ ] `src/Greenshot/Policies/PoliciesView.xaml`
+      - [ ] `src/Greenshot/Policies/PoliciesView.xaml.cs`
+      - [ ] `src/Greenshot/Policies/PolicyTemplates.cs`
+    - 📁 `src/Greenshot/Recipes/`
+      - 📁 `src/Greenshot/Recipes/Approval/`
+        - [ ] `src/Greenshot/Recipes/Approval/ApprovalResult.cs`
+        - [ ] `src/Greenshot/Recipes/Approval/RecipeApprovalMode.cs`
+        - [ ] `src/Greenshot/Recipes/Approval/RecipeApprovalPolicy.cs`
+        - [ ] `src/Greenshot/Recipes/Approval/RecipeApprovalRequest.cs`
+        - [ ] `src/Greenshot/Recipes/Approval/RecipeEditApproval.cs`
+        - [ ] `src/Greenshot/Recipes/Approval/RecipeTrustRecord.cs`
+        - [ ] `src/Greenshot/Recipes/Approval/RecipeTrustStore.cs`
+      - [ ] `src/Greenshot/Recipes/BuiltInExtensions.cs`
+      - 📁 `src/Greenshot/Recipes/Catalog/`
+        - [ ] `src/Greenshot/Recipes/Catalog/RecipeCatalogClient.cs`
+        - [ ] `src/Greenshot/Recipes/Catalog/RecipeCatalogIndex.cs`
+        - [ ] `src/Greenshot/Recipes/Catalog/RecipeCatalogInstaller.cs`
+        - [ ] `src/Greenshot/Recipes/Catalog/RecipeCatalogService.cs`
+        - [ ] `src/Greenshot/Recipes/Catalog/RecipeCatalogSignature.cs`
+      - 📁 `src/Greenshot/Recipes/Pipeline/`
+        - [ ] `src/Greenshot/Recipes/Pipeline/CaptureFlowRunner.cs`
+        - [ ] `src/Greenshot/Recipes/Pipeline/CapturePipeline.cs`
+        - [ ] `src/Greenshot/Recipes/Pipeline/DagExecutionEngine.cs`
+        - [ ] `src/Greenshot/Recipes/Pipeline/DestinationDispatcher.cs`
+        - [ ] `src/Greenshot/Recipes/Pipeline/ExportNotification.cs`
+        - [ ] `src/Greenshot/Recipes/Pipeline/IDestinationDispatcher.cs`
+      - [ ] `src/Greenshot/Recipes/RecipeDescriber.cs`
+      - [ ] `src/Greenshot/Recipes/RecipeHotkey.cs`
+      - [ ] `src/Greenshot/Recipes/RecipeManager.cs`
+      - [ ] `src/Greenshot/Recipes/RecipeManager.ExtensionFiles.cs`
+      - [ ] `src/Greenshot/Recipes/RecipeManager.Light.cs`
+      - [ ] `src/Greenshot/Recipes/RecipeManager.RecipeFiles.cs`
+      - 📁 `src/Greenshot/Recipes/Steps/`
+        - [ ] `src/Greenshot/Recipes/Steps/CaptureCountdown.cs`
+        - [ ] `src/Greenshot/Recipes/Steps/ConditionalStep.cs`
+        - [ ] `src/Greenshot/Recipes/Steps/DelayStep.cs`
+        - [ ] `src/Greenshot/Recipes/Steps/DestinationExportStep.cs`
+        - [ ] `src/Greenshot/Recipes/Steps/DrawableStep.cs`
+        - [ ] `src/Greenshot/Recipes/Steps/DynamicDestinationStep.cs`
+        - [ ] `src/Greenshot/Recipes/Steps/EffectCaptureStep.cs`
+        - [ ] `src/Greenshot/Recipes/Steps/ImmediateFeedbackStep.cs`
+        - [ ] `src/Greenshot/Recipes/Steps/InteractiveSelectionStep.cs`
+        - [ ] `src/Greenshot/Recipes/Steps/NotificationStep.cs`
+        - [ ] `src/Greenshot/Recipes/Steps/OcrStep.cs`
+        - [ ] `src/Greenshot/Recipes/Steps/OpenWindowStep.cs`
+        - [ ] `src/Greenshot/Recipes/Steps/RecordVideoRecipeStep.cs`
+        - [ ] `src/Greenshot/Recipes/Steps/SetMetadataStep.cs`
+        - [ ] `src/Greenshot/Recipes/Steps/SetVariableStep.cs`
+        - [ ] `src/Greenshot/Recipes/Steps/ShowInExplorerStep.cs`
+        - [ ] `src/Greenshot/Recipes/Steps/SlotStep.cs`
+        - [ ] `src/Greenshot/Recipes/Steps/SourceAcquisitionStep.cs`
+        - [ ] `src/Greenshot/Recipes/Steps/StderrStep.cs`
+        - [ ] `src/Greenshot/Recipes/Steps/StdoutStep.cs`
+        - [ ] `src/Greenshot/Recipes/Steps/TextEffectStep.cs`
+        - [ ] `src/Greenshot/Recipes/Steps/UserPromptStep.cs`
+      - [ ] `src/Greenshot/Recipes/TrayClickRecipes.cs`
+      - 📁 `src/Greenshot/Recipes/Triggers/`
+        - [ ] `src/Greenshot/Recipes/Triggers/ClipboardTrigger.cs`
+        - [ ] `src/Greenshot/Recipes/Triggers/ContextMenuTrigger.cs`
+        - [ ] `src/Greenshot/Recipes/Triggers/EditorTrigger.cs`
+        - [ ] `src/Greenshot/Recipes/Triggers/HotkeyTrigger.cs`
+        - [ ] `src/Greenshot/Recipes/Triggers/ManualTrigger.cs`
+        - [ ] `src/Greenshot/Recipes/Triggers/TriggerManager.cs`
+      - 📁 `src/Greenshot/Recipes/ViewModels/`
+        - [ ] `src/Greenshot/Recipes/ViewModels/ApprovalSwitchViewModel.cs`
+        - [ ] `src/Greenshot/Recipes/ViewModels/DelayCountdownViewModel.cs`
+        - [ ] `src/Greenshot/Recipes/ViewModels/DestinationTileViewModel.cs`
+        - [ ] `src/Greenshot/Recipes/ViewModels/GateApprovalViewModel.cs`
+        - [ ] `src/Greenshot/Recipes/ViewModels/PromptButtonViewModel.cs`
+        - [ ] `src/Greenshot/Recipes/ViewModels/RecipeValidationErrorViewModel.cs`
+        - [ ] `src/Greenshot/Recipes/ViewModels/StepLineViewModel.cs`
+        - [ ] `src/Greenshot/Recipes/ViewModels/TriggerApprovalViewModel.cs`
+        - [ ] `src/Greenshot/Recipes/ViewModels/TriggerBadgeViewModel.cs`
+      - 📁 `src/Greenshot/Recipes/Views/`
+        - [ ] `src/Greenshot/Recipes/Views/DelayCountdownWindow.xaml`
+        - [ ] `src/Greenshot/Recipes/Views/DelayCountdownWindow.xaml.cs`
+        - [ ] `src/Greenshot/Recipes/Views/DynamicDestinationWindow.xaml`
+        - [ ] `src/Greenshot/Recipes/Views/DynamicDestinationWindow.xaml.cs`
+        - [ ] `src/Greenshot/Recipes/Views/EditableCapture.cs`
+        - [ ] `src/Greenshot/Recipes/Views/RecipeApprovalWindow.xaml`
+        - [ ] `src/Greenshot/Recipes/Views/RecipeApprovalWindow.xaml.cs`
+        - [ ] `src/Greenshot/Recipes/Views/RecipeExtensionScopeWindow.xaml`
+        - [ ] `src/Greenshot/Recipes/Views/RecipeExtensionScopeWindow.xaml.cs`
+        - [ ] `src/Greenshot/Recipes/Views/RecipeOptionsView.xaml`
+        - [ ] `src/Greenshot/Recipes/Views/RecipeOptionsView.xaml.cs`
+        - [ ] `src/Greenshot/Recipes/Views/RecipeUserPromptWindow.xaml`
+        - [ ] `src/Greenshot/Recipes/Views/RecipeUserPromptWindow.xaml.cs`
+    - 📁 `src/Greenshot/Resources/`
+      - 📁 `src/Greenshot/Resources/Tray/`
+        - [ ] `src/Greenshot/Resources/Tray/contextmenu_capturearea.Image.png`
+        - [ ] `src/Greenshot/Resources/Tray/contextmenu_captureclipboard.Image.png`
+        - [ ] `src/Greenshot/Resources/Tray/contextmenu_capturefullscreen.Image.png`
+        - [ ] `src/Greenshot/Resources/Tray/contextmenu_capturelastregion.Image.png`
+        - [ ] `src/Greenshot/Resources/Tray/contextmenu_capturewindow.Image.png`
+        - [ ] `src/Greenshot/Resources/Tray/contextmenu_donate.Image.png`
+        - [ ] `src/Greenshot/Resources/Tray/contextmenu_exit.Image.png`
+        - [ ] `src/Greenshot/Resources/Tray/contextmenu_help.Image.png`
+        - [ ] `src/Greenshot/Resources/Tray/contextmenu_openfile.Image.png`
+        - [ ] `src/Greenshot/Resources/Tray/contextmenu_present.Image.png`
+        - [ ] `src/Greenshot/Resources/Tray/contextmenu_settings.Image.png`
+    - 📁 `src/Greenshot/SelfService/`
+      - 📁 `src/Greenshot/SelfService/Imgur/`
+        - [ ] `src/Greenshot/SelfService/Imgur/IImgurConfiguration.cs`
+        - [ ] `src/Greenshot/SelfService/Imgur/ImgurApi.cs`
+      - [ ] `src/Greenshot/SelfService/LogSearch.cs`
+      - [ ] `src/Greenshot/SelfService/LogViewerAppender.cs`
+      - [ ] `src/Greenshot/SelfService/OutputPathCheck.cs`
+      - 📁 `src/Greenshot/SelfService/ViewModels/`
+        - [ ] `src/Greenshot/SelfService/ViewModels/ChecksumSectionViewModel.cs`
+        - [ ] `src/Greenshot/SelfService/ViewModels/ClipboardSectionViewModel.cs`
+        - [ ] `src/Greenshot/SelfService/ViewModels/FileInfoSectionViewModel.cs`
+        - [ ] `src/Greenshot/SelfService/ViewModels/HotkeySectionViewModel.cs`
+        - [ ] `src/Greenshot/SelfService/ViewModels/ImgurSectionViewModel.cs`
+        - [ ] `src/Greenshot/SelfService/ViewModels/ImgurUploadViewModel.cs`
+        - [ ] `src/Greenshot/SelfService/ViewModels/IntegrationDebugSectionViewModel.cs`
+        - [ ] `src/Greenshot/SelfService/ViewModels/OutputPathCheckRow.cs`
+        - [ ] `src/Greenshot/SelfService/ViewModels/SelfServiceSectionViewModel.cs`
+        - [ ] `src/Greenshot/SelfService/ViewModels/SelfServiceViewModel.cs`
+        - [ ] `src/Greenshot/SelfService/ViewModels/SetupSectionViewModel.cs`
+        - [ ] `src/Greenshot/SelfService/ViewModels/SystemInfoSectionViewModel.cs`
+      - 📁 `src/Greenshot/SelfService/Views/`
+        - [ ] `src/Greenshot/SelfService/Views/ImgurUploadsView.xaml`
+        - [ ] `src/Greenshot/SelfService/Views/ImgurUploadsView.xaml.cs`
+        - [ ] `src/Greenshot/SelfService/Views/LogViewerWindow.xaml`
+        - [ ] `src/Greenshot/SelfService/Views/LogViewerWindow.xaml.cs`
+        - [ ] `src/Greenshot/SelfService/Views/SelfServiceWindow.xaml`
+        - [ ] `src/Greenshot/SelfService/Views/SelfServiceWindow.xaml.cs`
+    - 📁 `src/Greenshot/Settings/`
+      - [ ] `src/Greenshot/Settings/QuickSettings.cs`
+      - [ ] `src/Greenshot/Settings/RecipeOptionColors.cs`
+      - 📁 `src/Greenshot/Settings/ViewModels/`
+        - [ ] `src/Greenshot/Settings/ViewModels/ClipboardFormatViewModel.cs`
+        - [ ] `src/Greenshot/Settings/ViewModels/DestinationViewModel.cs`
+        - [ ] `src/Greenshot/Settings/ViewModels/ImageFormatViewModel.cs`
+        - [ ] `src/Greenshot/Settings/ViewModels/MemoryProfileOption.cs`
+        - [ ] `src/Greenshot/Settings/ViewModels/QuickSettingGroupViewModel.cs`
+        - [ ] `src/Greenshot/Settings/ViewModels/QuickSettingsViewModel.cs`
+        - [ ] `src/Greenshot/Settings/ViewModels/QuickSettingViewModel.cs`
+        - [ ] `src/Greenshot/Settings/ViewModels/RecipeChangeViewModel.cs`
+        - [ ] `src/Greenshot/Settings/ViewModels/RecipeOptionGroupViewModel.cs`
+        - [ ] `src/Greenshot/Settings/ViewModels/RecipeOptionViewModel.cs`
+        - [ ] `src/Greenshot/Settings/ViewModels/RecipeScopeViewModel.cs`
+        - [ ] `src/Greenshot/Settings/ViewModels/SettingsViewModel.AiTools.cs`
+        - [ ] `src/Greenshot/Settings/ViewModels/SettingsViewModel.cs`
+        - [ ] `src/Greenshot/Settings/ViewModels/SettingsViewModel.ExportMetadata.cs`
+        - [ ] `src/Greenshot/Settings/ViewModels/SettingsViewModel.FixedCapture.cs`
+        - [ ] `src/Greenshot/Settings/ViewModels/SettingsViewModel.Hotkeys.cs`
+        - [ ] `src/Greenshot/Settings/ViewModels/SettingsViewModel.Memory.cs`
+        - [ ] `src/Greenshot/Settings/ViewModels/SettingsViewModel.Notifications.cs`
+        - [ ] `src/Greenshot/Settings/ViewModels/SettingsViewModel.Ocr.cs`
+        - [ ] `src/Greenshot/Settings/ViewModels/SettingsViewModel.Plugins.cs`
+        - [ ] `src/Greenshot/Settings/ViewModels/SettingsViewModel.RecipeOptions.cs`
+        - [ ] `src/Greenshot/Settings/ViewModels/SettingsViewModel.Restrictions.cs`
+        - [ ] `src/Greenshot/Settings/ViewModels/SettingsViewModel.Theme.cs`
+        - [ ] `src/Greenshot/Settings/ViewModels/SettingsViewModel.TrayIcon.cs`
+        - [ ] `src/Greenshot/Settings/ViewModels/SettingsViewModel.Updates.cs`
+        - [ ] `src/Greenshot/Settings/ViewModels/ThemeChoice.cs`
+      - 📁 `src/Greenshot/Settings/Views/`
+        - [ ] `src/Greenshot/Settings/Views/AdministratorSettingsWindow.xaml`
+        - [ ] `src/Greenshot/Settings/Views/AdministratorSettingsWindow.xaml.cs`
+        - [ ] `src/Greenshot/Settings/Views/QuickSettingsWindow.xaml`
+        - [ ] `src/Greenshot/Settings/Views/QuickSettingsWindow.xaml.cs`
+        - [ ] `src/Greenshot/Settings/Views/SettingsWindow.xaml`
+        - [ ] `src/Greenshot/Settings/Views/SettingsWindow.xaml.cs`
+    - 📁 `src/Greenshot/Shell/`
+      - [ ] `src/Greenshot/Shell/GreenshotApplication.cs`
+      - [ ] `src/Greenshot/Shell/GreenshotShell.cs`
+      - [ ] `src/Greenshot/Shell/NotificationServiceFactory.cs`
+      - [ ] `src/Greenshot/Shell/TrayActions.cs`
+      - [ ] `src/Greenshot/Shell/TrayIcon.cs`
+      - [ ] `src/Greenshot/Shell/TrayMenu.cs`
+      - [ ] `src/Greenshot/Shell/TrayNotificationService.cs`
+    - 📁 `src/Greenshot/sounds/`
+      - [ ] `src/Greenshot/sounds/camera.wav`
+    - 📁 `src/Greenshot/Viewer/`
+      - [ ] `src/Greenshot/Viewer/IViewerConfiguration.cs`
+      - [ ] `src/Greenshot/Viewer/ViewerConfigurationImpl.cs`
+      - [ ] `src/Greenshot/Viewer/ViewerDestination.cs`
+      - 📁 `src/Greenshot/Viewer/ViewModels/`
+        - [ ] `src/Greenshot/Viewer/ViewModels/ViewerViewModel.cs`
+      - 📁 `src/Greenshot/Viewer/Views/`
+        - [ ] `src/Greenshot/Viewer/Views/ViewerWindow.xaml`
+        - [ ] `src/Greenshot/Viewer/Views/ViewerWindow.xaml.cs`
+    - 📁 `src/Greenshot/ViewModels/`
+      - [ ] `src/Greenshot/ViewModels/BugReportViewModel.cs`
+      - [ ] `src/Greenshot/ViewModels/RunningInstanceViewModel.cs`
+      - [ ] `src/Greenshot/ViewModels/WelcomeHotkeyViewModel.cs`
+    - 📁 `src/Greenshot/Views/`
+      - [ ] `src/Greenshot/Views/AboutWindow.xaml`
+      - [ ] `src/Greenshot/Views/AboutWindow.xaml.cs`
+      - [ ] `src/Greenshot/Views/AnimatedLogo.xaml`
+      - [ ] `src/Greenshot/Views/AnimatedLogo.xaml.cs`
+      - [ ] `src/Greenshot/Views/BugReportWindow.xaml`
+      - [ ] `src/Greenshot/Views/BugReportWindow.xaml.cs`
+      - [ ] `src/Greenshot/Views/ErrorDetailsWindow.xaml`
+      - [ ] `src/Greenshot/Views/ErrorDetailsWindow.xaml.cs`
+      - [ ] `src/Greenshot/Views/InstanceRunningWindow.xaml`
+      - [ ] `src/Greenshot/Views/InstanceRunningWindow.xaml.cs`
+      - [ ] `src/Greenshot/Views/PrintOptionsWindow.xaml`
+      - [ ] `src/Greenshot/Views/PrintOptionsWindow.xaml.cs`
+      - [ ] `src/Greenshot/Views/ShareHostWindow.cs`
+      - [ ] `src/Greenshot/Views/WelcomeWindow.xaml`
+      - [ ] `src/Greenshot/Views/WelcomeWindow.xaml.cs`
+  - [ ] `src/NuGet.config`
+  - [ ] `src/version.json`
+- 📁 `tools/`
+  - 📁 `tools/build-runner/`
+    - [ ] `tools/build-runner/Start-BuildRunner.ps1`
+  - 📁 `tools/website/`
+    - 📁 `tools/website/recipes/`
+      - [ ] `tools/website/recipes/build_pages.py`
+      - [ ] `tools/website/recipes/index.html`
+      - [ ] `tools/website/recipes/recipe.html`
+      - [ ] `tools/website/recipes/recipes.css`
+
+## Catatan pembacaan terverifikasi
+
+| File | Blob SHA | Baris | Karakter | Kutipan baris terakhir |
+|---|---|---:|---:|---|
+
+Belum ada file yang ditandai pada saat tree awal dibuat.
+
+## Temuan berdampak pada pengguna harian
+
+Belum disimpulkan. Bagian ini hanya akan memuat perilaku yang nyata-nyata merugikan pengguna biasa, bukan sekadar code smell atau risiko teoretis.
