@@ -2,10 +2,10 @@
 
 - Repository: https://github.com/1taufiqab1/greenshot
 - Branch: main
-- Commit yang diaudit: ff9a7264aa17a4246b7ccec92ba67f6650b87548
-- Root tree SHA: 78b93fe1e0843fc140ee7bd31aac9138b5c8aed3
+- Commit yang diaudit: 33ca2fe4fbcca9678d1f1dc287b97fe0d12c760d
+- Root tree SHA: 8d20263e003aa309b2bc91083e687435953c6f32
 - Tree entries: 3033 (321 direktori, 2712 file)
-- Total ukuran blob terdaftar: 28573239 byte
+- Total ukuran blob terdaftar: 28582298 byte
 
 ## Metode dan status pembacaan
 
@@ -14,7 +14,7 @@
 - Jika keluaran tampilan terpotong, isi tetap diambil utuh tanpa rentang baris dan dicetak ulang berurutan menurut rentang karakter dari awal sampai akhir; pada setiap pengambilan ulang SHA harus tetap cocok. File baru dicentang setelah seluruh rentang terlihat di konteks, tanpa bagian terlewat.
 - File biner tidak dianggap terbaca penuh hanya dari nama, metadata, atau pointer; file tersebut tetap tidak dicentang sampai konten dapat diperiksa dengan utuh.
 - Tidak ada file yang dianggap aman hanya karena belum ditemukan dalam pemeriksaan.
-- Status pada snapshot ini: 208 dari 2.712 file tercatat selesai dibaca; 2.504 file tetap belum dicentang. `AUDIT.md` sendiri tetap belum dicentang karena blob final setelah pembaruan ini belum dibaca ulang penuh.
+- Status pada snapshot ini: 210 dari 2.712 file tercatat selesai dibaca; 2.502 file tetap belum dicentang. `AUDIT.md` sendiri tetap belum dicentang karena blob final setelah pembaruan ini belum dibaca ulang penuh.
 
 ## File tree lengkap
 
@@ -2366,7 +2366,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Plugin.Office/Destinations/ExcelDestination.cs`
       - [ ] `src/Greenshot.Plugin.Office/Destinations/OfficeDestinationBase.cs`
       - [ ] `src/Greenshot.Plugin.Office/Destinations/OneNoteDestination.cs`
-      - [ ] `src/Greenshot.Plugin.Office/Destinations/OutlookDestination.cs`
+      - [x] `src/Greenshot.Plugin.Office/Destinations/OutlookDestination.cs`
       - [ ] `src/Greenshot.Plugin.Office/Destinations/PowerpointDestination.cs`
       - [ ] `src/Greenshot.Plugin.Office/Destinations/WordDestination.cs`
     - [ ] `src/Greenshot.Plugin.Office/Greenshot.Plugin.Office.csproj`
@@ -2420,7 +2420,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
         - [ ] `src/Greenshot.Plugin.Office/OfficeExport/Entities/OneNoteSection.cs`
       - [ ] `src/Greenshot.Plugin.Office/OfficeExport/ExcelExporter.cs`
       - [ ] `src/Greenshot.Plugin.Office/OfficeExport/OneNoteExporter.cs`
-      - [ ] `src/Greenshot.Plugin.Office/OfficeExport/OutlookEmailExporter.cs`
+      - [x] `src/Greenshot.Plugin.Office/OfficeExport/OutlookEmailExporter.cs`
       - [ ] `src/Greenshot.Plugin.Office/OfficeExport/PowerpointExporter.cs`
       - [ ] `src/Greenshot.Plugin.Office/OfficeExport/WordExporter.cs`
     - 📁 `src/Greenshot.Plugin.Office/OfficeInterop/`
@@ -3143,6 +3143,9 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
 | `src/Greenshot.Base/Recipes/Sources/FileCaptureSource.cs` | `bd682a4277e0a7aa5b4d2c18f216a26d059dc947` | 252 | 10827 | "" (baris terakhir kosong) |
 | `src/Greenshot.Base/Recipes/Sources/CurrentEditorCaptureSource.cs` | `8077bd85a58858ea869af0baab57851083964481` | 83 | 3193 | "" (baris terakhir kosong) |
 
+| `src/Greenshot.Plugin.Office/Destinations/OutlookDestination.cs` | `4b1ba0eb398748075adeea6b1973ffe2ad7a71fe` | 165 | 7544 | "" (baris terakhir kosong) |
+| `src/Greenshot.Plugin.Office/OfficeExport/OutlookEmailExporter.cs` | `83782ecd1f1633bed42dc205c8fcdb2189288cd8` | 533 | 25288 | `}` |
+
 ## Temuan berdampak pada pengguna harian
 
 ### Potensi kehilangan screenshot karena overwrite tanpa konfirmasi
@@ -3183,6 +3186,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
 - Image search adalah fitur beta dan hanya berjalan pada export interaktif ketika pengguna memilih destination tersebut; penggunaan non-interaktif ditolak. Pertama kali, preview dan konfirmasi per engine ditampilkan; pengguna dapat mengingat persetujuan sehingga prompt tidak berulang, tetapi upload tetap memerlukan pemilihan destination. Bing memakai form lokal yang otomatis dikirim browser saat halaman dibuka; file HTML lokal dihapus dalam satu menit atau saat Greenshot keluar. Yandex menerima upload HTTPS langsung dan mengembalikan URL gambar publik.
 - Bila Companion browser extension dipasang, izin `tabs` dan `<all_urls>` dipakai; `track_tab_urls` aktif secara default dan mengirim URL/judul tab aktif ke Greenshot lokal setiap ada perubahan tab. Ini tidak dikirim langsung ke server eksternal pada kode ekstensi yang diperiksa. Pengaturan itu bisa dimatikan pada opsi ekstensi. Dalam konfigurasi log rilis, level default `INFO`, sehingga log `DEBUG` dari tracker tidak dicatat.
 - Email destination memakai MAPI dengan flag `MAPI_DIALOG`: saat dipilih ia membuka jendela compose email dan melampirkan file sementara; pengiriman email tetap ditangani dari aplikasi email, bukan dikirim otomatis oleh Greenshot.
+- Outlook destination pada plugin Office menambahkan screenshot ke draft yang sedang dibuka atau membuat draft baru dan menampilkannya (`Display(false)`). Kode yang diperiksa tidak memanggil `Send`; pengiriman tetap menjadi tindakan pengguna di Outlook.
 - Clipboard destination sengaja mengganti isi clipboard Windows ketika dipilih.
 - Saat pengguna menjalankan capture dari clipboard yang hanya berisi HTML dengan tag `img` (tanpa format gambar/file langsung), `ClipboardService.GetImageAsync` mengunduh URL gambar yang tertulis di HTML. Server gambar tersebut menerima GET dari komputer pengguna (termasuk IP dan User-Agent Greenshot); URL tidak dibatasi ke domain tepercaya pada `ImageDownloader`. Ini hanya terjadi pada pemakaian capture clipboard, bukan upload screenshot saat idle. Hati-hati menyalin HTML dari sumber yang tidak dipercaya.
 - Integrasi Imgur yang tersisa hanya untuk mengelola unggahan anonim dari versi lama. Build ini tidak melakukan upload screenshot baru ke Imgur; metadata/thumbnail unggahan lama diambil saat bagian Self-Service dibuka, penghapusan memerlukan konfirmasi, dan ekspor daftar tautan dilakukan dengan dialog penyimpanan.
