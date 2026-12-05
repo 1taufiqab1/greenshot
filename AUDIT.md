@@ -2,8 +2,8 @@
 
 - Repository: https://github.com/1taufiqab1/greenshot
 - Branch: main
-- Commit yang diaudit: f6d340bee74e69998a9e2f62a971671ad6b9bef3
-- Root tree SHA: 5f142c19cd7d94c7fc895b6ea4345e8a9eb901a0
+- Commit yang diaudit: c27cd22c24d98b3c3af926b147eafc8c36539ab2
+- Root tree SHA: f50b143fc2190538d0c79994aaf48792ca458b8e
 - Tree entries: 3033 (321 direktori, 2712 file)
 - Total ukuran blob terdaftar: 28582298 byte
 
@@ -14,7 +14,7 @@
 - Jika keluaran tampilan terpotong, isi tetap diambil utuh tanpa rentang baris dan dicetak ulang berurutan menurut rentang karakter dari awal sampai akhir; pada setiap pengambilan ulang SHA harus tetap cocok. File baru dicentang setelah seluruh rentang terlihat di konteks, tanpa bagian terlewat.
 - File biner tidak dianggap terbaca penuh hanya dari nama, metadata, atau pointer; file tersebut tetap tidak dicentang sampai konten dapat diperiksa dengan utuh.
 - Tidak ada file yang dianggap aman hanya karena belum ditemukan dalam pemeriksaan.
-- Status pada snapshot ini: 213 dari 2.712 file tercatat selesai dibaca; 2.499 file tetap belum dicentang. `AUDIT.md` sendiri tetap belum dicentang karena blob final setelah pembaruan ini belum dibaca ulang penuh.
+- Status pada snapshot ini: 223 dari 2.712 file tercatat selesai dibaca; 2.489 file tetap belum dicentang. `AUDIT.md` sendiri tetap belum dicentang karena blob final setelah pembaruan ini belum dibaca ulang penuh.
 
 ## File tree lengkap
 
@@ -1945,14 +1945,14 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
   - 📁 `src/Greenshot.Plugin.Box/`
     - 📁 `src/Greenshot.Plugin.Box/Api/`
       - [ ] `src/Greenshot.Plugin.Box/Api/BoxEntities.cs`
-      - [ ] `src/Greenshot.Plugin.Box/Api/BoxUtils.cs`
-    - [ ] `src/Greenshot.Plugin.Box/BoxConfigurationImpl.cs`
-    - [ ] `src/Greenshot.Plugin.Box/BoxPlugin.cs`
+      - [x] `src/Greenshot.Plugin.Box/Api/BoxUtils.cs`
+    - [x] `src/Greenshot.Plugin.Box/BoxConfigurationImpl.cs`
+    - [x] `src/Greenshot.Plugin.Box/BoxPlugin.cs`
     - 📁 `src/Greenshot.Plugin.Box/Destinations/`
-      - [ ] `src/Greenshot.Plugin.Box/Destinations/BoxDestination.cs`
+      - [x] `src/Greenshot.Plugin.Box/Destinations/BoxDestination.cs`
     - [ ] `src/Greenshot.Plugin.Box/Greenshot.Plugin.Box.Credentials.template`
     - [ ] `src/Greenshot.Plugin.Box/Greenshot.Plugin.Box.csproj`
-    - [ ] `src/Greenshot.Plugin.Box/IBoxConfiguration.cs`
+    - [x] `src/Greenshot.Plugin.Box/IBoxConfiguration.cs`
     - [ ] `src/Greenshot.Plugin.Box/IBoxLanguage.cs`
     - 📁 `src/Greenshot.Plugin.Box/Images/`
       - [ ] `src/Greenshot.Plugin.Box/Images/Box.png`
@@ -2000,10 +2000,10 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
     - 📁 `src/Greenshot.Plugin.Box/Properties/`
       - [ ] `src/Greenshot.Plugin.Box/Properties/AssemblyInfo.cs`
     - 📁 `src/Greenshot.Plugin.Box/Recipes/`
-      - [ ] `src/Greenshot.Plugin.Box/Recipes/BoxStep.cs`
+      - [x] `src/Greenshot.Plugin.Box/Recipes/BoxStep.cs`
     - 📁 `src/Greenshot.Plugin.Box/Views/`
-      - [ ] `src/Greenshot.Plugin.Box/Views/BoxConfigurationView.xaml`
-      - [ ] `src/Greenshot.Plugin.Box/Views/BoxConfigurationView.xaml.cs`
+      - [x] `src/Greenshot.Plugin.Box/Views/BoxConfigurationView.xaml`
+      - [x] `src/Greenshot.Plugin.Box/Views/BoxConfigurationView.xaml.cs`
   - 📁 `src/Greenshot.Plugin.Collage/`
     - [ ] `src/Greenshot.Plugin.Collage/CollageExport.cs`
     - [ ] `src/Greenshot.Plugin.Collage/CollagePlugin.cs`
@@ -2171,11 +2171,11 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Plugin.CustomUploader/Views/UploaderValuesWindow.xaml.cs`
   - 📁 `src/Greenshot.Plugin.Dropbox/`
     - 📁 `src/Greenshot.Plugin.Dropbox/Api/`
-      - [ ] `src/Greenshot.Plugin.Dropbox/Api/DropboxUtils.cs`
+      - [x] `src/Greenshot.Plugin.Dropbox/Api/DropboxUtils.cs`
     - 📁 `src/Greenshot.Plugin.Dropbox/Destinations/`
       - [x] `src/Greenshot.Plugin.Dropbox/Destinations/DropboxDestination.cs`
     - [ ] `src/Greenshot.Plugin.Dropbox/DropboxConfigurationImpl.cs`
-    - [ ] `src/Greenshot.Plugin.Dropbox/DropboxPlugin.cs`
+    - [x] `src/Greenshot.Plugin.Dropbox/DropboxPlugin.cs`
     - [ ] `src/Greenshot.Plugin.Dropbox/Greenshot.Plugin.Dropbox.Credentials.template`
     - [ ] `src/Greenshot.Plugin.Dropbox/Greenshot.Plugin.Dropbox.csproj`
     - [ ] `src/Greenshot.Plugin.Dropbox/IDropboxConfiguration.cs`
@@ -3174,6 +3174,15 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
 - **Penyebab:** `FileDestination.ExportAsync` menulis `fullPath` ke clipboard setelah save berhasil ketika `OutputFileCopyPathToClipboard` bernilai true. `ICoreConfiguration` menetapkan default opsi itu ke `true`.
 - **Kondisi:** hanya ketika memakai destination File; destination default keseluruhan adalah Picker, sehingga efek ini bukan berarti setiap capture otomatis mengubah clipboard. Ia terjadi setelah pengguna memilih/menjalankan penyimpanan file.
 - **Pencegahan:** set `OutputFileCopyPathToClipboard=false` bila tidak ingin Greenshot mengganti clipboard setelah penyimpanan.
+### Privasi: upload Box membuat shared link berakses open secara default
+
+- **Dampak:** ketika pengguna mengirim screenshot ke Box, Greenshot meminta Box membuat shared link dengan akses `open`. Menurut dokumentasi Box, akses `open` mengizinkan siapa pun yang memiliki tautan untuk mengakses item tersebut. Untuk screenshot berisi dokumen, akun, informasi pribadi, atau data kerja, ini berisiko membagikan isi capture ke pihak di luar akun.
+- **Penyebab:** properti `IBoxConfiguration.UseSharedLink` memiliki default `true`. Dalam `BoxUtils.UploadToBoxAsync`, ketika properti ini aktif, Greenshot mengirim `{"shared_link": {"access": "open"}}` ke API Box. `BoxPlugin.UploadAsync` juga menyalin URL hasil upload ke clipboard secara default melalui `AfterUploadLinkToClipBoard=true`.
+- **Masalah tambahan:** halaman pengaturan Box yang dibaca hanya menampilkan format upload dan opsi menyalin tautan ke clipboard; tidak ada kontrol UI untuk mematikan `UseSharedLink`. Nilainya dapat diatur melalui konfigurasi INI, tetapi bukan melalui pengaturan normal yang disediakan halaman tersebut.
+- **Kondisi:** upload tetap memerlukan pengguna memilih destination Box atau menjalankan recipe Box, serta mengotorisasi akun Box. Ini bukan upload otomatis saat capture biasa. Kebijakan administrator Box dapat membatasi tingkat akses efektif, tetapi aplikasi tetap meminta akses `open`.
+- **Pencegahan:** jangan gunakan Box destination untuk capture sensitif pada konfigurasi default. Bila Box tetap dipakai, set `UseSharedLink=false` pada bagian `[Box]` di file konfigurasi sebelum mengunggah screenshot sensitif.
+- **Referensi perilaku API:** [Box File resource — shared link access](https://developer.box.com/reference/resources/file--full/).
+
 ### Hal yang diperiksa dan tidak dinilai sebagai temuan
 
 - Tidak ditemukan jalur pada file yang sudah dibaca yang mengirim screenshot diam-diam saat capture biasa.
@@ -3389,6 +3398,29 @@ Tiga file berikut belum tercatat selesai pada audit sebelumnya. Masing-masing di
 Catatan hasil pemeriksaan:
 - Halaman pengaturan Custom Uploader mengimpor file secara manual, meminta pengguna melihat server tujuan dan konfirmasi, dan meminta konfirmasi lagi untuk uploader yang ditambahkan/diubah di luar Greenshot. Penghapusan uploader dan pelupaan riwayat upload juga dilakukan lewat UI.
 - Upload capture tidak dipicu oleh halaman pengaturan; jalur eksekusi terdapat pada recipe step/destination dan harus mengikuti otorisasi recipe. Untuk uploader tanpa tautan hapus, proses import menawarkan pengingat dengan preview sebelum setiap upload, tetapi pengguna dapat memilih import tanpa pengingat.
+
+
+## Pembacaan penuh tambahan kelima pada snapshot c27cd22c24d98b3c3af926b147eafc8c36539ab2
+
+Sepuluh file berikut diambil masing-masing melalui satu fetch_file tanpa rentang baris. SHA hasil fetch cocok dengan blob Git tree dan isi keseluruhan dikeluarkan ke konteks.
+
+| File | Blob SHA | Baris | Karakter | Kutipan baris terakhir |
+|---|---|---:|---:|---|
+| `src/Greenshot.Plugin.Dropbox/Api/DropboxUtils.cs` | `3bd6f471c6ee65b3bbe24be60aa65c64e9767b4b` | 112 | 5348 | "" (baris terakhir kosong) |
+| `src/Greenshot.Plugin.Dropbox/DropboxPlugin.cs` | `3510f6517017ce601aae16bd82efa3c5ff873250` | 101 | 4247 | "" (baris terakhir kosong) |
+| `src/Greenshot.Plugin.Box/BoxPlugin.cs` | `ffbb3bc998db763f325d1b0729fda8be3b92869c` | 109 | 4345 | "" (baris terakhir kosong) |
+| `src/Greenshot.Plugin.Box/Api/BoxUtils.cs` | `1c5a72198af4eb5912bb1b25e08513ed4f989869` | 141 | 6534 | `}` |
+| `src/Greenshot.Plugin.Box/BoxConfigurationImpl.cs` | `47643c60e15d744d5c06fca66b1e955543762aef` | 47 | 2002 | "" (baris terakhir kosong) |
+| `src/Greenshot.Plugin.Box/IBoxConfiguration.cs` | `06ac5eb41f01ce12613d5f513f1ab19959ff93dc` | 69 | 2699 | "" (baris terakhir kosong) |
+| `src/Greenshot.Plugin.Box/Destinations/BoxDestination.cs` | `e620a53f9d5c753a50ad6b8a897fd6fb7ebfa92f` | 65 | 2579 | "" (baris terakhir kosong) |
+| `src/Greenshot.Plugin.Box/Views/BoxConfigurationView.xaml` | `afc1c3ac70961cc6bd07e66e9552461c2f7603dd` | 33 | 1534 | "" (baris terakhir kosong) |
+| `src/Greenshot.Plugin.Box/Views/BoxConfigurationView.xaml.cs` | `fb2bd20c99ef5ff471f1110af3deb225606162e4` | 42 | 1579 | "" (baris terakhir kosong) |
+| `src/Greenshot.Plugin.Box/Recipes/BoxStep.cs` | `224b2f80c3a2c02bcd075623505cf35189b12365` | 122 | 5633 | "" (baris terakhir kosong) |
+
+Catatan hasil pemeriksaan:
+- Dropbox dan Box menyediakan destination serta recipe step. Upload capture dilakukan melalui alur export/recipe, bukan sebagai operasi tersembunyi saat Greenshot idle. Kedua integrasi menggunakan OAuth untuk mengotorisasi akun layanan.
+- Recipe step Box mewajibkan otorisasi akses jaringan. Box destination juga merupakan pilihan ekspor tersendiri.
+- Pengaturan Box yang terlihat di UI tidak menampilkan properti UseSharedLink. Temuan privasi terkait default shared link dicatat pada bagian temuan berdampak pada pengguna harian.
 
 ## File yang belum dapat dicentang
 
