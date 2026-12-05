@@ -11,10 +11,10 @@
 
 - Checklist hanya boleh dicentang setelah satu pemanggilan `fetch_file` tanpa rentang baris menghasilkan isi lengkap dan blob SHA-nya cocok dengan SHA pada Git tree.
 - Untuk setiap file yang dibaca penuh, catat jumlah baris, jumlah karakter, dan kutipan baris terakhir di tabel verifikasi.
-- Jika keluaran tampilan terpotong, isi tetap diambil utuh tanpa rentang baris dan dicetak ulang berurutan menurut rentang karakter; file baru dicentang setelah seluruh karakter keluar tanpa jeda dan SHA tetap cocok.
+- Jika keluaran tampilan terpotong, isi tetap diambil utuh tanpa rentang baris dan dicetak ulang berurutan menurut rentang karakter dari awal sampai akhir; pada setiap pengambilan ulang SHA harus tetap cocok. File baru dicentang setelah seluruh rentang terlihat di konteks, tanpa bagian terlewat.
 - File biner tidak dianggap terbaca penuh hanya dari nama, metadata, atau pointer; file tersebut tetap tidak dicentang sampai konten dapat diperiksa dengan utuh.
 - Tidak ada file yang dianggap aman hanya karena belum ditemukan dalam pemeriksaan.
-- Status pada snapshot ini: 114 dari 2.712 file tercatat selesai dibaca (termasuk 111 pembacaan yang sudah tercatat sebelumnya); sisanya tetap belum dicentang.
+- Status pada snapshot ini: 136 dari 2.712 file tercatat selesai dibaca; 2.576 file tetap belum dicentang. `AUDIT.md` sendiri juga belum dicentang karena keluaran lengkapnya belum berhasil dimasukkan seluruhnya ke konteks.
 
 ## File tree lengkap
 
@@ -24,21 +24,21 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
   - [ ] `.config/dotnet-tools.json`
 - 📁 `.github/`
   - [ ] `.github/FUNDING.yml`
-  - 📁 `ISSUE_TEMPLATE/`
+  - 📁 `.github/ISSUE_TEMPLATE/`
     - [ ] `.github/ISSUE_TEMPLATE/bug_report.yml`
     - [ ] `.github/ISSUE_TEMPLATE/config.yml`
     - [ ] `.github/ISSUE_TEMPLATE/developer-enhancement-report.yml`
     - [ ] `.github/ISSUE_TEMPLATE/feature_request.yml`
-  - 📁 `agents/`
+  - 📁 `.github/agents/`
     - [ ] `.github/agents/release-documentation-specialist.agent.md`
     - [ ] `.github/agents/translation-manager.agent.md`
     - [ ] `.github/agents/translation-manager.md`
   - [ ] `.github/copilot-instructions.md`
   - [ ] `.github/github-app.yml`
-  - 📁 `skills/`
-    - 📁 `release-documentation/`
+  - 📁 `.github/skills/`
+    - 📁 `.github/skills/release-documentation/`
       - [ ] `.github/skills/release-documentation/SKILL.md`
-  - 📁 `workflows/`
+  - 📁 `.github/workflows/`
     - [ ] `.github/workflows/choco-publish.yml`
     - [ ] `.github/workflows/claude.yml`
     - [ ] `.github/workflows/issue-hash-batch.yml`
@@ -58,19 +58,19 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
 - [x] `build-and-deploy.ps1`
 - 📁 `chocolatey/`
   - [ ] `chocolatey/greenshot.nuspec.template`
-  - 📁 `tools/`
+  - 📁 `chocolatey/tools/`
     - [ ] `chocolatey/tools/chocolateyBeforeModify.ps1`
     - [ ] `chocolatey/tools/chocolateyInstall.ps1.template`
     - [ ] `chocolatey/tools/chocolateyuninstall.ps1`
 - 📁 `docs/`
   - [ ] `docs/README.md`
   - [ ] `docs/capture-user-guide.md`
-  - 📁 `changelogs/`
+  - 📁 `docs/changelogs/`
     - [ ] `docs/changelogs/CHANGELOG-1.3.md`
     - [ ] `docs/changelogs/CHANGELOG-1.4.md`
     - [ ] `docs/changelogs/README.md`
   - [ ] `docs/release-management.md`
-  - 📁 `vNext/`
+  - 📁 `docs/vNext/`
     - [ ] `docs/vNext/README.md`
     - [ ] `docs/vNext/accessibility.md`
     - [ ] `docs/vNext/async-threading-roadmap.md`
@@ -84,7 +84,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
     - [ ] `docs/vNext/custom-uploader.md`
     - [ ] `docs/vNext/destination-definitions.md`
     - [ ] `docs/vNext/editor-panels.md`
-    - 📁 `examples/`
+    - 📁 `docs/vNext/examples/`
       - [ ] `docs/vNext/examples/cli_ocr_extract.gsrecipe.json`
       - [ ] `docs/vNext/examples/hdr_region_to_file.gsrecipe.json`
       - [ ] `docs/vNext/examples/hdr_window_to_file.gsrecipe.json`
@@ -100,7 +100,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
     - [ ] `docs/vNext/http.md`
     - [ ] `docs/vNext/image-formats.md`
     - [x] `docs/vNext/image-search.md`
-    - 📁 `images/`
+    - 📁 `docs/vNext/images/`
       - [ ] `docs/vNext/images/blur-noise-comparison.png`
     - [ ] `docs/vNext/insert-providers.md`
     - [ ] `docs/vNext/live-capture-for-plugins.md`
@@ -116,7 +116,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
     - [ ] `docs/vNext/self-service.md`
     - [ ] `docs/vNext/stamps.md`
     - [ ] `docs/vNext/text-recognition.md`
-    - 📁 `translation/`
+    - 📁 `docs/vNext/translation/`
       - [ ] `docs/vNext/translation/README.md`
       - [ ] `docs/vNext/translation/TRANSLATION_ANALYSIS.md`
       - [ ] `docs/vNext/translation/TRANSLATION_GLOSSARY.md`
@@ -124,31 +124,31 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `docs/vNext/translation/TRANSLATION_TOOLS.md`
       - [ ] `docs/vNext/translation/TRANSLATION_WORKFLOW.md`
     - [ ] `docs/vNext/ui-how-to.md`
-    - 📁 `upstream/`
+    - 📁 `docs/vNext/upstream/`
       - [ ] `docs/vNext/upstream/wpf-notifyicon-prompt.md`
     - [ ] `docs/vNext/variables.md`
     - [ ] `docs/vNext/viewer.md`
     - [ ] `docs/vNext/welcome-window.md`
 - 📁 `installer/`
   - [ ] `installer/appinfo.ini.template`
-  - 📁 `portable/`
-    - 📁 `App/`
-      - 📁 `AppInfo/`
+  - 📁 `installer/portable/`
+    - 📁 `installer/portable/App/`
+      - 📁 `installer/portable/App/AppInfo/`
         - [ ] `installer/portable/App/AppInfo/appicon.ico`
         - [ ] `installer/portable/App/AppInfo/appicon_16.png`
         - [ ] `installer/portable/App/AppInfo/appicon_32.png`
-      - 📁 `DefaultData/`
-        - 📁 `Greenshots/`
+      - 📁 `installer/portable/App/DefaultData/`
+        - 📁 `installer/portable/App/DefaultData/Greenshots/`
           - [ ] `installer/portable/App/DefaultData/Greenshots/dummy.txt`
-        - 📁 `Settings/`
+        - 📁 `installer/portable/App/DefaultData/Settings/`
           - [ ] `installer/portable/App/DefaultData/Settings/dummy.txt`
-    - 📁 `Data/`
-      - 📁 `Greenshot/`
+    - 📁 `installer/portable/Data/`
+      - 📁 `installer/portable/Data/Greenshot/`
         - [ ] `installer/portable/Data/Greenshot/dummy.txt`
-      - 📁 `Settings/`
+      - 📁 `installer/portable/Data/Settings/`
         - [ ] `installer/portable/Data/Settings/dummy.txt`
-    - 📁 `Other/`
-      - 📁 `Source/`
+    - 📁 `installer/portable/Other/`
+      - 📁 `installer/portable/Other/Source/`
         - [ ] `installer/portable/Other/Source/PortableApps.comInstallerCustom.nsh`
   - [ ] `installer/validate-installation.ps1`
 - [ ] `nuget.config`
@@ -158,48 +158,48 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
   - [ ] `src/BannedSymbols.txt`
   - [ ] `src/Directory.Build.props`
   - [ ] `src/Directory.Build.targets`
-  - 📁 `Greenshot/`
-    - 📁 `Ai/`
+  - 📁 `src/Greenshot/`
+    - 📁 `src/Greenshot/Ai/`
       - [ ] `src/Greenshot/Ai/AiRecipeIpcHandler.cs`
       - [x] `src/Greenshot/Ai/AiToolAccess.cs`
-      - [ ] `src/Greenshot/Ai/AiToolCaller.cs`
-      - [ ] `src/Greenshot/Ai/AiToolCapture.cs`
-      - [ ] `src/Greenshot/Ai/AiToolIpcHandler.cs`
+      - [x] `src/Greenshot/Ai/AiToolCaller.cs`
+      - [x] `src/Greenshot/Ai/AiToolCapture.cs`
+      - [x] `src/Greenshot/Ai/AiToolIpcHandler.cs`
       - [ ] `src/Greenshot/Ai/AiToolRecipes.cs`
       - [x] `src/Greenshot/Ai/AiToolsIpcExtension.cs`
-      - [ ] `src/Greenshot/Ai/AiWindowRefs.cs`
-      - [ ] `src/Greenshot/Ai/McpServerStatus.cs`
-      - 📁 `ViewModels/`
+      - [x] `src/Greenshot/Ai/AiWindowRefs.cs`
+      - [x] `src/Greenshot/Ai/McpServerStatus.cs`
+      - 📁 `src/Greenshot/Ai/ViewModels/`
         - [ ] `src/Greenshot/Ai/ViewModels/AiToolClientViewModel.cs`
         - [ ] `src/Greenshot/Ai/ViewModels/ApprovedRecipeViewModel.cs`
-      - 📁 `Views/`
+      - 📁 `src/Greenshot/Ai/Views/`
         - [ ] `src/Greenshot/Ai/Views/AiToolsSettingsPage.xaml`
         - [ ] `src/Greenshot/Ai/Views/AiToolsSettingsPage.xaml.cs`
     - [ ] `src/Greenshot/App.config`
-    - 📁 `Capturing/`
+    - 📁 `src/Greenshot/Capturing/`
       - [x] `src/Greenshot/Capturing/CaptureDeviceCaptureSource.cs`
       - [ ] `src/Greenshot/Capturing/CapturePrewarm.cs`
-      - 📁 `Controls/`
+      - 📁 `src/Greenshot/Capturing/Controls/`
         - [ ] `src/Greenshot/Capturing/Controls/DrawingLayer.cs`
       - [ ] `src/Greenshot/Capturing/HotspotNumbering.cs`
       - [ ] `src/Greenshot/Capturing/ICaptureWindowPreparer.cs`
       - [ ] `src/Greenshot/Capturing/ImageFeatures.cs`
       - [ ] `src/Greenshot/Capturing/InteractiveCaptureSelector.cs`
-      - 📁 `Overlays/`
+      - 📁 `src/Greenshot/Capturing/Overlays/`
         - [ ] `src/Greenshot/Capturing/Overlays/HelpOverlay.cs`
         - [ ] `src/Greenshot/Capturing/Overlays/InfoOverlay.cs`
         - [ ] `src/Greenshot/Capturing/Overlays/SelectionPreviewOverlay.cs`
       - [ ] `src/Greenshot/Capturing/PanelPlacement.cs`
       - [ ] `src/Greenshot/Capturing/TitleFix.cs`
-      - 📁 `Tools/`
+      - 📁 `src/Greenshot/Capturing/Tools/`
         - [ ] `src/Greenshot/Capturing/Tools/FixedCaptureArea.cs`
         - [ ] `src/Greenshot/Capturing/Tools/FixedSizeCaptureTool.cs`
         - [ ] `src/Greenshot/Capturing/Tools/RegionCaptureTool.cs`
         - [ ] `src/Greenshot/Capturing/Tools/TextCaptureTool.cs`
-      - 📁 `ViewModels/`
+      - 📁 `src/Greenshot/Capturing/ViewModels/`
         - [ ] `src/Greenshot/Capturing/ViewModels/CaptureDevicePreviewViewModel.cs`
         - [ ] `src/Greenshot/Capturing/ViewModels/InfoPanelViewModel.cs`
-      - 📁 `Views/`
+      - 📁 `src/Greenshot/Capturing/Views/`
         - [ ] `src/Greenshot/Capturing/Views/CaptureDevicePreviewWindow.xaml`
         - [ ] `src/Greenshot/Capturing/Views/CaptureDevicePreviewWindow.xaml.cs`
         - [ ] `src/Greenshot/Capturing/Views/CaptureWindow.Hotspots.cs`
@@ -208,19 +208,19 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
         - [ ] `src/Greenshot/Capturing/Views/InfoPanelView.xaml`
         - [ ] `src/Greenshot/Capturing/Views/InfoPanelView.xaml.cs`
       - [ ] `src/Greenshot/Capturing/ZoomerPlacement.cs`
-    - 📁 `Configuration/`
+    - 📁 `src/Greenshot/Configuration/`
       - [ ] `src/Greenshot/Configuration/EditionDefaults.cs`
       - [ ] `src/Greenshot/Configuration/IWin10Configuration.cs`
       - [ ] `src/Greenshot/Configuration/Win10ConfigurationImpl.cs`
-    - 📁 `Controls/`
+    - 📁 `src/Greenshot/Controls/`
       - [ ] `src/Greenshot/Controls/ListviewWithDestinationComparer.cs`
-    - 📁 `Destinations/`
+    - 📁 `src/Greenshot/Destinations/`
       - [ ] `src/Greenshot/Destinations/ClipboardDestination.cs`
       - [ ] `src/Greenshot/Destinations/DestinationWindowDestination.cs`
       - [ ] `src/Greenshot/Destinations/EmailDestination.cs`
       - [x] `src/Greenshot/Destinations/FileDestination.cs`
       - [x] `src/Greenshot/Destinations/FileWithDialogDestination.cs`
-      - 📁 `ImageSearch/`
+      - 📁 `src/Greenshot/Destinations/ImageSearch/`
         - [ ] `src/Greenshot/Destinations/ImageSearch/FormPostPage.cs`
         - [x] `src/Greenshot/Destinations/ImageSearch/ImageSearchDestination.cs`
         - [x] `src/Greenshot/Destinations/ImageSearch/ImageSearchEngine.cs`
@@ -230,11 +230,11 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot/Destinations/Win10ShareDestination.cs`
     - [ ] `src/Greenshot/Greenshot.Credentials.template`
     - [ ] `src/Greenshot/Greenshot.csproj`
-    - [ ] `src/Greenshot/GreenshotMain.cs`
-    - 📁 `Helpers/`
+    - [x] `src/Greenshot/GreenshotMain.cs`
+    - 📁 `src/Greenshot/Helpers/`
       - [x] `src/Greenshot/Helpers/ApplicationStartupHelper.cs`
       - [x] `src/Greenshot/Helpers/CaptureHelper.cs`
-      - 📁 `Entities/`
+      - 📁 `src/Greenshot/Helpers/Entities/`
         - [ ] `src/Greenshot/Helpers/Entities/UpdateFeed.cs`
       - [x] `src/Greenshot/Helpers/GreenshotCommandLine.cs`
       - [ ] `src/Greenshot/Helpers/GreenshotEdition.cs`
@@ -249,14 +249,14 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot/Helpers/SoundHelper.cs`
       - [x] `src/Greenshot/Helpers/StartupHelper.cs`
       - [x] `src/Greenshot/Helpers/UpdateService.cs`
-    - 📁 `Ipc/`
-      - 📁 `BrowserExtension/`
+    - 📁 `src/Greenshot/Ipc/`
+      - 📁 `src/Greenshot/Ipc/BrowserExtension/`
         - [x] `src/Greenshot/Ipc/BrowserExtension/BrowserContextTracker.cs`
         - [x] `src/Greenshot/Ipc/BrowserExtension/BrowserExtensionIpcExtension.cs`
         - [ ] `src/Greenshot/Ipc/BrowserExtension/BrowserExtensionRecipes.cs`
         - [x] `src/Greenshot/Ipc/BrowserExtension/ExtensionOriginPolicy.cs`
         - [ ] `src/Greenshot/Ipc/BrowserExtension/ImportCaptureDecoder.cs`
-      - 📁 `Cli/`
+      - 📁 `src/Greenshot/Ipc/Cli/`
         - [ ] `src/Greenshot/Ipc/Cli/CliCommandParser.cs`
         - [ ] `src/Greenshot/Ipc/Cli/CliTextRenderer.cs`
         - [ ] `src/Greenshot/Ipc/Cli/CommandlineArgumentBinder.cs`
@@ -264,13 +264,13 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [x] `src/Greenshot/Ipc/IpcClientVerifier.cs`
       - [ ] `src/Greenshot/Ipc/IpcEnvelope.cs`
       - [ ] `src/Greenshot/Ipc/IpcParsedCommand.cs`
-      - [ ] `src/Greenshot/Ipc/IpcRequestContext.cs`
-      - [ ] `src/Greenshot/Ipc/IpcSecurityDispatcher.cs`
+      - [x] `src/Greenshot/Ipc/IpcRequestContext.cs`
+      - [x] `src/Greenshot/Ipc/IpcSecurityDispatcher.cs`
       - [ ] `src/Greenshot/Ipc/NamedPipeClient.cs`
       - [x] `src/Greenshot/Ipc/NamedPipeEndpoint.cs`
       - [x] `src/Greenshot/Ipc/NamedPipeServer.cs`
       - [x] `src/Greenshot/Ipc/PipeClientProcess.cs`
-    - 📁 `Languages/`
+    - 📁 `src/Greenshot/Languages/`
       - [ ] `src/Greenshot/Languages/greenshot.ar-SY.ini`
       - [ ] `src/Greenshot/Languages/greenshot.ca-CA.ini`
       - [ ] `src/Greenshot/Languages/greenshot.cs-CZ.ini`
@@ -351,7 +351,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot/Languages/help-vi-VN.html`
       - [ ] `src/Greenshot/Languages/help-zh-CN.html`
       - [ ] `src/Greenshot/Languages/help-zh-TW.html`
-      - 📁 `installer/`
+      - 📁 `src/Greenshot/Languages/installer/`
         - [ ] `src/Greenshot/Languages/installer/language-installer-de-DE.xml`
         - [ ] `src/Greenshot/Languages/installer/language-installer-en-US.xml`
         - [ ] `src/Greenshot/Languages/installer/language-installer-es-ES.xml`
@@ -368,7 +368,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
         - [ ] `src/Greenshot/Languages/installer/language-installer-uk-UA.xml`
         - [ ] `src/Greenshot/Languages/installer/language-installer-zh-CN.xml`
         - [ ] `src/Greenshot/Languages/installer/language-installer-zh-TW.xml`
-      - 📁 `website/`
+      - 📁 `src/Greenshot/Languages/website/`
         - [ ] `src/Greenshot/Languages/website/language-website-de-DE.xml`
         - [ ] `src/Greenshot/Languages/website/language-website-en-US.xml`
         - [ ] `src/Greenshot/Languages/website/language-website-es-ES.xml`
@@ -380,35 +380,35 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
         - [ ] `src/Greenshot/Languages/website/language-website-sv-SE.xml`
         - [ ] `src/Greenshot/Languages/website/language-website-uk-UA.xml`
         - [ ] `src/Greenshot/Languages/website/language-website-zh-TW.xml`
-    - 📁 `Native/`
+    - 📁 `src/Greenshot/Native/`
       - [ ] `src/Greenshot/Native/DataTransferManagerHelper.cs`
       - [ ] `src/Greenshot/Native/IDataTransferManagerInterOp.cs`
-      - 📁 `Internal/`
+      - 📁 `src/Greenshot/Native/Internal/`
         - [ ] `src/Greenshot/Native/Internal/MemoryRandomAccessStream.cs`
         - [ ] `src/Greenshot/Native/Internal/ShareInfo.cs`
       - [ ] `src/Greenshot/Native/OcrEngineSelector.cs`
       - [ ] `src/Greenshot/Native/ToastNotificationService.cs`
       - [ ] `src/Greenshot/Native/Win10OcrProvider.cs`
-    - 📁 `Notifications/`
+    - 📁 `src/Greenshot/Notifications/`
       - [ ] `src/Greenshot/Notifications/NotificationButtons.cs`
       - [ ] `src/Greenshot/Notifications/NotificationCaptures.cs`
       - [ ] `src/Greenshot/Notifications/NotificationIcons.cs`
       - [ ] `src/Greenshot/Notifications/NotificationRecipes.cs`
-    - 📁 `Plugins/`
+    - 📁 `src/Greenshot/Plugins/`
       - [x] `src/Greenshot/Plugins/PluginHelper.cs`
       - [x] `src/Greenshot/Plugins/PluginSignatureGate.cs`
-      - 📁 `ViewModels/`
+      - 📁 `src/Greenshot/Plugins/ViewModels/`
         - [ ] `src/Greenshot/Plugins/ViewModels/PluginViewModel.cs`
-      - 📁 `Views/`
+      - 📁 `src/Greenshot/Plugins/Views/`
         - [ ] `src/Greenshot/Plugins/Views/PluginsSettingsPage.xaml`
         - [ ] `src/Greenshot/Plugins/Views/PluginsSettingsPage.xaml.cs`
-    - 📁 `Policies/`
+    - 📁 `src/Greenshot/Policies/`
       - [ ] `src/Greenshot/Policies/PoliciesSectionViewModel.cs`
       - [ ] `src/Greenshot/Policies/PoliciesView.xaml`
       - [ ] `src/Greenshot/Policies/PoliciesView.xaml.cs`
       - [ ] `src/Greenshot/Policies/PolicyTemplates.cs`
-    - 📁 `Recipes/`
-      - 📁 `Approval/`
+    - 📁 `src/Greenshot/Recipes/`
+      - 📁 `src/Greenshot/Recipes/Approval/`
         - [ ] `src/Greenshot/Recipes/Approval/ApprovalResult.cs`
         - [x] `src/Greenshot/Recipes/Approval/RecipeApprovalMode.cs`
         - [x] `src/Greenshot/Recipes/Approval/RecipeApprovalPolicy.cs`
@@ -417,13 +417,13 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
         - [ ] `src/Greenshot/Recipes/Approval/RecipeTrustRecord.cs`
         - [x] `src/Greenshot/Recipes/Approval/RecipeTrustStore.cs`
       - [ ] `src/Greenshot/Recipes/BuiltInExtensions.cs`
-      - 📁 `Catalog/`
+      - 📁 `src/Greenshot/Recipes/Catalog/`
         - [ ] `src/Greenshot/Recipes/Catalog/RecipeCatalogClient.cs`
         - [ ] `src/Greenshot/Recipes/Catalog/RecipeCatalogIndex.cs`
         - [ ] `src/Greenshot/Recipes/Catalog/RecipeCatalogInstaller.cs`
         - [ ] `src/Greenshot/Recipes/Catalog/RecipeCatalogService.cs`
         - [ ] `src/Greenshot/Recipes/Catalog/RecipeCatalogSignature.cs`
-      - 📁 `Pipeline/`
+      - 📁 `src/Greenshot/Recipes/Pipeline/`
         - [x] `src/Greenshot/Recipes/Pipeline/CaptureFlowRunner.cs`
         - [x] `src/Greenshot/Recipes/Pipeline/CapturePipeline.cs`
         - [ ] `src/Greenshot/Recipes/Pipeline/DagExecutionEngine.cs`
@@ -436,7 +436,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot/Recipes/RecipeManager.Light.cs`
       - [x] `src/Greenshot/Recipes/RecipeManager.RecipeFiles.cs`
       - [x] `src/Greenshot/Recipes/RecipeManager.cs`
-      - 📁 `Steps/`
+      - 📁 `src/Greenshot/Recipes/Steps/`
         - [ ] `src/Greenshot/Recipes/Steps/CaptureCountdown.cs`
         - [ ] `src/Greenshot/Recipes/Steps/ConditionalStep.cs`
         - [ ] `src/Greenshot/Recipes/Steps/DelayStep.cs`
@@ -460,14 +460,14 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
         - [ ] `src/Greenshot/Recipes/Steps/TextEffectStep.cs`
         - [ ] `src/Greenshot/Recipes/Steps/UserPromptStep.cs`
       - [ ] `src/Greenshot/Recipes/TrayClickRecipes.cs`
-      - 📁 `Triggers/`
+      - 📁 `src/Greenshot/Recipes/Triggers/`
         - [ ] `src/Greenshot/Recipes/Triggers/ClipboardTrigger.cs`
         - [ ] `src/Greenshot/Recipes/Triggers/ContextMenuTrigger.cs`
         - [ ] `src/Greenshot/Recipes/Triggers/EditorTrigger.cs`
         - [ ] `src/Greenshot/Recipes/Triggers/HotkeyTrigger.cs`
         - [ ] `src/Greenshot/Recipes/Triggers/ManualTrigger.cs`
         - [ ] `src/Greenshot/Recipes/Triggers/TriggerManager.cs`
-      - 📁 `ViewModels/`
+      - 📁 `src/Greenshot/Recipes/ViewModels/`
         - [ ] `src/Greenshot/Recipes/ViewModels/ApprovalSwitchViewModel.cs`
         - [ ] `src/Greenshot/Recipes/ViewModels/DelayCountdownViewModel.cs`
         - [ ] `src/Greenshot/Recipes/ViewModels/DestinationTileViewModel.cs`
@@ -477,7 +477,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
         - [ ] `src/Greenshot/Recipes/ViewModels/StepLineViewModel.cs`
         - [ ] `src/Greenshot/Recipes/ViewModels/TriggerApprovalViewModel.cs`
         - [ ] `src/Greenshot/Recipes/ViewModels/TriggerBadgeViewModel.cs`
-      - 📁 `Views/`
+      - 📁 `src/Greenshot/Recipes/Views/`
         - [ ] `src/Greenshot/Recipes/Views/DelayCountdownWindow.xaml`
         - [ ] `src/Greenshot/Recipes/Views/DelayCountdownWindow.xaml.cs`
         - [ ] `src/Greenshot/Recipes/Views/DynamicDestinationWindow.xaml`
@@ -491,8 +491,8 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
         - [ ] `src/Greenshot/Recipes/Views/RecipeOptionsView.xaml.cs`
         - [ ] `src/Greenshot/Recipes/Views/RecipeUserPromptWindow.xaml`
         - [ ] `src/Greenshot/Recipes/Views/RecipeUserPromptWindow.xaml.cs`
-    - 📁 `Resources/`
-      - 📁 `Tray/`
+    - 📁 `src/Greenshot/Resources/`
+      - 📁 `src/Greenshot/Resources/Tray/`
         - [ ] `src/Greenshot/Resources/Tray/contextmenu_capturearea.Image.png`
         - [ ] `src/Greenshot/Resources/Tray/contextmenu_captureclipboard.Image.png`
         - [ ] `src/Greenshot/Resources/Tray/contextmenu_capturefullscreen.Image.png`
@@ -504,14 +504,14 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
         - [ ] `src/Greenshot/Resources/Tray/contextmenu_openfile.Image.png`
         - [ ] `src/Greenshot/Resources/Tray/contextmenu_present.Image.png`
         - [ ] `src/Greenshot/Resources/Tray/contextmenu_settings.Image.png`
-    - 📁 `SelfService/`
-      - 📁 `Imgur/`
+    - 📁 `src/Greenshot/SelfService/`
+      - 📁 `src/Greenshot/SelfService/Imgur/`
         - [ ] `src/Greenshot/SelfService/Imgur/IImgurConfiguration.cs`
         - [x] `src/Greenshot/SelfService/Imgur/ImgurApi.cs`
       - [ ] `src/Greenshot/SelfService/LogSearch.cs`
       - [ ] `src/Greenshot/SelfService/LogViewerAppender.cs`
       - [ ] `src/Greenshot/SelfService/OutputPathCheck.cs`
-      - 📁 `ViewModels/`
+      - 📁 `src/Greenshot/SelfService/ViewModels/`
         - [ ] `src/Greenshot/SelfService/ViewModels/ChecksumSectionViewModel.cs`
         - [ ] `src/Greenshot/SelfService/ViewModels/ClipboardSectionViewModel.cs`
         - [ ] `src/Greenshot/SelfService/ViewModels/FileInfoSectionViewModel.cs`
@@ -524,17 +524,17 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
         - [ ] `src/Greenshot/SelfService/ViewModels/SelfServiceViewModel.cs`
         - [ ] `src/Greenshot/SelfService/ViewModels/SetupSectionViewModel.cs`
         - [x] `src/Greenshot/SelfService/ViewModels/SystemInfoSectionViewModel.cs`
-      - 📁 `Views/`
+      - 📁 `src/Greenshot/SelfService/Views/`
         - [ ] `src/Greenshot/SelfService/Views/ImgurUploadsView.xaml`
         - [ ] `src/Greenshot/SelfService/Views/ImgurUploadsView.xaml.cs`
         - [ ] `src/Greenshot/SelfService/Views/LogViewerWindow.xaml`
         - [ ] `src/Greenshot/SelfService/Views/LogViewerWindow.xaml.cs`
         - [ ] `src/Greenshot/SelfService/Views/SelfServiceWindow.xaml`
         - [ ] `src/Greenshot/SelfService/Views/SelfServiceWindow.xaml.cs`
-    - 📁 `Settings/`
+    - 📁 `src/Greenshot/Settings/`
       - [ ] `src/Greenshot/Settings/QuickSettings.cs`
       - [ ] `src/Greenshot/Settings/RecipeOptionColors.cs`
-      - 📁 `ViewModels/`
+      - 📁 `src/Greenshot/Settings/ViewModels/`
         - [ ] `src/Greenshot/Settings/ViewModels/ClipboardFormatViewModel.cs`
         - [ ] `src/Greenshot/Settings/ViewModels/DestinationViewModel.cs`
         - [ ] `src/Greenshot/Settings/ViewModels/ImageFormatViewModel.cs`
@@ -561,14 +561,14 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
         - [ ] `src/Greenshot/Settings/ViewModels/SettingsViewModel.Updates.cs`
         - [ ] `src/Greenshot/Settings/ViewModels/SettingsViewModel.cs`
         - [ ] `src/Greenshot/Settings/ViewModels/ThemeChoice.cs`
-      - 📁 `Views/`
+      - 📁 `src/Greenshot/Settings/Views/`
         - [ ] `src/Greenshot/Settings/Views/AdministratorSettingsWindow.xaml`
         - [ ] `src/Greenshot/Settings/Views/AdministratorSettingsWindow.xaml.cs`
         - [ ] `src/Greenshot/Settings/Views/QuickSettingsWindow.xaml`
         - [ ] `src/Greenshot/Settings/Views/QuickSettingsWindow.xaml.cs`
         - [ ] `src/Greenshot/Settings/Views/SettingsWindow.xaml`
         - [ ] `src/Greenshot/Settings/Views/SettingsWindow.xaml.cs`
-    - 📁 `Shell/`
+    - 📁 `src/Greenshot/Shell/`
       - [x] `src/Greenshot/Shell/GreenshotApplication.cs`
       - [x] `src/Greenshot/Shell/GreenshotShell.cs`
       - [ ] `src/Greenshot/Shell/NotificationServiceFactory.cs`
@@ -576,28 +576,28 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot/Shell/TrayIcon.cs`
       - [ ] `src/Greenshot/Shell/TrayMenu.cs`
       - [ ] `src/Greenshot/Shell/TrayNotificationService.cs`
-    - 📁 `ViewModels/`
+    - 📁 `src/Greenshot/ViewModels/`
       - [x] `src/Greenshot/ViewModels/BugReportViewModel.cs`
       - [ ] `src/Greenshot/ViewModels/RunningInstanceViewModel.cs`
       - [ ] `src/Greenshot/ViewModels/WelcomeHotkeyViewModel.cs`
-    - 📁 `Viewer/`
+    - 📁 `src/Greenshot/Viewer/`
       - [ ] `src/Greenshot/Viewer/IViewerConfiguration.cs`
-      - 📁 `ViewModels/`
+      - 📁 `src/Greenshot/Viewer/ViewModels/`
         - [ ] `src/Greenshot/Viewer/ViewModels/ViewerViewModel.cs`
       - [ ] `src/Greenshot/Viewer/ViewerConfigurationImpl.cs`
       - [ ] `src/Greenshot/Viewer/ViewerDestination.cs`
-      - 📁 `Views/`
+      - 📁 `src/Greenshot/Viewer/Views/`
         - [ ] `src/Greenshot/Viewer/Views/ViewerWindow.xaml`
         - [ ] `src/Greenshot/Viewer/Views/ViewerWindow.xaml.cs`
-    - 📁 `Views/`
+    - 📁 `src/Greenshot/Views/`
       - [ ] `src/Greenshot/Views/AboutWindow.xaml`
       - [ ] `src/Greenshot/Views/AboutWindow.xaml.cs`
       - [ ] `src/Greenshot/Views/AnimatedLogo.xaml`
       - [ ] `src/Greenshot/Views/AnimatedLogo.xaml.cs`
-      - [ ] `src/Greenshot/Views/BugReportWindow.xaml`
-      - [ ] `src/Greenshot/Views/BugReportWindow.xaml.cs`
+      - [x] `src/Greenshot/Views/BugReportWindow.xaml`
+      - [x] `src/Greenshot/Views/BugReportWindow.xaml.cs`
       - [ ] `src/Greenshot/Views/ErrorDetailsWindow.xaml`
-      - [ ] `src/Greenshot/Views/ErrorDetailsWindow.xaml.cs`
+      - [x] `src/Greenshot/Views/ErrorDetailsWindow.xaml.cs`
       - [ ] `src/Greenshot/Views/InstanceRunningWindow.xaml`
       - [ ] `src/Greenshot/Views/InstanceRunningWindow.xaml.cs`
       - [ ] `src/Greenshot/Views/PrintOptionsWindow.xaml`
@@ -606,8 +606,8 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot/Views/WelcomeWindow.xaml`
       - [ ] `src/Greenshot/Views/WelcomeWindow.xaml.cs`
     - [ ] `src/Greenshot/greenshot.manifest`
-    - 📁 `icons/`
-      - 📁 `applicationIcon/`
+    - 📁 `src/Greenshot/icons/`
+      - 📁 `src/Greenshot/icons/applicationIcon/`
         - [ ] `src/Greenshot/icons/applicationIcon/90.png`
         - [ ] `src/Greenshot/icons/applicationIcon/Greenshot-MCP.ico`
         - [ ] `src/Greenshot/icons/applicationIcon/Greenshot-MCP.svg`
@@ -618,8 +618,8 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
         - [ ] `src/Greenshot/icons/applicationIcon/Greenshot.ico`
         - [ ] `src/Greenshot/icons/applicationIcon/Greenshot.svg`
         - [ ] `src/Greenshot/icons/applicationIcon/icon.ico`
-        - 📁 `png/`
-          - 📁 `Greenshot/`
+        - 📁 `src/Greenshot/icons/applicationIcon/png/`
+          - 📁 `src/Greenshot/icons/applicationIcon/png/Greenshot/`
             - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot/Greenshot-16.png`
             - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot/Greenshot-20.png`
             - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot/Greenshot-24.png`
@@ -628,7 +628,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
             - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot/Greenshot-40.png`
             - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot/Greenshot-48.png`
             - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot/Greenshot-64.png`
-          - 📁 `Greenshot-MCP/`
+          - 📁 `src/Greenshot/icons/applicationIcon/png/Greenshot-MCP/`
             - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-MCP/Greenshot-MCP-16.png`
             - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-MCP/Greenshot-MCP-20.png`
             - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-MCP/Greenshot-MCP-24.png`
@@ -637,7 +637,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
             - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-MCP/Greenshot-MCP-40.png`
             - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-MCP/Greenshot-MCP-48.png`
             - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-MCP/Greenshot-MCP-64.png`
-          - 📁 `Greenshot-Proxy/`
+          - 📁 `src/Greenshot/icons/applicationIcon/png/Greenshot-Proxy/`
             - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-Proxy/Greenshot-Proxy-16.png`
             - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-Proxy/Greenshot-Proxy-20.png`
             - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-Proxy/Greenshot-Proxy-24.png`
@@ -646,7 +646,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
             - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-Proxy/Greenshot-Proxy-40.png`
             - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-Proxy/Greenshot-Proxy-48.png`
             - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-Proxy/Greenshot-Proxy-64.png`
-          - 📁 `Greenshot-cli/`
+          - 📁 `src/Greenshot/icons/applicationIcon/png/Greenshot-cli/`
             - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-cli/Greenshot-cli-16.png`
             - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-cli/Greenshot-cli-20.png`
             - [ ] `src/Greenshot/icons/applicationIcon/png/Greenshot-cli/Greenshot-cli-24.png`
@@ -669,7 +669,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot/icons/folder_explore.png`
       - [ ] `src/Greenshot/icons/font_color.png`
       - [ ] `src/Greenshot/icons/freehand.png`
-      - 📁 `fugue/`
+      - 📁 `src/Greenshot/icons/fugue/`
         - [ ] `src/Greenshot/icons/fugue/arrow-resize.png`
         - [ ] `src/Greenshot/icons/fugue/clipboard-paste-image.png`
         - [ ] `src/Greenshot/icons/fugue/clipboard.png`
@@ -763,11 +763,11 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
     - [ ] `src/Greenshot/log4net-portable.xml`
     - [x] `src/Greenshot/log4net-release.xml`
     - [ ] `src/Greenshot/log4net-zip.xml`
-    - 📁 `sounds/`
+    - 📁 `src/Greenshot/sounds/`
       - [ ] `src/Greenshot/sounds/camera.wav`
-  - 📁 `Greenshot-Installer/`
+  - 📁 `src/Greenshot-Installer/`
     - [ ] `src/Greenshot-Installer/Greenshot-Installer.csproj`
-    - 📁 `Languages/`
+    - 📁 `src/Greenshot-Installer/Languages/`
       - [ ] `src/Greenshot-Installer/Languages/Afrikaans.isl`
       - [ ] `src/Greenshot-Installer/Languages/Albanian.isl`
       - [ ] `src/Greenshot-Installer/Languages/Arabic.isl`
@@ -842,7 +842,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot-Installer/Languages/Uzbek.isl`
       - [ ] `src/Greenshot-Installer/Languages/Valencian.isl`
       - [ ] `src/Greenshot-Installer/Languages/Vietnamese.isl`
-    - 📁 `additional_files/`
+    - 📁 `src/Greenshot-Installer/additional_files/`
       - [x] `src/Greenshot-Installer/additional_files/autostart.inf`
       - [ ] `src/Greenshot-Installer/additional_files/gpl-3.0.rtf`
       - [ ] `src/Greenshot-Installer/additional_files/installer.txt`
@@ -850,21 +850,21 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot-Installer/additional_files/org.greenshot.proxy-firefox.json`
       - [ ] `src/Greenshot-Installer/additional_files/org.greenshot.proxy.json`
       - [ ] `src/Greenshot-Installer/additional_files/readme.txt`
-    - 📁 `includes/`
+    - 📁 `src/Greenshot-Installer/includes/`
       - [ ] `src/Greenshot-Installer/includes/browser-extension.iss`
       - [x] `src/Greenshot-Installer/includes/cleanup.iss`
       - [x] `src/Greenshot-Installer/includes/code.iss`
       - [x] `src/Greenshot-Installer/includes/core-files.iss`
       - [x] `src/Greenshot-Installer/includes/defines.iss`
       - [ ] `src/Greenshot-Installer/includes/languages.iss`
-      - 📁 `plugins/`
-        - [ ] `src/Greenshot-Installer/includes/plugins/all-plugins.iss`
+      - 📁 `src/Greenshot-Installer/includes/plugins/`
+        - [x] `src/Greenshot-Installer/includes/plugins/all-plugins.iss`
         - [ ] `src/Greenshot-Installer/includes/plugins/atlassian.iss`
         - [ ] `src/Greenshot-Installer/includes/plugins/box.iss`
         - [ ] `src/Greenshot-Installer/includes/plugins/collage.iss`
-        - [ ] `src/Greenshot-Installer/includes/plugins/customuploader.iss`
+        - [x] `src/Greenshot-Installer/includes/plugins/customuploader.iss`
         - [ ] `src/Greenshot-Installer/includes/plugins/dropbox.iss`
-        - [ ] `src/Greenshot-Installer/includes/plugins/externalcommand.iss`
+        - [x] `src/Greenshot-Installer/includes/plugins/externalcommand.iss`
         - [ ] `src/Greenshot-Installer/includes/plugins/greenboard.iss`
         - [ ] `src/Greenshot-Installer/includes/plugins/office.iss`
         - [ ] `src/Greenshot-Installer/includes/plugins/pdf.iss`
@@ -878,7 +878,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [x] `src/Greenshot-Installer/includes/url-protocol.iss`
     - [ ] `src/Greenshot-Installer/installer-large.bmp`
     - [ ] `src/Greenshot-Installer/installer-small.bmp`
-    - 📁 `scripts/`
+    - 📁 `src/Greenshot-Installer/scripts/`
       - [ ] `src/Greenshot-Installer/scripts/check-core-files.ps1`
       - [ ] `src/Greenshot-Installer/scripts/create-portable-zips.ps1`
       - [ ] `src/Greenshot-Installer/scripts/generate-checksums.ps1`
@@ -888,8 +888,8 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot-Installer/scripts/sign-files.ps1`
     - [x] `src/Greenshot-Installer/setup-light.iss`
     - [x] `src/Greenshot-Installer/setup.iss`
-  - 📁 `Greenshot.Base/`
-    - 📁 `Capturing/`
+  - 📁 `src/Greenshot.Base/`
+    - 📁 `src/Greenshot.Base/Capturing/`
       - [ ] `src/Greenshot.Base/Capturing/ApplicationText.cs`
       - [ ] `src/Greenshot.Base/Capturing/CaptureDeviceAudio.cs`
       - [ ] `src/Greenshot.Base/Capturing/CaptureDeviceFormat.cs`
@@ -906,14 +906,14 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [x] `src/Greenshot.Base/Capturing/ScreenCapture.cs`
       - [x] `src/Greenshot.Base/Capturing/WindowCaptureSession.cs`
       - [x] `src/Greenshot.Base/Capturing/WindowCaptureTool.cs`
-    - 📁 `Controls/`
+    - 📁 `src/Greenshot.Base/Controls/`
       - [ ] `src/Greenshot.Base/Controls/FileDialogs.cs`
       - [ ] `src/Greenshot.Base/Controls/GreenshotForm.cs`
       - [ ] `src/Greenshot.Base/Controls/IIconDecorator.cs`
       - [ ] `src/Greenshot.Base/Controls/IconBinder.cs`
       - [ ] `src/Greenshot.Base/Controls/InteractiveUserInteraction.cs`
       - [ ] `src/Greenshot.Base/Controls/SaveImageFileDialog.cs`
-    - 📁 `Core/`
+    - 📁 `src/Greenshot.Base/Core/`
       - [ ] `src/Greenshot.Base/Core/AbstractProcessor.cs`
       - [ ] `src/Greenshot.Base/Core/AccessibleHelper.cs`
       - [ ] `src/Greenshot.Base/Core/AuthenticodeHelper.cs`
@@ -939,7 +939,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Base/Core/EditionInfo.cs`
       - [ ] `src/Greenshot.Base/Core/EffectConverter.cs`
       - [ ] `src/Greenshot.Base/Core/EmbeddedResources.cs`
-      - 📁 `Enums/`
+      - 📁 `src/Greenshot.Base/Core/Enums/`
         - [ ] `src/Greenshot.Base/Core/Enums/ClipboardFormat.cs`
         - [ ] `src/Greenshot.Base/Core/Enums/ExportMetadataField.cs`
         - [x] `src/Greenshot.Base/Core/Enums/FileExistsAction.cs`
@@ -953,13 +953,13 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Base/Core/EventDelay.cs`
       - [ ] `src/Greenshot.Base/Core/ExceptionHelper.cs`
       - [ ] `src/Greenshot.Base/Core/ExplorerHelper.cs`
-      - 📁 `Export/`
+      - 📁 `src/Greenshot.Base/Core/Export/`
         - [x] `src/Greenshot.Base/Core/Export/DestinationExporter.cs`
         - [ ] `src/Greenshot.Base/Core/Export/ExportFiles.cs`
         - [x] `src/Greenshot.Base/Core/Export/ExportResultHandler.cs`
         - [x] `src/Greenshot.Base/Core/Export/PrivateMetadataRequest.cs`
         - [x] `src/Greenshot.Base/Core/Export/SurfaceExportSource.cs`
-      - 📁 `FileFormat/`
+      - 📁 `src/Greenshot.Base/Core/FileFormat/`
         - [ ] `src/Greenshot.Base/Core/FileFormat/CoreFileFormats.cs`
         - [ ] `src/Greenshot.Base/Core/FileFormat/ExportImageMetadata.cs`
         - [ ] `src/Greenshot.Base/Core/FileFormat/FileFormatDefinition.cs`
@@ -969,7 +969,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
         - [ ] `src/Greenshot.Base/Core/FileFormat/ImageMetadataReader.cs`
         - [ ] `src/Greenshot.Base/Core/FileFormat/SaveableFileFormatIds.cs`
         - [ ] `src/Greenshot.Base/Core/FileFormat/WellKnownFileFormats.cs`
-      - 📁 `FileFormatHandlers/`
+      - 📁 `src/Greenshot.Base/Core/FileFormatHandlers/`
         - [ ] `src/Greenshot.Base/Core/FileFormatHandlers/FileFormatHandlerExtensions.cs`
       - [ ] `src/Greenshot.Base/Core/FileOpeners.cs`
       - [ ] `src/Greenshot.Base/Core/FilenameHelper.cs`
@@ -1000,7 +1000,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Base/Core/MenuHelper.cs`
       - [ ] `src/Greenshot.Base/Core/ModifierLocation.cs`
       - [ ] `src/Greenshot.Base/Core/NumberedFileNames.cs`
-      - 📁 `OAuth/`
+      - 📁 `src/Greenshot.Base/Core/OAuth/`
         - [x] `src/Greenshot.Base/Core/OAuth/LocalJsonReceiver.cs`
         - [x] `src/Greenshot.Base/Core/OAuth/LocalServerCodeReceiver.cs`
         - [ ] `src/Greenshot.Base/Core/OAuth/OAuth2AuthorizeMode.cs`
@@ -1029,7 +1029,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Base/Core/WindowsAppLauncher.cs`
       - [ ] `src/Greenshot.Base/Core/WindowsVersion.cs`
       - [ ] `src/Greenshot.Base/Core/WndProcDefaults.cs`
-    - 📁 `Definitions/`
+    - 📁 `src/Greenshot.Base/Definitions/`
       - [ ] `src/Greenshot.Base/Definitions/DefinitionApproval.cs`
       - [x] `src/Greenshot.Base/Definitions/DefinitionApprovalAtStartup.cs`
       - [ ] `src/Greenshot.Base/Definitions/DefinitionDestination.cs`
@@ -1040,7 +1040,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Base/Definitions/DefinitionListItem.cs`
       - [ ] `src/Greenshot.Base/Definitions/DefinitionStore.cs`
       - [ ] `src/Greenshot.Base/Definitions/IDefinitionKind.cs`
-    - 📁 `Effects/`
+    - 📁 `src/Greenshot.Base/Effects/`
       - [ ] `src/Greenshot.Base/Effects/AdjustEffect.cs`
       - [ ] `src/Greenshot.Base/Effects/BlurNoise.cs`
       - [ ] `src/Greenshot.Base/Effects/BorderEffect.cs`
@@ -1058,7 +1058,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Base/Effects/ResizeEffect.cs`
       - [ ] `src/Greenshot.Base/Effects/RotateEffect.cs`
       - [ ] `src/Greenshot.Base/Effects/TornEdgeEffect.cs`
-    - 📁 `Expressions/`
+    - 📁 `src/Greenshot.Base/Expressions/`
       - [ ] `src/Greenshot.Base/Expressions/BuiltInFunctions.cs`
       - [ ] `src/Greenshot.Base/Expressions/CoreVariables.cs`
       - [ ] `src/Greenshot.Base/Expressions/CounterStore.cs`
@@ -1074,16 +1074,16 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Base/Expressions/VariableResolver.cs`
       - [ ] `src/Greenshot.Base/Expressions/VariableScope.cs`
     - [ ] `src/Greenshot.Base/Greenshot.Base.csproj`
-    - 📁 `Hdr/`
+    - 📁 `src/Greenshot.Base/Hdr/`
       - [ ] `src/Greenshot.Base/Hdr/HdrContent.cs`
       - [ ] `src/Greenshot.Base/Hdr/HdrExport.cs`
       - [ ] `src/Greenshot.Base/Hdr/HdrImage.cs`
       - [ ] `src/Greenshot.Base/Hdr/HdrParts.cs`
       - [ ] `src/Greenshot.Base/Hdr/HdrState.cs`
       - [ ] `src/Greenshot.Base/Hdr/HdrWhiteLevelEasing.cs`
-    - 📁 `Help/`
+    - 📁 `src/Greenshot.Base/Help/`
       - [ ] `src/Greenshot.Base/Help/HelpFileLoader.cs`
-    - 📁 `Http/`
+    - 📁 `src/Greenshot.Base/Http/`
       - [x] `src/Greenshot.Base/Http/CertificateValidator.cs`
       - [ ] `src/Greenshot.Base/Http/HttpContents.cs`
       - [ ] `src/Greenshot.Base/Http/HttpResult.cs`
@@ -1094,12 +1094,12 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Base/Http/ServerSignInOptions.cs`
       - [ ] `src/Greenshot.Base/Http/SignInDeniedException.cs`
       - [ ] `src/Greenshot.Base/Http/SiteIcon.cs`
-    - 📁 `ImageSharpDrawing/`
+    - 📁 `src/Greenshot.Base/ImageSharpDrawing/`
       - [ ] `src/Greenshot.Base/ImageSharpDrawing/GdiPaths.cs`
       - [ ] `src/Greenshot.Base/ImageSharpDrawing/ImageSharpStep.cs`
       - [ ] `src/Greenshot.Base/ImageSharpDrawing/ImageSharpSteps.cs`
-    - 📁 `Interfaces/`
-      - 📁 `Capture/`
+    - 📁 `src/Greenshot.Base/Interfaces/`
+      - 📁 `src/Greenshot.Base/Interfaces/Capture/`
         - [ ] `src/Greenshot.Base/Interfaces/Capture/CaptureKeyBinding.cs`
         - [ ] `src/Greenshot.Base/Interfaces/Capture/CaptureKeyHelp.cs`
         - [ ] `src/Greenshot.Base/Interfaces/Capture/CaptureKeyRegistry.cs`
@@ -1113,8 +1113,8 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
         - [ ] `src/Greenshot.Base/Interfaces/Capture/KeyMap.cs`
       - [ ] `src/Greenshot.Base/Interfaces/CaptureMode.cs`
       - [ ] `src/Greenshot.Base/Interfaces/DestinationDescriptor.cs`
-      - 📁 `Drawing/`
-        - 📁 `Adorners/`
+      - 📁 `src/Greenshot.Base/Interfaces/Drawing/`
+        - 📁 `src/Greenshot.Base/Interfaces/Drawing/Adorners/`
           - [ ] `src/Greenshot.Base/Interfaces/Drawing/Adorners/IAdorner.cs`
         - [ ] `src/Greenshot.Base/Interfaces/Drawing/EditStatus.cs`
         - [ ] `src/Greenshot.Base/Interfaces/Drawing/ICursorContainer.cs`
@@ -1133,14 +1133,14 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
         - [ ] `src/Greenshot.Base/Interfaces/Drawing/RenderMode.cs`
         - [ ] `src/Greenshot.Base/Interfaces/Drawing/ScaleOptions.cs`
       - [ ] `src/Greenshot.Base/Interfaces/DrawingModes.cs`
-      - 📁 `Editor/`
+      - 📁 `src/Greenshot.Base/Interfaces/Editor/`
         - [ ] `src/Greenshot.Base/Interfaces/Editor/IEditorPanel.cs`
         - [ ] `src/Greenshot.Base/Interfaces/Editor/IEditorPanelContext.cs`
         - [ ] `src/Greenshot.Base/Interfaces/Editor/IEditorSection.cs`
       - [ ] `src/Greenshot.Base/Interfaces/ErrorDetailsRequest.cs`
       - [ ] `src/Greenshot.Base/Interfaces/ExportRequest.cs`
       - [ ] `src/Greenshot.Base/Interfaces/ExportResult.cs`
-      - 📁 `Forms/`
+      - 📁 `src/Greenshot.Base/Interfaces/Forms/`
         - [ ] `src/Greenshot.Base/Interfaces/Forms/IEditorWindow.cs`
         - [ ] `src/Greenshot.Base/Interfaces/Forms/IImageEditor.cs`
       - [ ] `src/Greenshot.Base/Interfaces/IBitmapSourceFileFormatHandler.cs`
@@ -1164,13 +1164,13 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Base/Interfaces/ISurface.cs`
       - [ ] `src/Greenshot.Base/Interfaces/ITrayIcon.cs`
       - [ ] `src/Greenshot.Base/Interfaces/IUserInteraction.cs`
-      - 📁 `Ocr/`
+      - 📁 `src/Greenshot.Base/Interfaces/Ocr/`
         - [ ] `src/Greenshot.Base/Interfaces/Ocr/IOcrEngine.cs`
         - [ ] `src/Greenshot.Base/Interfaces/Ocr/IOcrProvider.cs`
         - [ ] `src/Greenshot.Base/Interfaces/Ocr/OcrLanguage.cs`
         - [ ] `src/Greenshot.Base/Interfaces/Ocr/OcrLines.cs`
         - [ ] `src/Greenshot.Base/Interfaces/Ocr/OcrParts.cs`
-      - 📁 `Plugin/`
+      - 📁 `src/Greenshot.Base/Interfaces/Plugin/`
         - [ ] `src/Greenshot.Base/Interfaces/Plugin/AssemblyPluginIdentifierAttribute.cs`
         - [ ] `src/Greenshot.Base/Interfaces/Plugin/CaptureFormHotspot.cs`
         - [ ] `src/Greenshot.Base/Interfaces/Plugin/HotKeyHandler.cs`
@@ -1202,7 +1202,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Base/Interfaces/SurfaceShadowEventHandler.cs`
       - [ ] `src/Greenshot.Base/Interfaces/SurfaceSizeChangeEventHandler.cs`
       - [ ] `src/Greenshot.Base/Interfaces/TrayBalloonLevel.cs`
-      - 📁 `Video/`
+      - 📁 `src/Greenshot.Base/Interfaces/Video/`
         - [ ] `src/Greenshot.Base/Interfaces/Video/AudioCaptureSource.cs`
         - [ ] `src/Greenshot.Base/Interfaces/Video/AudioSampleEventArgs.cs`
         - [ ] `src/Greenshot.Base/Interfaces/Video/IAudioCaptureProvider.cs`
@@ -1217,7 +1217,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
         - [ ] `src/Greenshot.Base/Interfaces/Video/VideoFormat.cs`
         - [ ] `src/Greenshot.Base/Interfaces/Video/VideoRecordingResult.cs`
         - [ ] `src/Greenshot.Base/Interfaces/Video/WindowResizeBehavior.cs`
-    - 📁 `Languages/`
+    - 📁 `src/Greenshot.Base/Languages/`
       - [ ] `src/Greenshot.Base/Languages/ICoreLanguage.cs`
       - [ ] `src/Greenshot.Base/Languages/IEditorLanguage.cs`
       - [ ] `src/Greenshot.Base/Languages/IRecipeLanguage.cs`
@@ -1226,12 +1226,12 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Base/Languages/IWelcomeLanguage.cs`
       - [ ] `src/Greenshot.Base/Languages/LanguageLogListener.cs`
       - [ ] `src/Greenshot.Base/Languages/Texts.cs`
-    - 📁 `Native/`
+    - 📁 `src/Greenshot.Base/Native/`
       - [ ] `src/Greenshot.Base/Native/AppUserModelId.cs`
-      - 📁 `Audio/`
+      - 📁 `src/Greenshot.Base/Native/Audio/`
         - [ ] `src/Greenshot.Base/Native/Audio/NativeAudioInterop.cs`
         - [ ] `src/Greenshot.Base/Native/Audio/WasapiAudioCaptureProvider.cs`
-      - 📁 `DirectX/`
+      - 📁 `src/Greenshot.Base/Native/DirectX/`
         - [ ] `src/Greenshot.Base/Native/DirectX/D3D11_BOX.cs`
         - [ ] `src/Greenshot.Base/Native/DirectX/D3D11_CPU_ACCESS_FLAG.cs`
         - [ ] `src/Greenshot.Base/Native/DirectX/D3D11_MAP.cs`
@@ -1256,24 +1256,24 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Base/Native/HdrToneMapper.cs`
       - [ ] `src/Greenshot.Base/Native/PowerHelper.cs`
       - [ ] `src/Greenshot.Base/Native/ProcessHelper.cs`
-      - 📁 `Toasts/`
+      - 📁 `src/Greenshot.Base/Native/Toasts/`
         - [ ] `src/Greenshot.Base/Native/Toasts/DesktopToasts.cs`
         - [ ] `src/Greenshot.Base/Native/Toasts/ToastActivator.cs`
         - [ ] `src/Greenshot.Base/Native/Toasts/ToastContent.cs`
       - [ ] `src/Greenshot.Base/Native/WindowsGraphicsCaptureInterop.cs`
-    - 📁 `Recipes/`
+    - 📁 `src/Greenshot.Base/Recipes/`
       - [ ] `src/Greenshot.Base/Recipes/AnnotationProperties.cs`
       - [ ] `src/Greenshot.Base/Recipes/CaptureRecipe.cs`
       - [ ] `src/Greenshot.Base/Recipes/CaptureSourceType.cs`
       - [ ] `src/Greenshot.Base/Recipes/ConditionalBranch.cs`
-      - 📁 `Contracts/`
+      - 📁 `src/Greenshot.Base/Recipes/Contracts/`
         - [ ] `src/Greenshot.Base/Recipes/Contracts/ContractDataType.cs`
         - [ ] `src/Greenshot.Base/Recipes/Contracts/Contracts.cs`
         - [ ] `src/Greenshot.Base/Recipes/Contracts/PayloadEnums.cs`
         - [ ] `src/Greenshot.Base/Recipes/Contracts/RecipeContract.cs`
         - [ ] `src/Greenshot.Base/Recipes/Contracts/StepContract.cs`
         - [ ] `src/Greenshot.Base/Recipes/Contracts/StepContractAttributes.cs`
-      - 📁 `Expressions/`
+      - 📁 `src/Greenshot.Base/Recipes/Expressions/`
         - [ ] `src/Greenshot.Base/Recipes/Expressions/RecipeExpressionHelp.cs`
         - [ ] `src/Greenshot.Base/Recipes/Expressions/RecipeExpressions.cs`
       - [ ] `src/Greenshot.Base/Recipes/FlowDefinition.cs`
@@ -1285,7 +1285,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Base/Recipes/IRecipeEditorService.cs`
       - [ ] `src/Greenshot.Base/Recipes/IRecipeManager.cs`
       - [ ] `src/Greenshot.Base/Recipes/IRecipeOptionsConfiguration.cs`
-      - 📁 `Pipeline/`
+      - 📁 `src/Greenshot.Base/Recipes/Pipeline/`
         - [ ] `src/Greenshot.Base/Recipes/Pipeline/CaptureFlowContext.cs`
         - [ ] `src/Greenshot.Base/Recipes/Pipeline/CaptureFlowHandle.cs`
         - [ ] `src/Greenshot.Base/Recipes/Pipeline/CaptureFlowImages.cs`
@@ -1331,7 +1331,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Base/Recipes/RecipeText.cs`
       - [ ] `src/Greenshot.Base/Recipes/RecipeTextDiff.cs`
       - [ ] `src/Greenshot.Base/Recipes/RecipeValidator.cs`
-      - 📁 `Sources/`
+      - 📁 `src/Greenshot.Base/Recipes/Sources/`
         - [ ] `src/Greenshot.Base/Recipes/Sources/ActiveWindowCaptureSource.cs`
         - [ ] `src/Greenshot.Base/Recipes/Sources/ClipboardCaptureSource.cs`
         - [ ] `src/Greenshot.Base/Recipes/Sources/CompositeCaptureSource.cs`
@@ -1341,7 +1341,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
         - [ ] `src/Greenshot.Base/Recipes/Sources/LastRegionCaptureSource.cs`
         - [ ] `src/Greenshot.Base/Recipes/Sources/LiveScreenCaptureSource.cs`
         - [ ] `src/Greenshot.Base/Recipes/Sources/ScreenCaptureSource.cs`
-      - 📁 `Triggers/`
+      - 📁 `src/Greenshot.Base/Recipes/Triggers/`
         - [ ] `src/Greenshot.Base/Recipes/Triggers/AiToolTrigger.cs`
         - [ ] `src/Greenshot.Base/Recipes/Triggers/CommandlineArgument.cs`
         - [ ] `src/Greenshot.Base/Recipes/Triggers/CommandlineTrigger.cs`
@@ -1355,8 +1355,8 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
         - [ ] `src/Greenshot.Base/Recipes/Triggers/TriggerEventArgs.cs`
         - [ ] `src/Greenshot.Base/Recipes/Triggers/TriggerRecipePreparer.cs`
       - [ ] `src/Greenshot.Base/Recipes/WellKnownStepTypes.cs`
-    - 📁 `Resources/`
-      - 📁 `GreenshotResources/`
+    - 📁 `src/Greenshot.Base/Resources/`
+      - 📁 `src/Greenshot.Base/Resources/GreenshotResources/`
         - [ ] `src/Greenshot.Base/Resources/GreenshotResources/Checkerboard.Image.png`
         - [ ] `src/Greenshot.Base/Resources/GreenshotResources/Clipboard.Image.png`
         - [ ] `src/Greenshot.Base/Resources/GreenshotResources/Close.Image.png`
@@ -1364,11 +1364,11 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
         - [ ] `src/Greenshot.Base/Resources/GreenshotResources/Greenshot.Icon.ico`
         - [ ] `src/Greenshot.Base/Resources/GreenshotResources/Printer.Image.png`
         - [ ] `src/Greenshot.Base/Resources/GreenshotResources/Save.Image.png`
-    - 📁 `Serialization/`
+    - 📁 `src/Greenshot.Base/Serialization/`
       - [ ] `src/Greenshot.Base/Serialization/GreenshotJson.cs`
       - [ ] `src/Greenshot.Base/Serialization/LenientConverters.cs`
       - [ ] `src/Greenshot.Base/Serialization/ObjectValueConverter.cs`
-    - 📁 `Threading/`
+    - 📁 `src/Greenshot.Base/Threading/`
       - [ ] `src/Greenshot.Base/Threading/AsyncCommand.cs`
       - [ ] `src/Greenshot.Base/Threading/AsyncExtensions.cs`
       - [ ] `src/Greenshot.Base/Threading/FlowDiagnostics.cs`
@@ -1391,16 +1391,16 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Base/Threading/UserQuestions.cs`
       - [ ] `src/Greenshot.Base/Threading/WinFormsContextGuard.cs`
       - [ ] `src/Greenshot.Base/Threading/WpfUiDispatcher.cs`
-    - 📁 `Trust/`
+    - 📁 `src/Greenshot.Base/Trust/`
       - [ ] `src/Greenshot.Base/Trust/ContentHash.cs`
       - [x] `src/Greenshot.Base/Trust/FileApprovals.cs`
       - [x] `src/Greenshot.Base/Trust/ProtectedRecordFile.cs`
-    - 📁 `Video/`
+    - 📁 `src/Greenshot.Base/Video/`
       - [ ] `src/Greenshot.Base/Video/CaptureDeviceRecordingSession.cs`
       - [ ] `src/Greenshot.Base/Video/WindowsGraphicsCaptureVideoService.cs`
       - [ ] `src/Greenshot.Base/Video/WindowsGraphicsCaptureVideoSession.cs`
     - [ ] `src/Greenshot.Base/WellKnownDestinations.cs`
-    - 📁 `Wpf/`
+    - 📁 `src/Greenshot.Base/Wpf/`
       - [ ] `src/Greenshot.Base/Wpf/ComboBoxHelper.cs`
       - [ ] `src/Greenshot.Base/Wpf/DestinationPicker.cs`
       - [ ] `src/Greenshot.Base/Wpf/EnumDisplayer.cs`
@@ -1415,7 +1415,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Base/Wpf/RelayCommand.cs`
       - [ ] `src/Greenshot.Base/Wpf/SeeThroughWindow.cs`
       - [ ] `src/Greenshot.Base/Wpf/SliderValueBox.cs`
-      - 📁 `Styles/`
+      - 📁 `src/Greenshot.Base/Wpf/Styles/`
         - [ ] `src/Greenshot.Base/Wpf/Styles/ButtonStyles.xaml`
         - [ ] `src/Greenshot.Base/Wpf/Styles/CardStyles.xaml`
         - [ ] `src/Greenshot.Base/Wpf/Styles/CheckBoxStyles.xaml`
@@ -1442,12 +1442,12 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Base/Wpf/ThemedTitleBar.cs`
       - [ ] `src/Greenshot.Base/Wpf/ThumbnailWindow.cs`
       - [ ] `src/Greenshot.Base/Wpf/ValueSlider.cs`
-      - 📁 `ViewModels/`
+      - 📁 `src/Greenshot.Base/Wpf/ViewModels/`
         - [ ] `src/Greenshot.Base/Wpf/ViewModels/ChordStepViewModel.cs`
         - [ ] `src/Greenshot.Base/Wpf/ViewModels/HotkeyEditorViewModel.cs`
         - [ ] `src/Greenshot.Base/Wpf/ViewModels/ServerAccountViewModel.cs`
         - [ ] `src/Greenshot.Base/Wpf/ViewModels/ServerSignInViewModel.cs`
-      - 📁 `Views/`
+      - 📁 `src/Greenshot.Base/Wpf/Views/`
         - [ ] `src/Greenshot.Base/Wpf/Views/DefinitionApprovalWindow.xaml`
         - [ ] `src/Greenshot.Base/Wpf/Views/DefinitionApprovalWindow.xaml.cs`
         - [ ] `src/Greenshot.Base/Wpf/Views/DefinitionListView.xaml`
@@ -1471,32 +1471,32 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Base/Wpf/WindowsAccent.cs`
       - [ ] `src/Greenshot.Base/Wpf/WindowsTextScale.cs`
     - [ ] `src/Greenshot.Base/log4net-embedded.xml`
-  - 📁 `Greenshot.BrowserExtension/`
+  - 📁 `src/Greenshot.BrowserExtension/`
     - [x] `src/Greenshot.BrowserExtension/background.js`
-    - 📁 `icons/`
+    - 📁 `src/Greenshot.BrowserExtension/icons/`
       - [ ] `src/Greenshot.BrowserExtension/icons/g.svg`
       - [ ] `src/Greenshot.BrowserExtension/icons/icon-128.png`
       - [ ] `src/Greenshot.BrowserExtension/icons/icon-16.png`
       - [ ] `src/Greenshot.BrowserExtension/icons/icon-32.png`
       - [ ] `src/Greenshot.BrowserExtension/icons/icon-48.png`
     - [x] `src/Greenshot.BrowserExtension/manifest.json`
-    - 📁 `options/`
+    - 📁 `src/Greenshot.BrowserExtension/options/`
       - [x] `src/Greenshot.BrowserExtension/options/options.html`
       - [x] `src/Greenshot.BrowserExtension/options/options.js`
-    - 📁 `popup/`
+    - 📁 `src/Greenshot.BrowserExtension/popup/`
       - [ ] `src/Greenshot.BrowserExtension/popup/popup.css`
       - [ ] `src/Greenshot.BrowserExtension/popup/popup.html`
       - [ ] `src/Greenshot.BrowserExtension/popup/popup.js`
-  - 📁 `Greenshot.BuildTasks/`
+  - 📁 `src/Greenshot.BuildTasks/`
     - [ ] `src/Greenshot.BuildTasks/EmojiDataTask.cs`
     - [ ] `src/Greenshot.BuildTasks/Greenshot.BuildTasks.csproj`
-  - 📁 `Greenshot.Editor/`
-    - 📁 `Configuration/`
+  - 📁 `src/Greenshot.Editor/`
+    - 📁 `src/Greenshot.Editor/Configuration/`
       - [ ] `src/Greenshot.Editor/Configuration/EditorConfigurationHelper.cs`
       - [ ] `src/Greenshot.Editor/Configuration/EditorConfigurationImpl.cs`
       - [ ] `src/Greenshot.Editor/Configuration/GreenshotEditorObjectValueConverter.cs`
       - [ ] `src/Greenshot.Editor/Configuration/IEditorConfiguration.cs`
-    - 📁 `Controls/`
+    - 📁 `src/Greenshot.Editor/Controls/`
       - [ ] `src/Greenshot.Editor/Controls/BindableToolStripButton.cs`
       - [ ] `src/Greenshot.Editor/Controls/BindableToolStripComboBox.cs`
       - [ ] `src/Greenshot.Editor/Controls/BindableToolStripDropDownButton.cs`
@@ -1505,7 +1505,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Editor/Controls/CustomToolStripProfessionalRenderer.cs`
       - [ ] `src/Greenshot.Editor/Controls/DestinationMenuBuilder.cs`
       - [ ] `src/Greenshot.Editor/Controls/EditorTheme.cs`
-      - 📁 `Emoji/`
+      - 📁 `src/Greenshot.Editor/Controls/Emoji/`
         - [ ] `src/Greenshot.Editor/Controls/Emoji/ChunkHelper.cs`
         - [ ] `src/Greenshot.Editor/Controls/Emoji/EmojiControl.cs`
         - [ ] `src/Greenshot.Editor/Controls/Emoji/EmojiData.cs`
@@ -1523,10 +1523,10 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Editor/Controls/ToolStripColorButton.cs`
       - [ ] `src/Greenshot.Editor/Controls/ToolStripEx.cs`
       - [ ] `src/Greenshot.Editor/Controls/ToolStripNumericUpDown.cs`
-    - 📁 `Destinations/`
+    - 📁 `src/Greenshot.Editor/Destinations/`
       - [ ] `src/Greenshot.Editor/Destinations/EditorDestination.cs`
-    - 📁 `Drawing/`
-      - 📁 `Adorners/`
+    - 📁 `src/Greenshot.Editor/Drawing/`
+      - 📁 `src/Greenshot.Editor/Drawing/Adorners/`
         - [ ] `src/Greenshot.Editor/Drawing/Adorners/AbstractAdorner.cs`
         - [ ] `src/Greenshot.Editor/Drawing/Adorners/MoveAdorner.cs`
         - [ ] `src/Greenshot.Editor/Drawing/Adorners/ResizeAdorner.cs`
@@ -1543,14 +1543,14 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Editor/Drawing/ElementDrawing.cs`
       - [ ] `src/Greenshot.Editor/Drawing/ElementStyleClipboard.cs`
       - [ ] `src/Greenshot.Editor/Drawing/EllipseContainer.cs`
-      - 📁 `Emoji/`
+      - 📁 `src/Greenshot.Editor/Drawing/Emoji/`
         - [ ] `src/Greenshot.Editor/Drawing/Emoji/EmojiContainer.cs`
         - [ ] `src/Greenshot.Editor/Drawing/Emoji/EmojiRenderer.cs`
         - [ ] `src/Greenshot.Editor/Drawing/Emoji/Twemoji.Mozilla.woff`
-      - 📁 `Fields/`
+      - 📁 `src/Greenshot.Editor/Drawing/Fields/`
         - [ ] `src/Greenshot.Editor/Drawing/Fields/AbstractFieldHolder.cs`
         - [ ] `src/Greenshot.Editor/Drawing/Fields/AbstractFieldHolderWithChildren.cs`
-        - 📁 `Binding/`
+        - 📁 `src/Greenshot.Editor/Drawing/Fields/Binding/`
           - [ ] `src/Greenshot.Editor/Drawing/Fields/Binding/AbstractBindingConverter.cs`
           - [ ] `src/Greenshot.Editor/Drawing/Fields/Binding/BidirectionalBinding.cs`
           - [ ] `src/Greenshot.Editor/Drawing/Fields/Binding/DecimalDoublePercentageConverter.cs`
@@ -1563,7 +1563,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
         - [ ] `src/Greenshot.Editor/Drawing/Fields/FieldAggregator.cs`
         - [ ] `src/Greenshot.Editor/Drawing/Fields/FieldType.cs`
       - [ ] `src/Greenshot.Editor/Drawing/FilterContainer.cs`
-      - 📁 `Filters/`
+      - 📁 `src/Greenshot.Editor/Drawing/Filters/`
         - [ ] `src/Greenshot.Editor/Drawing/Filters/AbstractFilter.cs`
         - [ ] `src/Greenshot.Editor/Drawing/Filters/BlurFilter.cs`
         - [ ] `src/Greenshot.Editor/Drawing/Filters/BrightnessFilter.cs`
@@ -1596,7 +1596,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Editor/Drawing/VectorGraphicsContainer.cs`
     - [ ] `src/Greenshot.Editor/EditorInitialize.cs`
     - [ ] `src/Greenshot.Editor/EditorPrewarm.cs`
-    - 📁 `FileFormatHandlers/`
+    - 📁 `src/Greenshot.Editor/FileFormatHandlers/`
       - [ ] `src/Greenshot.Editor/FileFormatHandlers/AbstractFileFormatHandler.cs`
       - [ ] `src/Greenshot.Editor/FileFormatHandlers/DibFileFormatHandler.cs`
       - [ ] `src/Greenshot.Editor/FileFormatHandlers/GreenshotFileFormatHandler.cs`
@@ -1607,14 +1607,14 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Editor/FileFormatHandlers/WicFileFormatHandler.cs`
       - [ ] `src/Greenshot.Editor/FileFormatHandlers/WicHdrImageDecoder.cs`
       - [ ] `src/Greenshot.Editor/FileFormatHandlers/WicHdrImageEncoder.cs`
-    - 📁 `Forms/`
+    - 📁 `src/Greenshot.Editor/Forms/`
       - [ ] `src/Greenshot.Editor/Forms/EditorForm.cs`
       - [ ] `src/Greenshot.Editor/Forms/ImageEditorForm.Designer.cs`
       - [ ] `src/Greenshot.Editor/Forms/ImageEditorForm.Panels.cs`
       - [ ] `src/Greenshot.Editor/Forms/ImageEditorForm.cs`
       - [ ] `src/Greenshot.Editor/Forms/ImageEditorForm.resx`
     - [ ] `src/Greenshot.Editor/Greenshot.Editor.csproj`
-    - 📁 `Helpers/`
+    - 📁 `src/Greenshot.Editor/Helpers/`
       - [ ] `src/Greenshot.Editor/Helpers/BinaryFormatterHelper.cs`
       - [ ] `src/Greenshot.Editor/Helpers/Colors.cs`
       - [ ] `src/Greenshot.Editor/Helpers/CutOutHelper.cs`
@@ -1624,7 +1624,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Editor/Helpers/ScaleHelper.cs`
       - [ ] `src/Greenshot.Editor/Helpers/ShapeAngleRoundBehavior.cs`
       - [ ] `src/Greenshot.Editor/Helpers/ToolStripItemEndisabler.cs`
-    - 📁 `Memento/`
+    - 📁 `src/Greenshot.Editor/Memento/`
       - [ ] `src/Greenshot.Editor/Memento/AddElementMemento.cs`
       - [ ] `src/Greenshot.Editor/Memento/AddElementsMemento.cs`
       - [ ] `src/Greenshot.Editor/Memento/ChangeFieldHolderMemento.cs`
@@ -1637,11 +1637,11 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Editor/Memento/SurfaceCutOutMemento.cs`
       - [ ] `src/Greenshot.Editor/Memento/TextChangeMemento.cs`
       - [ ] `src/Greenshot.Editor/Memento/TornEdgeSettingsMemento.cs`
-    - 📁 `Panels/`
+    - 📁 `src/Greenshot.Editor/Panels/`
       - [ ] `src/Greenshot.Editor/Panels/EditorPanelContext.cs`
       - [ ] `src/Greenshot.Editor/Panels/EditorPanelDock.cs`
       - [ ] `src/Greenshot.Editor/Panels/EditorPanelHost.cs`
-      - 📁 `Effects/`
+      - 📁 `src/Greenshot.Editor/Panels/Effects/`
         - [ ] `src/Greenshot.Editor/Panels/Effects/EffectKind.cs`
         - [ ] `src/Greenshot.Editor/Panels/Effects/EffectPreset.cs`
         - [ ] `src/Greenshot.Editor/Panels/Effects/EffectsPanel.cs`
@@ -1649,19 +1649,19 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
         - [ ] `src/Greenshot.Editor/Panels/Effects/EffectsPanelView.xaml.cs`
         - [ ] `src/Greenshot.Editor/Panels/Effects/EffectsPanelViewModel.cs`
         - [ ] `src/Greenshot.Editor/Panels/Effects/ZoomPanImage.cs`
-      - 📁 `Sections/`
+      - 📁 `src/Greenshot.Editor/Panels/Sections/`
         - [ ] `src/Greenshot.Editor/Panels/Sections/EmojiSection.cs`
         - [ ] `src/Greenshot.Editor/Panels/Sections/SizeAndPositionSection.cs`
         - [ ] `src/Greenshot.Editor/Panels/Sections/StyleAndSizeSection.cs`
         - [ ] `src/Greenshot.Editor/Panels/Sections/TornEdgesSection.cs`
       - [ ] `src/Greenshot.Editor/Panels/SelectionPanel.cs`
-      - 📁 `ViewModels/`
+      - 📁 `src/Greenshot.Editor/Panels/ViewModels/`
         - [ ] `src/Greenshot.Editor/Panels/ViewModels/EmojiSectionViewModel.cs`
         - [ ] `src/Greenshot.Editor/Panels/ViewModels/SelectionPanelViewModel.cs`
         - [ ] `src/Greenshot.Editor/Panels/ViewModels/SizeAndPositionViewModel.cs`
         - [ ] `src/Greenshot.Editor/Panels/ViewModels/StyleAndSizeViewModel.cs`
         - [ ] `src/Greenshot.Editor/Panels/ViewModels/TornEdgesSectionViewModel.cs`
-      - 📁 `Views/`
+      - 📁 `src/Greenshot.Editor/Panels/Views/`
         - [ ] `src/Greenshot.Editor/Panels/Views/PanelDockView.xaml`
         - [ ] `src/Greenshot.Editor/Panels/Views/PanelDockView.xaml.cs`
         - [ ] `src/Greenshot.Editor/Panels/Views/SectionPresenter.cs`
@@ -1674,7 +1674,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
         - [ ] `src/Greenshot.Editor/Panels/Views/StyleAndSizeView.xaml.cs`
         - [ ] `src/Greenshot.Editor/Panels/Views/TornEdgesSectionView.xaml`
         - [ ] `src/Greenshot.Editor/Panels/Views/TornEdgesSectionView.xaml.cs`
-    - 📁 `Resources/`
+    - 📁 `src/Greenshot.Editor/Resources/`
       - [ ] `src/Greenshot.Editor/Resources/AutoCrop.Image.png`
       - [ ] `src/Greenshot.Editor/Resources/CropHorizontal.Image.png`
       - [ ] `src/Greenshot.Editor/Resources/CropVertical.Image.png`
@@ -1748,13 +1748,13 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Editor/Resources/zoomInMenuItem.Image.png`
       - [ ] `src/Greenshot.Editor/Resources/zoomOutMenuItem.Image.png`
       - [ ] `src/Greenshot.Editor/Resources/zoomStatusDropDownBtn.Image.png`
-    - 📁 `Tabs/`
+    - 📁 `src/Greenshot.Editor/Tabs/`
       - [ ] `src/Greenshot.Editor/Tabs/EditorTab.cs`
       - [ ] `src/Greenshot.Editor/Tabs/EditorTabDrag.cs`
       - [ ] `src/Greenshot.Editor/Tabs/EditorTabDragImage.cs`
       - [ ] `src/Greenshot.Editor/Tabs/EditorTabStrip.cs`
       - [ ] `src/Greenshot.Editor/Tabs/EditorTabStripAccessibleObject.cs`
-    - 📁 `Views/`
+    - 📁 `src/Greenshot.Editor/Views/`
       - [ ] `src/Greenshot.Editor/Views/ColorPickerWindow.xaml`
       - [ ] `src/Greenshot.Editor/Views/ColorPickerWindow.xaml.cs`
       - [ ] `src/Greenshot.Editor/Views/MovableShowColorWindow.xaml`
@@ -1763,7 +1763,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Editor/Views/TextObfuscationWindow.xaml.cs`
       - [ ] `src/Greenshot.Editor/Views/TornEdgeSettingsWindow.xaml`
       - [ ] `src/Greenshot.Editor/Views/TornEdgeSettingsWindow.xaml.cs`
-    - 📁 `icons/`
+    - 📁 `src/Greenshot.Editor/icons/`
       - [ ] `src/Greenshot.Editor/icons/application-dock-090.png`
       - [ ] `src/Greenshot.Editor/icons/application-dock-180.png`
       - [ ] `src/Greenshot.Editor/icons/application-dock-270.png`
@@ -1797,7 +1797,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Editor/icons/notification-counter-20-plus.png`
       - [ ] `src/Greenshot.Editor/icons/notification-counter-20.png`
       - [ ] `src/Greenshot.Editor/icons/resize.png`
-  - 📁 `Greenshot.ImageSharpDrawing/`
+  - 📁 `src/Greenshot.ImageSharpDrawing/`
     - [ ] `src/Greenshot.ImageSharpDrawing/Coverage.cs`
     - [ ] `src/Greenshot.ImageSharpDrawing/CutDrawing.cs`
     - [ ] `src/Greenshot.ImageSharpDrawing/FloatPixels.cs`
@@ -1812,34 +1812,34 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
     - [ ] `src/Greenshot.ImageSharpDrawing/Shapes.cs`
     - [ ] `src/Greenshot.ImageSharpDrawing/SpeechBubbles.cs`
     - [ ] `src/Greenshot.ImageSharpDrawing/Texts.cs`
-  - 📁 `Greenshot.Mcp/`
-    - [ ] `src/Greenshot.Mcp/Greenshot.Mcp.csproj`
-    - [ ] `src/Greenshot.Mcp/GreenshotConnection.cs`
-    - [ ] `src/Greenshot.Mcp/GreenshotTools.cs`
-    - [ ] `src/Greenshot.Mcp/GreenshotWatch.cs`
-    - [ ] `src/Greenshot.Mcp/Program.cs`
-    - [ ] `src/Greenshot.Mcp/RecipeAuthoringTools.cs`
-    - [ ] `src/Greenshot.Mcp/RecipeTool.cs`
-    - [ ] `src/Greenshot.Mcp/RecipeToolSync.cs`
-  - 📁 `Greenshot.Plugin.Atlassian/`
+  - 📁 `src/Greenshot.Mcp/`
+    - [x] `src/Greenshot.Mcp/Greenshot.Mcp.csproj`
+    - [x] `src/Greenshot.Mcp/GreenshotConnection.cs`
+    - [x] `src/Greenshot.Mcp/GreenshotTools.cs`
+    - [x] `src/Greenshot.Mcp/GreenshotWatch.cs`
+    - [x] `src/Greenshot.Mcp/Program.cs`
+    - [x] `src/Greenshot.Mcp/RecipeAuthoringTools.cs`
+    - [x] `src/Greenshot.Mcp/RecipeTool.cs`
+    - [x] `src/Greenshot.Mcp/RecipeToolSync.cs`
+  - 📁 `src/Greenshot.Plugin.Atlassian/`
     - [ ] `src/Greenshot.Plugin.Atlassian/AtlassianPlugin.cs`
     - [ ] `src/Greenshot.Plugin.Atlassian/AtlassianSignIn.cs`
-    - 📁 `Confluence/`
-      - 📁 `Api/`
+    - 📁 `src/Greenshot.Plugin.Atlassian/Confluence/`
+      - 📁 `src/Greenshot.Plugin.Atlassian/Confluence/Api/`
         - [ ] `src/Greenshot.Plugin.Atlassian/Confluence/Api/Confluence.cs`
         - [ ] `src/Greenshot.Plugin.Atlassian/Confluence/Api/ConfluenceClient.cs`
         - [ ] `src/Greenshot.Plugin.Atlassian/Confluence/Api/ConfluenceEntities.cs`
-        - 📁 `Entities/`
+        - 📁 `src/Greenshot.Plugin.Atlassian/Confluence/Api/Entities/`
           - [ ] `src/Greenshot.Plugin.Atlassian/Confluence/Api/Entities/Page.cs`
           - [ ] `src/Greenshot.Plugin.Atlassian/Confluence/Api/Entities/Space.cs`
-      - 📁 `Destinations/`
+      - 📁 `src/Greenshot.Plugin.Atlassian/Confluence/Destinations/`
         - [ ] `src/Greenshot.Plugin.Atlassian/Confluence/Destinations/ConfluenceDestination.cs`
       - [ ] `src/Greenshot.Plugin.Atlassian/Confluence/IConfluenceConfiguration.cs`
       - [ ] `src/Greenshot.Plugin.Atlassian/Confluence/IConfluenceLanguage.cs`
       - [ ] `src/Greenshot.Plugin.Atlassian/Confluence/MIGRATION_NOTES.md`
-      - 📁 `Recipes/`
+      - 📁 `src/Greenshot.Plugin.Atlassian/Confluence/Recipes/`
         - [ ] `src/Greenshot.Plugin.Atlassian/Confluence/Recipes/ConfluenceStep.cs`
-      - 📁 `Views/`
+      - 📁 `src/Greenshot.Plugin.Atlassian/Confluence/Views/`
         - [ ] `src/Greenshot.Plugin.Atlassian/Confluence/Views/ConfluenceAttachmentExistsWindow.xaml`
         - [ ] `src/Greenshot.Plugin.Atlassian/Confluence/Views/ConfluenceAttachmentExistsWindow.xaml.cs`
         - [ ] `src/Greenshot.Plugin.Atlassian/Confluence/Views/ConfluenceConfigurationView.xaml`
@@ -1851,31 +1851,31 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
         - [ ] `src/Greenshot.Plugin.Atlassian/Confluence/Views/ConfluenceUploadWindow.xaml`
         - [ ] `src/Greenshot.Plugin.Atlassian/Confluence/Views/ConfluenceUploadWindow.xaml.cs`
     - [ ] `src/Greenshot.Plugin.Atlassian/Greenshot.Plugin.Atlassian.csproj`
-    - 📁 `Images/`
+    - 📁 `src/Greenshot.Plugin.Atlassian/Images/`
       - [ ] `src/Greenshot.Plugin.Atlassian/Images/Confluence.ico`
       - [ ] `src/Greenshot.Plugin.Atlassian/Images/Jira.png`
-    - 📁 `Jira/`
-      - 📁 `Api/`
+    - 📁 `src/Greenshot.Plugin.Atlassian/Jira/`
+      - 📁 `src/Greenshot.Plugin.Atlassian/Jira/Api/`
         - [ ] `src/Greenshot.Plugin.Atlassian/Jira/Api/JiraClient.cs`
         - [ ] `src/Greenshot.Plugin.Atlassian/Jira/Api/JiraConnector.cs`
         - [ ] `src/Greenshot.Plugin.Atlassian/Jira/Api/JiraDetails.cs`
         - [ ] `src/Greenshot.Plugin.Atlassian/Jira/Api/JiraEntities.cs`
-      - 📁 `Destinations/`
+      - 📁 `src/Greenshot.Plugin.Atlassian/Jira/Destinations/`
         - [ ] `src/Greenshot.Plugin.Atlassian/Jira/Destinations/JiraDestination.cs`
       - [ ] `src/Greenshot.Plugin.Atlassian/Jira/IJiraConfiguration.cs`
       - [ ] `src/Greenshot.Plugin.Atlassian/Jira/IJiraLanguage.cs`
-      - 📁 `Monitoring/`
+      - 📁 `src/Greenshot.Plugin.Atlassian/Jira/Monitoring/`
         - [ ] `src/Greenshot.Plugin.Atlassian/Jira/Monitoring/JiraEventArgs.cs`
         - [ ] `src/Greenshot.Plugin.Atlassian/Jira/Monitoring/JiraEventTypes.cs`
         - [ ] `src/Greenshot.Plugin.Atlassian/Jira/Monitoring/JiraMonitor.cs`
-      - 📁 `Recipes/`
+      - 📁 `src/Greenshot.Plugin.Atlassian/Jira/Recipes/`
         - [ ] `src/Greenshot.Plugin.Atlassian/Jira/Recipes/JiraStep.cs`
-      - 📁 `Views/`
+      - 📁 `src/Greenshot.Plugin.Atlassian/Jira/Views/`
         - [ ] `src/Greenshot.Plugin.Atlassian/Jira/Views/JiraConfigurationView.xaml`
         - [ ] `src/Greenshot.Plugin.Atlassian/Jira/Views/JiraConfigurationView.xaml.cs`
         - [ ] `src/Greenshot.Plugin.Atlassian/Jira/Views/JiraUploadWindow.xaml`
         - [ ] `src/Greenshot.Plugin.Atlassian/Jira/Views/JiraUploadWindow.xaml.cs`
-    - 📁 `Languages/`
+    - 📁 `src/Greenshot.Plugin.Atlassian/Languages/`
       - [ ] `src/Greenshot.Plugin.Atlassian/Languages/greenshot.atlassian.ar-SY.ini`
       - [ ] `src/Greenshot.Plugin.Atlassian/Languages/greenshot.atlassian.ca-CA.ini`
       - [ ] `src/Greenshot.Plugin.Atlassian/Languages/greenshot.atlassian.cs-CZ.ini`
@@ -1916,27 +1916,27 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Plugin.Atlassian/Languages/greenshot.atlassian.vi-VN.ini`
       - [ ] `src/Greenshot.Plugin.Atlassian/Languages/greenshot.atlassian.zh-CN.ini`
       - [ ] `src/Greenshot.Plugin.Atlassian/Languages/greenshot.atlassian.zh-TW.ini`
-    - 📁 `Properties/`
+    - 📁 `src/Greenshot.Plugin.Atlassian/Properties/`
       - [ ] `src/Greenshot.Plugin.Atlassian/Properties/AssemblyInfo.cs`
-    - 📁 `Views/`
+    - 📁 `src/Greenshot.Plugin.Atlassian/Views/`
       - [ ] `src/Greenshot.Plugin.Atlassian/Views/AtlassianConfigurationView.xaml`
       - [ ] `src/Greenshot.Plugin.Atlassian/Views/AtlassianConfigurationView.xaml.cs`
       - [ ] `src/Greenshot.Plugin.Atlassian/Views/AtlassianSettingsViewModel.cs`
-  - 📁 `Greenshot.Plugin.Box/`
-    - 📁 `Api/`
+  - 📁 `src/Greenshot.Plugin.Box/`
+    - 📁 `src/Greenshot.Plugin.Box/Api/`
       - [ ] `src/Greenshot.Plugin.Box/Api/BoxEntities.cs`
       - [ ] `src/Greenshot.Plugin.Box/Api/BoxUtils.cs`
     - [ ] `src/Greenshot.Plugin.Box/BoxConfigurationImpl.cs`
     - [ ] `src/Greenshot.Plugin.Box/BoxPlugin.cs`
-    - 📁 `Destinations/`
+    - 📁 `src/Greenshot.Plugin.Box/Destinations/`
       - [ ] `src/Greenshot.Plugin.Box/Destinations/BoxDestination.cs`
     - [ ] `src/Greenshot.Plugin.Box/Greenshot.Plugin.Box.Credentials.template`
     - [ ] `src/Greenshot.Plugin.Box/Greenshot.Plugin.Box.csproj`
     - [ ] `src/Greenshot.Plugin.Box/IBoxConfiguration.cs`
     - [ ] `src/Greenshot.Plugin.Box/IBoxLanguage.cs`
-    - 📁 `Images/`
+    - 📁 `src/Greenshot.Plugin.Box/Images/`
       - [ ] `src/Greenshot.Plugin.Box/Images/Box.png`
-    - 📁 `Languages/`
+    - 📁 `src/Greenshot.Plugin.Box/Languages/`
       - [ ] `src/Greenshot.Plugin.Box/Languages/greenshot.box.ar-SY.ini`
       - [ ] `src/Greenshot.Plugin.Box/Languages/greenshot.box.ca-CA.ini`
       - [ ] `src/Greenshot.Plugin.Box/Languages/greenshot.box.cs-CZ.ini`
@@ -1977,26 +1977,26 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Plugin.Box/Languages/greenshot.box.vi-VN.ini`
       - [ ] `src/Greenshot.Plugin.Box/Languages/greenshot.box.zh-CN.ini`
       - [ ] `src/Greenshot.Plugin.Box/Languages/greenshot.box.zh-TW.ini`
-    - 📁 `Properties/`
+    - 📁 `src/Greenshot.Plugin.Box/Properties/`
       - [ ] `src/Greenshot.Plugin.Box/Properties/AssemblyInfo.cs`
-    - 📁 `Recipes/`
+    - 📁 `src/Greenshot.Plugin.Box/Recipes/`
       - [ ] `src/Greenshot.Plugin.Box/Recipes/BoxStep.cs`
-    - 📁 `Views/`
+    - 📁 `src/Greenshot.Plugin.Box/Views/`
       - [ ] `src/Greenshot.Plugin.Box/Views/BoxConfigurationView.xaml`
       - [ ] `src/Greenshot.Plugin.Box/Views/BoxConfigurationView.xaml.cs`
-  - 📁 `Greenshot.Plugin.Collage/`
+  - 📁 `src/Greenshot.Plugin.Collage/`
     - [ ] `src/Greenshot.Plugin.Collage/CollageExport.cs`
     - [ ] `src/Greenshot.Plugin.Collage/CollagePlugin.cs`
-    - 📁 `Destinations/`
+    - 📁 `src/Greenshot.Plugin.Collage/Destinations/`
       - [ ] `src/Greenshot.Plugin.Collage/Destinations/CollageDestination.cs`
       - [ ] `src/Greenshot.Plugin.Collage/Destinations/CollageIconProvider.cs`
-    - 📁 `Files/`
+    - 📁 `src/Greenshot.Plugin.Collage/Files/`
       - [ ] `src/Greenshot.Plugin.Collage/Files/CollageFile.cs`
       - [ ] `src/Greenshot.Plugin.Collage/Files/CollageFileOpener.cs`
     - [ ] `src/Greenshot.Plugin.Collage/Greenshot.Plugin.Collage.csproj`
     - [ ] `src/Greenshot.Plugin.Collage/ICollageConfiguration.cs`
     - [ ] `src/Greenshot.Plugin.Collage/ICollageLanguage.cs`
-    - 📁 `Languages/`
+    - 📁 `src/Greenshot.Plugin.Collage/Languages/`
       - [ ] `src/Greenshot.Plugin.Collage/Languages/greenshot.collage.ar-SY.ini`
       - [ ] `src/Greenshot.Plugin.Collage/Languages/greenshot.collage.ca-CA.ini`
       - [ ] `src/Greenshot.Plugin.Collage/Languages/greenshot.collage.cs-CZ.ini`
@@ -2037,7 +2037,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Plugin.Collage/Languages/greenshot.collage.vi-VN.ini`
       - [ ] `src/Greenshot.Plugin.Collage/Languages/greenshot.collage.zh-CN.ini`
       - [ ] `src/Greenshot.Plugin.Collage/Languages/greenshot.collage.zh-TW.ini`
-    - 📁 `Layouts/`
+    - 📁 `src/Greenshot.Plugin.Collage/Layouts/`
       - [ ] `src/Greenshot.Plugin.Collage/Layouts/CollageCell.cs`
       - [ ] `src/Greenshot.Plugin.Collage/Layouts/CollageFrame.cs`
       - [ ] `src/Greenshot.Plugin.Collage/Layouts/CollageFreeformView.cs`
@@ -2049,19 +2049,19 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Plugin.Collage/Layouts/CollageSizing.cs`
       - [ ] `src/Greenshot.Plugin.Collage/Layouts/CollageSmartLayout.cs`
       - [ ] `src/Greenshot.Plugin.Collage/Layouts/CollageSnapping.cs`
-    - 📁 `Properties/`
+    - 📁 `src/Greenshot.Plugin.Collage/Properties/`
       - [ ] `src/Greenshot.Plugin.Collage/Properties/AssemblyInfo.cs`
-    - 📁 `Recipes/`
+    - 📁 `src/Greenshot.Plugin.Collage/Recipes/`
       - [ ] `src/Greenshot.Plugin.Collage/Recipes/CollageRecipes.cs`
       - [ ] `src/Greenshot.Plugin.Collage/Recipes/CollageStep.cs`
-    - 📁 `Rendering/`
+    - 📁 `src/Greenshot.Plugin.Collage/Rendering/`
       - [ ] `src/Greenshot.Plugin.Collage/Rendering/CollageBorders.cs`
       - [ ] `src/Greenshot.Plugin.Collage/Rendering/CollageEffects.cs`
       - [ ] `src/Greenshot.Plugin.Collage/Rendering/CollageImages.cs`
       - [ ] `src/Greenshot.Plugin.Collage/Rendering/CollageRenderer.cs`
       - [ ] `src/Greenshot.Plugin.Collage/Rendering/CollageShapes.cs`
       - [ ] `src/Greenshot.Plugin.Collage/Rendering/CollageText.cs`
-    - 📁 `ViewModels/`
+    - 📁 `src/Greenshot.Plugin.Collage/ViewModels/`
       - [ ] `src/Greenshot.Plugin.Collage/ViewModels/CollageCellViewModel.cs`
       - [ ] `src/Greenshot.Plugin.Collage/ViewModels/CollageDividerViewModel.cs`
       - [ ] `src/Greenshot.Plugin.Collage/ViewModels/CollageImageViewModel.cs`
@@ -2071,24 +2071,24 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Plugin.Collage/ViewModels/CollageSnapGuide.cs`
       - [ ] `src/Greenshot.Plugin.Collage/ViewModels/CollageViewModel.cs`
       - [ ] `src/Greenshot.Plugin.Collage/ViewModels/ObservableObject.cs`
-    - 📁 `Views/`
+    - 📁 `src/Greenshot.Plugin.Collage/Views/`
       - [ ] `src/Greenshot.Plugin.Collage/Views/CollageIcons.cs`
       - [ ] `src/Greenshot.Plugin.Collage/Views/CollageSettingsView.xaml`
       - [ ] `src/Greenshot.Plugin.Collage/Views/CollageSettingsView.xaml.cs`
       - [ ] `src/Greenshot.Plugin.Collage/Views/CollageWindow.xaml`
       - [ ] `src/Greenshot.Plugin.Collage/Views/CollageWindow.xaml.cs`
-  - 📁 `Greenshot.Plugin.CustomUploader/`
+  - 📁 `src/Greenshot.Plugin.CustomUploader/`
     - [ ] `src/Greenshot.Plugin.CustomUploader/CustomUploaderConfigurationImpl.cs`
     - [x] `src/Greenshot.Plugin.CustomUploader/CustomUploaderPlugin.cs`
-    - 📁 `Destinations/`
+    - 📁 `src/Greenshot.Plugin.CustomUploader/Destinations/`
       - [x] `src/Greenshot.Plugin.CustomUploader/Destinations/CustomUploaderDestination.cs`
       - [ ] `src/Greenshot.Plugin.CustomUploader/Destinations/CustomUploaderIconProvider.cs`
     - [ ] `src/Greenshot.Plugin.CustomUploader/Greenshot.Plugin.CustomUploader.csproj`
     - [ ] `src/Greenshot.Plugin.CustomUploader/ICustomUploaderConfiguration.cs`
     - [ ] `src/Greenshot.Plugin.CustomUploader/ICustomUploaderLanguage.cs`
-    - 📁 `Images/`
+    - 📁 `src/Greenshot.Plugin.CustomUploader/Images/`
       - [ ] `src/Greenshot.Plugin.CustomUploader/Images/Upload.png`
-    - 📁 `Languages/`
+    - 📁 `src/Greenshot.Plugin.CustomUploader/Languages/`
       - [ ] `src/Greenshot.Plugin.CustomUploader/Languages/greenshot.customuploader.ar-SY.ini`
       - [ ] `src/Greenshot.Plugin.CustomUploader/Languages/greenshot.customuploader.ca-CA.ini`
       - [ ] `src/Greenshot.Plugin.CustomUploader/Languages/greenshot.customuploader.cs-CZ.ini`
@@ -2129,12 +2129,12 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Plugin.CustomUploader/Languages/greenshot.customuploader.vi-VN.ini`
       - [ ] `src/Greenshot.Plugin.CustomUploader/Languages/greenshot.customuploader.zh-CN.ini`
       - [ ] `src/Greenshot.Plugin.CustomUploader/Languages/greenshot.customuploader.zh-TW.ini`
-    - 📁 `Properties/`
+    - 📁 `src/Greenshot.Plugin.CustomUploader/Properties/`
       - [ ] `src/Greenshot.Plugin.CustomUploader/Properties/AssemblyInfo.cs`
-    - 📁 `Recipes/`
+    - 📁 `src/Greenshot.Plugin.CustomUploader/Recipes/`
       - [ ] `src/Greenshot.Plugin.CustomUploader/Recipes/CustomUploaderStep.cs`
     - [ ] `src/Greenshot.Plugin.CustomUploader/ServiceIcon.cs`
-    - 📁 `Sxcu/`
+    - 📁 `src/Greenshot.Plugin.CustomUploader/Sxcu/`
       - [ ] `src/Greenshot.Plugin.CustomUploader/Sxcu/PlaceholderSyntax.cs`
       - [x] `src/Greenshot.Plugin.CustomUploader/Sxcu/UploaderDefinition.cs`
       - [x] `src/Greenshot.Plugin.CustomUploader/Sxcu/UploaderFile.cs`
@@ -2142,17 +2142,17 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [x] `src/Greenshot.Plugin.CustomUploader/Sxcu/UploaderRequest.cs`
       - [ ] `src/Greenshot.Plugin.CustomUploader/Sxcu/UploaderResponse.cs`
     - [x] `src/Greenshot.Plugin.CustomUploader/UploaderStore.cs`
-    - 📁 `ViewModels/`
+    - 📁 `src/Greenshot.Plugin.CustomUploader/ViewModels/`
       - [ ] `src/Greenshot.Plugin.CustomUploader/ViewModels/CustomUploaderSettingsViewModel.cs`
-    - 📁 `Views/`
+    - 📁 `src/Greenshot.Plugin.CustomUploader/Views/`
       - [ ] `src/Greenshot.Plugin.CustomUploader/Views/CustomUploaderSettingsView.xaml`
       - [ ] `src/Greenshot.Plugin.CustomUploader/Views/CustomUploaderSettingsView.xaml.cs`
       - [ ] `src/Greenshot.Plugin.CustomUploader/Views/UploaderValuesWindow.xaml`
       - [ ] `src/Greenshot.Plugin.CustomUploader/Views/UploaderValuesWindow.xaml.cs`
-  - 📁 `Greenshot.Plugin.Dropbox/`
-    - 📁 `Api/`
+  - 📁 `src/Greenshot.Plugin.Dropbox/`
+    - 📁 `src/Greenshot.Plugin.Dropbox/Api/`
       - [ ] `src/Greenshot.Plugin.Dropbox/Api/DropboxUtils.cs`
-    - 📁 `Destinations/`
+    - 📁 `src/Greenshot.Plugin.Dropbox/Destinations/`
       - [x] `src/Greenshot.Plugin.Dropbox/Destinations/DropboxDestination.cs`
     - [ ] `src/Greenshot.Plugin.Dropbox/DropboxConfigurationImpl.cs`
     - [ ] `src/Greenshot.Plugin.Dropbox/DropboxPlugin.cs`
@@ -2160,10 +2160,10 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
     - [ ] `src/Greenshot.Plugin.Dropbox/Greenshot.Plugin.Dropbox.csproj`
     - [ ] `src/Greenshot.Plugin.Dropbox/IDropboxConfiguration.cs`
     - [ ] `src/Greenshot.Plugin.Dropbox/IDropboxLanguage.cs`
-    - 📁 `Images/`
+    - 📁 `src/Greenshot.Plugin.Dropbox/Images/`
       - [ ] `src/Greenshot.Plugin.Dropbox/Images/Dropbox.gif`
       - [ ] `src/Greenshot.Plugin.Dropbox/Images/Dropbox.png`
-    - 📁 `Languages/`
+    - 📁 `src/Greenshot.Plugin.Dropbox/Languages/`
       - [ ] `src/Greenshot.Plugin.Dropbox/Languages/greenshot.dropbox.ar-SY.ini`
       - [ ] `src/Greenshot.Plugin.Dropbox/Languages/greenshot.dropbox.ca-CA.ini`
       - [ ] `src/Greenshot.Plugin.Dropbox/Languages/greenshot.dropbox.cs-CZ.ini`
@@ -2204,15 +2204,15 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Plugin.Dropbox/Languages/greenshot.dropbox.vi-VN.ini`
       - [ ] `src/Greenshot.Plugin.Dropbox/Languages/greenshot.dropbox.zh-CN.ini`
       - [ ] `src/Greenshot.Plugin.Dropbox/Languages/greenshot.dropbox.zh-TW.ini`
-    - 📁 `Properties/`
+    - 📁 `src/Greenshot.Plugin.Dropbox/Properties/`
       - [ ] `src/Greenshot.Plugin.Dropbox/Properties/AssemblyInfo.cs`
-    - 📁 `Recipes/`
+    - 📁 `src/Greenshot.Plugin.Dropbox/Recipes/`
       - [ ] `src/Greenshot.Plugin.Dropbox/Recipes/DropboxStep.cs`
-    - 📁 `Views/`
+    - 📁 `src/Greenshot.Plugin.Dropbox/Views/`
       - [ ] `src/Greenshot.Plugin.Dropbox/Views/DropboxConfigurationView.xaml`
       - [ ] `src/Greenshot.Plugin.Dropbox/Views/DropboxConfigurationView.xaml.cs`
-  - 📁 `Greenshot.Plugin.ExternalCommand/`
-    - 📁 `Destinations/`
+  - 📁 `src/Greenshot.Plugin.ExternalCommand/`
+    - 📁 `src/Greenshot.Plugin.ExternalCommand/Destinations/`
       - [ ] `src/Greenshot.Plugin.ExternalCommand/Destinations/ExternalCommandDestination.cs`
     - [ ] `src/Greenshot.Plugin.ExternalCommand/ExternalCommandConfigurationImpl.cs`
     - [ ] `src/Greenshot.Plugin.ExternalCommand/ExternalCommandPlugin.cs`
@@ -2220,7 +2220,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
     - [ ] `src/Greenshot.Plugin.ExternalCommand/IExternalCommandConfiguration.cs`
     - [ ] `src/Greenshot.Plugin.ExternalCommand/IExternalCommandLanguage.cs`
     - [ ] `src/Greenshot.Plugin.ExternalCommand/IconCache.cs`
-    - 📁 `Languages/`
+    - 📁 `src/Greenshot.Plugin.ExternalCommand/Languages/`
       - [ ] `src/Greenshot.Plugin.ExternalCommand/Languages/greenshot.externalcommand.ar-SY.ini`
       - [ ] `src/Greenshot.Plugin.ExternalCommand/Languages/greenshot.externalcommand.ca-CA.ini`
       - [ ] `src/Greenshot.Plugin.ExternalCommand/Languages/greenshot.externalcommand.cs-CZ.ini`
@@ -2261,34 +2261,34 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Plugin.ExternalCommand/Languages/greenshot.externalcommand.vi-VN.ini`
       - [ ] `src/Greenshot.Plugin.ExternalCommand/Languages/greenshot.externalcommand.zh-CN.ini`
       - [ ] `src/Greenshot.Plugin.ExternalCommand/Languages/greenshot.externalcommand.zh-TW.ini`
-    - 📁 `Properties/`
+    - 📁 `src/Greenshot.Plugin.ExternalCommand/Properties/`
       - [ ] `src/Greenshot.Plugin.ExternalCommand/Properties/AssemblyInfo.cs`
-    - 📁 `Recipes/`
+    - 📁 `src/Greenshot.Plugin.ExternalCommand/Recipes/`
       - [x] `src/Greenshot.Plugin.ExternalCommand/Recipes/ExternalCommandStep.cs`
-    - 📁 `Running/`
+    - 📁 `src/Greenshot.Plugin.ExternalCommand/Running/`
       - [x] `src/Greenshot.Plugin.ExternalCommand/Running/CommandDefinition.cs`
       - [ ] `src/Greenshot.Plugin.ExternalCommand/Running/CommandDefinitions.cs`
       - [x] `src/Greenshot.Plugin.ExternalCommand/Running/CommandRunner.cs`
       - [ ] `src/Greenshot.Plugin.ExternalCommand/Running/InstalledApps.cs`
-    - 📁 `ViewModels/`
+    - 📁 `src/Greenshot.Plugin.ExternalCommand/ViewModels/`
       - [ ] `src/Greenshot.Plugin.ExternalCommand/ViewModels/AppPickerViewModel.cs`
       - [ ] `src/Greenshot.Plugin.ExternalCommand/ViewModels/CommandEditorViewModel.cs`
       - [ ] `src/Greenshot.Plugin.ExternalCommand/ViewModels/CommandSettingsViewModel.cs`
-    - 📁 `Views/`
+    - 📁 `src/Greenshot.Plugin.ExternalCommand/Views/`
       - [ ] `src/Greenshot.Plugin.ExternalCommand/Views/AppPickerWindow.xaml`
       - [ ] `src/Greenshot.Plugin.ExternalCommand/Views/AppPickerWindow.xaml.cs`
       - [ ] `src/Greenshot.Plugin.ExternalCommand/Views/CommandEditorWindow.xaml`
       - [ ] `src/Greenshot.Plugin.ExternalCommand/Views/CommandEditorWindow.xaml.cs`
       - [ ] `src/Greenshot.Plugin.ExternalCommand/Views/CommandSettingsView.xaml`
       - [ ] `src/Greenshot.Plugin.ExternalCommand/Views/CommandSettingsView.xaml.cs`
-  - 📁 `Greenshot.Plugin.GreenBoard/`
+  - 📁 `src/Greenshot.Plugin.GreenBoard/`
     - [ ] `src/Greenshot.Plugin.GreenBoard/GreenBoardIconProvider.cs`
     - [ ] `src/Greenshot.Plugin.GreenBoard/GreenBoardKeys.cs`
     - [ ] `src/Greenshot.Plugin.GreenBoard/GreenBoardPlugin.cs`
     - [ ] `src/Greenshot.Plugin.GreenBoard/Greenshot.Plugin.GreenBoard.csproj`
     - [ ] `src/Greenshot.Plugin.GreenBoard/IGreenBoardConfiguration.cs`
     - [ ] `src/Greenshot.Plugin.GreenBoard/IGreenBoardLanguage.cs`
-    - 📁 `Languages/`
+    - 📁 `src/Greenshot.Plugin.GreenBoard/Languages/`
       - [ ] `src/Greenshot.Plugin.GreenBoard/Languages/greenshot.greenboard.ar-SY.ini`
       - [ ] `src/Greenshot.Plugin.GreenBoard/Languages/greenshot.greenboard.ca-CA.ini`
       - [ ] `src/Greenshot.Plugin.GreenBoard/Languages/greenshot.greenboard.cs-CZ.ini`
@@ -2329,20 +2329,20 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Plugin.GreenBoard/Languages/greenshot.greenboard.vi-VN.ini`
       - [ ] `src/Greenshot.Plugin.GreenBoard/Languages/greenshot.greenboard.zh-CN.ini`
       - [ ] `src/Greenshot.Plugin.GreenBoard/Languages/greenshot.greenboard.zh-TW.ini`
-    - 📁 `Properties/`
+    - 📁 `src/Greenshot.Plugin.GreenBoard/Properties/`
       - [ ] `src/Greenshot.Plugin.GreenBoard/Properties/AssemblyInfo.cs`
-    - 📁 `Recipes/`
+    - 📁 `src/Greenshot.Plugin.GreenBoard/Recipes/`
       - [ ] `src/Greenshot.Plugin.GreenBoard/Recipes/GreenBoardRecipes.cs`
       - [ ] `src/Greenshot.Plugin.GreenBoard/Recipes/GreenBoardStep.cs`
-    - 📁 `Views/`
+    - 📁 `src/Greenshot.Plugin.GreenBoard/Views/`
       - [ ] `src/Greenshot.Plugin.GreenBoard/Views/ClockWidget.cs`
       - [ ] `src/Greenshot.Plugin.GreenBoard/Views/ElementSnapper.cs`
       - [ ] `src/Greenshot.Plugin.GreenBoard/Views/GreenBoardSettingsView.cs`
       - [ ] `src/Greenshot.Plugin.GreenBoard/Views/GreenBoardWindow.cs`
       - [ ] `src/Greenshot.Plugin.GreenBoard/Views/LiveMagnifier.cs`
       - [ ] `src/Greenshot.Plugin.GreenBoard/Views/SystemCursor.cs`
-  - 📁 `Greenshot.Plugin.Office/`
-    - 📁 `Destinations/`
+  - 📁 `src/Greenshot.Plugin.Office/`
+    - 📁 `src/Greenshot.Plugin.Office/Destinations/`
       - [ ] `src/Greenshot.Plugin.Office/Destinations/ExcelDestination.cs`
       - [ ] `src/Greenshot.Plugin.Office/Destinations/OfficeDestinationBase.cs`
       - [ ] `src/Greenshot.Plugin.Office/Destinations/OneNoteDestination.cs`
@@ -2352,7 +2352,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
     - [ ] `src/Greenshot.Plugin.Office/Greenshot.Plugin.Office.csproj`
     - [ ] `src/Greenshot.Plugin.Office/IOfficeConfiguration.cs`
     - [ ] `src/Greenshot.Plugin.Office/IOfficeLanguage.cs`
-    - 📁 `Languages/`
+    - 📁 `src/Greenshot.Plugin.Office/Languages/`
       - [ ] `src/Greenshot.Plugin.Office/Languages/greenshot.office.ar-SY.ini`
       - [ ] `src/Greenshot.Plugin.Office/Languages/greenshot.office.ca-CA.ini`
       - [ ] `src/Greenshot.Plugin.Office/Languages/greenshot.office.cs-CZ.ini`
@@ -2393,8 +2393,8 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Plugin.Office/Languages/greenshot.office.vi-VN.ini`
       - [ ] `src/Greenshot.Plugin.Office/Languages/greenshot.office.zh-CN.ini`
       - [ ] `src/Greenshot.Plugin.Office/Languages/greenshot.office.zh-TW.ini`
-    - 📁 `OfficeExport/`
-      - 📁 `Entities/`
+    - 📁 `src/Greenshot.Plugin.Office/OfficeExport/`
+      - 📁 `src/Greenshot.Plugin.Office/OfficeExport/Entities/`
         - [ ] `src/Greenshot.Plugin.Office/OfficeExport/Entities/OneNoteNotebook.cs`
         - [ ] `src/Greenshot.Plugin.Office/OfficeExport/Entities/OneNotePage.cs`
         - [ ] `src/Greenshot.Plugin.Office/OfficeExport/Entities/OneNoteSection.cs`
@@ -2403,7 +2403,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Plugin.Office/OfficeExport/OutlookEmailExporter.cs`
       - [ ] `src/Greenshot.Plugin.Office/OfficeExport/PowerpointExporter.cs`
       - [ ] `src/Greenshot.Plugin.Office/OfficeExport/WordExporter.cs`
-    - 📁 `OfficeInterop/`
+    - 📁 `src/Greenshot.Plugin.Office/OfficeInterop/`
       - [ ] `src/Greenshot.Plugin.Office/OfficeInterop/EmailFormat.cs`
       - [ ] `src/Greenshot.Plugin.Office/OfficeInterop/Excel.cs`
       - [ ] `src/Greenshot.Plugin.Office/OfficeInterop/OfficeApplication.cs`
@@ -2412,26 +2412,26 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Plugin.Office/OfficeInterop/PowerPoint.cs`
       - [ ] `src/Greenshot.Plugin.Office/OfficeInterop/Word.cs`
     - [ ] `src/Greenshot.Plugin.Office/OfficePlugin.cs`
-    - 📁 `Properties/`
+    - 📁 `src/Greenshot.Plugin.Office/Properties/`
       - [ ] `src/Greenshot.Plugin.Office/Properties/AssemblyInfo.cs`
-    - 📁 `Recipes/`
+    - 📁 `src/Greenshot.Plugin.Office/Recipes/`
       - [ ] `src/Greenshot.Plugin.Office/Recipes/OfficeStep.cs`
-    - 📁 `Views/`
+    - 📁 `src/Greenshot.Plugin.Office/Views/`
       - [ ] `src/Greenshot.Plugin.Office/Views/OfficeConfigurationView.xaml`
       - [ ] `src/Greenshot.Plugin.Office/Views/OfficeConfigurationView.xaml.cs`
-  - 📁 `Greenshot.Plugin.Pdf/`
-    - 📁 `Configuration/`
+  - 📁 `src/Greenshot.Plugin.Pdf/`
+    - 📁 `src/Greenshot.Plugin.Pdf/Configuration/`
       - [ ] `src/Greenshot.Plugin.Pdf/Configuration/IPdfConfiguration.cs`
       - [ ] `src/Greenshot.Plugin.Pdf/Configuration/PdfMeasurementUnits.cs`
       - [ ] `src/Greenshot.Plugin.Pdf/Configuration/PdfPageSizes.cs`
       - [ ] `src/Greenshot.Plugin.Pdf/Configuration/PdfScalingModes.cs`
-    - 📁 `Destinations/`
+    - 📁 `src/Greenshot.Plugin.Pdf/Destinations/`
       - [ ] `src/Greenshot.Plugin.Pdf/Destinations/PdfDestination.cs`
-    - 📁 `FileFormatHandlers/`
+    - 📁 `src/Greenshot.Plugin.Pdf/FileFormatHandlers/`
       - [ ] `src/Greenshot.Plugin.Pdf/FileFormatHandlers/PdfFileFormatHandler.cs`
     - [ ] `src/Greenshot.Plugin.Pdf/Greenshot.Plugin.Pdf.csproj`
     - [ ] `src/Greenshot.Plugin.Pdf/IPdfLanguage.cs`
-    - 📁 `Languages/`
+    - 📁 `src/Greenshot.Plugin.Pdf/Languages/`
       - [ ] `src/Greenshot.Plugin.Pdf/Languages/greenshot.pdf.ar-SY.ini`
       - [ ] `src/Greenshot.Plugin.Pdf/Languages/greenshot.pdf.ca-CA.ini`
       - [ ] `src/Greenshot.Plugin.Pdf/Languages/greenshot.pdf.cs-CZ.ini`
@@ -2474,23 +2474,23 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Plugin.Pdf/Languages/greenshot.pdf.zh-TW.ini`
     - [ ] `src/Greenshot.Plugin.Pdf/PdfDocumentWriter.cs`
     - [ ] `src/Greenshot.Plugin.Pdf/PdfPlugin.cs`
-    - 📁 `Properties/`
+    - 📁 `src/Greenshot.Plugin.Pdf/Properties/`
       - [ ] `src/Greenshot.Plugin.Pdf/Properties/AssemblyInfo.cs`
-    - 📁 `Recipes/`
+    - 📁 `src/Greenshot.Plugin.Pdf/Recipes/`
       - [ ] `src/Greenshot.Plugin.Pdf/Recipes/PdfStep.cs`
-    - 📁 `ViewModels/`
+    - 📁 `src/Greenshot.Plugin.Pdf/ViewModels/`
       - [ ] `src/Greenshot.Plugin.Pdf/ViewModels/PdfConfigurationViewModel.cs`
-    - 📁 `Views/`
+    - 📁 `src/Greenshot.Plugin.Pdf/Views/`
       - [ ] `src/Greenshot.Plugin.Pdf/Views/PdfConfigurationControl.xaml`
       - [ ] `src/Greenshot.Plugin.Pdf/Views/PdfConfigurationControl.xaml.cs`
-  - 📁 `Greenshot.Plugin.RapidOcr/`
-    - 📁 `Files/`
+  - 📁 `src/Greenshot.Plugin.RapidOcr/`
+    - 📁 `src/Greenshot.Plugin.RapidOcr/Files/`
       - [ ] `src/Greenshot.Plugin.RapidOcr/Files/RapidOcrFiles.cs`
       - [ ] `src/Greenshot.Plugin.RapidOcr/Files/RemoteZip.cs`
     - [ ] `src/Greenshot.Plugin.RapidOcr/Greenshot.Plugin.RapidOcr.csproj`
     - [ ] `src/Greenshot.Plugin.RapidOcr/IRapidOcrConfiguration.cs`
     - [ ] `src/Greenshot.Plugin.RapidOcr/IRapidOcrLanguage.cs`
-    - 📁 `Languages/`
+    - 📁 `src/Greenshot.Plugin.RapidOcr/Languages/`
       - [ ] `src/Greenshot.Plugin.RapidOcr/Languages/greenshot.rapidocr.ar-SY.ini`
       - [ ] `src/Greenshot.Plugin.RapidOcr/Languages/greenshot.rapidocr.ca-CA.ini`
       - [ ] `src/Greenshot.Plugin.RapidOcr/Languages/greenshot.rapidocr.cs-CZ.ini`
@@ -2531,36 +2531,36 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Plugin.RapidOcr/Languages/greenshot.rapidocr.vi-VN.ini`
       - [ ] `src/Greenshot.Plugin.RapidOcr/Languages/greenshot.rapidocr.zh-CN.ini`
       - [ ] `src/Greenshot.Plugin.RapidOcr/Languages/greenshot.rapidocr.zh-TW.ini`
-    - 📁 `Licenses/`
+    - 📁 `src/Greenshot.Plugin.RapidOcr/Licenses/`
       - [ ] `src/Greenshot.Plugin.RapidOcr/Licenses/NOTICE.txt`
       - [ ] `src/Greenshot.Plugin.RapidOcr/Licenses/RapidOCR-LICENSE.txt`
       - [ ] `src/Greenshot.Plugin.RapidOcr/Licenses/RapidOCR-MODEL_LICENSES.md`
       - [ ] `src/Greenshot.Plugin.RapidOcr/Licenses/onnxruntime-LICENSE.txt`
-    - 📁 `Properties/`
+    - 📁 `src/Greenshot.Plugin.RapidOcr/Properties/`
       - [ ] `src/Greenshot.Plugin.RapidOcr/Properties/AssemblyInfo.cs`
     - [ ] `src/Greenshot.Plugin.RapidOcr/RapidOcrEngine.cs`
     - [ ] `src/Greenshot.Plugin.RapidOcr/RapidOcrPlugin.cs`
-    - 📁 `Recognition/`
+    - 📁 `src/Greenshot.Plugin.RapidOcr/Recognition/`
       - [ ] `src/Greenshot.Plugin.RapidOcr/Recognition/BgrImage.cs`
       - [ ] `src/Greenshot.Plugin.RapidOcr/Recognition/NativeBuffer.cs`
       - [ ] `src/Greenshot.Plugin.RapidOcr/Recognition/RapidOcrPipeline.cs`
       - [ ] `src/Greenshot.Plugin.RapidOcr/Recognition/TextBoxFinder.cs`
       - [ ] `src/Greenshot.Plugin.RapidOcr/Recognition/TextModels.cs`
-    - 📁 `ViewModels/`
+    - 📁 `src/Greenshot.Plugin.RapidOcr/ViewModels/`
       - [ ] `src/Greenshot.Plugin.RapidOcr/ViewModels/RapidOcrDownloadViewModel.cs`
-    - 📁 `Views/`
+    - 📁 `src/Greenshot.Plugin.RapidOcr/Views/`
       - [ ] `src/Greenshot.Plugin.RapidOcr/Views/RapidOcrConfigurationView.xaml`
       - [ ] `src/Greenshot.Plugin.RapidOcr/Views/RapidOcrConfigurationView.xaml.cs`
       - [ ] `src/Greenshot.Plugin.RapidOcr/Views/RapidOcrDownloadWindow.xaml`
       - [ ] `src/Greenshot.Plugin.RapidOcr/Views/RapidOcrDownloadWindow.xaml.cs`
-  - 📁 `Greenshot.Plugin.RecipeEditor/`
-    - 📁 `Converters/`
+  - 📁 `src/Greenshot.Plugin.RecipeEditor/`
+    - 📁 `src/Greenshot.Plugin.RecipeEditor/Converters/`
       - [ ] `src/Greenshot.Plugin.RecipeEditor/Converters/RecipeEditorConverters.cs`
     - [ ] `src/Greenshot.Plugin.RecipeEditor/Greenshot.Plugin.RecipeEditor.csproj`
-    - 📁 `Helpers/`
+    - 📁 `src/Greenshot.Plugin.RecipeEditor/Helpers/`
       - [ ] `src/Greenshot.Plugin.RecipeEditor/Helpers/EditorAnnotationImporter.cs`
     - [ ] `src/Greenshot.Plugin.RecipeEditor/IRecipeEditorLanguage.cs`
-    - 📁 `Languages/`
+    - 📁 `src/Greenshot.Plugin.RecipeEditor/Languages/`
       - [ ] `src/Greenshot.Plugin.RecipeEditor/Languages/greenshot.recipeeditor.ar-SY.ini`
       - [ ] `src/Greenshot.Plugin.RecipeEditor/Languages/greenshot.recipeeditor.ca-CA.ini`
       - [ ] `src/Greenshot.Plugin.RecipeEditor/Languages/greenshot.recipeeditor.cs-CZ.ini`
@@ -2601,10 +2601,10 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Plugin.RecipeEditor/Languages/greenshot.recipeeditor.vi-VN.ini`
       - [ ] `src/Greenshot.Plugin.RecipeEditor/Languages/greenshot.recipeeditor.zh-CN.ini`
       - [ ] `src/Greenshot.Plugin.RecipeEditor/Languages/greenshot.recipeeditor.zh-TW.ini`
-    - 📁 `Layout/`
+    - 📁 `src/Greenshot.Plugin.RecipeEditor/Layout/`
       - [ ] `src/Greenshot.Plugin.RecipeEditor/Layout/DagAutoLayout.cs`
     - [ ] `src/Greenshot.Plugin.RecipeEditor/RecipeEditorPlugin.cs`
-    - 📁 `ViewModels/`
+    - 📁 `src/Greenshot.Plugin.RecipeEditor/ViewModels/`
       - [ ] `src/Greenshot.Plugin.RecipeEditor/ViewModels/ErrorTransitionItemViewModel.cs`
       - [ ] `src/Greenshot.Plugin.RecipeEditor/ViewModels/NewRecipeChoice.cs`
       - [ ] `src/Greenshot.Plugin.RecipeEditor/ViewModels/RecipeEditorViewModel.Extensions.cs`
@@ -2618,7 +2618,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Plugin.RecipeEditor/ViewModels/TestRun.cs`
       - [ ] `src/Greenshot.Plugin.RecipeEditor/ViewModels/TriggerItemViewModel.cs`
       - [ ] `src/Greenshot.Plugin.RecipeEditor/ViewModels/ViewModelBase.cs`
-    - 📁 `Views/`
+    - 📁 `src/Greenshot.Plugin.RecipeEditor/Views/`
       - [ ] `src/Greenshot.Plugin.RecipeEditor/Views/ImportAnnotationsWindow.xaml`
       - [ ] `src/Greenshot.Plugin.RecipeEditor/Views/ImportAnnotationsWindow.xaml.cs`
       - [ ] `src/Greenshot.Plugin.RecipeEditor/Views/NewRecipeWindow.xaml`
@@ -2631,43 +2631,43 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Plugin.RecipeEditor/Views/RecipeManagerWindow.xaml.cs`
       - [ ] `src/Greenshot.Plugin.RecipeEditor/Views/SelectEditorWindow.xaml`
       - [ ] `src/Greenshot.Plugin.RecipeEditor/Views/SelectEditorWindow.xaml.cs`
-  - 📁 `Greenshot.Plugin.Stamps/`
+  - 📁 `src/Greenshot.Plugin.Stamps/`
     - [ ] `src/Greenshot.Plugin.Stamps/Greenshot.Plugin.Stamps.csproj`
     - [ ] `src/Greenshot.Plugin.Stamps/IStampsConfiguration.cs`
     - [ ] `src/Greenshot.Plugin.Stamps/IStampsLanguage.cs`
-    - 📁 `Languages/`
+    - 📁 `src/Greenshot.Plugin.Stamps/Languages/`
       - [ ] `src/Greenshot.Plugin.Stamps/Languages/greenshot.stamps.en-US.ini`
-    - 📁 `Library/`
+    - 📁 `src/Greenshot.Plugin.Stamps/Library/`
       - [ ] `src/Greenshot.Plugin.Stamps/Library/DroppedImages.cs`
       - [ ] `src/Greenshot.Plugin.Stamps/Library/Stamp.cs`
       - [ ] `src/Greenshot.Plugin.Stamps/Library/StampImages.cs`
       - [ ] `src/Greenshot.Plugin.Stamps/Library/StampLibrary.cs`
       - [ ] `src/Greenshot.Plugin.Stamps/Library/StampProvider.cs`
-    - 📁 `Properties/`
+    - 📁 `src/Greenshot.Plugin.Stamps/Properties/`
       - [ ] `src/Greenshot.Plugin.Stamps/Properties/AssemblyInfo.cs`
     - [ ] `src/Greenshot.Plugin.Stamps/StampsPanel.cs`
     - [ ] `src/Greenshot.Plugin.Stamps/StampsPlugin.cs`
-    - 📁 `ViewModels/`
+    - 📁 `src/Greenshot.Plugin.Stamps/ViewModels/`
       - [ ] `src/Greenshot.Plugin.Stamps/ViewModels/StampViewModel.cs`
       - [ ] `src/Greenshot.Plugin.Stamps/ViewModels/StampsViewModel.cs`
       - [ ] `src/Greenshot.Plugin.Stamps/ViewModels/TagViewModel.cs`
-    - 📁 `Views/`
+    - 📁 `src/Greenshot.Plugin.Stamps/Views/`
       - [ ] `src/Greenshot.Plugin.Stamps/Views/StampsView.xaml`
       - [ ] `src/Greenshot.Plugin.Stamps/Views/StampsView.xaml.cs`
       - [ ] `src/Greenshot.Plugin.Stamps/Views/StampsWindow.cs`
-  - 📁 `Greenshot.Plugin.Zxing/`
+  - 📁 `src/Greenshot.Plugin.Zxing/`
     - [ ] `src/Greenshot.Plugin.Zxing/BarcodePanel.cs`
     - [ ] `src/Greenshot.Plugin.Zxing/BarcodeSection.cs`
-    - 📁 `Destinations/`
+    - 📁 `src/Greenshot.Plugin.Zxing/Destinations/`
       - [ ] `src/Greenshot.Plugin.Zxing/Destinations/ZxingQrDestination.cs`
-    - 📁 `Drawing/`
+    - 📁 `src/Greenshot.Plugin.Zxing/Drawing/`
       - [ ] `src/Greenshot.Plugin.Zxing/Drawing/BarcodeChangeMemento.cs`
       - [ ] `src/Greenshot.Plugin.Zxing/Drawing/BarcodeContainer.cs`
       - [ ] `src/Greenshot.Plugin.Zxing/Drawing/ZxingModel.cs`
     - [ ] `src/Greenshot.Plugin.Zxing/Greenshot.Plugin.Zxing.csproj`
     - [ ] `src/Greenshot.Plugin.Zxing/IZxingConfiguration.cs`
     - [ ] `src/Greenshot.Plugin.Zxing/IZxingLanguage.cs`
-    - 📁 `Languages/`
+    - 📁 `src/Greenshot.Plugin.Zxing/Languages/`
       - [ ] `src/Greenshot.Plugin.Zxing/Languages/greenshot.zxing.ar-SY.ini`
       - [ ] `src/Greenshot.Plugin.Zxing/Languages/greenshot.zxing.ca-CA.ini`
       - [ ] `src/Greenshot.Plugin.Zxing/Languages/greenshot.zxing.cs-CZ.ini`
@@ -2708,19 +2708,19 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Plugin.Zxing/Languages/greenshot.zxing.vi-VN.ini`
       - [ ] `src/Greenshot.Plugin.Zxing/Languages/greenshot.zxing.zh-CN.ini`
       - [ ] `src/Greenshot.Plugin.Zxing/Languages/greenshot.zxing.zh-TW.ini`
-    - 📁 `Processing/`
+    - 📁 `src/Greenshot.Plugin.Zxing/Processing/`
       - [ ] `src/Greenshot.Plugin.Zxing/Processing/BarcodeLayout.cs`
       - [ ] `src/Greenshot.Plugin.Zxing/Processing/DetectedBarcode.cs`
       - [ ] `src/Greenshot.Plugin.Zxing/Processing/ZxingBarcodeGenerator.cs`
       - [ ] `src/Greenshot.Plugin.Zxing/Processing/ZxingCaptureProcessor.cs`
       - [ ] `src/Greenshot.Plugin.Zxing/Processing/ZxingHotspotTransformer.cs`
-    - 📁 `Recipes/`
+    - 📁 `src/Greenshot.Plugin.Zxing/Recipes/`
       - [ ] `src/Greenshot.Plugin.Zxing/Recipes/ZxingStep.cs`
-    - 📁 `ViewModels/`
+    - 📁 `src/Greenshot.Plugin.Zxing/ViewModels/`
       - [ ] `src/Greenshot.Plugin.Zxing/ViewModels/BarcodeEditorViewModel.cs`
       - [ ] `src/Greenshot.Plugin.Zxing/ViewModels/BarcodePanelViewModel.cs`
       - [ ] `src/Greenshot.Plugin.Zxing/ViewModels/BarcodeSectionViewModel.cs`
-    - 📁 `Views/`
+    - 📁 `src/Greenshot.Plugin.Zxing/Views/`
       - [ ] `src/Greenshot.Plugin.Zxing/Views/BarcodeEditorView.xaml`
       - [ ] `src/Greenshot.Plugin.Zxing/Views/BarcodeEditorView.xaml.cs`
       - [ ] `src/Greenshot.Plugin.Zxing/Views/ZxingConfigurationView.xaml`
@@ -2729,13 +2729,13 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Plugin.Zxing/Views/ZxingEditorWindow.xaml.cs`
     - [ ] `src/Greenshot.Plugin.Zxing/ZxingInsertProvider.cs`
     - [ ] `src/Greenshot.Plugin.Zxing/ZxingPlugin.cs`
-  - 📁 `Greenshot.Tests/`
-    - 📁 `Capturing/`
+  - 📁 `src/Greenshot.Tests/`
+    - 📁 `src/Greenshot.Tests/Capturing/`
       - [ ] `src/Greenshot.Tests/Capturing/CaptureDeviceAudioTests.cs`
       - [ ] `src/Greenshot.Tests/Capturing/CaptureDeviceFormatTests.cs`
       - [ ] `src/Greenshot.Tests/Capturing/CapturePrewarmTests.cs`
       - [ ] `src/Greenshot.Tests/Capturing/LiveCaptureDesktopTests.cs`
-    - 📁 `Collage/`
+    - 📁 `src/Greenshot.Tests/Collage/`
       - [ ] `src/Greenshot.Tests/Collage/CollageBordersTests.cs`
       - [ ] `src/Greenshot.Tests/Collage/CollageCopyTests.cs`
       - [ ] `src/Greenshot.Tests/Collage/CollageEffectsTests.cs`
@@ -2748,9 +2748,9 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Tests/Collage/CollageSmartLayoutTests.cs`
       - [ ] `src/Greenshot.Tests/Collage/CollageSnappingTests.cs`
       - [ ] `src/Greenshot.Tests/Collage/CollageUndoTests.cs`
-    - 📁 `Controls/`
+    - 📁 `src/Greenshot.Tests/Controls/`
       - [ ] `src/Greenshot.Tests/Controls/FileDialogsTests.cs`
-    - 📁 `Core/`
+    - 📁 `src/Greenshot.Tests/Core/`
       - [ ] `src/Greenshot.Tests/Core/AccessibilityXamlTests.cs`
       - [ ] `src/Greenshot.Tests/Core/BitmapPixelsTests.cs`
       - [ ] `src/Greenshot.Tests/Core/BitmapSourceLoadingTests.cs`
@@ -2810,19 +2810,19 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Tests/Core/WindowsAppHelperTests.cs`
       - [ ] `src/Greenshot.Tests/Core/WindowsGraphicsCaptureTests.cs`
       - [ ] `src/Greenshot.Tests/Core/WindowsGraphicsCaptureVideoTests.cs`
-    - 📁 `CustomUploader/`
+    - 📁 `src/Greenshot.Tests/CustomUploader/`
       - [ ] `src/Greenshot.Tests/CustomUploader/CustomUploaderSettingsViewModelTests.cs`
       - [ ] `src/Greenshot.Tests/CustomUploader/PlaceholderSyntaxTests.cs`
       - [ ] `src/Greenshot.Tests/CustomUploader/ServiceIconTests.cs`
       - [ ] `src/Greenshot.Tests/CustomUploader/UploaderFileTests.cs`
       - [ ] `src/Greenshot.Tests/CustomUploader/UploaderRequestTests.cs`
       - [ ] `src/Greenshot.Tests/CustomUploader/UploaderStoreTests.cs`
-    - 📁 `Definitions/`
+    - 📁 `src/Greenshot.Tests/Definitions/`
       - [ ] `src/Greenshot.Tests/Definitions/DefinitionTests.cs`
       - [ ] `src/Greenshot.Tests/Definitions/FileApprovalsTests.cs`
-    - 📁 `Destinations/`
+    - 📁 `src/Greenshot.Tests/Destinations/`
       - [ ] `src/Greenshot.Tests/Destinations/ImageSearchTests.cs`
-    - 📁 `Editor/`
+    - 📁 `src/Greenshot.Tests/Editor/`
       - [ ] `src/Greenshot.Tests/Editor/AdornerTests.cs`
       - [ ] `src/Greenshot.Tests/Editor/BarcodeHdrTests.cs`
       - [ ] `src/Greenshot.Tests/Editor/BarcodePanelTests.cs`
@@ -2853,16 +2853,16 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Tests/Editor/SvgFileFormatHandlerSecurityTests.cs`
       - [ ] `src/Greenshot.Tests/Editor/TiffLoadingTests.cs`
       - [ ] `src/Greenshot.Tests/Editor/WicFileFormatHandlerTests.cs`
-    - 📁 `Expressions/`
+    - 📁 `src/Greenshot.Tests/Expressions/`
       - [ ] `src/Greenshot.Tests/Expressions/ConfigVariablesTests.cs`
       - [ ] `src/Greenshot.Tests/Expressions/FolderTemplateTests.cs`
       - [ ] `src/Greenshot.Tests/Expressions/LegacyTemplateConverterTests.cs`
       - [ ] `src/Greenshot.Tests/Expressions/VariableDocumentationTests.cs`
       - [ ] `src/Greenshot.Tests/Expressions/VariableResolverTests.cs`
-    - 📁 `ExternalCommand/`
+    - 📁 `src/Greenshot.Tests/ExternalCommand/`
       - [ ] `src/Greenshot.Tests/ExternalCommand/CommandDefinitionTests.cs`
       - [ ] `src/Greenshot.Tests/ExternalCommand/CommandEditorTests.cs`
-    - 📁 `Forms/`
+    - 📁 `src/Greenshot.Tests/Forms/`
       - [ ] `src/Greenshot.Tests/Forms/CaptureKeyRegistryTests.cs`
       - [ ] `src/Greenshot.Tests/Forms/ChecksumValidationTests.cs`
       - [ ] `src/Greenshot.Tests/Forms/FixedSizeCaptureToolTests.cs`
@@ -2880,17 +2880,17 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Tests/Forms/ThemedMenuTests.cs`
       - [ ] `src/Greenshot.Tests/Forms/UserInteractionWindowsTests.cs`
       - [ ] `src/Greenshot.Tests/Forms/ZoomerPlacementTests.cs`
-    - 📁 `GreenBoard/`
+    - 📁 `src/Greenshot.Tests/GreenBoard/`
       - [ ] `src/Greenshot.Tests/GreenBoard/ArrowGeometryTests.cs`
       - [ ] `src/Greenshot.Tests/GreenBoard/ClockParsingTests.cs`
       - [ ] `src/Greenshot.Tests/GreenBoard/ExportBitmapTests.cs`
       - [ ] `src/Greenshot.Tests/GreenBoard/KeyMapTests.cs`
     - [ ] `src/Greenshot.Tests/Greenshot.Tests.csproj`
-    - 📁 `Helpers/`
+    - 📁 `src/Greenshot.Tests/Helpers/`
       - [ ] `src/Greenshot.Tests/Helpers/GreenshotCommandLineTests.cs`
       - [ ] `src/Greenshot.Tests/Helpers/RestartManagerHelperTests.cs`
       - [ ] `src/Greenshot.Tests/Helpers/StartupHelperTests.cs`
-    - 📁 `Http/`
+    - 📁 `src/Greenshot.Tests/Http/`
       - [ ] `src/Greenshot.Tests/Http/CertificateValidatorTests.cs`
       - [ ] `src/Greenshot.Tests/Http/FakeHttpHandler.cs`
       - [ ] `src/Greenshot.Tests/Http/HttpContentsTests.cs`
@@ -2898,13 +2898,13 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Tests/Http/ImageDownloaderTests.cs`
       - [ ] `src/Greenshot.Tests/Http/ServerSignInTests.cs`
       - [ ] `src/Greenshot.Tests/Http/SiteIconTests.cs`
-    - 📁 `ImageSharpDrawing/`
+    - 📁 `src/Greenshot.Tests/ImageSharpDrawing/`
       - [ ] `src/Greenshot.Tests/ImageSharpDrawing/CutAndCursorDrawingTests.cs`
       - [ ] `src/Greenshot.Tests/ImageSharpDrawing/CutDrawingTests.cs`
       - [ ] `src/Greenshot.Tests/ImageSharpDrawing/ElementDrawingTests.cs`
       - [ ] `src/Greenshot.Tests/ImageSharpDrawing/TurnedDrawingTests.cs`
     - [ ] `src/Greenshot.Tests/InteractiveDesktopFactAttribute.cs`
-    - 📁 `Ipc/`
+    - 📁 `src/Greenshot.Tests/Ipc/`
       - [ ] `src/Greenshot.Tests/Ipc/AiRecipeIpcHandlerTests.cs`
       - [ ] `src/Greenshot.Tests/Ipc/AiToolAccessTests.cs`
       - [ ] `src/Greenshot.Tests/Ipc/CliProtocolTests.cs`
@@ -2917,15 +2917,15 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Tests/Ipc/NamedPipeIpcTests.cs`
       - [ ] `src/Greenshot.Tests/Ipc/PipedChildProcess.cs`
     - [ ] `src/Greenshot.Tests/JsonNodeTestExtensions.cs`
-    - 📁 `Native/`
+    - 📁 `src/Greenshot.Tests/Native/`
       - [ ] `src/Greenshot.Tests/Native/ProcessHelperTests.cs`
       - [ ] `src/Greenshot.Tests/Native/Win10OcrProviderTests.cs`
-    - 📁 `Ocr/`
+    - 📁 `src/Greenshot.Tests/Ocr/`
       - [ ] `src/Greenshot.Tests/Ocr/ApplicationTextTests.cs`
       - [ ] `src/Greenshot.Tests/Ocr/OcrBoxTests.cs`
       - [ ] `src/Greenshot.Tests/Ocr/OcrEngineSelectorTests.cs`
       - [ ] `src/Greenshot.Tests/Ocr/OcrPartsTests.cs`
-    - 📁 `Plugins/`
+    - 📁 `src/Greenshot.Tests/Plugins/`
       - [ ] `src/Greenshot.Tests/Plugins/ConfluenceClientTests.cs`
       - [ ] `src/Greenshot.Tests/Plugins/JiraClientTests.cs`
       - [ ] `src/Greenshot.Tests/Plugins/PdfDocumentWriterTests.cs`
@@ -2933,12 +2933,12 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Tests/Plugins/TestPluginServices.cs`
       - [ ] `src/Greenshot.Tests/Plugins/ZxingCaptureReaderTests.cs`
       - [ ] `src/Greenshot.Tests/Plugins/ZxingInsertProviderTests.cs`
-    - 📁 `RapidOcr/`
+    - 📁 `src/Greenshot.Tests/RapidOcr/`
       - [ ] `src/Greenshot.Tests/RapidOcr/RapidOcrDownloadViewModelTests.cs`
       - [ ] `src/Greenshot.Tests/RapidOcr/RapidOcrFilesTests.cs`
       - [ ] `src/Greenshot.Tests/RapidOcr/RapidOcrPipelineTests.cs`
       - [ ] `src/Greenshot.Tests/RapidOcr/RemoteZipTests.cs`
-    - 📁 `Recipes/`
+    - 📁 `src/Greenshot.Tests/Recipes/`
       - [ ] `src/Greenshot.Tests/Recipes/CaptureFlowImagesTests.cs`
       - [ ] `src/Greenshot.Tests/Recipes/CommandRunnerTests.cs`
       - [ ] `src/Greenshot.Tests/Recipes/CommandlineTriggerAndStdoutTests.cs`
@@ -2981,17 +2981,17 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Tests/Recipes/TriggerRecipePreparerTests.cs`
       - [ ] `src/Greenshot.Tests/Recipes/UsedDestinationsTests.cs`
       - [ ] `src/Greenshot.Tests/Recipes/UserPromptEditorAndTranslationTests.cs`
-    - 📁 `SelfService/`
+    - 📁 `src/Greenshot.Tests/SelfService/`
       - [ ] `src/Greenshot.Tests/SelfService/LogSearchTests.cs`
       - [ ] `src/Greenshot.Tests/SelfService/OutputPathCheckTests.cs`
-    - 📁 `Serialization/`
+    - 📁 `src/Greenshot.Tests/Serialization/`
       - [ ] `src/Greenshot.Tests/Serialization/JsonNetCompatibilityTests.cs`
-    - 📁 `Stamps/`
+    - 📁 `src/Greenshot.Tests/Stamps/`
       - [ ] `src/Greenshot.Tests/Stamps/StampLibraryTests.cs`
       - [ ] `src/Greenshot.Tests/Stamps/StampProviderTests.cs`
     - [ ] `src/Greenshot.Tests/TestCollections.cs`
-    - 📁 `TestData/`
-      - 📁 `JsonNet/`
+    - 📁 `src/Greenshot.Tests/TestData/`
+      - 📁 `src/Greenshot.Tests/TestData/JsonNet/`
         - [ ] `src/Greenshot.Tests/TestData/JsonNet/extension-ext_border.gsrecipe.json`
         - [ ] `src/Greenshot.Tests/TestData/JsonNet/extension-ext_caption.gsrecipe.json`
         - [ ] `src/Greenshot.Tests/TestData/JsonNet/extension-ext_dropshadow.gsrecipe.json`
@@ -2999,32 +2999,32 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
         - [ ] `src/Greenshot.Tests/TestData/JsonNet/recipes.gsrecipe.json`
         - [ ] `src/Greenshot.Tests/TestData/JsonNet/trust-store.json`
         - [ ] `src/Greenshot.Tests/TestData/JsonNet/uploader-store.txt`
-      - 📁 `Recipes/`
+      - 📁 `src/Greenshot.Tests/TestData/Recipes/`
         - [ ] `src/Greenshot.Tests/TestData/Recipes/extension-border.gsrecipe.json`
         - [ ] `src/Greenshot.Tests/TestData/Recipes/extension-caption.gsrecipe.json`
         - [ ] `src/Greenshot.Tests/TestData/Recipes/extension-dropshadow.gsrecipe.json`
         - [ ] `src/Greenshot.Tests/TestData/Recipes/recipes.gsrecipe.json`
-      - 📁 `Sxcu/`
+      - 📁 `src/Greenshot.Tests/TestData/Sxcu/`
         - [ ] `src/Greenshot.Tests/TestData/Sxcu/discord-webhook.sxcu`
         - [ ] `src/Greenshot.Tests/TestData/Sxcu/litterbox-1h.sxcu`
         - [ ] `src/Greenshot.Tests/TestData/Sxcu/sharex-export.sxcu`
     - [ ] `src/Greenshot.Tests/TestEnvironment.cs`
     - [ ] `src/Greenshot.Tests/TestModuleInitializer.cs`
-    - 📁 `Threading/`
+    - 📁 `src/Greenshot.Tests/Threading/`
       - [ ] `src/Greenshot.Tests/Threading/CaptureFlowRunnerTests.cs`
       - [ ] `src/Greenshot.Tests/Threading/HousekeepingServiceTests.cs`
       - [ ] `src/Greenshot.Tests/Threading/StaWorkerTests.cs`
       - [ ] `src/Greenshot.Tests/Threading/StrictTestUiDispatcher.cs`
       - [ ] `src/Greenshot.Tests/Threading/UiDispatcherTests.cs`
       - [ ] `src/Greenshot.Tests/Threading/UserQuestionsTests.cs`
-    - 📁 `Wpf/`
+    - 📁 `src/Greenshot.Tests/Wpf/`
       - [ ] `src/Greenshot.Tests/Wpf/SliderValueBoxTests.cs`
     - [ ] `src/Greenshot.Tests/app.manifest`
   - [ ] `src/Greenshot.sln`
   - [ ] `src/Greenshot.sln.DotSettings`
   - [ ] `src/NuGet.config`
   - [ ] `src/global.json`
-  - 📁 `greenshot-proxy/`
+  - 📁 `src/greenshot-proxy/`
     - [x] `src/greenshot-proxy/common.h`
     - [x] `src/greenshot-proxy/crt_helpers.c`
     - [x] `src/greenshot-proxy/extension_relay.c`
@@ -3045,10 +3045,10 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
     - [x] `src/greenshot-proxy/rt.h`
   - [ ] `src/version.json`
 - 📁 `tools/`
-  - 📁 `build-runner/`
+  - 📁 `tools/build-runner/`
     - [ ] `tools/build-runner/Start-BuildRunner.ps1`
-  - 📁 `website/`
-    - 📁 `recipes/`
+  - 📁 `tools/website/`
+    - 📁 `tools/website/recipes/`
       - [ ] `tools/website/recipes/build_pages.py`
       - [ ] `tools/website/recipes/index.html`
       - [ ] `tools/website/recipes/recipe.html`
@@ -3087,6 +3087,29 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
 | `src/Greenshot/Recipes/RecipeManager.RecipeFiles.cs` | `3e4622fc2cd9af6add90a4089c33dd87f1029642` | 962 | 43391 | "" (baris terakhir kosong) |
 | `src/Greenshot-Installer/includes/tasks-icons-reg.iss` | `3c1db26068afc320aa200ef07eb0213c628e1b92` | 346 | 39914 | "" (baris terakhir kosong) |
 
+| `src/Greenshot.Mcp/Program.cs` | `164f2828abb46c159c3fc217517518dbe83617ba` | 70 | 3522 | "" (baris terakhir kosong) |
+| `src/Greenshot.Mcp/Greenshot.Mcp.csproj` | `5b4264af8137f81d30d4b9b451fa7ac5e62df4b0` | 41 | 1742 | "" (baris terakhir kosong) |
+| `src/Greenshot/Ai/McpServerStatus.cs` | `02be95438ae946043500068e524f3c35770f7c3a` | 125 | 4945 | "" (baris terakhir kosong) |
+| `src/Greenshot.Mcp/GreenshotConnection.cs` | `26fc919926db74bf101c11adb1e5e9ededf05d1a` | 276 | 12522 | "" (baris terakhir kosong) |
+| `src/Greenshot.Mcp/GreenshotTools.cs` | `165a26b63bf458913ed744beb492d4b5a06e0f02` | 160 | 6777 | "" (baris terakhir kosong) |
+| `src/Greenshot.Mcp/GreenshotWatch.cs` | `ad68e5ec49567cadaf528b1c449beae4bd1d818d` | 160 | 6146 | "" (baris terakhir kosong) |
+| `src/Greenshot.Mcp/RecipeToolSync.cs` | `c63f59f24852146d45ebce0a0b97f758d2059d6f` | 158 | 6233 | "" (baris terakhir kosong) |
+| `src/Greenshot.Mcp/RecipeTool.cs` | `e9c99d91e52a5daac04abe3a9d14f85608d853cf` | 239 | 9395 | "" (baris terakhir kosong) |
+| `src/Greenshot.Mcp/RecipeAuthoringTools.cs` | `230e38ea9236740807ac4666a3109edc1bc2c28b` | 164 | 9944 | "" (baris terakhir kosong) |
+| `src/Greenshot/Ai/AiToolCaller.cs` | `b3a5ea0a15f7d6d5c489396369b4efcfc12913da` | 315 | 13296 | "" (baris terakhir kosong) |
+| `src/Greenshot/Ai/AiToolIpcHandler.cs` | `95e56d761f2254902b9046102f9b91a76c87fbf7` | 417 | 18406 | "" (baris terakhir kosong) |
+| `src/Greenshot/Ipc/IpcSecurityDispatcher.cs` | `0524780fe3e91a66d2de5844ec548e4d1b3eefa1` | 1650 | 70069 | "" (baris terakhir kosong) |
+| `src/Greenshot/Ipc/IpcRequestContext.cs` | `200808ab2b004590eeccf8b702f52d400925a9f8` | 347 | 15062 | "" (baris terakhir kosong) |
+| `src/Greenshot/Ai/AiToolCapture.cs` | `4854f9a83962e9035ca7425c9ae8f93c43f4af10` | 215 | 8828 | "" (baris terakhir kosong) |
+| `src/Greenshot/Ai/AiWindowRefs.cs` | `0ded7a90bec50325cca264e4a08b9756be65f47d` | 243 | 9133 | "" (baris terakhir kosong) |
+| `src/Greenshot/GreenshotMain.cs` | `edf1509ba73da50c1d1c7c16b06a2f06af7effa4` | 258 | 11194 | `} ` |
+| `src/Greenshot-Installer/includes/plugins/all-plugins.iss` | `91901045fb34739803571c720ad3cb656182eb11` | 15 | 432 | "" (baris terakhir kosong) |
+| `src/Greenshot-Installer/includes/plugins/customuploader.iss` | `d5c85e89ce5761061cffc0fe98790c22e5d030bb` | 12 | 740 | "" (baris terakhir kosong) |
+| `src/Greenshot-Installer/includes/plugins/externalcommand.iss` | `d382408b508f547e753d107c547abc96a40170b8` | 27 | 1565 | "" (baris terakhir kosong) |
+| `src/Greenshot/Views/BugReportWindow.xaml.cs` | `4f4491cfeaba260f2e5aa263639d6b5af3128f67` | 139 | 5189 | "" (baris terakhir kosong) |
+| `src/Greenshot/Views/BugReportWindow.xaml` | `0fe831736efdc2c088793d241289042e44b86274` | 370 | 23458 | "" (baris terakhir kosong) |
+| `src/Greenshot/Views/ErrorDetailsWindow.xaml.cs` | `ed465287942f4b0ea9095c5bc9e1ada969d0ba21` | 65 | 2390 | "" (baris terakhir kosong) |
+
 ## Temuan berdampak pada pengguna harian
 
 ### Potensi kehilangan screenshot karena overwrite tanpa konfirmasi
@@ -3114,9 +3137,12 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
 - Tidak ditemukan jalur pada file yang sudah dibaca yang mengirim screenshot diam-diam saat capture biasa.
 - Metadata privat (judul jendela, URL sumber, teks OCR, barcode) dibuang secara default pada ekspor tanpa interaksi. Saat ekspor interaktif ke tujuan non-file, pengguna diminta memilih apakah metadata tersebut disertakan.
 - AI tools/MCP mati secara default dan meminta persetujuan program klien. Custom uploader hanya aktif untuk beta tester, file uploader luar harus diimpor/disetujui, server harus HTTPS (kecuali localhost), dan request memakai service tanpa redirect.
+- Integrasi AI/MCP memerlukan `greenshot-mcp.exe` yang diunduh terpisah; installer normal tidak menyertakannya. Server MCP memakai transport `stdio` dan named pipe lokal, bukan listener jaringan. AI Tools harus diaktifkan dan tiap executable klien harus disetujui; setelah itu, recipe AI yang diaktifkan dapat mengirim hasil screenshot/jendela ke klien, termasuk isi jendela yang tertutup aplikasi lain. Ini bukan perilaku capture biasa, tetapi jangan setujui klien AI yang tidak dipercaya.
 - Pemeriksaan update periodik adalah GET feed versi; tidak ditemukan mekanisme unduh/pasang update secara diam-diam pada `UpdateService`. Interval default 14 hari dan nilai 0 menonaktifkan pemeriksaan.
+- Dialog crash report muncul secara lokal; tombol pencarian issue dan pelaporan GitHub memerlukan klik pengguna. Dari jalur dialog ini tidak terlihat pengiriman stack trace otomatis.
 - Image search adalah fitur beta yang memerlukan pemilihan destination dan konfirmasi awal dengan preview; Yandex menyimpan gambar yang dikirim pada alamat publik, sebagaimana dijelaskan di prompt fitur.
 - Bila Companion browser extension dipasang, izin `tabs` dan `<all_urls>` dipakai; `track_tab_urls` aktif secara default dan mengirim URL/judul tab aktif ke Greenshot lokal setiap ada perubahan tab. Ini tidak dikirim langsung ke server eksternal pada kode ekstensi yang diperiksa. Pengaturan itu bisa dimatikan pada opsi ekstensi. Dalam konfigurasi log rilis, level default `INFO`, sehingga log `DEBUG` dari tracker tidak dicatat.
+- Plugin `External Command` hanya tersedia pada tipe instalasi `Full` atau `Custom`, bukan tipe `Default`. Include untuk `Custom Uploader` masih dikomentari pada daftar plugin installer, jadi uploader beta tersebut tidak ikut dikirim oleh installer ini.
 
 | `src/Greenshot.Base/Core/Export/DestinationExporter.cs` | `b7088feba02160066e881e575200ebc85a2234de` | 113 | 5808 | "" (baris terakhir kosong) |
 | `src/Greenshot.Base/Core/Export/ExportResultHandler.cs` | `896acdac80a8858b694b32e37a2a94c1ad8d1b6d` | 112 | 4575 | "" (baris terakhir kosong) |
