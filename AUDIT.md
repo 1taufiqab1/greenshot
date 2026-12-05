@@ -365,11 +365,11 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Base/Core/ExceptionHelper.cs`
       - [ ] `src/Greenshot.Base/Core/ExplorerHelper.cs`
       - 📁 `src/Greenshot.Base/Core/Export/`
-        - [ ] `src/Greenshot.Base/Core/Export/DestinationExporter.cs`
+        - [x] `src/Greenshot.Base/Core/Export/DestinationExporter.cs`
         - [ ] `src/Greenshot.Base/Core/Export/ExportFiles.cs`
-        - [ ] `src/Greenshot.Base/Core/Export/ExportResultHandler.cs`
-        - [ ] `src/Greenshot.Base/Core/Export/PrivateMetadataRequest.cs`
-        - [ ] `src/Greenshot.Base/Core/Export/SurfaceExportSource.cs`
+        - [x] `src/Greenshot.Base/Core/Export/ExportResultHandler.cs`
+        - [x] `src/Greenshot.Base/Core/Export/PrivateMetadataRequest.cs`
+        - [x] `src/Greenshot.Base/Core/Export/SurfaceExportSource.cs`
       - 📁 `src/Greenshot.Base/Core/FileFormat/`
         - [ ] `src/Greenshot.Base/Core/FileFormat/CoreFileFormats.cs`
         - [ ] `src/Greenshot.Base/Core/FileFormat/ExportImageMetadata.cs`
@@ -431,7 +431,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Base/Core/SettingsDrafts.cs`
       - [ ] `src/Greenshot.Base/Core/SimpleServiceProvider.cs`
       - [ ] `src/Greenshot.Base/Core/SizedIconCache.cs`
-      - [ ] `src/Greenshot.Base/Core/StringExtensions.cs`
+      - [x] `src/Greenshot.Base/Core/StringExtensions.cs`
       - [ ] `src/Greenshot.Base/Core/UserInteraction.cs`
       - [ ] `src/Greenshot.Base/Core/WindowCapture.cs`
       - [ ] `src/Greenshot.Base/Core/WindowFeature.cs`
@@ -442,12 +442,12 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Base/Core/WndProcDefaults.cs`
     - 📁 `src/Greenshot.Base/Definitions/`
       - [ ] `src/Greenshot.Base/Definitions/DefinitionApproval.cs`
-      - [ ] `src/Greenshot.Base/Definitions/DefinitionApprovalAtStartup.cs`
+      - [x] `src/Greenshot.Base/Definitions/DefinitionApprovalAtStartup.cs`
       - [ ] `src/Greenshot.Base/Definitions/DefinitionDestination.cs`
       - [ ] `src/Greenshot.Base/Definitions/DefinitionFileException.cs`
-      - [ ] `src/Greenshot.Base/Definitions/DefinitionFolder.cs`
+      - [x] `src/Greenshot.Base/Definitions/DefinitionFolder.cs`
       - [ ] `src/Greenshot.Base/Definitions/DefinitionIconProvider.cs`
-      - [ ] `src/Greenshot.Base/Definitions/DefinitionImport.cs`
+      - [x] `src/Greenshot.Base/Definitions/DefinitionImport.cs`
       - [ ] `src/Greenshot.Base/Definitions/DefinitionListItem.cs`
       - [ ] `src/Greenshot.Base/Definitions/DefinitionStore.cs`
       - [ ] `src/Greenshot.Base/Definitions/IDefinitionKind.cs`
@@ -805,8 +805,8 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Base/Threading/WpfUiDispatcher.cs`
     - 📁 `src/Greenshot.Base/Trust/`
       - [ ] `src/Greenshot.Base/Trust/ContentHash.cs`
-      - [ ] `src/Greenshot.Base/Trust/FileApprovals.cs`
-      - [ ] `src/Greenshot.Base/Trust/ProtectedRecordFile.cs`
+      - [x] `src/Greenshot.Base/Trust/FileApprovals.cs`
+      - [x] `src/Greenshot.Base/Trust/ProtectedRecordFile.cs`
     - 📁 `src/Greenshot.Base/Video/`
       - [ ] `src/Greenshot.Base/Video/CaptureDeviceRecordingSession.cs`
       - [ ] `src/Greenshot.Base/Video/WindowsGraphicsCaptureVideoService.cs`
@@ -1490,9 +1490,9 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Plugin.Collage/Views/CollageWindow.xaml.cs`
   - 📁 `src/Greenshot.Plugin.CustomUploader/`
     - [ ] `src/Greenshot.Plugin.CustomUploader/CustomUploaderConfigurationImpl.cs`
-    - [ ] `src/Greenshot.Plugin.CustomUploader/CustomUploaderPlugin.cs`
+    - [x] `src/Greenshot.Plugin.CustomUploader/CustomUploaderPlugin.cs`
     - 📁 `src/Greenshot.Plugin.CustomUploader/Destinations/`
-      - [ ] `src/Greenshot.Plugin.CustomUploader/Destinations/CustomUploaderDestination.cs`
+      - [x] `src/Greenshot.Plugin.CustomUploader/Destinations/CustomUploaderDestination.cs`
       - [ ] `src/Greenshot.Plugin.CustomUploader/Destinations/CustomUploaderIconProvider.cs`
     - [ ] `src/Greenshot.Plugin.CustomUploader/Greenshot.Plugin.CustomUploader.csproj`
     - [ ] `src/Greenshot.Plugin.CustomUploader/ICustomUploaderConfiguration.cs`
@@ -1547,12 +1547,12 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
     - [ ] `src/Greenshot.Plugin.CustomUploader/ServiceIcon.cs`
     - 📁 `src/Greenshot.Plugin.CustomUploader/Sxcu/`
       - [ ] `src/Greenshot.Plugin.CustomUploader/Sxcu/PlaceholderSyntax.cs`
-      - [ ] `src/Greenshot.Plugin.CustomUploader/Sxcu/UploaderDefinition.cs`
-      - [ ] `src/Greenshot.Plugin.CustomUploader/Sxcu/UploaderFile.cs`
+      - [x] `src/Greenshot.Plugin.CustomUploader/Sxcu/UploaderDefinition.cs`
+      - [x] `src/Greenshot.Plugin.CustomUploader/Sxcu/UploaderFile.cs`
       - [ ] `src/Greenshot.Plugin.CustomUploader/Sxcu/UploaderFileException.cs`
-      - [ ] `src/Greenshot.Plugin.CustomUploader/Sxcu/UploaderRequest.cs`
+      - [x] `src/Greenshot.Plugin.CustomUploader/Sxcu/UploaderRequest.cs`
       - [ ] `src/Greenshot.Plugin.CustomUploader/Sxcu/UploaderResponse.cs`
-    - [ ] `src/Greenshot.Plugin.CustomUploader/UploaderStore.cs`
+    - [x] `src/Greenshot.Plugin.CustomUploader/UploaderStore.cs`
     - 📁 `src/Greenshot.Plugin.CustomUploader/ViewModels/`
       - [ ] `src/Greenshot.Plugin.CustomUploader/ViewModels/CustomUploaderSettingsViewModel.cs`
     - 📁 `src/Greenshot.Plugin.CustomUploader/Views/`
@@ -1564,7 +1564,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
     - 📁 `src/Greenshot.Plugin.Dropbox/Api/`
       - [ ] `src/Greenshot.Plugin.Dropbox/Api/DropboxUtils.cs`
     - 📁 `src/Greenshot.Plugin.Dropbox/Destinations/`
-      - [ ] `src/Greenshot.Plugin.Dropbox/Destinations/DropboxDestination.cs`
+      - [x] `src/Greenshot.Plugin.Dropbox/Destinations/DropboxDestination.cs`
     - [ ] `src/Greenshot.Plugin.Dropbox/DropboxConfigurationImpl.cs`
     - [ ] `src/Greenshot.Plugin.Dropbox/DropboxPlugin.cs`
     - [ ] `src/Greenshot.Plugin.Dropbox/Greenshot.Plugin.Dropbox.Credentials.template`
@@ -2435,12 +2435,12 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Tests/Wpf/SliderValueBoxTests.cs`
     - 📁 `src/Greenshot/Ai/`
       - [ ] `src/Greenshot/Ai/AiRecipeIpcHandler.cs`
-      - [ ] `src/Greenshot/Ai/AiToolAccess.cs`
+      - [x] `src/Greenshot/Ai/AiToolAccess.cs`
       - [ ] `src/Greenshot/Ai/AiToolCaller.cs`
       - [ ] `src/Greenshot/Ai/AiToolCapture.cs`
       - [ ] `src/Greenshot/Ai/AiToolIpcHandler.cs`
       - [ ] `src/Greenshot/Ai/AiToolRecipes.cs`
-      - [ ] `src/Greenshot/Ai/AiToolsIpcExtension.cs`
+      - [x] `src/Greenshot/Ai/AiToolsIpcExtension.cs`
       - [ ] `src/Greenshot/Ai/AiWindowRefs.cs`
       - [ ] `src/Greenshot/Ai/McpServerStatus.cs`
       - 📁 `src/Greenshot/Ai/ViewModels/`
@@ -2955,7 +2955,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
         - [ ] `src/Greenshot/SelfService/ViewModels/SelfServiceSectionViewModel.cs`
         - [ ] `src/Greenshot/SelfService/ViewModels/SelfServiceViewModel.cs`
         - [ ] `src/Greenshot/SelfService/ViewModels/SetupSectionViewModel.cs`
-        - [ ] `src/Greenshot/SelfService/ViewModels/SystemInfoSectionViewModel.cs`
+        - [x] `src/Greenshot/SelfService/ViewModels/SystemInfoSectionViewModel.cs`
       - 📁 `src/Greenshot/SelfService/Views/`
         - [ ] `src/Greenshot/SelfService/Views/ImgurUploadsView.xaml`
         - [ ] `src/Greenshot/SelfService/Views/ImgurUploadsView.xaml.cs`
@@ -3020,7 +3020,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
         - [ ] `src/Greenshot/Viewer/Views/ViewerWindow.xaml`
         - [ ] `src/Greenshot/Viewer/Views/ViewerWindow.xaml.cs`
     - 📁 `src/Greenshot/ViewModels/`
-      - [ ] `src/Greenshot/ViewModels/BugReportViewModel.cs`
+      - [x] `src/Greenshot/ViewModels/BugReportViewModel.cs`
       - [ ] `src/Greenshot/ViewModels/RunningInstanceViewModel.cs`
       - [ ] `src/Greenshot/ViewModels/WelcomeHotkeyViewModel.cs`
     - 📁 `src/Greenshot/Views/`
@@ -3084,6 +3084,29 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
 
 Belum disimpulkan. Bagian ini hanya akan memuat perilaku yang nyata-nyata merugikan pengguna biasa, bukan sekadar code smell atau risiko teoretis.
 
+| `src/Greenshot.Base/Core/Export/DestinationExporter.cs` | `b7088feba02160066e881e575200ebc85a2234de` | 113 | 5808 | "" (baris terakhir kosong) |
+| `src/Greenshot.Base/Core/Export/ExportResultHandler.cs` | `896acdac80a8858b694b32e37a2a94c1ad8d1b6d` | 112 | 4575 | "" (baris terakhir kosong) |
+| `src/Greenshot.Base/Core/Export/PrivateMetadataRequest.cs` | `7290313b9c0ab877d4e39512c9b4dedbd312c0ab` | 125 | 5279 | "" (baris terakhir kosong) |
+| `src/Greenshot.Base/Core/Export/SurfaceExportSource.cs` | `f384feadc69f11c1254a76e45efb966a1d16a9fd` | 322 | 13779 | "" (baris terakhir kosong) |
+| `src/Greenshot.Plugin.CustomUploader/Destinations/CustomUploaderDestination.cs` | `ae9ecb6c4a87d99be2c019a812d288504821ca35` | 70 | 2847 | "" (baris terakhir kosong) |
+| `src/Greenshot.Plugin.CustomUploader/Sxcu/UploaderRequest.cs` | `0f5ebe0a3932db2d35cbf3e06a5c4a75cc836a0f` | 116 | 5269 | "" (baris terakhir kosong) |
+| `src/Greenshot.Plugin.CustomUploader/Sxcu/UploaderDefinition.cs` | `e682c183e57594ebe2dafde33396808c1d8ad112` | 75 | 3010 | "" (baris terakhir kosong) |
+| `src/Greenshot.Plugin.CustomUploader/Sxcu/UploaderFile.cs` | `be7c334858f34c5528a524ba40ff6f8f2fa4595c` | 296 | 12205 | "" (baris terakhir kosong) |
+| `src/Greenshot.Plugin.CustomUploader/CustomUploaderPlugin.cs` | `eabf82e475fca31137a716c9046f8a3e74cf7a98` | 286 | 13539 | "" (baris terakhir kosong) |
+| `src/Greenshot.Plugin.CustomUploader/UploaderStore.cs` | `95da8bb94418026ac2f3f0fcdaca344741781a5f` | 345 | 12684 | "" (baris terakhir kosong) |
+| `src/Greenshot.Base/Core/StringExtensions.cs` | `4d3388992e1cf16d394fc60ebb54e770544fedf7` | 182 | 8192 | `} ` (baris terakhir berisi kurung kurawal penutup) |
+| `src/Greenshot.Base/Definitions/DefinitionApprovalAtStartup.cs` | `b7946194de06832673afccf04cc0b0e8d0b0f35f` | 91 | 4422 | "" (baris terakhir kosong) |
+| `src/Greenshot.Base/Definitions/DefinitionImport.cs` | `1ea8f6989505d0d80988ca2fedb02b9162d5414d` | 125 | 5365 | "" (baris terakhir kosong) |
+| `src/Greenshot.Base/Definitions/DefinitionFolder.cs` | `49ad4f2e6b2807a873034184310b2ce6b64d3707` | 383 | 13854 | "" (baris terakhir kosong) |
+| `src/Greenshot.Base/Trust/FileApprovals.cs` | `54fcad822d253376865c8441b5b7882816cf1119` | 135 | 4760 | "" (baris terakhir kosong) |
+| `src/Greenshot.Base/Trust/ProtectedRecordFile.cs` | `38011236cd2fa1574b54456e494ddcf8268e7e4a` | 127 | 5287 | "" (baris terakhir kosong) |
+| `src/Greenshot/Ai/AiToolsIpcExtension.cs` | `9073ec1974c678d5495b5d3ad9dcabdaeacb6bc4` | 164 | 7282 | "" (baris terakhir kosong) |
+| `src/Greenshot/Ai/AiToolAccess.cs` | `43d4ec0696d560c4837b2f622719474057452cf9` | 282 | 12730 | "" (baris terakhir kosong) |
+| `src/Greenshot.Plugin.Dropbox/Destinations/DropboxDestination.cs` | `70088462545475a1074497335ffe628eee02f4c2` | 74 | 2895 | "" (baris terakhir kosong) |
+| `src/Greenshot/SelfService/ViewModels/SystemInfoSectionViewModel.cs` | `a65d31ee793f2f53de1c9c037ea29070a7d22758` | 216 | 8898 | "" (baris terakhir kosong) |
+| `src/Greenshot/ViewModels/BugReportViewModel.cs` | `0c5bc9edce381f19d0e4501747a3e396b3d4ac10` | 510 | 16980 | "" (baris terakhir kosong) |
+
 ## File yang belum dapat dicentang
 
 - `src/Greenshot/Recipes/RecipeManager.cs`: satu kali pengambilan utuh menghasilkan output terpotong di tengah file. File ini sengaja tetap `[ ]`; tidak dihitung sebagai pembacaan lengkap.
+- `src/Greenshot/Recipes/RecipeManager.RecipeFiles.cs`: satu kali pengambilan utuh menghasilkan output terpotong di tengah file. File ini sengaja tetap `[ ]`; tidak dihitung sebagai pembacaan lengkap.
