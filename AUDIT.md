@@ -47,7 +47,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
     - [ ] `.github/workflows/release.yml`
     - [ ] `.github/workflows/update-gh-pages.yml`
 - [ ] `.gitignore`
-- [ ] `build-and-deploy.ps1`
+- [x] `build-and-deploy.ps1`
 - 📁 `chocolatey/`
   - [ ] `chocolatey/greenshot.nuspec.template`
   - 📁 `chocolatey/tools/`
@@ -147,7 +147,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
   - [ ] `installer/validate-installation.ps1`
 - [ ] `LICENSE`
 - [ ] `nuget.config`
-- [ ] `prepare-portable.ps1`
+- [x] `prepare-portable.ps1`
 - [ ] `README.md`
 - [ ] `SECURITY.md`
 - 📁 `src/`
@@ -331,8 +331,8 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Base/Core/BinaryStructHelper.cs`
       - [ ] `src/Greenshot.Base/Core/BitmapPixels.cs`
       - [ ] `src/Greenshot.Base/Core/Cache.cs`
-      - [ ] `src/Greenshot.Base/Core/Capture.cs`
-      - [ ] `src/Greenshot.Base/Core/CaptureDetails.cs`
+      - [x] `src/Greenshot.Base/Core/Capture.cs`
+      - [x] `src/Greenshot.Base/Core/CaptureDetails.cs`
       - [ ] `src/Greenshot.Base/Core/ClipboardBitmapConverter.cs`
       - [ ] `src/Greenshot.Base/Core/ClipboardException.cs`
       - [ ] `src/Greenshot.Base/Core/ClipboardHelper.cs`
@@ -2507,8 +2507,8 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
     - [ ] `src/Greenshot/greenshot.manifest`
     - [ ] `src/Greenshot/GreenshotMain.cs`
     - 📁 `src/Greenshot/Helpers/`
-      - [ ] `src/Greenshot/Helpers/ApplicationStartupHelper.cs`
-      - [ ] `src/Greenshot/Helpers/CaptureHelper.cs`
+      - [x] `src/Greenshot/Helpers/ApplicationStartupHelper.cs`
+      - [x] `src/Greenshot/Helpers/CaptureHelper.cs`
       - 📁 `src/Greenshot/Helpers/Entities/`
         - [ ] `src/Greenshot/Helpers/Entities/UpdateFeed.cs`
       - [x] `src/Greenshot/Helpers/GreenshotCommandLine.cs`
@@ -2522,7 +2522,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot/Helpers/ResourceMutex.cs`
       - [ ] `src/Greenshot/Helpers/RestartManagerHelper.cs`
       - [ ] `src/Greenshot/Helpers/SoundHelper.cs`
-      - [ ] `src/Greenshot/Helpers/StartupHelper.cs`
+      - [x] `src/Greenshot/Helpers/StartupHelper.cs`
       - [x] `src/Greenshot/Helpers/UpdateService.cs`
     - 📁 `src/Greenshot/icons/`
       - 📁 `src/Greenshot/icons/applicationIcon/`
@@ -3166,6 +3166,14 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
 | `src/Greenshot-Installer/setup-light.iss` | `7833afe6f1af5df3e5661773c49426e5763a0464` | 18 | 829 | "" (baris terakhir kosong) |
 | `src/Greenshot-Installer/includes/types.iss` | `d1f5209de4eb7e3c8f24470657946edc34834dc2` | 6 | 224 | "" (baris terakhir kosong) |
 | `src/Greenshot-Installer/includes/defines.iss` | `5e31bb0084c76bceb646c788c3eb37a5111edbbc` | 25 | 911 | "" (baris terakhir kosong) |
+
+| `prepare-portable.ps1` | `76db29234eb58f1f2d5412268dc968394fc0b587` | 86 | 3821 | "" (baris terakhir kosong) |
+| `build-and-deploy.ps1` | `cc80aa736fded5144e953b45550671d4358e573c` | 177 | 6118 | "" (baris terakhir kosong) |
+| `src/Greenshot/Helpers/StartupHelper.cs` | `b373f0c5bc6c8b98fcfa60ac3ebd91b649876dfe` | 344 | 13788 | "" (baris terakhir kosong) |
+| `src/Greenshot/Helpers/ApplicationStartupHelper.cs` | `93645133056ddd823c6ccac1ba0f064d1e64b6d4` | 127 | 5600 | "" (baris terakhir kosong) |
+| `src/Greenshot/Helpers/CaptureHelper.cs` | `a9b935d706485956466681a246ea8213edf58054` | 106 | 4676 | "" (baris terakhir kosong) |
+| `src/Greenshot.Base/Core/Capture.cs` | `dd8b5764e74a58831a34ae3f17e85821c9cf3339` | 441 | 14425 | `} ` (baris terakhir `}`) |
+| `src/Greenshot.Base/Core/CaptureDetails.cs` | `7dd20e84ffab7675f06cf394b40d55b8e4d54940` | 237 | 7541 | `} ` (baris terakhir `}`) |
 
 ## File yang belum dapat dicentang
 
