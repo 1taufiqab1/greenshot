@@ -281,24 +281,24 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
     - [ ] `src/Greenshot-Installer/setup-light.iss`
     - [ ] `src/Greenshot-Installer/setup.iss`
   - 📁 `src/greenshot-proxy/`
-    - [ ] `src/greenshot-proxy/common.h`
-    - [ ] `src/greenshot-proxy/crt_helpers.c`
-    - [ ] `src/greenshot-proxy/extension_relay.c`
-    - [ ] `src/greenshot-proxy/extension_relay.h`
-    - [ ] `src/greenshot-proxy/framing.c`
-    - [ ] `src/greenshot-proxy/framing.h`
+    - [x] `src/greenshot-proxy/common.h`
+    - [x] `src/greenshot-proxy/crt_helpers.c`
+    - [x] `src/greenshot-proxy/extension_relay.c`
+    - [x] `src/greenshot-proxy/extension_relay.h`
+    - [x] `src/greenshot-proxy/framing.c`
+    - [x] `src/greenshot-proxy/framing.h`
     - [ ] `src/greenshot-proxy/greenshot-cli.rc`
     - [ ] `src/greenshot-proxy/greenshot-cli.vcxproj`
     - [ ] `src/greenshot-proxy/greenshot-proxy.rc`
     - [ ] `src/greenshot-proxy/greenshot-proxy.vcxproj`
-    - [ ] `src/greenshot-proxy/main_cli.c`
-    - [ ] `src/greenshot-proxy/main_proxy.c`
-    - [ ] `src/greenshot-proxy/pipe_utils.c`
-    - [ ] `src/greenshot-proxy/pipe_utils.h`
-    - [ ] `src/greenshot-proxy/protocol.c`
-    - [ ] `src/greenshot-proxy/protocol.h`
-    - [ ] `src/greenshot-proxy/rt.c`
-    - [ ] `src/greenshot-proxy/rt.h`
+    - [x] `src/greenshot-proxy/main_cli.c`
+    - [x] `src/greenshot-proxy/main_proxy.c`
+    - [x] `src/greenshot-proxy/pipe_utils.c`
+    - [x] `src/greenshot-proxy/pipe_utils.h`
+    - [x] `src/greenshot-proxy/protocol.c`
+    - [x] `src/greenshot-proxy/protocol.h`
+    - [x] `src/greenshot-proxy/rt.c`
+    - [x] `src/greenshot-proxy/rt.h`
   - 📁 `src/Greenshot.Base/`
     - 📁 `src/Greenshot.Base/Capturing/`
       - [ ] `src/Greenshot.Base/Capturing/ApplicationText.cs`
@@ -2511,7 +2511,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot/Helpers/CaptureHelper.cs`
       - 📁 `src/Greenshot/Helpers/Entities/`
         - [ ] `src/Greenshot/Helpers/Entities/UpdateFeed.cs`
-      - [ ] `src/Greenshot/Helpers/GreenshotCommandLine.cs`
+      - [x] `src/Greenshot/Helpers/GreenshotCommandLine.cs`
       - [ ] `src/Greenshot/Helpers/GreenshotEdition.cs`
       - [ ] `src/Greenshot/Helpers/GreenshotModuleAttribute.cs`
       - [ ] `src/Greenshot/Helpers/IniListener.cs`
@@ -2695,8 +2695,8 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot/Ipc/IpcRequestContext.cs`
       - [ ] `src/Greenshot/Ipc/IpcSecurityDispatcher.cs`
       - [ ] `src/Greenshot/Ipc/NamedPipeClient.cs`
-      - [ ] `src/Greenshot/Ipc/NamedPipeEndpoint.cs`
-      - [ ] `src/Greenshot/Ipc/NamedPipeServer.cs`
+      - [x] `src/Greenshot/Ipc/NamedPipeEndpoint.cs`
+      - [x] `src/Greenshot/Ipc/NamedPipeServer.cs`
       - [x] `src/Greenshot/Ipc/PipeClientProcess.cs`
     - 📁 `src/Greenshot/Languages/`
       - [ ] `src/Greenshot/Languages/greenshot.ar-SY.ini`
@@ -3137,6 +3137,24 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
 | `src/Greenshot.BrowserExtension/options/options.html` | `2e00b96a380499ee53dfb4ac3a12abece0d984f6` | 133 | 3082 | "" (baris terakhir kosong) |
 | `src/Greenshot/Ipc/BrowserExtension/BrowserContextTracker.cs` | `e6e8cde9c815fdcb1f526af165e45952f50f990d` | 159 | 5583 | "" (baris terakhir kosong) |
 | `src/Greenshot/log4net-release.xml` | `17f1beb4fa6e2f6fdba0435e0051adcba03d63fa` | 28 | 1036 | `</configuration>` |
+
+| `src/Greenshot/Ipc/NamedPipeServer.cs` | `ac348ff24ca73d4815819ff1b1cd18ee0b2f8a9b` | 514 | 23981 | "" (baris terakhir kosong) |
+| `src/Greenshot/Ipc/NamedPipeEndpoint.cs` | `174a9fc33e89a731829270c1ba83629e2fd8881b` | 82 | 3049 | "" (baris terakhir kosong) |
+| `src/Greenshot/Helpers/GreenshotCommandLine.cs` | `c4b065047fd02098fd6a1d9b21bc4c70bd4601a5` | 292 | 13620 | "" (baris terakhir kosong) |
+| `src/greenshot-proxy/main_proxy.c` | `29f381efb58b62addf3c41de5df825c1ba6784c9` | 89 | 2934 | "" (baris terakhir kosong) |
+| `src/greenshot-proxy/extension_relay.c` | `d1c37450302f597455faea2ebba506cf03d6e9d4` | 82 | 2541 | "" (baris terakhir kosong) |
+| `src/greenshot-proxy/protocol.c` | `8375f1e109d755996d65511bf7b385f105ea897e` | 125 | 3683 | "" (baris terakhir kosong) |
+| `src/greenshot-proxy/pipe_utils.c` | `7ee25e63153fd3ddce7343c005579da383aebdc7` | 205 | 5770 | "" (baris terakhir kosong) |
+| `src/greenshot-proxy/framing.c` | `4fc4b9c11a856106ed4ed1dfb350ffe3f46b9616` | 159 | 4363 | "" (baris terakhir kosong) |
+| `src/greenshot-proxy/rt.c` | `2ee2cf6ee3189acd8994916ccdb7c671102b7fed` | 319 | 8593 | "" (baris terakhir kosong) |
+| `src/greenshot-proxy/main_cli.c` | `78a46e6576789d9301bdd54f7ffc98e80a768736` | 120 | 4949 | "" (baris terakhir kosong) |
+| `src/greenshot-proxy/common.h` | `daefd684f77354dc620f1b8c57feed3c36e23380` | 35 | 1536 | "" (baris terakhir kosong) |
+| `src/greenshot-proxy/framing.h` | `12130bc2c488b9c4f7d544c8ccc95bb540b38ff0` | 25 | 1067 | "" (baris terakhir kosong) |
+| `src/greenshot-proxy/extension_relay.h` | `1d683959b13db7653a46b99c17af5acac8be0248` | 13 | 601 | "" (baris terakhir kosong) |
+| `src/greenshot-proxy/protocol.h` | `ac023e8c41d858db7f04477a22a8b2edba7a3714` | 51 | 2049 | "" (baris terakhir kosong) |
+| `src/greenshot-proxy/pipe_utils.h` | `6c666c2c03640123f42d7531e75bdedc4ffd6ce1` | 20 | 775 | "" (baris terakhir kosong) |
+| `src/greenshot-proxy/rt.h` | `73d5fca9022ffbd3c044f2932f6a2fc54eda2267` | 43 | 1778 | "" (baris terakhir kosong) |
+| `src/greenshot-proxy/crt_helpers.c` | `f3f609df51ef59468ec999ddab19fe4833d90188` | 49 | 1447 | "" (baris terakhir kosong) |
 
 ## File yang belum dapat dicentang
 
