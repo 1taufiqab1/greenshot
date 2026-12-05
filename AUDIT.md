@@ -2,8 +2,8 @@
 
 - Repository: https://github.com/1taufiqab1/greenshot
 - Branch: main
-- Commit yang diaudit: 94dfd37e4f50b40cd7b345c1d95c3f60fb48c658
-- Root tree SHA: 9e82c6d2e76b6f9490b41e3fca674e4c61083032
+- Commit yang diaudit: b71ebe70b18b6164e7c8cbf883edd9c02b410c4f
+- Root tree SHA: 6aa5865ac620da250afdff67af49a34e7c2deb67
 - Tree entries: 3033 (321 direktori, 2712 file)
 - Total ukuran blob terdaftar: 28582298 byte
 
@@ -14,7 +14,7 @@
 - Jika keluaran tampilan terpotong, isi tetap diambil utuh tanpa rentang baris dan dicetak ulang berurutan menurut rentang karakter dari awal sampai akhir; pada setiap pengambilan ulang SHA harus tetap cocok. File baru dicentang setelah seluruh rentang terlihat di konteks, tanpa bagian terlewat.
 - File biner tidak dianggap terbaca penuh hanya dari nama, metadata, atau pointer; file tersebut tetap tidak dicentang sampai konten dapat diperiksa dengan utuh.
 - Tidak ada file yang dianggap aman hanya karena belum ditemukan dalam pemeriksaan.
-- Status pada snapshot ini: 242 dari 2.712 file tercatat selesai dibaca; 2.470 file tetap belum dicentang. `AUDIT.md` sendiri tetap belum dicentang karena blob final setelah pembaruan ini belum dibaca ulang penuh.
+- Status pada snapshot ini: 262 dari 2.712 file tercatat selesai dibaca; 2.450 file tetap belum dicentang. `AUDIT.md` sendiri tetap belum dicentang karena blob final setelah pembaruan ini belum dibaca ulang penuh.
 
 ## File tree lengkap
 
@@ -1023,7 +1023,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - 📁 `src/Greenshot.Base/Core/OAuth/`
         - [x] `src/Greenshot.Base/Core/OAuth/LocalJsonReceiver.cs`
         - [x] `src/Greenshot.Base/Core/OAuth/LocalServerCodeReceiver.cs`
-        - [ ] `src/Greenshot.Base/Core/OAuth/OAuth2AuthorizeMode.cs`
+        - [x] `src/Greenshot.Base/Core/OAuth/OAuth2AuthorizeMode.cs`
         - [x] `src/Greenshot.Base/Core/OAuth/OAuth2Helper.cs`
         - [x] `src/Greenshot.Base/Core/OAuth/OAuth2Settings.cs`
         - [ ] `src/Greenshot.Base/Core/OAuth/OAuthSignatureTypes.cs`
@@ -1111,7 +1111,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [x] `src/Greenshot.Base/Http/ImageDownloader.cs`
       - [x] `src/Greenshot.Base/Http/ServerCredentials.cs`
       - [x] `src/Greenshot.Base/Http/ServerSignIn.cs`
-      - [ ] `src/Greenshot.Base/Http/ServerSignInOptions.cs`
+      - [x] `src/Greenshot.Base/Http/ServerSignInOptions.cs`
       - [ ] `src/Greenshot.Base/Http/SignInDeniedException.cs`
       - [ ] `src/Greenshot.Base/Http/SiteIcon.cs`
     - 📁 `src/Greenshot.Base/ImageSharpDrawing/`
@@ -1467,7 +1467,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
         - [ ] `src/Greenshot.Base/Wpf/ViewModels/ChordStepViewModel.cs`
         - [ ] `src/Greenshot.Base/Wpf/ViewModels/HotkeyEditorViewModel.cs`
         - [ ] `src/Greenshot.Base/Wpf/ViewModels/ServerAccountViewModel.cs`
-        - [ ] `src/Greenshot.Base/Wpf/ViewModels/ServerSignInViewModel.cs`
+        - [x] `src/Greenshot.Base/Wpf/ViewModels/ServerSignInViewModel.cs`
       - 📁 `src/Greenshot.Base/Wpf/Views/`
         - [ ] `src/Greenshot.Base/Wpf/Views/DefinitionApprovalWindow.xaml`
         - [ ] `src/Greenshot.Base/Wpf/Views/DefinitionApprovalWindow.xaml.cs`
@@ -1848,28 +1848,28 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - 📁 `src/Greenshot.Plugin.Atlassian/Confluence/Api/`
         - [x] `src/Greenshot.Plugin.Atlassian/Confluence/Api/Confluence.cs`
         - [x] `src/Greenshot.Plugin.Atlassian/Confluence/Api/ConfluenceClient.cs`
-        - [ ] `src/Greenshot.Plugin.Atlassian/Confluence/Api/ConfluenceEntities.cs`
+        - [x] `src/Greenshot.Plugin.Atlassian/Confluence/Api/ConfluenceEntities.cs`
         - 📁 `src/Greenshot.Plugin.Atlassian/Confluence/Api/Entities/`
-          - [ ] `src/Greenshot.Plugin.Atlassian/Confluence/Api/Entities/Page.cs`
-          - [ ] `src/Greenshot.Plugin.Atlassian/Confluence/Api/Entities/Space.cs`
+          - [x] `src/Greenshot.Plugin.Atlassian/Confluence/Api/Entities/Page.cs`
+          - [x] `src/Greenshot.Plugin.Atlassian/Confluence/Api/Entities/Space.cs`
       - 📁 `src/Greenshot.Plugin.Atlassian/Confluence/Destinations/`
         - [x] `src/Greenshot.Plugin.Atlassian/Confluence/Destinations/ConfluenceDestination.cs`
-      - [ ] `src/Greenshot.Plugin.Atlassian/Confluence/IConfluenceConfiguration.cs`
+      - [x] `src/Greenshot.Plugin.Atlassian/Confluence/IConfluenceConfiguration.cs`
       - [ ] `src/Greenshot.Plugin.Atlassian/Confluence/IConfluenceLanguage.cs`
       - [ ] `src/Greenshot.Plugin.Atlassian/Confluence/MIGRATION_NOTES.md`
       - 📁 `src/Greenshot.Plugin.Atlassian/Confluence/Recipes/`
-        - [ ] `src/Greenshot.Plugin.Atlassian/Confluence/Recipes/ConfluenceStep.cs`
+        - [x] `src/Greenshot.Plugin.Atlassian/Confluence/Recipes/ConfluenceStep.cs`
       - 📁 `src/Greenshot.Plugin.Atlassian/Confluence/Views/`
-        - [ ] `src/Greenshot.Plugin.Atlassian/Confluence/Views/ConfluenceAttachmentExistsWindow.xaml`
-        - [ ] `src/Greenshot.Plugin.Atlassian/Confluence/Views/ConfluenceAttachmentExistsWindow.xaml.cs`
-        - [ ] `src/Greenshot.Plugin.Atlassian/Confluence/Views/ConfluenceConfigurationView.xaml`
-        - [ ] `src/Greenshot.Plugin.Atlassian/Confluence/Views/ConfluenceConfigurationView.xaml.cs`
-        - [ ] `src/Greenshot.Plugin.Atlassian/Confluence/Views/ConfluenceSearchPage.xaml`
-        - [ ] `src/Greenshot.Plugin.Atlassian/Confluence/Views/ConfluenceSearchPage.xaml.cs`
-        - [ ] `src/Greenshot.Plugin.Atlassian/Confluence/Views/ConfluenceTreePickerPage.xaml`
-        - [ ] `src/Greenshot.Plugin.Atlassian/Confluence/Views/ConfluenceTreePickerPage.xaml.cs`
-        - [ ] `src/Greenshot.Plugin.Atlassian/Confluence/Views/ConfluenceUploadWindow.xaml`
-        - [ ] `src/Greenshot.Plugin.Atlassian/Confluence/Views/ConfluenceUploadWindow.xaml.cs`
+        - [x] `src/Greenshot.Plugin.Atlassian/Confluence/Views/ConfluenceAttachmentExistsWindow.xaml`
+        - [x] `src/Greenshot.Plugin.Atlassian/Confluence/Views/ConfluenceAttachmentExistsWindow.xaml.cs`
+        - [x] `src/Greenshot.Plugin.Atlassian/Confluence/Views/ConfluenceConfigurationView.xaml`
+        - [x] `src/Greenshot.Plugin.Atlassian/Confluence/Views/ConfluenceConfigurationView.xaml.cs`
+        - [x] `src/Greenshot.Plugin.Atlassian/Confluence/Views/ConfluenceSearchPage.xaml`
+        - [x] `src/Greenshot.Plugin.Atlassian/Confluence/Views/ConfluenceSearchPage.xaml.cs`
+        - [x] `src/Greenshot.Plugin.Atlassian/Confluence/Views/ConfluenceTreePickerPage.xaml`
+        - [x] `src/Greenshot.Plugin.Atlassian/Confluence/Views/ConfluenceTreePickerPage.xaml.cs`
+        - [x] `src/Greenshot.Plugin.Atlassian/Confluence/Views/ConfluenceUploadWindow.xaml`
+        - [x] `src/Greenshot.Plugin.Atlassian/Confluence/Views/ConfluenceUploadWindow.xaml.cs`
     - [ ] `src/Greenshot.Plugin.Atlassian/Greenshot.Plugin.Atlassian.csproj`
     - 📁 `src/Greenshot.Plugin.Atlassian/Images/`
       - [ ] `src/Greenshot.Plugin.Atlassian/Images/Confluence.ico`
@@ -1893,8 +1893,8 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - 📁 `src/Greenshot.Plugin.Atlassian/Jira/Views/`
         - [x] `src/Greenshot.Plugin.Atlassian/Jira/Views/JiraConfigurationView.xaml`
         - [x] `src/Greenshot.Plugin.Atlassian/Jira/Views/JiraConfigurationView.xaml.cs`
-        - [ ] `src/Greenshot.Plugin.Atlassian/Jira/Views/JiraUploadWindow.xaml`
-        - [ ] `src/Greenshot.Plugin.Atlassian/Jira/Views/JiraUploadWindow.xaml.cs`
+        - [x] `src/Greenshot.Plugin.Atlassian/Jira/Views/JiraUploadWindow.xaml`
+        - [x] `src/Greenshot.Plugin.Atlassian/Jira/Views/JiraUploadWindow.xaml.cs`
     - 📁 `src/Greenshot.Plugin.Atlassian/Languages/`
       - [ ] `src/Greenshot.Plugin.Atlassian/Languages/greenshot.atlassian.ar-SY.ini`
       - [ ] `src/Greenshot.Plugin.Atlassian/Languages/greenshot.atlassian.ca-CA.ini`
@@ -3185,6 +3185,14 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
 
 - Integrasi Jira: setelah pengguna sign-in, plugin memasang pemantau perubahan judul semua jendela. Pemantau mencocokkan pola kunci tiket terhadap daftar proyek Jira milik akun yang tersambung; hanya kunci tiket yang cocok yang dipakai untuk GET detail tiket ke server Jira tersebut. Kode yang dibaca tidak meneruskan seluruh judul jendela atau screenshot ke server lain. Halaman pengaturan Jira tidak menyediakan sakelar khusus untuk pemantau ini; sign-out memanggil Logout dan menghentikannya. Ini perilaku privasi yang patut diketahui, tetapi bukan bukti pengiriman konten layar secara tersembunyi.
 - Perlindungan token yang baru disimpan pada kode bersama menggunakan Windows DPAPI dengan DataProtectionScope.CurrentUser; refresh token Box/Dropbox dan key uploader disimpan dengan mekanisme ini. Fungsi legacy masih menerima format enkripsi lama, tetapi bukan algoritme yang digunakan untuk nilai baru.
+### Keamanan: callback OAuth Box/Dropbox menerima token tanpa memvalidasi pengirim atau state
+
+- **Dampak yang mungkin:** bila request dari situs/proses lain berhasil mencapai listener lokal selama login Box atau Dropbox sedang berlangsung, request itu dapat mengirim JSON berisi `access_token` miliknya sendiri. Greenshot menerima nilai itu sebagai token login, lalu upload Box/Dropbox berikutnya dapat masuk ke akun milik pihak yang mengirim token, bukan akun pengguna. Ini berpotensi membocorkan screenshot yang hendak diunggah.
+- **Penyebab:** `LocalJsonReceiver.ReceiveCodeAsync` membuka listener HTTP di `localhost` pada port acak dan menunggu maksimal empat menit. `ReceiveValuesAsync` menerima body JSON tanpa memeriksa `Origin`, metode HTTP, path, atau token korelasi yang kembali; respons juga mengizinkan `Access-Control-Allow-Origin: *`. `OAuth2Helper.AuthorizeViaDefaultBrowserAsync` lalu mengambil `access_token`/`refresh_token` dari hasil itu tanpa memverifikasi `state`. Nilai `state` yang diset receiver hanya nomor port, dan tidak dicocokkan kembali.
+- **Kondisi eksploitasi:** listener tidak berjalan terus-menerus; celah ini hanya terbuka ketika alur otorisasi Box/Dropbox aktif (misalnya setup awal atau otorisasi ulang) dan pihak lain dapat menjangkau port localhost acak tersebut. Browser modern seperti Chrome meminta izin Local Network Access untuk akses situs publik ke localhost, sehingga permintaan situs berbahaya tidak otomatis berhasil tanpa melewati pembatasan/izin browser. Ini bukan bukti Greenshot rutin mengirim screenshot tanpa perintah pengguna.
+- **Saran untuk pengguna:** tolak permintaan akses Local Network/localhost dari situs yang tidak dikenal. Untuk build yang tidak akan diperbarui, hindari menghubungkan Box/Dropbox bila tidak diperlukan. Perbaikan kode yang semestinya adalah validasi state acak yang rahasia dan sekali pakai, pemeriksaan origin/metode/content type, serta penolakan request yang bukan callback resmi.
+- **Referensi:** [Chrome Local Network Access](https://developer.chrome.com/blog/local-network-access).
+
 ### Hal yang diperiksa dan tidak dinilai sebagai temuan
 
 - Tidak ditemukan jalur pada file yang sudah dibaca yang mengirim screenshot diam-diam saat capture biasa.
@@ -3454,6 +3462,39 @@ Sembilan belas file berikut diambil masing-masing melalui satu fetch_file tanpa 
 Catatan hasil pemeriksaan:
 - Atlassian/Jira/Confluence dan Dropbox melakukan upload hanya melalui destination atau recipe yang dipilih. Recipe step yang dibaca mengimplementasikan otorisasi jaringan. Jira destination menampilkan dialog pemilihan issue bila belum ditentukan; Confluence menampilkan dialog pemilihan halaman dan nama file.
 - Pemantau Jira dipasang setelah login; ringkasan perilaku dan cakupan datanya dicatat di bagian Hal yang diperiksa. Tidak ditemukan jalur yang mengirim capture secara otomatis dari monitor tersebut.
+
+
+## Pembacaan penuh tambahan ketujuh pada snapshot b71ebe70b18b6164e7c8cbf883edd9c02b410c4f
+
+Dua puluh file berikut diambil masing-masing melalui satu fetch_file tanpa rentang baris. SHA hasil fetch cocok dengan blob SHA Git tree 6aa5865ac620da250afdff67af49a34e7c2deb67. Seluruh isi setiap file dikeluarkan lengkap ke konteks.
+
+| File | Blob SHA | Baris | Karakter | Kutipan baris terakhir |
+|---|---|---:|---:|---|
+| `src/Greenshot.Plugin.Atlassian/Confluence/Recipes/ConfluenceStep.cs` | `e98cb709bf32edde1c3caced2804c70635218b73` | 146 | 7613 | "" (baris terakhir kosong) |
+| `src/Greenshot.Plugin.Atlassian/Confluence/IConfluenceConfiguration.cs` | `6c666fb04a163ee5a07ead7eee29e62a7ce9ebd8` | 74 | 2838 | "" (baris terakhir kosong) |
+| `src/Greenshot.Plugin.Atlassian/Confluence/Views/ConfluenceConfigurationView.xaml` | `ac524a83eccde65c65896ea37648c0e00e2a0b1b` | 56 | 2845 | "" (baris terakhir kosong) |
+| `src/Greenshot.Plugin.Atlassian/Confluence/Views/ConfluenceConfigurationView.xaml.cs` | `bd4675be38130a68c9722133dc1a371f58d0dd44` | 67 | 2495 | "" (baris terakhir kosong) |
+| `src/Greenshot.Plugin.Atlassian/Confluence/Views/ConfluenceUploadWindow.xaml` | `3072433daf727627483eb3f11ec6fb05bfc40f23` | 39 | 1995 | "" (baris terakhir kosong) |
+| `src/Greenshot.Plugin.Atlassian/Confluence/Views/ConfluenceUploadWindow.xaml.cs` | `249a873d2e594f8da0b931a9dde87ea6d8b006f2` | 97 | 3169 | `}` |
+| `src/Greenshot.Plugin.Atlassian/Confluence/Views/ConfluenceSearchPage.xaml.cs` | `941fdcecdfc521c45db741755c41e78bdec6c0f0` | 131 | 4484 | `}` |
+| `src/Greenshot.Plugin.Atlassian/Confluence/Views/ConfluenceTreePickerPage.xaml.cs` | `4ea1660d3f27c2e8bb897723b8a2f7ed9ca1decc` | 195 | 7244 | "" (baris terakhir kosong) |
+| `src/Greenshot.Plugin.Atlassian/Confluence/Views/ConfluenceAttachmentExistsWindow.xaml.cs` | `93ac4ac7932a725bb7dec89af29c81fc4d495751` | 80 | 2931 | "" (baris terakhir kosong) |
+| `src/Greenshot.Plugin.Atlassian/Jira/Views/JiraUploadWindow.xaml.cs` | `5508c11dc7bb7949a22bf0ded8b0253b713d6039` | 413 | 12742 | "" (baris terakhir kosong) |
+| `src/Greenshot.Plugin.Atlassian/Jira/Views/JiraUploadWindow.xaml` | `7b32db044b03ca1d20f8c6cb0a58db3c2544185a` | 95 | 5874 | "" (baris terakhir kosong) |
+| `src/Greenshot.Plugin.Atlassian/Confluence/Views/ConfluenceAttachmentExistsWindow.xaml` | `23e25a6ab7cfe6cc24acedad906ddc0deee883cd` | 43 | 2636 | "" (baris terakhir kosong) |
+| `src/Greenshot.Plugin.Atlassian/Confluence/Views/ConfluenceSearchPage.xaml` | `961046cf4f4608f5f4393a1cb352c3eec0ef4661` | 50 | 2701 | "" (baris terakhir kosong) |
+| `src/Greenshot.Plugin.Atlassian/Confluence/Views/ConfluenceTreePickerPage.xaml` | `b7391ead046ef2857fa7c79331fe0e42ae28e655` | 22 | 1253 | `</Page>` |
+| `src/Greenshot.Plugin.Atlassian/Confluence/Api/ConfluenceEntities.cs` | `42a296383c2674eae076556bab3b2eb26e5f186f` | 132 | 3723 | "" (baris terakhir kosong) |
+| `src/Greenshot.Plugin.Atlassian/Confluence/Api/Entities/Page.cs` | `87654eea7c9bafb6feae312e664ee2784dec7477` | 43 | 1409 | "" (baris terakhir kosong) |
+| `src/Greenshot.Plugin.Atlassian/Confluence/Api/Entities/Space.cs` | `b156cb372b26d38bd73b1a854b69c7ce95d1f18d` | 47 | 1564 | "" (baris terakhir kosong) |
+| `src/Greenshot.Base/Core/OAuth/OAuth2AuthorizeMode.cs` | `f1b034c92635d6f90df74e9ad898734687959756` | 33 | 1413 | `}` |
+| `src/Greenshot.Base/Http/ServerSignInOptions.cs` | `fde17c71f1c905ce95852f784aff8b68f2b773f6` | 50 | 1930 | "" (baris terakhir kosong) |
+| `src/Greenshot.Base/Wpf/ViewModels/ServerSignInViewModel.cs` | `3928a36b2931692bb74f9bc1fd13e6d0d36bcac9` | 251 | 8559 | "" (baris terakhir kosong) |
+
+Catatan hasil pemeriksaan:
+- Layar Confluence meminta pemilihan halaman dan nama file, dan hanya mengirim setelah tombol Upload. Bila attachment bernama sama, dialog meminta pengguna memilih versi baru atau nama berbeda.
+- Jira meminta pengguna memilih issue, dapat menambahkan komentar dan nama file, lalu hanya mengunggah setelah pengguna menekan Upload. Pemantau judul jendela sebelumnya dijelaskan pada catatan Atlassian.
+- OAuth untuk Box/Dropbox menggunakan LocalJsonReceiver; kekurangan validasi callback dicatat pada temuan keamanan di atas. Token refresh yang disimpan berada dalam konfigurasi terenkripsi; access token dan expiry ditetapkan runtime-only pada konfigurasi plugin.
 
 ## File yang belum dapat dicentang
 
