@@ -14,7 +14,7 @@
 - Jika keluaran tampilan terpotong, isi tetap diambil utuh tanpa rentang baris dan dicetak ulang berurutan menurut rentang karakter dari awal sampai akhir; pada setiap pengambilan ulang SHA harus tetap cocok. File baru dicentang setelah seluruh rentang terlihat di konteks, tanpa bagian terlewat.
 - File biner tidak dianggap terbaca penuh hanya dari nama, metadata, atau pointer; file tersebut tetap tidak dicentang sampai konten dapat diperiksa dengan utuh.
 - Tidak ada file yang dianggap aman hanya karena belum ditemukan dalam pemeriksaan.
-- Status pada snapshot ini: 146 dari 2.712 file tercatat selesai dibaca; 2.566 file tetap belum dicentang. `AUDIT.md` sendiri juga belum dicentang karena keluaran lengkapnya belum berhasil dimasukkan seluruhnya ke konteks.
+- Status pada snapshot ini: 155 dari 2.712 file tercatat selesai dibaca; 2.557 file tetap belum dicentang. `AUDIT.md` sendiri juga belum dicentang karena keluaran lengkapnya belum berhasil dimasukkan seluruhnya ke konteks.
 
 ## File tree lengkap
 
@@ -577,11 +577,11 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
         - [x] `src/Greenshot/Recipes/Approval/RecipeTrustStore.cs`
       - [ ] `src/Greenshot/Recipes/BuiltInExtensions.cs`
       - 📁 `src/Greenshot/Recipes/Catalog/`
-        - [ ] `src/Greenshot/Recipes/Catalog/RecipeCatalogClient.cs`
+        - [x] `src/Greenshot/Recipes/Catalog/RecipeCatalogClient.cs`
         - [ ] `src/Greenshot/Recipes/Catalog/RecipeCatalogIndex.cs`
-        - [ ] `src/Greenshot/Recipes/Catalog/RecipeCatalogInstaller.cs`
-        - [ ] `src/Greenshot/Recipes/Catalog/RecipeCatalogService.cs`
-        - [ ] `src/Greenshot/Recipes/Catalog/RecipeCatalogSignature.cs`
+        - [x] `src/Greenshot/Recipes/Catalog/RecipeCatalogInstaller.cs`
+        - [x] `src/Greenshot/Recipes/Catalog/RecipeCatalogService.cs`
+        - [x] `src/Greenshot/Recipes/Catalog/RecipeCatalogSignature.cs`
       - 📁 `src/Greenshot/Recipes/Pipeline/`
         - [x] `src/Greenshot/Recipes/Pipeline/CaptureFlowRunner.cs`
         - [x] `src/Greenshot/Recipes/Pipeline/CapturePipeline.cs`
@@ -665,7 +665,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
         - [ ] `src/Greenshot/Resources/Tray/contextmenu_settings.Image.png`
     - 📁 `src/Greenshot/SelfService/`
       - 📁 `src/Greenshot/SelfService/Imgur/`
-        - [ ] `src/Greenshot/SelfService/Imgur/IImgurConfiguration.cs`
+        - [x] `src/Greenshot/SelfService/Imgur/IImgurConfiguration.cs`
         - [x] `src/Greenshot/SelfService/Imgur/ImgurApi.cs`
       - [ ] `src/Greenshot/SelfService/LogSearch.cs`
       - [ ] `src/Greenshot/SelfService/LogViewerAppender.cs`
@@ -675,8 +675,8 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
         - [ ] `src/Greenshot/SelfService/ViewModels/ClipboardSectionViewModel.cs`
         - [ ] `src/Greenshot/SelfService/ViewModels/FileInfoSectionViewModel.cs`
         - [ ] `src/Greenshot/SelfService/ViewModels/HotkeySectionViewModel.cs`
-        - [ ] `src/Greenshot/SelfService/ViewModels/ImgurSectionViewModel.cs`
-        - [ ] `src/Greenshot/SelfService/ViewModels/ImgurUploadViewModel.cs`
+        - [x] `src/Greenshot/SelfService/ViewModels/ImgurSectionViewModel.cs`
+        - [x] `src/Greenshot/SelfService/ViewModels/ImgurUploadViewModel.cs`
         - [ ] `src/Greenshot/SelfService/ViewModels/IntegrationDebugSectionViewModel.cs`
         - [ ] `src/Greenshot/SelfService/ViewModels/OutputPathCheckRow.cs`
         - [ ] `src/Greenshot/SelfService/ViewModels/SelfServiceSectionViewModel.cs`
@@ -684,8 +684,8 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
         - [ ] `src/Greenshot/SelfService/ViewModels/SetupSectionViewModel.cs`
         - [x] `src/Greenshot/SelfService/ViewModels/SystemInfoSectionViewModel.cs`
       - 📁 `src/Greenshot/SelfService/Views/`
-        - [ ] `src/Greenshot/SelfService/Views/ImgurUploadsView.xaml`
-        - [ ] `src/Greenshot/SelfService/Views/ImgurUploadsView.xaml.cs`
+        - [x] `src/Greenshot/SelfService/Views/ImgurUploadsView.xaml`
+        - [x] `src/Greenshot/SelfService/Views/ImgurUploadsView.xaml.cs`
         - [ ] `src/Greenshot/SelfService/Views/LogViewerWindow.xaml`
         - [ ] `src/Greenshot/SelfService/Views/LogViewerWindow.xaml.cs`
         - [ ] `src/Greenshot/SelfService/Views/SelfServiceWindow.xaml`
@@ -3123,6 +3123,16 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
 | `src/Greenshot.Base/Core/FileFormat/ExportImageMetadata.cs` | `d816521325e25df92336391db7d4661f196ff453` | 411 | 18836 | "" (baris terakhir kosong) |
 | `src/Greenshot.Base/Core/EnvironmentInfo.cs` | `4d0c31ff79eb8adb6e0fefeed36b8c2e5cfc7615` | 290 | 9829 | "" (baris terakhir kosong) |
 
+| `src/Greenshot/SelfService/Imgur/IImgurConfiguration.cs` | `4c507d0033fb558636279c056add9aac2eec9eea` | 43 | 1701 | "" (baris terakhir kosong) |
+| `src/Greenshot/SelfService/ViewModels/ImgurUploadViewModel.cs` | `b2885f706d0e5e32c2eb5d3593c749fd9c19fdae` | 98 | 2964 | "" (baris terakhir kosong) |
+| `src/Greenshot/SelfService/ViewModels/ImgurSectionViewModel.cs` | `e7630091af77396372fdfdd0a0a2ce42bebb9bcd` | 161 | 6516 | "" (baris terakhir kosong) |
+| `src/Greenshot/SelfService/Views/ImgurUploadsView.xaml` | `94d61ff2950ae16e1fe546fe6865f792aaa796f6` | 52 | 3417 | "" (baris terakhir kosong) |
+| `src/Greenshot/SelfService/Views/ImgurUploadsView.xaml.cs` | `74f8585743ae586b05df7c508be3860e8a046f47` | 115 | 4259 | "" (baris terakhir kosong) |
+| `src/Greenshot/Recipes/Catalog/RecipeCatalogClient.cs` | `18e1f62ed0767631f4f724a7f3c94c7b359e5a4b` | 190 | 8153 | "" (baris terakhir kosong) |
+| `src/Greenshot/Recipes/Catalog/RecipeCatalogSignature.cs` | `fb8be1e4c82b27136b0dad65a1186555c0752c23` | 180 | 7341 | "" (baris terakhir kosong) |
+| `src/Greenshot/Recipes/Catalog/RecipeCatalogService.cs` | `1f4ac85475ad17c7b481e710b05d5b1578dae7c5` | 44 | 1848 | "" (baris terakhir kosong) |
+| `src/Greenshot/Recipes/Catalog/RecipeCatalogInstaller.cs` | `a350d5705f90311830f214a00377af2d118d7601` | 631 | 30259 | "" (baris terakhir kosong) |
+
 ## Temuan berdampak pada pengguna harian
 
 ### Potensi kehilangan screenshot karena overwrite tanpa konfirmasi
@@ -3155,6 +3165,8 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
 - Dialog crash report muncul secara lokal; tombol pencarian issue dan pelaporan GitHub memerlukan klik pengguna. Dari jalur dialog ini tidak terlihat pengiriman stack trace otomatis.
 - Image search adalah fitur beta dan hanya berjalan pada export interaktif ketika pengguna memilih destination tersebut; penggunaan non-interaktif ditolak. Pertama kali, preview dan konfirmasi per engine ditampilkan; pengguna dapat mengingat persetujuan sehingga prompt tidak berulang, tetapi upload tetap memerlukan pemilihan destination. Bing memakai form lokal yang otomatis dikirim browser saat halaman dibuka; file HTML lokal dihapus dalam satu menit atau saat Greenshot keluar. Yandex menerima upload HTTPS langsung dan mengembalikan URL gambar publik.
 - Bila Companion browser extension dipasang, izin `tabs` dan `<all_urls>` dipakai; `track_tab_urls` aktif secara default dan mengirim URL/judul tab aktif ke Greenshot lokal setiap ada perubahan tab. Ini tidak dikirim langsung ke server eksternal pada kode ekstensi yang diperiksa. Pengaturan itu bisa dimatikan pada opsi ekstensi. Dalam konfigurasi log rilis, level default `INFO`, sehingga log `DEBUG` dari tracker tidak dicatat.
+- Integrasi Imgur yang tersisa hanya untuk mengelola unggahan anonim dari versi lama. Build ini tidak melakukan upload screenshot baru ke Imgur; metadata/thumbnail unggahan lama diambil saat bagian Self-Service dibuka, penghapusan memerlukan konfirmasi, dan ekspor daftar tautan dilakukan dengan dialog penyimpanan.
+- Katalog recipe memakai index bertanda tangan ECDSA P-256/SHA-256 dengan public key tertanam; setiap file recipe juga harus cocok dengan SHA-256 index. Instal/update tetap melewati validasi dan jendela approval pengguna; pemeriksaan katalog tidak memasang update otomatis.
 - Plugin `External Command` hanya tersedia pada tipe instalasi `Full` atau `Custom`, bukan tipe `Default`. Include untuk `Custom Uploader` masih dikomentari pada daftar plugin installer, jadi uploader beta tersebut tidak ikut dikirim oleh installer ini.
 - Pada tipe `Full`/`Custom`, definisi perintah eksternal dari folder `Commands` diperiksa melalui persetujuan startup; eksekusi command memakai `ProcessStartInfo` dengan `UseShellExecute=false` (tanpa shell). Fitur ini baru berdampak setelah pengguna memasang plugin dan memilih/menjalankan destination atau recipe terkait.
 
