@@ -2,8 +2,8 @@
 
 - Repository: https://github.com/1taufiqab1/greenshot
 - Branch: main
-- Commit yang diaudit: b71ebe70b18b6164e7c8cbf883edd9c02b410c4f
-- Root tree SHA: 6aa5865ac620da250afdff67af49a34e7c2deb67
+- Commit yang diaudit: 95d150702118544c8eb8388f909b16a87e28ce49
+- Root tree SHA: d41925c0245629ccf5f4984b7d74009016fbfcb0
 - Tree entries: 3033 (321 direktori, 2712 file)
 - Total ukuran blob terdaftar: 28582298 byte
 
@@ -14,7 +14,7 @@
 - Jika keluaran tampilan terpotong, isi tetap diambil utuh tanpa rentang baris dan dicetak ulang berurutan menurut rentang karakter dari awal sampai akhir; pada setiap pengambilan ulang SHA harus tetap cocok. File baru dicentang setelah seluruh rentang terlihat di konteks, tanpa bagian terlewat.
 - File biner tidak dianggap terbaca penuh hanya dari nama, metadata, atau pointer; file tersebut tetap tidak dicentang sampai konten dapat diperiksa dengan utuh.
 - Tidak ada file yang dianggap aman hanya karena belum ditemukan dalam pemeriksaan.
-- Status pada snapshot ini: 274 dari 2.712 file tercatat selesai dibaca; 2.438 file tetap belum dicentang. `AUDIT.md` sendiri tetap belum dicentang karena blob final setelah pembaruan ini belum dibaca ulang penuh.
+- Status pada snapshot ini: 313 dari 2.712 file tercatat selesai dibaca; 2.399 file tetap belum dicentang. `AUDIT.md` sendiri tetap belum dicentang karena blob final setelah pembaruan ini belum dibaca ulang penuh.
 
 ## File tree lengkap
 
@@ -237,7 +237,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [x] `src/Greenshot/Helpers/ApplicationStartupHelper.cs`
       - [x] `src/Greenshot/Helpers/CaptureHelper.cs`
       - 📁 `src/Greenshot/Helpers/Entities/`
-        - [ ] `src/Greenshot/Helpers/Entities/UpdateFeed.cs`
+        - [x] `src/Greenshot/Helpers/Entities/UpdateFeed.cs`
       - [x] `src/Greenshot/Helpers/GreenshotCommandLine.cs`
       - [ ] `src/Greenshot/Helpers/GreenshotEdition.cs`
       - [ ] `src/Greenshot/Helpers/GreenshotModuleAttribute.cs`
@@ -408,9 +408,9 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - 📁 `src/Greenshot/Ipc/BrowserExtension/`
         - [x] `src/Greenshot/Ipc/BrowserExtension/BrowserContextTracker.cs`
         - [x] `src/Greenshot/Ipc/BrowserExtension/BrowserExtensionIpcExtension.cs`
-        - [ ] `src/Greenshot/Ipc/BrowserExtension/BrowserExtensionRecipes.cs`
+        - [x] `src/Greenshot/Ipc/BrowserExtension/BrowserExtensionRecipes.cs`
         - [x] `src/Greenshot/Ipc/BrowserExtension/ExtensionOriginPolicy.cs`
-        - [ ] `src/Greenshot/Ipc/BrowserExtension/ImportCaptureDecoder.cs`
+        - [x] `src/Greenshot/Ipc/BrowserExtension/ImportCaptureDecoder.cs`
       - 📁 `src/Greenshot/Ipc/Cli/`
         - [ ] `src/Greenshot/Ipc/Cli/CliCommandParser.cs`
         - [ ] `src/Greenshot/Ipc/Cli/CliTextRenderer.cs`
@@ -772,32 +772,32 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot-Installer/additional_files/gpl-3.0.rtf`
       - [ ] `src/Greenshot-Installer/additional_files/installer.txt`
       - [ ] `src/Greenshot-Installer/additional_files/license.txt`
-      - [ ] `src/Greenshot-Installer/additional_files/org.greenshot.proxy-firefox.json`
-      - [ ] `src/Greenshot-Installer/additional_files/org.greenshot.proxy.json`
+      - [x] `src/Greenshot-Installer/additional_files/org.greenshot.proxy-firefox.json`
+      - [x] `src/Greenshot-Installer/additional_files/org.greenshot.proxy.json`
       - [ ] `src/Greenshot-Installer/additional_files/readme.txt`
     - [ ] `src/Greenshot-Installer/Greenshot-Installer.csproj`
     - 📁 `src/Greenshot-Installer/includes/`
-      - [ ] `src/Greenshot-Installer/includes/browser-extension.iss`
+      - [x] `src/Greenshot-Installer/includes/browser-extension.iss`
       - [x] `src/Greenshot-Installer/includes/cleanup.iss`
       - [x] `src/Greenshot-Installer/includes/code.iss`
       - [x] `src/Greenshot-Installer/includes/core-files.iss`
       - [x] `src/Greenshot-Installer/includes/defines.iss`
-      - [ ] `src/Greenshot-Installer/includes/languages.iss`
+      - [x] `src/Greenshot-Installer/includes/languages.iss`
       - 📁 `src/Greenshot-Installer/includes/plugins/`
         - [x] `src/Greenshot-Installer/includes/plugins/all-plugins.iss`
-        - [ ] `src/Greenshot-Installer/includes/plugins/atlassian.iss`
-        - [ ] `src/Greenshot-Installer/includes/plugins/box.iss`
-        - [ ] `src/Greenshot-Installer/includes/plugins/collage.iss`
+        - [x] `src/Greenshot-Installer/includes/plugins/atlassian.iss`
+        - [x] `src/Greenshot-Installer/includes/plugins/box.iss`
+        - [x] `src/Greenshot-Installer/includes/plugins/collage.iss`
         - [x] `src/Greenshot-Installer/includes/plugins/customuploader.iss`
-        - [ ] `src/Greenshot-Installer/includes/plugins/dropbox.iss`
+        - [x] `src/Greenshot-Installer/includes/plugins/dropbox.iss`
         - [x] `src/Greenshot-Installer/includes/plugins/externalcommand.iss`
-        - [ ] `src/Greenshot-Installer/includes/plugins/greenboard.iss`
-        - [ ] `src/Greenshot-Installer/includes/plugins/office.iss`
-        - [ ] `src/Greenshot-Installer/includes/plugins/pdf.iss`
-        - [ ] `src/Greenshot-Installer/includes/plugins/rapidocr.iss`
-        - [ ] `src/Greenshot-Installer/includes/plugins/recipeeditor.iss`
-        - [ ] `src/Greenshot-Installer/includes/plugins/stamps.iss`
-        - [ ] `src/Greenshot-Installer/includes/plugins/zxing.iss`
+        - [x] `src/Greenshot-Installer/includes/plugins/greenboard.iss`
+        - [x] `src/Greenshot-Installer/includes/plugins/office.iss`
+        - [x] `src/Greenshot-Installer/includes/plugins/pdf.iss`
+        - [x] `src/Greenshot-Installer/includes/plugins/rapidocr.iss`
+        - [x] `src/Greenshot-Installer/includes/plugins/recipeeditor.iss`
+        - [x] `src/Greenshot-Installer/includes/plugins/stamps.iss`
+        - [x] `src/Greenshot-Installer/includes/plugins/zxing.iss`
       - [x] `src/Greenshot-Installer/includes/setup-header.iss`
       - [x] `src/Greenshot-Installer/includes/tasks-icons-reg.iss`
       - [x] `src/Greenshot-Installer/includes/types.iss`
@@ -880,12 +880,12 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot-Installer/Languages/Valencian.isl`
       - [ ] `src/Greenshot-Installer/Languages/Vietnamese.isl`
     - 📁 `src/Greenshot-Installer/scripts/`
-      - [ ] `src/Greenshot-Installer/scripts/check-core-files.ps1`
+      - [x] `src/Greenshot-Installer/scripts/check-core-files.ps1`
       - [ ] `src/Greenshot-Installer/scripts/create-portable-zips.ps1`
-      - [ ] `src/Greenshot-Installer/scripts/generate-checksums.ps1`
-      - [ ] `src/Greenshot-Installer/scripts/generate-sboms.ps1`
+      - [x] `src/Greenshot-Installer/scripts/generate-checksums.ps1`
+      - [x] `src/Greenshot-Installer/scripts/generate-sboms.ps1`
       - [ ] `src/Greenshot-Installer/scripts/lcid.iss`
-      - [ ] `src/Greenshot-Installer/scripts/prune-plugin-files.ps1`
+      - [x] `src/Greenshot-Installer/scripts/prune-plugin-files.ps1`
       - [ ] `src/Greenshot-Installer/scripts/sign-files.ps1`
     - [x] `src/Greenshot-Installer/setup-light.iss`
     - [x] `src/Greenshot-Installer/setup.iss`
@@ -2236,9 +2236,9 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [x] `src/Greenshot.Plugin.ExternalCommand/Destinations/ExternalCommandDestination.cs`
     - [x] `src/Greenshot.Plugin.ExternalCommand/ExternalCommandConfigurationImpl.cs`
     - [x] `src/Greenshot.Plugin.ExternalCommand/ExternalCommandPlugin.cs`
-    - [ ] `src/Greenshot.Plugin.ExternalCommand/Greenshot.Plugin.ExternalCommand.csproj`
-    - [ ] `src/Greenshot.Plugin.ExternalCommand/IconCache.cs`
-    - [ ] `src/Greenshot.Plugin.ExternalCommand/IExternalCommandConfiguration.cs`
+    - [x] `src/Greenshot.Plugin.ExternalCommand/Greenshot.Plugin.ExternalCommand.csproj`
+    - [x] `src/Greenshot.Plugin.ExternalCommand/IconCache.cs`
+    - [x] `src/Greenshot.Plugin.ExternalCommand/IExternalCommandConfiguration.cs`
     - [ ] `src/Greenshot.Plugin.ExternalCommand/IExternalCommandLanguage.cs`
     - 📁 `src/Greenshot.Plugin.ExternalCommand/Languages/`
       - [ ] `src/Greenshot.Plugin.ExternalCommand/Languages/greenshot.externalcommand.ar-SY.ini`
@@ -2291,16 +2291,16 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [x] `src/Greenshot.Plugin.ExternalCommand/Running/CommandRunner.cs`
       - [x] `src/Greenshot.Plugin.ExternalCommand/Running/InstalledApps.cs`
     - 📁 `src/Greenshot.Plugin.ExternalCommand/ViewModels/`
-      - [ ] `src/Greenshot.Plugin.ExternalCommand/ViewModels/AppPickerViewModel.cs`
-      - [ ] `src/Greenshot.Plugin.ExternalCommand/ViewModels/CommandEditorViewModel.cs`
-      - [ ] `src/Greenshot.Plugin.ExternalCommand/ViewModels/CommandSettingsViewModel.cs`
+      - [x] `src/Greenshot.Plugin.ExternalCommand/ViewModels/AppPickerViewModel.cs`
+      - [x] `src/Greenshot.Plugin.ExternalCommand/ViewModels/CommandEditorViewModel.cs`
+      - [x] `src/Greenshot.Plugin.ExternalCommand/ViewModels/CommandSettingsViewModel.cs`
     - 📁 `src/Greenshot.Plugin.ExternalCommand/Views/`
-      - [ ] `src/Greenshot.Plugin.ExternalCommand/Views/AppPickerWindow.xaml`
-      - [ ] `src/Greenshot.Plugin.ExternalCommand/Views/AppPickerWindow.xaml.cs`
-      - [ ] `src/Greenshot.Plugin.ExternalCommand/Views/CommandEditorWindow.xaml`
-      - [ ] `src/Greenshot.Plugin.ExternalCommand/Views/CommandEditorWindow.xaml.cs`
-      - [ ] `src/Greenshot.Plugin.ExternalCommand/Views/CommandSettingsView.xaml`
-      - [ ] `src/Greenshot.Plugin.ExternalCommand/Views/CommandSettingsView.xaml.cs`
+      - [x] `src/Greenshot.Plugin.ExternalCommand/Views/AppPickerWindow.xaml`
+      - [x] `src/Greenshot.Plugin.ExternalCommand/Views/AppPickerWindow.xaml.cs`
+      - [x] `src/Greenshot.Plugin.ExternalCommand/Views/CommandEditorWindow.xaml`
+      - [x] `src/Greenshot.Plugin.ExternalCommand/Views/CommandEditorWindow.xaml.cs`
+      - [x] `src/Greenshot.Plugin.ExternalCommand/Views/CommandSettingsView.xaml`
+      - [x] `src/Greenshot.Plugin.ExternalCommand/Views/CommandSettingsView.xaml.cs`
   - 📁 `src/Greenshot.Plugin.GreenBoard/`
     - [ ] `src/Greenshot.Plugin.GreenBoard/GreenBoardIconProvider.cs`
     - [ ] `src/Greenshot.Plugin.GreenBoard/GreenBoardKeys.cs`
@@ -2508,7 +2508,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [x] `src/Greenshot.Plugin.RapidOcr/Files/RapidOcrFiles.cs`
       - [x] `src/Greenshot.Plugin.RapidOcr/Files/RemoteZip.cs`
     - [ ] `src/Greenshot.Plugin.RapidOcr/Greenshot.Plugin.RapidOcr.csproj`
-    - [ ] `src/Greenshot.Plugin.RapidOcr/IRapidOcrConfiguration.cs`
+    - [x] `src/Greenshot.Plugin.RapidOcr/IRapidOcrConfiguration.cs`
     - [ ] `src/Greenshot.Plugin.RapidOcr/IRapidOcrLanguage.cs`
     - 📁 `src/Greenshot.Plugin.RapidOcr/Languages/`
       - [ ] `src/Greenshot.Plugin.RapidOcr/Languages/greenshot.rapidocr.ar-SY.ini`
@@ -2567,12 +2567,12 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Plugin.RapidOcr/Recognition/TextBoxFinder.cs`
       - [ ] `src/Greenshot.Plugin.RapidOcr/Recognition/TextModels.cs`
     - 📁 `src/Greenshot.Plugin.RapidOcr/ViewModels/`
-      - [ ] `src/Greenshot.Plugin.RapidOcr/ViewModels/RapidOcrDownloadViewModel.cs`
+      - [x] `src/Greenshot.Plugin.RapidOcr/ViewModels/RapidOcrDownloadViewModel.cs`
     - 📁 `src/Greenshot.Plugin.RapidOcr/Views/`
       - [ ] `src/Greenshot.Plugin.RapidOcr/Views/RapidOcrConfigurationView.xaml`
-      - [ ] `src/Greenshot.Plugin.RapidOcr/Views/RapidOcrConfigurationView.xaml.cs`
-      - [ ] `src/Greenshot.Plugin.RapidOcr/Views/RapidOcrDownloadWindow.xaml`
-      - [ ] `src/Greenshot.Plugin.RapidOcr/Views/RapidOcrDownloadWindow.xaml.cs`
+      - [x] `src/Greenshot.Plugin.RapidOcr/Views/RapidOcrConfigurationView.xaml.cs`
+      - [x] `src/Greenshot.Plugin.RapidOcr/Views/RapidOcrDownloadWindow.xaml`
+      - [x] `src/Greenshot.Plugin.RapidOcr/Views/RapidOcrDownloadWindow.xaml.cs`
   - 📁 `src/Greenshot.Plugin.RecipeEditor/`
     - 📁 `src/Greenshot.Plugin.RecipeEditor/Converters/`
       - [ ] `src/Greenshot.Plugin.RecipeEditor/Converters/RecipeEditorConverters.cs`
@@ -3193,6 +3193,8 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
 - **Saran untuk pengguna:** tolak permintaan akses Local Network/localhost dari situs yang tidak dikenal. Untuk build yang tidak akan diperbarui, hindari menghubungkan Box/Dropbox bila tidak diperlukan. Perbaikan kode yang semestinya adalah validasi state acak yang rahasia dan sekali pakai, pemeriksaan origin/metode/content type, serta penolakan request yang bukan callback resmi.
 - **Referensi:** [Chrome Local Network Access](https://developer.chrome.com/blog/local-network-access).
 
+- RapidOCR hanya disertakan pada komponen `Full`/`Custom`, bukan `Default`. Unduhan model dan ONNX Runtime meminta pengguna menekan tombol Download; tombol Not now menolak unduhan. Bila jendela ditutup setelah unduhan dimulai, proses tetap berjalan dan Greenshot memberi notifikasi saat selesai. Model diproses lokal setelah diunduh; tidak ditemukan jalur pengiriman capture ke server OCR dari file yang dibaca.
+- External Command hanya tersedia pada instalasi `Full`/`Custom`. Perintah baru dibuat pengguna sendiri atau diimpor; file perintah yang dibuat/diubah di luar Greenshot tidak digunakan sampai pengguna melihat nama program, argumen, dan detail input lalu menyetujuinya.
 ### Hal yang diperiksa dan tidak dinilai sebagai temuan
 
 - Tidak ditemukan jalur pada file yang sudah dibaca yang mengirim screenshot diam-diam saat capture biasa.
@@ -3203,7 +3205,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
 - Pemeriksaan update periodik adalah GET feed versi; tidak ditemukan mekanisme unduh/pasang update secara diam-diam pada `UpdateService`. Interval default 14 hari dan nilai 0 menonaktifkan pemeriksaan.
 - Dialog crash report muncul secara lokal; tombol pencarian issue dan pelaporan GitHub memerlukan klik pengguna. Dari jalur dialog ini tidak terlihat pengiriman stack trace otomatis.
 - Image search adalah fitur beta dan hanya berjalan pada export interaktif ketika pengguna memilih destination tersebut; penggunaan non-interaktif ditolak. Pertama kali, preview dan konfirmasi per engine ditampilkan; pengguna dapat mengingat persetujuan sehingga prompt tidak berulang, tetapi upload tetap memerlukan pemilihan destination. Bing memakai form lokal yang otomatis dikirim browser saat halaman dibuka; file HTML lokal dihapus dalam satu menit atau saat Greenshot keluar. Yandex menerima upload HTTPS langsung dan mengembalikan URL gambar publik.
-- Bila Companion browser extension dipasang, izin `tabs` dan `<all_urls>` dipakai; `track_tab_urls` aktif secara default dan mengirim URL/judul tab aktif ke Greenshot lokal setiap ada perubahan tab. Ini tidak dikirim langsung ke server eksternal pada kode ekstensi yang diperiksa. Pengaturan itu bisa dimatikan pada opsi ekstensi. Dalam konfigurasi log rilis, level default `INFO`, sehingga log `DEBUG` dari tracker tidak dicatat.
+- Browser extension Companion belum disertakan pada installer standar: `setup.iss` dan `setup-light.iss` sama-sama membiarkan include Native Messaging dalam keadaan komentar. Bila extension dipasang dan dihubungkan secara terpisah, izin `tabs` dan `<all_urls>` dipakai; `track_tab_urls` aktif secara default dan mengirim URL/judul tab aktif ke Greenshot lokal setiap perubahan tab. Kode extension yang dibaca tidak mengirimnya langsung ke server eksternal, dan pengaturan itu bisa dimatikan pada opsi extension. Dalam konfigurasi log rilis, level default `INFO`, sehingga log `DEBUG` dari tracker tidak dicatat.
 - Email destination memakai MAPI dengan flag `MAPI_DIALOG`: saat dipilih ia membuka jendela compose email dan melampirkan file sementara; pengiriman email tetap ditangani dari aplikasi email, bukan dikirim otomatis oleh Greenshot.
 - Outlook destination pada plugin Office menambahkan screenshot ke draft yang sedang dibuka atau membuat draft baru dan menampilkannya (`Display(false)`). Kode yang diperiksa tidak memanggil `Send`; pengiriman tetap menjadi tindakan pengguna di Outlook.
 - Clipboard destination sengaja mengganti isi clipboard Windows ketika dipilih.
@@ -3521,6 +3523,58 @@ Catatan hasil pemeriksaan:
 - Template kredensial Box/Dropbox berisi placeholder Client ID/Secret untuk proses build, bukan token atau password pengguna.
 - Skrip Chocolatey menggunakan checksum paket saat instalasi; sebelum modifikasi hanya menghentikan proses Greenshot, dan uninstall memanggil uninstaller di lokasi Program Files.
 - PortableApps post-install membuka halaman thank-you melalui URL HTTP dan menyertakan versi paket dalam query string. Tidak ada konten screenshot atau kredensial pada URL tersebut; perilaku ini bukan temuan berdampak besar bagi pengguna harian.
+
+
+## Pembacaan penuh tambahan kesembilan pada snapshot kode 95d150702118544c8eb8388f909b16a87e28ce49
+
+Tiga puluh sembilan file berikut diambil masing-masing melalui satu fetch_file tanpa rentang baris. SHA hasil fetch cocok dengan blob SHA Git tree d41925c0245629ccf5f4984b7d74009016fbfcb0. Seluruh isi masing-masing file dikeluarkan lengkap ke konteks.
+
+| File | Blob SHA | Baris | Karakter | Kutipan baris terakhir |
+|---|---|---:|---:|---|
+| `src/Greenshot/Ipc/BrowserExtension/BrowserExtensionRecipes.cs` | `20c933019d9db0f160a1dbe79a56484946425bb0` | 55 | 2332 | "" (baris terakhir kosong) |
+| `src/Greenshot/Ipc/BrowserExtension/ImportCaptureDecoder.cs` | `cdef061490f77f442dd9c7e3496fdcdf6519132d` | 146 | 5658 | "" (baris terakhir kosong) |
+| `src/Greenshot.Plugin.ExternalCommand/Greenshot.Plugin.ExternalCommand.csproj` | `ea76f161c3fb674945414ddc7eecfe1632cb196d` | 27 | 949 | "" (baris terakhir kosong) |
+| `src/Greenshot.Plugin.ExternalCommand/IExternalCommandConfiguration.cs` | `0d570a4f1705db071a0d8ed2f8cf36bd80273d83` | 115 | 5011 | "" (baris terakhir kosong) |
+| `src/Greenshot.Plugin.ExternalCommand/ViewModels/AppPickerViewModel.cs` | `385b82c6162b8833b77fd1974002c9265233b8d8` | 155 | 4943 | "" (baris terakhir kosong) |
+| `src/Greenshot.Plugin.ExternalCommand/ViewModels/CommandSettingsViewModel.cs` | `87426948a85620453c7a00a33027869e1e26c351` | 367 | 14749 | "" (baris terakhir kosong) |
+| `src/Greenshot.Plugin.ExternalCommand/ViewModels/CommandEditorViewModel.cs` | `3eb81a5474b36eda5ed4c6316e9552f0053d9432` | 320 | 12089 | "" (baris terakhir kosong) |
+| `src/Greenshot.Plugin.ExternalCommand/Views/CommandSettingsView.xaml.cs` | `52aaeefff9256388bea191261403cb0089fd7fd9` | 187 | 6853 | "" (baris terakhir kosong) |
+| `src/Greenshot.Plugin.ExternalCommand/Views/CommandEditorWindow.xaml.cs` | `7c9fcafc5d4608ecd34f17b0534f543aac669b03` | 79 | 3209 | "" (baris terakhir kosong) |
+| `src/Greenshot.Plugin.ExternalCommand/Views/AppPickerWindow.xaml.cs` | `dea534f3f4e42ae227053266ed97a2657cdae718` | 111 | 4107 | "" (baris terakhir kosong) |
+| `src/Greenshot.Plugin.ExternalCommand/Views/CommandSettingsView.xaml` | `cf61aea388c440a9d631976ecbc9d04ace94f73b` | 50 | 3747 | "" (baris terakhir kosong) |
+| `src/Greenshot.Plugin.ExternalCommand/IconCache.cs` | `78f24b0ee1f7f983cee6777da1835f075a17a1a2` | 100 | 3771 | "" (baris terakhir kosong) |
+| `src/Greenshot.Plugin.ExternalCommand/Views/AppPickerWindow.xaml` | `bf9b94a9c4e0fe86c785e15611bca87b3ae2ae23` | 60 | 4244 | "" (baris terakhir kosong) |
+| `src/Greenshot.Plugin.ExternalCommand/Views/CommandEditorWindow.xaml` | `ebe07b7b5235da205efc15888da82e4965eaa737` | 135 | 12183 | "" (baris terakhir kosong) |
+| `src/Greenshot-Installer/additional_files/org.greenshot.proxy.json` | `a01a583dc48c7ca31c8a0feb0205f6cb8c8e9cc3` | 10 | 227 | "" (baris terakhir kosong) |
+| `src/Greenshot-Installer/additional_files/org.greenshot.proxy-firefox.json` | `24b90a95bb04c7653edced3aefe26bfe75ac721b` | 10 | 204 | "" (baris terakhir kosong) |
+| `src/Greenshot-Installer/includes/browser-extension.iss` | `59eedb17f366af4e1c903ede8dcb53b51e38d234` | 16 | 1403 | "" (baris terakhir kosong) |
+| `src/Greenshot-Installer/scripts/prune-plugin-files.ps1` | `752d15910cbc1b2c1d55f3ced34557f691fd31bf` | 54 | 1811 | "" (baris terakhir kosong) |
+| `src/Greenshot/Helpers/Entities/UpdateFeed.cs` | `b4980e53b12693d9c05062ef8ab4992234f82ef3` | 38 | 1511 | `}` |
+| `src/Greenshot-Installer/scripts/check-core-files.ps1` | `1446dc73317fb8dec2b0a4fd8d9ccfb17ae13b51` | 66 | 3126 | "" (baris terakhir kosong) |
+| `src/Greenshot-Installer/scripts/generate-checksums.ps1` | `7a445a980b48c87649bb488c4b1574be50ee5d0e` | 64 | 2507 | "" (baris terakhir kosong) |
+| `src/Greenshot-Installer/scripts/generate-sboms.ps1` | `4defe9dc11624adb8aa56363d2f0ed3af1a8e35c` | 77 | 3001 | "" (baris terakhir kosong) |
+| `src/Greenshot-Installer/includes/plugins/atlassian.iss` | `27927a62c798288911a220b797b816542c4de350` | 14 | 776 | "" (baris terakhir kosong) |
+| `src/Greenshot-Installer/includes/plugins/box.iss` | `d395a45a12a9884c8585e00fef4923b0fd6020c8` | 15 | 655 | "" (baris terakhir kosong) |
+| `src/Greenshot-Installer/includes/plugins/dropbox.iss` | `96f25ced12820fa05c5731a242ff0cc8543cf9f4` | 15 | 727 | "" (baris terakhir kosong) |
+| `src/Greenshot-Installer/includes/plugins/greenboard.iss` | `f6c0897bf608f43afa4edf6242516ee5026bd7aa` | 12 | 690 | "" (baris terakhir kosong) |
+| `src/Greenshot-Installer/includes/plugins/office.iss` | `a4c45bdf8454c3c9d39f598a5156bf6705029136` | 22 | 1018 | "" (baris terakhir kosong) |
+| `src/Greenshot-Installer/includes/plugins/pdf.iss` | `ee58b6c53ca4a2f35d01d0df1a1668f034808f69` | 13 | 641 | "" (baris terakhir kosong) |
+| `src/Greenshot-Installer/includes/plugins/stamps.iss` | `5d8bbbd33ab9710ab95cb17b3b53b9c633039ae2` | 12 | 642 | "" (baris terakhir kosong) |
+| `src/Greenshot-Installer/includes/plugins/zxing.iss` | `d82547e2a2b5f5a591385599acf40334b5ba5d8d` | 27 | 1181 | "" (baris terakhir kosong) |
+| `src/Greenshot-Installer/includes/plugins/collage.iss` | `cb3df1de49c76ce8c6ca3b2e5e5e9f6214a183fe` | 32 | 3141 | "" (baris terakhir kosong) |
+| `src/Greenshot-Installer/includes/plugins/rapidocr.iss` | `5c33a56607313df21c98181187ef40c079fa4466` | 33 | 2456 | "" (baris terakhir kosong) |
+| `src/Greenshot-Installer/includes/plugins/recipeeditor.iss` | `0bb6eaa07451954ad3e58000725292b4d0768b30` | 14 | 791 | "" (baris terakhir kosong) |
+| `src/Greenshot-Installer/includes/languages.iss` | `c7dab74a5da019dc642b8def9ab3d900afbe245b` | 195 | 13390 | "" (baris terakhir kosong) |
+| `src/Greenshot.Plugin.RapidOcr/ViewModels/RapidOcrDownloadViewModel.cs` | `d6ee716285a2e69e657e1be8a8ce027be30ad05c` | 263 | 9333 | "" (baris terakhir kosong) |
+| `src/Greenshot.Plugin.RapidOcr/IRapidOcrConfiguration.cs` | `f5b7f3ad8dcac147a18e2000881438e568345004` | 52 | 2132 | "" (baris terakhir kosong) |
+| `src/Greenshot.Plugin.RapidOcr/Views/RapidOcrDownloadWindow.xaml.cs` | `0787b3bddeef31b983d6bb7e5ace350bf4b523f5` | 93 | 3402 | "" (baris terakhir kosong) |
+| `src/Greenshot.Plugin.RapidOcr/Views/RapidOcrConfigurationView.xaml.cs` | `51013b111e626fd4078df01b65ea3478bf754eae` | 39 | 1638 | "" (baris terakhir kosong) |
+| `src/Greenshot.Plugin.RapidOcr/Views/RapidOcrDownloadWindow.xaml` | `e68cb413b652e2bda9a4cad7b850b25c9e35599c` | 85 | 5745 | "" (baris terakhir kosong) |
+
+Catatan hasil pemeriksaan:
+- Include Native Messaging dan registrasi browser hanya diaktifkan bila baris include khusus dibuka saat build installer; pada installer Full dan Light saat ini, include itu masih berupa komentar.
+- Pemeriksaan plugin installer menunjukkan Box, Dropbox, Atlassian, RapidOCR, dan beberapa plugin beta ditujukan untuk tipe Full/Custom; Office, PDF, Recipe Editor, dan ZXing masuk tipe Default juga.
+- Skrip pemeriksaan core files, checksum, SBOM, dan pruning hanya menyiapkan daftar serta validasi paket build; tidak ada pengumpulan data pengguna di skrip yang dibaca.
 
 ## File yang belum dapat dicentang
 
