@@ -307,16 +307,16 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Base/Capturing/CaptureDeviceInfo.cs`
       - [ ] `src/Greenshot.Base/Capturing/CaptureDeviceSound.cs`
       - [ ] `src/Greenshot.Base/Capturing/CaptureDeviceSource.cs`
-      - [ ] `src/Greenshot.Base/Capturing/GdiCaptureBackend.cs`
-      - [ ] `src/Greenshot.Base/Capturing/GraphicsCaptureBackend.cs`
+      - [x] `src/Greenshot.Base/Capturing/GdiCaptureBackend.cs`
+      - [x] `src/Greenshot.Base/Capturing/GraphicsCaptureBackend.cs`
       - [ ] `src/Greenshot.Base/Capturing/IHdrScreenCaptureBackend.cs`
       - [ ] `src/Greenshot.Base/Capturing/ILiveFrameSource.cs`
       - [ ] `src/Greenshot.Base/Capturing/IScreenCaptureBackend.cs`
-      - [ ] `src/Greenshot.Base/Capturing/LiveCaptureSource.cs`
+      - [x] `src/Greenshot.Base/Capturing/LiveCaptureSource.cs`
       - [ ] `src/Greenshot.Base/Capturing/PictureCheck.cs`
-      - [ ] `src/Greenshot.Base/Capturing/ScreenCapture.cs`
-      - [ ] `src/Greenshot.Base/Capturing/WindowCaptureSession.cs`
-      - [ ] `src/Greenshot.Base/Capturing/WindowCaptureTool.cs`
+      - [x] `src/Greenshot.Base/Capturing/ScreenCapture.cs`
+      - [x] `src/Greenshot.Base/Capturing/WindowCaptureSession.cs`
+      - [x] `src/Greenshot.Base/Capturing/WindowCaptureTool.cs`
     - 📁 `src/Greenshot.Base/Controls/`
       - [ ] `src/Greenshot.Base/Controls/FileDialogs.cs`
       - [ ] `src/Greenshot.Base/Controls/GreenshotForm.cs`
@@ -336,7 +336,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Base/Core/ClipboardBitmapConverter.cs`
       - [ ] `src/Greenshot.Base/Core/ClipboardException.cs`
       - [ ] `src/Greenshot.Base/Core/ClipboardHelper.cs`
-      - [ ] `src/Greenshot.Base/Core/ClipboardService.cs`
+      - [x] `src/Greenshot.Base/Core/ClipboardService.cs`
       - [ ] `src/Greenshot.Base/Core/ConfigurationRestrictions.cs`
       - [x] `src/Greenshot.Base/Core/CoreConfigurationImpl.cs`
       - [x] `src/Greenshot.Base/Core/CredentialStore.cs`
@@ -433,7 +433,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Base/Core/SizedIconCache.cs`
       - [x] `src/Greenshot.Base/Core/StringExtensions.cs`
       - [ ] `src/Greenshot.Base/Core/UserInteraction.cs`
-      - [ ] `src/Greenshot.Base/Core/WindowCapture.cs`
+      - [x] `src/Greenshot.Base/Core/WindowCapture.cs`
       - [ ] `src/Greenshot.Base/Core/WindowFeature.cs`
       - [ ] `src/Greenshot.Base/Core/WindowHelper.cs`
       - [ ] `src/Greenshot.Base/Core/WindowsAppHelper.cs`
@@ -2451,7 +2451,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
         - [ ] `src/Greenshot/Ai/Views/AiToolsSettingsPage.xaml.cs`
     - [ ] `src/Greenshot/App.config`
     - 📁 `src/Greenshot/Capturing/`
-      - [ ] `src/Greenshot/Capturing/CaptureDeviceCaptureSource.cs`
+      - [x] `src/Greenshot/Capturing/CaptureDeviceCaptureSource.cs`
       - [ ] `src/Greenshot/Capturing/CapturePrewarm.cs`
       - 📁 `src/Greenshot/Capturing/Controls/`
         - [ ] `src/Greenshot/Capturing/Controls/DrawingLayer.cs`
@@ -2856,10 +2856,10 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
         - [ ] `src/Greenshot/Recipes/Catalog/RecipeCatalogService.cs`
         - [ ] `src/Greenshot/Recipes/Catalog/RecipeCatalogSignature.cs`
       - 📁 `src/Greenshot/Recipes/Pipeline/`
-        - [ ] `src/Greenshot/Recipes/Pipeline/CaptureFlowRunner.cs`
-        - [ ] `src/Greenshot/Recipes/Pipeline/CapturePipeline.cs`
+        - [x] `src/Greenshot/Recipes/Pipeline/CaptureFlowRunner.cs`
+        - [x] `src/Greenshot/Recipes/Pipeline/CapturePipeline.cs`
         - [ ] `src/Greenshot/Recipes/Pipeline/DagExecutionEngine.cs`
-        - [ ] `src/Greenshot/Recipes/Pipeline/DestinationDispatcher.cs`
+        - [x] `src/Greenshot/Recipes/Pipeline/DestinationDispatcher.cs`
         - [ ] `src/Greenshot/Recipes/Pipeline/ExportNotification.cs`
         - [ ] `src/Greenshot/Recipes/Pipeline/IDestinationDispatcher.cs`
       - [ ] `src/Greenshot/Recipes/RecipeDescriber.cs`
@@ -3174,6 +3174,19 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
 | `src/Greenshot/Helpers/CaptureHelper.cs` | `a9b935d706485956466681a246ea8213edf58054` | 106 | 4676 | "" (baris terakhir kosong) |
 | `src/Greenshot.Base/Core/Capture.cs` | `dd8b5764e74a58831a34ae3f17e85821c9cf3339` | 441 | 14425 | `} ` (baris terakhir `}`) |
 | `src/Greenshot.Base/Core/CaptureDetails.cs` | `7dd20e84ffab7675f06cf394b40d55b8e4d54940` | 237 | 7541 | `} ` (baris terakhir `}`) |
+
+| `src/Greenshot.Base/Capturing/ScreenCapture.cs` | `3800b37c3aa9a0490141891823b90478dbe9571c` | 245 | 11872 | "" (baris terakhir kosong) |
+| `src/Greenshot/Recipes/Pipeline/CapturePipeline.cs` | `78aaaf5b9d5aa5fde048839d8fd9652da6bac567` | 263 | 13664 | "" (baris terakhir kosong) |
+| `src/Greenshot/Recipes/Pipeline/DestinationDispatcher.cs` | `95396f4e566d866f69528f643b96fa06bc802333` | 303 | 17249 | "" (baris terakhir kosong) |
+| `src/Greenshot/Recipes/Pipeline/CaptureFlowRunner.cs` | `b7f8a14de472c504d1ea201dd5437c7a7e057198` | 246 | 11167 | "" (baris terakhir kosong) |
+| `src/Greenshot.Base/Capturing/GdiCaptureBackend.cs` | `b9c96e84e4e37b822147cf0aafa2a6075ccc0aad` | 279 | 13557 | "" (baris terakhir kosong) |
+| `src/Greenshot.Base/Capturing/GraphicsCaptureBackend.cs` | `024340baea5d15dc7c5eab56c9790ea6c49f4ebe` | 80 | 3466 | "" (baris terakhir kosong) |
+| `src/Greenshot/Capturing/CaptureDeviceCaptureSource.cs` | `0ab9548083ab4d58f4193d60e8aaf7583e82f08b` | 246 | 10807 | "" (baris terakhir kosong) |
+| `src/Greenshot.Base/Core/ClipboardService.cs` | `e7b53f7b05179f3e1e9ba317380ca5dea459092a` | 152 | 7029 | "" (baris terakhir kosong) |
+| `src/Greenshot.Base/Core/WindowCapture.cs` | `bee56253cf08382e1f20c323a91f60c1b70564db` | 214 | 10810 | "" (baris terakhir kosong) |
+| `src/Greenshot.Base/Capturing/WindowCaptureSession.cs` | `01e74a554c2bd9669b6a4592cef77bb63077f49d` | 203 | 8184 | "" (baris terakhir kosong) |
+| `src/Greenshot.Base/Capturing/WindowCaptureTool.cs` | `90bc289d5dfe5ec816c817f71bb64d139cfa4e01` | 459 | 19085 | "" (baris terakhir kosong) |
+| `src/Greenshot.Base/Capturing/LiveCaptureSource.cs` | `21263b886d3bb132a8334c4b0d67057e2ebe54a6` | 481 | 19641 | "" (baris terakhir kosong) |
 
 ## File yang belum dapat dicentang
 
