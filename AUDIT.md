@@ -67,7 +67,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
   - 📁 `docs/vNext/`
     - [ ] `docs/vNext/accessibility.md`
     - [ ] `docs/vNext/async-threading-roadmap.md`
-    - [ ] `docs/vNext/autostart.md`
+    - [x] `docs/vNext/autostart.md`
     - [ ] `docs/vNext/capture-device.md`
     - [ ] `docs/vNext/capture-recipes.md`
     - [ ] `docs/vNext/capture-tools.md`
@@ -2827,7 +2827,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot/Notifications/NotificationIcons.cs`
       - [ ] `src/Greenshot/Notifications/NotificationRecipes.cs`
     - 📁 `src/Greenshot/Plugins/`
-      - [ ] `src/Greenshot/Plugins/PluginHelper.cs`
+      - [x] `src/Greenshot/Plugins/PluginHelper.cs`
       - [x] `src/Greenshot/Plugins/PluginSignatureGate.cs`
       - 📁 `src/Greenshot/Plugins/ViewModels/`
         - [ ] `src/Greenshot/Plugins/ViewModels/PluginViewModel.cs`
@@ -3096,6 +3096,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
 - AI tools/MCP mati secara default dan meminta persetujuan program klien. Custom uploader hanya aktif untuk beta tester, file uploader luar harus diimpor/disetujui, server harus HTTPS (kecuali localhost), dan request memakai service tanpa redirect.
 - Pemeriksaan update periodik adalah GET feed versi; tidak ditemukan mekanisme unduh/pasang update secara diam-diam pada `UpdateService`. Interval default 14 hari dan nilai 0 menonaktifkan pemeriksaan.
 - Image search adalah fitur beta yang memerlukan pemilihan destination dan konfirmasi awal dengan preview; Yandex menyimpan gambar yang dikirim pada alamat publik, sebagaimana dijelaskan di prompt fitur.
+- Installer Windows 11: tipe instalasi `default`, `full`, dan `custom` menyertakan komponen `disablesnippingtool`. Bagian installer yang terlihat menulis `HKCU\Control Panel\Keyboard\PrintScreenKeyForSnippingEnabled=0`, yang mematikan shortcut Print Screen bawaan Snipping Tool untuk pengguna itu. Ini tidak menghapus aplikasi Snipping Tool, tetapi pengguna yang masih mengandalkan tombol Print Screen untuk Snipping Tool akan kehilangan perilaku tersebut. Dapat dihindari dengan membatalkan komponen `Disable Windows 11 default PrtScr snipping tool` pada instalasi Custom. File `tasks-icons-reg.iss` tidak dicentang karena keluaran baca terpotong; detail ini dicatat dari bagian yang terlihat dan definisi komponen pada `core-files.iss` yang dibaca penuh.
 - Bila Companion browser extension dipasang, izin `tabs` dan `<all_urls>` dipakai; `track_tab_urls` aktif secara default dan mengirim URL/judul tab aktif ke Greenshot lokal setiap ada perubahan tab. Ini tidak dikirim langsung ke server eksternal pada kode ekstensi yang diperiksa. Pengaturan itu bisa dimatikan pada opsi ekstensi. Dalam konfigurasi log rilis, level default `INFO`, sehingga log `DEBUG` dari tracker tidak dicatat.
 
 | `src/Greenshot.Base/Core/Export/DestinationExporter.cs` | `b7088feba02160066e881e575200ebc85a2234de` | 113 | 5808 | "" (baris terakhir kosong) |
@@ -3187,6 +3188,9 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
 | `src/Greenshot.Base/Capturing/WindowCaptureSession.cs` | `01e74a554c2bd9669b6a4592cef77bb63077f49d` | 203 | 8184 | "" (baris terakhir kosong) |
 | `src/Greenshot.Base/Capturing/WindowCaptureTool.cs` | `90bc289d5dfe5ec816c817f71bb64d139cfa4e01` | 459 | 19085 | "" (baris terakhir kosong) |
 | `src/Greenshot.Base/Capturing/LiveCaptureSource.cs` | `21263b886d3bb132a8334c4b0d67057e2ebe54a6` | 481 | 19641 | "" (baris terakhir kosong) |
+
+| `docs/vNext/autostart.md` | `0c292fea7cad74bcd8554dcb9042a7534afecdee` | 277 | 16941 | "" (baris terakhir kosong) |
+| `src/Greenshot/Plugins/PluginHelper.cs` | `67d1b994ff755c3dd1a3191ad78833e0313a4ebe` | 512 | 23020 | "" (baris terakhir kosong) |
 
 ## File yang belum dapat dicentang
 
