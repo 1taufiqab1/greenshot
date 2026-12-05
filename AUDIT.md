@@ -353,7 +353,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - 📁 `src/Greenshot.Base/Core/Enums/`
         - [ ] `src/Greenshot.Base/Core/Enums/ClipboardFormat.cs`
         - [ ] `src/Greenshot.Base/Core/Enums/ExportMetadataField.cs`
-        - [ ] `src/Greenshot.Base/Core/Enums/FileExistsAction.cs`
+        - [x] `src/Greenshot.Base/Core/Enums/FileExistsAction.cs`
         - [ ] `src/Greenshot.Base/Core/Enums/FixedCaptureAnchor.cs`
         - [ ] `src/Greenshot.Base/Core/Enums/FixedCaptureRemember.cs`
         - [ ] `src/Greenshot.Base/Core/Enums/ImportMode.cs`
@@ -477,7 +477,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot.Base/Expressions/ExpressionValues.cs`
       - [ ] `src/Greenshot.Base/Expressions/IVariableResolver.cs`
       - [ ] `src/Greenshot.Base/Expressions/LegacyTemplateConverter.cs`
-      - [ ] `src/Greenshot.Base/Expressions/OutputTemplates.cs`
+      - [x] `src/Greenshot.Base/Expressions/OutputTemplates.cs`
       - [ ] `src/Greenshot.Base/Expressions/Syntax.cs`
       - [ ] `src/Greenshot.Base/Expressions/TemplatePurpose.cs`
       - [ ] `src/Greenshot.Base/Expressions/VariableDocumentation.cs`
@@ -2492,12 +2492,12 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [ ] `src/Greenshot/Destinations/ClipboardDestination.cs`
       - [ ] `src/Greenshot/Destinations/DestinationWindowDestination.cs`
       - [ ] `src/Greenshot/Destinations/EmailDestination.cs`
-      - [ ] `src/Greenshot/Destinations/FileDestination.cs`
-      - [ ] `src/Greenshot/Destinations/FileWithDialogDestination.cs`
+      - [x] `src/Greenshot/Destinations/FileDestination.cs`
+      - [x] `src/Greenshot/Destinations/FileWithDialogDestination.cs`
       - 📁 `src/Greenshot/Destinations/ImageSearch/`
         - [ ] `src/Greenshot/Destinations/ImageSearch/FormPostPage.cs`
-        - [ ] `src/Greenshot/Destinations/ImageSearch/ImageSearchDestination.cs`
-        - [ ] `src/Greenshot/Destinations/ImageSearch/ImageSearchEngine.cs`
+        - [x] `src/Greenshot/Destinations/ImageSearch/ImageSearchDestination.cs`
+        - [x] `src/Greenshot/Destinations/ImageSearch/ImageSearchEngine.cs`
       - [ ] `src/Greenshot/Destinations/PickerDestination.cs`
       - [ ] `src/Greenshot/Destinations/PrinterDestination.cs`
       - [ ] `src/Greenshot/Destinations/Win10OcrDestination.cs`
@@ -3082,7 +3082,20 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
 
 ## Temuan berdampak pada pengguna harian
 
-Belum disimpulkan. Bagian ini hanya akan memuat perilaku yang nyata-nyata merugikan pengguna biasa, bukan sekadar code smell atau risiko teoretis.
+### Potensi kehilangan screenshot karena overwrite tanpa konfirmasi
+
+- **Dampak:** saat menyimpan lewat destination tanpa dialog (**FileDefault**) atau recipe yang menyimpan ke path otomatis, file yang sudah ada dapat ditimpa tanpa konfirmasi. Ini dapat menghilangkan screenshot sebelumnya.
+- **Penyebab:** `OutputTemplates.DefaultFileName` memakai waktu sampai detik dan judul jendela, tanpa counter unik. `ICoreConfiguration.OutputFileIfExists` default-nya `Overwrite`. Di `FileDestination.ExportAsync`, penyimpanan ke nama yang dihasilkan memakai pengaturan tersebut; mode `Overwrite` meneruskan nilai overwrite ke proses simpan.
+- **Kondisi:** risiko ini muncul bila dua capture menghasilkan nama dan folder yang sama (misalnya dari jendela bertitel sama pada detik yang sama), atau bila pola nama/path kustom berulang. Destination default keseluruhan adalah `Picker`, jadi ini bukan bukti bahwa setiap capture otomatis ditimpa; risikonya berlaku saat pengguna/recipe memilih penyimpanan tanpa dialog.
+- **Pencegahan:** ubah `OutputFileIfExists` menjadi `AddNumber` (paling aman untuk menghindari tabrakan nama) atau `Ask`; alternatifnya tambahkan `${counter.global}` ke pola nama file.
+
+### Hal yang diperiksa dan tidak dinilai sebagai temuan
+
+- Tidak ditemukan jalur pada file yang sudah dibaca yang mengirim screenshot diam-diam saat capture biasa.
+- Metadata privat (judul jendela, URL sumber, teks OCR, barcode) dibuang secara default pada ekspor tanpa interaksi. Saat ekspor interaktif ke tujuan non-file, pengguna diminta memilih apakah metadata tersebut disertakan.
+- AI tools/MCP mati secara default dan meminta persetujuan program klien. Custom uploader hanya aktif untuk beta tester, file uploader luar harus diimpor/disetujui, server harus HTTPS (kecuali localhost), dan request memakai service tanpa redirect.
+- Pemeriksaan update periodik adalah GET feed versi; tidak ditemukan mekanisme unduh/pasang update secara diam-diam pada `UpdateService`. Interval default 14 hari dan nilai 0 menonaktifkan pemeriksaan.
+- Image search adalah fitur beta yang memerlukan pemilihan destination dan konfirmasi awal dengan preview; Yandex menyimpan gambar yang dikirim pada alamat publik, sebagaimana dijelaskan di prompt fitur.
 
 | `src/Greenshot.Base/Core/Export/DestinationExporter.cs` | `b7088feba02160066e881e575200ebc85a2234de` | 113 | 5808 | "" (baris terakhir kosong) |
 | `src/Greenshot.Base/Core/Export/ExportResultHandler.cs` | `896acdac80a8858b694b32e37a2a94c1ad8d1b6d` | 112 | 4575 | "" (baris terakhir kosong) |
@@ -3105,6 +3118,13 @@ Belum disimpulkan. Bagian ini hanya akan memuat perilaku yang nyata-nyata merugi
 | `src/Greenshot.Plugin.Dropbox/Destinations/DropboxDestination.cs` | `70088462545475a1074497335ffe628eee02f4c2` | 74 | 2895 | "" (baris terakhir kosong) |
 | `src/Greenshot/SelfService/ViewModels/SystemInfoSectionViewModel.cs` | `a65d31ee793f2f53de1c9c037ea29070a7d22758` | 216 | 8898 | "" (baris terakhir kosong) |
 | `src/Greenshot/ViewModels/BugReportViewModel.cs` | `0c5bc9edce381f19d0e4501747a3e396b3d4ac10` | 510 | 16980 | "" (baris terakhir kosong) |
+
+| `src/Greenshot/Destinations/ImageSearch/ImageSearchDestination.cs` | `9d160838d81fe68e1f64bf79e44add76cd19c7a5` | 138 | 6096 | "" (baris terakhir kosong) |
+| `src/Greenshot/Destinations/ImageSearch/ImageSearchEngine.cs` | `89dd08f1213751ac89cd02e93afedb6dc66934f6` | 192 | 8936 | "" (baris terakhir kosong) |
+| `src/Greenshot/Destinations/FileDestination.cs` | `bedfd2e06eb9e08c6c8f5c3c9bb77153ffae2a11` | 550 | 28653 | "" (baris terakhir kosong) |
+| `src/Greenshot/Destinations/FileWithDialogDestination.cs` | `18a92c7fafb8574064253c421f52bacda94f952f` | 50 | 2166 | "" (baris terakhir kosong) |
+| `src/Greenshot.Base/Expressions/OutputTemplates.cs` | `ea2e87a3c6aad978b460f429806e12ce66d96373` | 204 | 9243 | "" (baris terakhir kosong) |
+| `src/Greenshot.Base/Core/Enums/FileExistsAction.cs` | `a66c14a5d9b0512eaf35599b0dae2749825e3d31` | 43 | 1532 | "" (baris terakhir kosong) |
 
 ## File yang belum dapat dicentang
 
