@@ -14,7 +14,7 @@
 - Jika keluaran tampilan terpotong, isi tetap diambil utuh tanpa rentang baris dan dicetak ulang berurutan menurut rentang karakter dari awal sampai akhir; pada setiap pengambilan ulang SHA harus tetap cocok. File baru dicentang setelah seluruh rentang terlihat di konteks, tanpa bagian terlewat.
 - File biner tidak dianggap terbaca penuh hanya dari nama, metadata, atau pointer; file tersebut tetap tidak dicentang sampai konten dapat diperiksa dengan utuh.
 - Tidak ada file yang dianggap aman hanya karena belum ditemukan dalam pemeriksaan.
-- Status pada snapshot ini: 143 dari 2.712 file tercatat selesai dibaca; 2.569 file tetap belum dicentang. `AUDIT.md` sendiri juga belum dicentang karena keluaran lengkapnya belum berhasil dimasukkan seluruhnya ke konteks.
+- Status pada snapshot ini: 146 dari 2.712 file tercatat selesai dibaca; 2.566 file tetap belum dicentang. `AUDIT.md` sendiri juga belum dicentang karena keluaran lengkapnya belum berhasil dimasukkan seluruhnya ke konteks.
 
 ## File tree lengkap
 
@@ -944,7 +944,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [x] `src/Greenshot.Base/Core/CaptureDetails.cs`
       - [ ] `src/Greenshot.Base/Core/ClipboardBitmapConverter.cs`
       - [ ] `src/Greenshot.Base/Core/ClipboardException.cs`
-      - [ ] `src/Greenshot.Base/Core/ClipboardHelper.cs`
+      - [x] `src/Greenshot.Base/Core/ClipboardHelper.cs`
       - [x] `src/Greenshot.Base/Core/ClipboardService.cs`
       - [ ] `src/Greenshot.Base/Core/ConfigurationRestrictions.cs`
       - [x] `src/Greenshot.Base/Core/CoreConfigurationImpl.cs`
@@ -969,7 +969,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
         - [ ] `src/Greenshot.Base/Core/Enums/NotificationLevel.cs`
         - [ ] `src/Greenshot.Base/Core/Enums/TargetEditor.cs`
         - [ ] `src/Greenshot.Base/Core/Enums/UiTheme.cs`
-      - [ ] `src/Greenshot.Base/Core/EnvironmentInfo.cs`
+      - [x] `src/Greenshot.Base/Core/EnvironmentInfo.cs`
       - [ ] `src/Greenshot.Base/Core/EventDelay.cs`
       - [ ] `src/Greenshot.Base/Core/ExceptionHelper.cs`
       - [ ] `src/Greenshot.Base/Core/ExplorerHelper.cs`
@@ -981,7 +981,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
         - [x] `src/Greenshot.Base/Core/Export/SurfaceExportSource.cs`
       - 📁 `src/Greenshot.Base/Core/FileFormat/`
         - [ ] `src/Greenshot.Base/Core/FileFormat/CoreFileFormats.cs`
-        - [ ] `src/Greenshot.Base/Core/FileFormat/ExportImageMetadata.cs`
+        - [x] `src/Greenshot.Base/Core/FileFormat/ExportImageMetadata.cs`
         - [ ] `src/Greenshot.Base/Core/FileFormat/FileFormatDefinition.cs`
         - [ ] `src/Greenshot.Base/Core/FileFormat/FileFormatRegistry.cs`
         - [ ] `src/Greenshot.Base/Core/FileFormat/FileFormatRegistryExtensions.cs`
@@ -3119,12 +3119,16 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
 
 | `src/Greenshot/Destinations/ImageSearch/FormPostPage.cs` | `41b1563aa5121cf7b71ee0c4b18510039366633b` | 92 | 4332 | "" (baris terakhir kosong) |
 
+| `src/Greenshot.Base/Core/ClipboardHelper.cs` | `c90c6473f7a1c377e3dd4bc43ade2e09f7927250` | 1117 | 50371 | "" (baris terakhir kosong) |
+| `src/Greenshot.Base/Core/FileFormat/ExportImageMetadata.cs` | `d816521325e25df92336391db7d4661f196ff453` | 411 | 18836 | "" (baris terakhir kosong) |
+| `src/Greenshot.Base/Core/EnvironmentInfo.cs` | `4d0c31ff79eb8adb6e0fefeed36b8c2e5cfc7615` | 290 | 9829 | "" (baris terakhir kosong) |
+
 ## Temuan berdampak pada pengguna harian
 
 ### Potensi kehilangan screenshot karena overwrite tanpa konfirmasi
 
 - **Dampak:** saat menyimpan lewat destination tanpa dialog (**FileDefault**) atau recipe yang menyimpan ke path otomatis, file yang sudah ada dapat ditimpa tanpa konfirmasi. Ini dapat menghilangkan screenshot sebelumnya.
-- **Penyebab:** `OutputTemplates.DefaultFileName` memakai waktu sampai detik dan judul jendela, tanpa counter unik. `ICoreConfiguration.OutputFileIfExists` default-nya `Overwrite`. Di `FileDestination.ExportAsync`, penyimpanan ke nama yang dihasilkan memakai pengaturan tersebut; mode `Overwrite` meneruskan nilai overwrite ke proses simpan.
+- **Penyebab:** pola lama default yang dikonversi menjadi nama file memakai waktu sampai detik (`yyyy-MM-dd HH_mm_ss`) ditambah judul jendela, tanpa counter unik. `ICoreConfiguration.OutputFileIfExists` memiliki default `Overwrite`. Di `FileDestination.ExportAsync`, file yang sudah ada pada path yang dihasilkan dapat langsung ditimpa saat mode itu aktif.
 - **Kondisi:** risiko ini muncul bila dua capture menghasilkan nama dan folder yang sama (misalnya dari jendela bertitel sama pada detik yang sama), atau bila pola nama/path kustom berulang. Destination default keseluruhan adalah `Picker`, jadi ini bukan bukti bahwa setiap capture otomatis ditimpa; risikonya berlaku saat pengguna/recipe memilih penyimpanan tanpa dialog.
 - **Pencegahan:** ubah `OutputFileIfExists` menjadi `AddNumber` (paling aman untuk menghindari tabrakan nama) atau `Ask`; alternatifnya tambahkan `${counter.global}` ke pola nama file.
 
@@ -3144,7 +3148,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
 ### Hal yang diperiksa dan tidak dinilai sebagai temuan
 
 - Tidak ditemukan jalur pada file yang sudah dibaca yang mengirim screenshot diam-diam saat capture biasa.
-- Metadata privat (judul jendela, URL sumber, teks OCR, barcode) dibuang secara default pada ekspor tanpa interaksi. Saat ekspor interaktif ke tujuan non-file, pengguna diminta memilih apakah metadata tersebut disertakan.
+- Default metadata ekspor hanya `CaptureTime`. Field privat `Source` (judul jendela dan URL tab), `Text` (hasil OCR), dan `Barcodes` tidak ikut ditulis kecuali pengguna memilih field tersebut. Jika dipilih, file lokal dapat menyimpan data privat itu; ekspor ke tujuan non-file meminta persetujuan, sementara flow tanpa UI menghapus field privat.
 - AI tools/MCP mati secara default dan meminta persetujuan program klien. Custom uploader hanya aktif untuk beta tester, file uploader luar harus diimpor/disetujui, server harus HTTPS (kecuali localhost), dan request memakai service tanpa redirect.
 - Integrasi AI/MCP memerlukan `greenshot-mcp.exe` yang diunduh terpisah; installer normal tidak menyertakannya. Server MCP memakai transport `stdio` dan named pipe lokal, bukan listener jaringan. AI Tools harus diaktifkan dan tiap executable klien harus disetujui; setelah itu, recipe AI yang diaktifkan dapat mengirim hasil screenshot/jendela ke klien, termasuk isi jendela yang tertutup aplikasi lain. Ini bukan perilaku capture biasa, tetapi jangan setujui klien AI yang tidak dipercaya.
 - Pemeriksaan update periodik adalah GET feed versi; tidak ditemukan mekanisme unduh/pasang update secara diam-diam pada `UpdateService`. Interval default 14 hari dan nilai 0 menonaktifkan pemeriksaan.
