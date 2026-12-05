@@ -14,7 +14,7 @@
 - Jika keluaran tampilan terpotong, isi tetap diambil utuh tanpa rentang baris dan dicetak ulang berurutan menurut rentang karakter dari awal sampai akhir; pada setiap pengambilan ulang SHA harus tetap cocok. File baru dicentang setelah seluruh rentang terlihat di konteks, tanpa bagian terlewat.
 - File biner tidak dianggap terbaca penuh hanya dari nama, metadata, atau pointer; file tersebut tetap tidak dicentang sampai konten dapat diperiksa dengan utuh.
 - Tidak ada file yang dianggap aman hanya karena belum ditemukan dalam pemeriksaan.
-- Status pada snapshot ini: 262 dari 2.712 file tercatat selesai dibaca; 2.450 file tetap belum dicentang. `AUDIT.md` sendiri tetap belum dicentang karena blob final setelah pembaruan ini belum dibaca ulang penuh.
+- Status pada snapshot ini: 274 dari 2.712 file tercatat selesai dibaca; 2.438 file tetap belum dicentang. `AUDIT.md` sendiri tetap belum dicentang karena blob final setelah pembaruan ini belum dibaca ulang penuh.
 
 ## File tree lengkap
 
@@ -52,11 +52,11 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
 - [ ] `AUDIT.md`
 - [x] `build-and-deploy.ps1`
 - 📁 `chocolatey/`
-  - [ ] `chocolatey/greenshot.nuspec.template`
+  - [x] `chocolatey/greenshot.nuspec.template`
   - 📁 `chocolatey/tools/`
-    - [ ] `chocolatey/tools/chocolateyBeforeModify.ps1`
-    - [ ] `chocolatey/tools/chocolateyInstall.ps1.template`
-    - [ ] `chocolatey/tools/chocolateyuninstall.ps1`
+    - [x] `chocolatey/tools/chocolateyBeforeModify.ps1`
+    - [x] `chocolatey/tools/chocolateyInstall.ps1.template`
+    - [x] `chocolatey/tools/chocolateyuninstall.ps1`
 - [ ] `CODE_OF_CONDUCT.md`
 - [ ] `CONTRIBUTING.md`
 - 📁 `docs/`
@@ -127,7 +127,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
     - [ ] `docs/vNext/viewer.md`
     - [ ] `docs/vNext/welcome-window.md`
 - 📁 `installer/`
-  - [ ] `installer/appinfo.ini.template`
+  - [x] `installer/appinfo.ini.template`
   - 📁 `installer/portable/`
     - 📁 `installer/portable/App/`
       - 📁 `installer/portable/App/AppInfo/`
@@ -146,8 +146,8 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
         - [ ] `installer/portable/Data/Settings/dummy.txt`
     - 📁 `installer/portable/Other/`
       - 📁 `installer/portable/Other/Source/`
-        - [ ] `installer/portable/Other/Source/PortableApps.comInstallerCustom.nsh`
-  - [ ] `installer/validate-installation.ps1`
+        - [x] `installer/portable/Other/Source/PortableApps.comInstallerCustom.nsh`
+  - [x] `installer/validate-installation.ps1`
 - [ ] `LICENSE`
 - [ ] `nuget.config`
 - [x] `prepare-portable.ps1`
@@ -1944,13 +1944,13 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [x] `src/Greenshot.Plugin.Atlassian/Views/AtlassianSettingsViewModel.cs`
   - 📁 `src/Greenshot.Plugin.Box/`
     - 📁 `src/Greenshot.Plugin.Box/Api/`
-      - [ ] `src/Greenshot.Plugin.Box/Api/BoxEntities.cs`
+      - [x] `src/Greenshot.Plugin.Box/Api/BoxEntities.cs`
       - [x] `src/Greenshot.Plugin.Box/Api/BoxUtils.cs`
     - [x] `src/Greenshot.Plugin.Box/BoxConfigurationImpl.cs`
     - [x] `src/Greenshot.Plugin.Box/BoxPlugin.cs`
     - 📁 `src/Greenshot.Plugin.Box/Destinations/`
       - [x] `src/Greenshot.Plugin.Box/Destinations/BoxDestination.cs`
-    - [ ] `src/Greenshot.Plugin.Box/Greenshot.Plugin.Box.Credentials.template`
+    - [x] `src/Greenshot.Plugin.Box/Greenshot.Plugin.Box.Credentials.template`
     - [ ] `src/Greenshot.Plugin.Box/Greenshot.Plugin.Box.csproj`
     - [x] `src/Greenshot.Plugin.Box/IBoxConfiguration.cs`
     - [ ] `src/Greenshot.Plugin.Box/IBoxLanguage.cs`
@@ -2176,7 +2176,7 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
       - [x] `src/Greenshot.Plugin.Dropbox/Destinations/DropboxDestination.cs`
     - [x] `src/Greenshot.Plugin.Dropbox/DropboxConfigurationImpl.cs`
     - [x] `src/Greenshot.Plugin.Dropbox/DropboxPlugin.cs`
-    - [ ] `src/Greenshot.Plugin.Dropbox/Greenshot.Plugin.Dropbox.Credentials.template`
+    - [x] `src/Greenshot.Plugin.Dropbox/Greenshot.Plugin.Dropbox.Credentials.template`
     - [ ] `src/Greenshot.Plugin.Dropbox/Greenshot.Plugin.Dropbox.csproj`
     - [x] `src/Greenshot.Plugin.Dropbox/IDropboxConfiguration.cs`
     - [ ] `src/Greenshot.Plugin.Dropbox/IDropboxLanguage.cs`
@@ -2229,8 +2229,8 @@ Direktori ditampilkan sebagai node tree. Setiap file diawali checklist status ba
     - 📁 `src/Greenshot.Plugin.Dropbox/Recipes/`
       - [x] `src/Greenshot.Plugin.Dropbox/Recipes/DropboxStep.cs`
     - 📁 `src/Greenshot.Plugin.Dropbox/Views/`
-      - [ ] `src/Greenshot.Plugin.Dropbox/Views/DropboxConfigurationView.xaml`
-      - [ ] `src/Greenshot.Plugin.Dropbox/Views/DropboxConfigurationView.xaml.cs`
+      - [x] `src/Greenshot.Plugin.Dropbox/Views/DropboxConfigurationView.xaml`
+      - [x] `src/Greenshot.Plugin.Dropbox/Views/DropboxConfigurationView.xaml.cs`
   - 📁 `src/Greenshot.Plugin.ExternalCommand/`
     - 📁 `src/Greenshot.Plugin.ExternalCommand/Destinations/`
       - [x] `src/Greenshot.Plugin.ExternalCommand/Destinations/ExternalCommandDestination.cs`
@@ -3495,6 +3495,32 @@ Catatan hasil pemeriksaan:
 - Layar Confluence meminta pemilihan halaman dan nama file, dan hanya mengirim setelah tombol Upload. Bila attachment bernama sama, dialog meminta pengguna memilih versi baru atau nama berbeda.
 - Jira meminta pengguna memilih issue, dapat menambahkan komentar dan nama file, lalu hanya mengunggah setelah pengguna menekan Upload. Pemantau judul jendela sebelumnya dijelaskan pada catatan Atlassian.
 - OAuth untuk Box/Dropbox menggunakan LocalJsonReceiver; kekurangan validasi callback dicatat pada temuan keamanan di atas. Token refresh yang disimpan berada dalam konfigurasi terenkripsi; access token dan expiry ditetapkan runtime-only pada konfigurasi plugin.
+
+
+## Pembacaan penuh tambahan kedelapan pada snapshot kode b71ebe70b18b6164e7c8cbf883edd9c02b410c4f
+
+Dua belas file berikut diambil masing-masing melalui satu fetch_file tanpa rentang baris. SHA hasil fetch cocok dengan blob SHA Git tree 6aa5865ac620da250afdff67af49a34e7c2deb67, dan isi keseluruhan tiap file dikeluarkan ke konteks. DropboxDestination.cs juga dibaca ulang secara penuh dengan SHA yang cocok, tetapi sudah tercentang dan memiliki baris verifikasi pada tabel sebelumnya sehingga tidak diduplikasi di sini.
+
+| File | Blob SHA | Baris | Karakter | Kutipan baris terakhir |
+|---|---|---:|---:|---|
+| `src/Greenshot.Plugin.Dropbox/Views/DropboxConfigurationView.xaml` | `eae9dc85241602f567e7258ee736efbb21c6825a` | 33 | 1550 | "" (baris terakhir kosong) |
+| `src/Greenshot.Plugin.Dropbox/Views/DropboxConfigurationView.xaml.cs` | `d6c9f8c1441ec540026b693b55afde5ee0896bac` | 42 | 1595 | "" (baris terakhir kosong) |
+| `src/Greenshot.Plugin.Box/Api/BoxEntities.cs` | `9e701a98eaa3a0447a68188bf5e7d09a523a049f` | 55 | 2015 | `}` |
+| `src/Greenshot.Plugin.Box/Greenshot.Plugin.Box.Credentials.template` | `a6983aeabde11afaae83eb2a3acd1d356b0b8d09` | 32 | 1290 | "" (baris terakhir kosong) |
+| `src/Greenshot.Plugin.Dropbox/Greenshot.Plugin.Dropbox.Credentials.template` | `5520b1d0bb18f724db6a56ac1d6db2b7fae65480` | 32 | 1316 | "" (baris terakhir kosong) |
+| `installer/validate-installation.ps1` | `cf9db3beef693f04c8b4d345ca2f913747d9ba1a` | 21 | 816 | "" (baris terakhir kosong) |
+| `chocolatey/tools/chocolateyBeforeModify.ps1` | `e982a4f6536bc657a34982c8cbe788c016c1104d` | 1 | 75 | `﻿Get-Process Greenshot* | Stop-Process -Force -ErrorAction SilentlyContinue` |
+| `chocolatey/tools/chocolateyInstall.ps1.template` | `0e95111375bb3d8be3b21e1463f87daec90a79a4` | 18 | 543 | "" (baris terakhir kosong) |
+| `chocolatey/tools/chocolateyuninstall.ps1` | `b67c0175b84699b5d4b50d34c9081961e92f3177` | 12 | 498 | `}` |
+| `chocolatey/greenshot.nuspec.template` | `050b28965f430eac9984dbf8c02a011e5a94316a` | 34 | 1898 | "" (baris terakhir kosong) |
+| `installer/appinfo.ini.template` | `f72728addacef095cf125c821593f40c518513be` | 37 | 586 | "" (baris terakhir kosong) |
+| `installer/portable/Other/Source/PortableApps.comInstallerCustom.nsh` | `25dbbad438f293071619ea21e694748f844f6c5b` | 5 | 274 | `!macroend` |
+
+Catatan hasil pemeriksaan:
+- Destination Dropbox hanya melakukan upload ketika dipilih pengguna; recipe step terkait memerlukan izin jaringan. Pengaturan plugin hanya menampilkan format upload dan opsi menyalin tautan ke clipboard.
+- Template kredensial Box/Dropbox berisi placeholder Client ID/Secret untuk proses build, bukan token atau password pengguna.
+- Skrip Chocolatey menggunakan checksum paket saat instalasi; sebelum modifikasi hanya menghentikan proses Greenshot, dan uninstall memanggil uninstaller di lokasi Program Files.
+- PortableApps post-install membuka halaman thank-you melalui URL HTTP dan menyertakan versi paket dalam query string. Tidak ada konten screenshot atau kredensial pada URL tersebut; perilaku ini bukan temuan berdampak besar bagi pengguna harian.
 
 ## File yang belum dapat dicentang
 
